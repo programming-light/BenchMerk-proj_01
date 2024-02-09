@@ -65,7 +65,7 @@ export const HeroSection = () => {
         className="mySwiper w-full h-full"
       >
         <SwiperSlide className=' relative bg-cover bg-center'>
-          <img src="https://lirp.cdn-website.com/524ab2f6/dms3rep/multi/opt/Small+Home+Which+Optimises+Property+Value-640w.jpg" alt="" srcset="" className='block w-full'/>
+          <img src="https://lirp.cdn-website.com/524ab2f6/dms3rep/multi/opt/Small+Home+Which+Optimises+Property+Value-640w.jpg" alt="" srcSet="" className='block w-full'/>
           <div  className="absolute bg-black/20 py-4 px-6 w-2/3  top-1/2 transform -translate-y-1/2 translate-x-[25%]    ">
         <h1 className="text-6xl text-center font-semibold text-white">Constriction Its Best</h1>
         <p className='text-white text-2xl mt-8 text-center'>Ideal theme for any construction buiness you nedd
@@ -76,7 +76,7 @@ export const HeroSection = () => {
       </div>
           </SwiperSlide>
           <SwiperSlide className=' relative bg-cover bg-center'>
-          <img src="https://lirp.cdn-website.com/524ab2f6/dms3rep/multi/opt/Small+Home+Which+Optimises+Property+Value-640w.jpg" alt="" srcset="" className='block w-full'/>
+          <img src="https://lirp.cdn-website.com/524ab2f6/dms3rep/multi/opt/Small+Home+Which+Optimises+Property+Value-640w.jpg" alt="" srcSet="" className='block w-full'/>
           <div  className="absolute bg-black/20 py-4 px-6 w-2/3  top-1/2 transform -translate-y-1/2 translate-x-[25%]    ">
         <h1 className="text-6xl text-center font-semibold text-white">Constriction Its Best</h1>
         <p className='text-white text-2xl mt-8 text-center'>Ideal theme for any construction buiness you nedd

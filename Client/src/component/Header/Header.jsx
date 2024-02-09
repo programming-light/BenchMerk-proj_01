@@ -25,14 +25,14 @@ const onChange = () =>{
 window.addEventListener("scroll", onChange)
 
   return (
-    <div className={`fixed z-[9999] ${scroll && "bg-black/40 pb-2"} w-full  `}>
+    <div className={`fixed z-[9999] ${scroll && "bg-white pb-2"} w-full  `}>
 <div className="relative container max-w-[1170px] mx-auto">
   <div className="flex justify-between items-center  px-2">
     <div className="relative  bg-white px-2 py-2 rounded-b-full">
     <img src={logo} alt="" className='h-12 w-18' />
     </div>
 
-    <ul className={`${scroll ?  "text-white" : "text-white"} hidden md:flex gap-10`}>
+    <ul className={`${scroll ?  "text-black" : "text-black"} hidden md:flex gap-10`}>
   
     <Link to={"/home"} className="block  font-semibold hover:text-indigo-400">
       Home
