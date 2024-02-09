@@ -9,7 +9,7 @@ import 'swiper/css/pagination';
 
 // import required modules
 import { Autoplay, Pagination, Navigation } from 'swiper/modules';
-import logo from '../../assects/BMCLlogo.svg'
+import logo from '../../assets/BMCLlogo.svg'
 
 const Header = () => {
 const [open, setOpen] = useState(false)
