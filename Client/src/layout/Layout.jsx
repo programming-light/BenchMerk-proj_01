@@ -4,11 +4,11 @@ import Footer from '../component/Footer/Footer'
 import { Link, Outlet } from 'react-router-dom'
 
 
-const Layout = ({children}) => {
+const Layout = () => {
   return (
     <div>          
     <Header />
-        {children}
+        <Outlet />
     <Footer />
     </div>
   )
