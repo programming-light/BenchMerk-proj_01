@@ -3,6 +3,7 @@ import { HeroSection } from './HeroSection'
 import Services from './Services'
 import Info from './Info'
 import ServiceDetails from '../ServiceDetails'
+import Client from './Client'
 
 
 const Home = () => {
@@ -10,7 +11,9 @@ const Home = () => {
     <div>
         <HeroSection />
         <Services />
-        <Info />        
+        <Info />   
+        <Client/>  
+         
     </div>
   )
 }
