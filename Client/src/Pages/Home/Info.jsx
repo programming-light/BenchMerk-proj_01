@@ -2,17 +2,15 @@ import React, { useState } from 'react'
 
 const Info = () => {
     const [tab, setTab] = useState("introduction")
-
-    console.log(tab)
   return (
     <section className='max-w-[1170px] mx-auto py-20'>
       <div className="flex flex-col md:flex-row md:gap-10">
         {/* ------ Side Tab ------ */}
         <div className="w-1/3">
       <ul className='border-r-2  '>
-        <li onClick={()=>setTab("introduction")} className={`${tab === "introduction" && "border-l-[8px] border-l-black border-t-2"} cursor-pointer hover:text-red-600 border-b-2 py-4 text-right pe-16 `}>Introduction</li>
-        <li onClick={()=>setTab("mission")} className={`${tab === "mission" && "border-l-[8px] border-l-black "} cursor-pointer hover:text-red-600 border-b-2 py-4 text-right pe-16 `}>Mission</li>
-        <li onClick={()=>setTab("technology")} className={`${tab === "technology" && "border-l-[8px] border-l-black "} cursor-pointer hover:text-red-600 border-b-2 py-4 text-right pe-16 `}>Technology</li>
+        <li onClick={()=>setTab("introduction")} className={`${tab === "introduction" && "border-l-[8px] border-l-secondary border-t-2"} cursor-pointer hover:text-thardary border-b-2 py-4 text-right pe-16 `}>Introduction</li>
+        <li onClick={()=>setTab("mission")} className={`${tab === "mission" && "border-l-[8px] border-l-secondary "} cursor-pointer hover:text-thardary border-b-2 py-4 text-right pe-16 `}>Mission</li>
+        <li onClick={()=>setTab("technology")} className={`${tab === "technology" && "border-l-[8px] border-l-secondary "} cursor-pointer hover:text-thardary border-b-2 py-4 text-right pe-16 `}>Technology</li>
         
       </ul>
         </div>
