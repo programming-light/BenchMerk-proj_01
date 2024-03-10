@@ -15,7 +15,7 @@ const Footer = () => {
      </div>
 <nav className='col-span-2 border-r border-b p-4 border-primary '>
   <ul className='flex flex-wrap gap-3 justify-center text-lg font-medium'>
-    <link>Our Company </link>
+    <li>Our Company </li>
     <li>Our Services </li>
     <li>Our Projects</li>
     <li>About Us</li>
