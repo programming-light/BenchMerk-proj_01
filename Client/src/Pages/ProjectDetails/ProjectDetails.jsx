@@ -6,7 +6,7 @@ const ProjectDetails = () => {
   return (
     <section className='pb-20'>
         <div className="w-full md:w-[1170px] max-w-full mx-auto">
-            <div className="w-full py-16 text-2xl font-semibold uppercase bg-cover bg-center bg-[url('http://anpsthemes.com/constructo/wp-content/uploads/2014/12/page-heading21.jpg')]">
+            <div className="w-full  py-16 text-2xl font-semibold uppercase bg-cover bg-center bg-[url('http://anpsthemes.com/constructo/wp-content/uploads/2014/12/page-heading21.jpg')]">
             Corporate concept
             </div>
         <div className="flex flex-col md:flex-row px-4 lg:px-0 gap-8 py-20">

@@ -37,13 +37,16 @@ window.addEventListener("scroll", onChange)
     <Link to={"/home"} className="block  font-semibold hover:text-indigo-400">
       Home
     </Link>            
-    <Link to={"/about"} className="block  font-semibold hover:text-indigo-400">
-      About
+    <Link to={"/projects"} className="block  font-semibold hover:text-indigo-400">
+      Projects
+    </Link>  
+    <Link to={"/blog/name"} className="block  font-semibold hover:text-indigo-400">
+      Blog
     </Link>            
-    <Link to={"/Services"} className="block  font-semibold hover:text-indigo-400">
+    <Link to={"/services"} className="block  font-semibold hover:text-indigo-400">
       Services
     </Link>            
-    <Link to={"/Contact"} className="block  font-semibold hover:text-indigo-400">
+    <Link to={"/contact"} className="block  font-semibold hover:text-indigo-400">
       Contact
     </Link>  
 </ul>
