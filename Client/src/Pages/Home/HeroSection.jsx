@@ -6,13 +6,13 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 // Import Swiper styles
 import 'swiper/css';
-import 'swiper/css/pagination';
+
 // import 'swiper/css/navigation';
 
 // import './styles.css';
 
 // import required modules
-import { Autoplay, Pagination, Navigation } from 'swiper/modules';
+import { Autoplay,  Navigation } from 'swiper/modules';
 
 
 export const HeroSection = () => {
@@ -47,9 +47,7 @@ export const HeroSection = () => {
         slidesPerView={1}
         // spaceBetween={30}
         loop={true}
-        pagination={{
-          clickable: true,          
-        }}
+        
         
         speed={1200}
         autoplay={{
@@ -61,7 +59,7 @@ export const HeroSection = () => {
           prevEl: ".image-swiper-button-prev",
           disabledClass: "swiper-button-disabled"
         }}
-        modules={[Autoplay, Pagination, Navigation]}
+        modules={[Autoplay, Navigation]}
         className="mySwiper w-full h-full"
       >
         <SwiperSlide className=' relative bg-cover bg-center'>
