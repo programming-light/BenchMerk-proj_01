@@ -28,13 +28,13 @@ const Works = () => {
         sliderRef.current.swiper.slideNext()
     },[])
   return (
-    <div className='max-w-[1170px] bg-slate-700 py-20 mx-auto px-10'>
+    <div className='max-w-[1170px] bg-green-700/5 py-20 mx-auto px-10 rounded-md'>
     <div className="flex justify-between mb-10  items-center md:px-10">
-    <p className='text-white md:text-2xl text-lg'>FEATURED WORK</p>
+    <p className='text-primary md:text-2xl text-lg font-semibold'>FEATURED WORK</p>
 
-    <div className="flex gap-5 text-white">
-   <button onClick={handlePre} className='px-2 py-1.5 md:px-5 md:py-2 border'><IoIosArrowBack /></button>
-   <button onClick={handleNext} className='px-2 py-1.5 md:px-5 md:py-2 border'><IoIosArrowForward /></button>
+    <div className="flex gap-5 text-primary ">
+   <button onClick={handlePre} className='px-2 hover:text-thardary rounded-sm py-1.5 md:px-5 md:py-2 hover:bg-primary border-primary border'><IoIosArrowBack /></button>
+   <button onClick={handleNext} className='px-2 hover:text-thardary rounded-sm py-1.5 md:px-5 md:py-2 hover:bg-primary border-primary border'><IoIosArrowForward /></button>
    </div>
     </div>
     <Swiper
