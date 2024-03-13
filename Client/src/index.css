@@ -5,10 +5,10 @@
 
 @layer base {
     :root {
-      --background: 0 0% 100%; /*Whigt Color*/
+      --background: 0 0% 100%; /*White Color*/
       --foreground: 0 0% 0%; /*Black Color*/
   
-      --card: 0 0% 100%; /*Whigt Color*/
+      --card: 0 0% 100%; /*White Color*/
       --card-foreground: 0 0% 97%; /*Slate-50 Color*/
   
       --popover: 0 0% 100%; /*Whigt Color*/

@@ -25,25 +25,28 @@ const onChange = () =>{
 window.addEventListener("scroll", onChange)
 
   return (
-    <div className={`fixed z-[9999] ${scroll && "bg-white pb-2"} w-full  `}>
+    <div className={` ${scroll ? "bg-slate-100 fixed shadow pb-2" : "relative"}  z-[9999] top-0 left-0 w-full  `}>
 <div className="relative container max-w-[1170px] mx-auto">
   <div className="flex justify-between items-center  px-2">
     <div className="relative  bg-white px-2 py-2 rounded-b-full">
     <img src={logo} alt="" className='h-12 w-18' />
     </div>
 
-    <ul className={`${scroll ?  "text-black" : "text-black"} hidden md:flex gap-10`}>
+    <ul className={`${scroll ?  "text-black" : "text-black"} hidden md:flex md:gap-10`}>
   
     <Link to={"/home"} className="block  font-semibold hover:text-indigo-400">
       Home
     </Link>            
-    <Link to={"/about"} className="block  font-semibold hover:text-indigo-400">
-      About
+    <Link to={"/projects"} className="block  font-semibold hover:text-indigo-400">
+      Projects
+    </Link>  
+    <Link to={"/blog/name"} className="block  font-semibold hover:text-indigo-400">
+      Blog
     </Link>            
-    <Link to={"/Services"} className="block  font-semibold hover:text-indigo-400">
+    <Link to={"/services"} className="block  font-semibold hover:text-indigo-400">
       Services
     </Link>            
-    <Link to={"/Contact"} className="block  font-semibold hover:text-indigo-400">
+    <Link to={"/contact"} className="block  font-semibold hover:text-indigo-400">
       Contact
     </Link>  
 </ul>
