@@ -85,3 +85,13 @@
     @apply bg-background text-foreground;
   }
 }
+
+textShadow{
+	/*start ------------*/
+	color: #BDBDBD; 
+	font-size: 67px; 
+	font-weight: normal; 
+	text-shadow: 0 5px 4px rgba(0, 0, 0, 0.5) ; 
+	-webkit-text-shadow: 0 5px 4px rgba(0, 0, 0, 0.5) ; 
+	-moz-text-shadow: 0 5px 4px rgba(0, 0, 0, 0.5) ; 
+}

@@ -8,7 +8,7 @@ import icon from "../../assets/icon/x.png"
 const Footer = () => {
   return (
     <div className='mt-5 pt-10 bg-secondary text-fourth'>
-<div className='myContainer grid md:grid-cols-2 lg:grid-cols-5  gap-4  py-3'>
+<div className='myContainer grid  lg:grid-cols-5   gap-4  py-3'>
      <div className='w-full col-span-2 '>
 
 <div className="p-4 bg-muted rounded-lg " >
@@ -18,7 +18,7 @@ const Footer = () => {
       <p className='text-muted mt-2'>BMCl, a leading construction firm, excels in delivering top-notch projects with a focus on quality and innovation. Renowned for its commitment to excellence, BMCl consistently sets industry benchmarks in construction services.</p>
 
      </div>
-<nav >
+<nav className="place-self-center" >
 <h1 className="text-lg font-medium">Navigation</h1>
   
   <ul className='space-y-2 '>
@@ -31,7 +31,7 @@ const Footer = () => {
 </nav>
 
 
-<div>
+<div className="place-self-center">
 <h1 className="text-lg font-medium">OUR RECENT PROJECTS</h1>
 <ul>
   <li>Modern Building</li>
@@ -42,7 +42,7 @@ const Footer = () => {
 </ul>
 
 </div>
-      <div>
+      <div className="place-self-center mx-auto grid-cols-2">
        
     <h1  className="text-center font-bold text-lg">Subscription</h1>
       <div  className=' p-4 '>
