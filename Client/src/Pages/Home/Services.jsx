@@ -36,7 +36,7 @@ const servicesData = [
 ]
 const Services = () => {
   return (
-    <section className='py-20 max-w-[1170px] mx-auto'>
+    <section className='relative -top-20 lg:px-0 px-5 py-10 max-w-[1170px] mx-auto'>
 
 
         {/* ================== Virtual Treatment Content ================ */}

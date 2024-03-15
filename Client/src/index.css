@@ -95,3 +95,7 @@ textShadow{
 	-webkit-text-shadow: 0 5px 4px rgba(0, 0, 0, 0.5) ; 
 	-moz-text-shadow: 0 5px 4px rgba(0, 0, 0, 0.5) ; 
 }
+
+.custom-shadow {
+  filter: 'drop-shadow(2px 1px 0px #fff)'
+} 

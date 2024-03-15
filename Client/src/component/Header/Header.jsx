@@ -24,17 +24,20 @@ const onChange = () =>{
 }
 window.addEventListener("scroll", onChange)
 
+
+const path = window.location.pathname;
+console.log(path)
   return (
-    <div className={` ${scroll ? "bg-slate-100 fixed shadow pb-2" : "relative"}  z-[9999] top-0 left-0 w-full  `}>
+    <div className={` ${scroll ? " bg-slate-200 fixed  shadow pb-2" : `${path == "/" ? "fixed" : "relative"}`}  z-[9999] top-0 left-0 w-full  `}>
 <div className="relative container max-w-[1170px] mx-auto">
   <div className="flex justify-between items-center  px-2">
     <div className="relative  bg-white px-2 py-2 rounded-b-full">
     <img src={logo} alt="" className='h-12 w-18' />
     </div>
 
-    <ul className={`${scroll ?  "text-black" : "text-black"} hidden md:flex md:gap-10`}>
+    <ul className={`${scroll ?  "text-black" : `${path == "/" ? "text-white" : "text-black"}`} hidden md:flex md:gap-10`}>
   
-    <Link to={"/home"} className="block  font-semibold hover:text-indigo-400">
+    <Link to={"/"} className="block  font-semibold hover:text-indigo-400">
       Home
     </Link>            
     <Link to={"/projects"} className="block  font-semibold hover:text-indigo-400">
@@ -52,7 +55,7 @@ window.addEventListener("scroll", onChange)
 </ul>
     <button
       onClick={()=> setOpen(!open)}
-      className="md:hidden text-gray-500 hover:text-gray-600"
+      className="md:hidden text-white "
       id="open-sidebar"
     >
       <svg
@@ -74,7 +77,7 @@ window.addEventListener("scroll", onChange)
   </div>
 </div>
 <div
-  className={`absolute bg-gray-800 text-white w-56 min-h-screen overflow-y-auto transition-transform transform
+  className={`fixed top-0 bg-gray-800 text-white w-4/5 min-h-screen overflow-y-auto transition-transform transform
    ${open ? "translate-x-0" : "-translate-x-full"} ease-in-out duration-300"
   id="sidebar`}
 >

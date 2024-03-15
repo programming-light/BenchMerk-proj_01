@@ -1,20 +1,23 @@
 import React from 'react'
 import { HeroSection } from './HeroSection'
 import Services from './Services'
-import Info from './Info'
+import WhatWeOffer from './WhatWeOffer'
 import ServiceDetails from '../ServiceDetails'
 import Works from './Works'
 import Client from './Client'
+import Banner from './Banner'
+import ParallaxBanner from './ParallaxBanner'
 
 
 const Home = () => {
   return (
     <div>
         <HeroSection />
+        <Banner />
         <Services />
-        <Info />        
-        <Works />
-        <Info />   
+        <WhatWeOffer />  
+        <ParallaxBanner />      
+        <Works />        
         <Client/>  
          
     </div>
