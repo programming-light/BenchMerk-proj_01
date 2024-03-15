@@ -7,14 +7,21 @@ import logo from "../../assets/BMCLlogo.svg"
 import icon from "../../assets/icon/x.png"
 const Footer = () => {
   return (
-    <div className='my-5 py-10 bg-primary-foreground text-secondary'>
-<div className='myContainer grid grid-cols-4    '>
-     <div className='w-full border-r border-b p-4 border-primary'>
+    <div className='mt-5 pt-10 bg-secondary text-fourth'>
+<div className='myContainer grid  lg:grid-cols-5   gap-4  py-3'>
+     <div className='w-full col-span-2 '>
 
-      <img src={logo} height={100} width={100} />
+<div className="p-4 bg-muted rounded-lg " >
+      <img src={logo} height={100} width={100} className="mx-auto" />
+      <p className="text-primary text-center"><span className="text-thardary">BUILDING </span> FUTURE</p>
+</div>
+      <p className='text-muted mt-2'>BMCl, a leading construction firm, excels in delivering top-notch projects with a focus on quality and innovation. Renowned for its commitment to excellence, BMCl consistently sets industry benchmarks in construction services.</p>
+
      </div>
-<nav className='col-span-2 border-r border-b p-4 border-primary '>
-  <ul className='flex flex-wrap gap-3 justify-center text-lg font-medium'>
+<nav className="place-self-center" >
+<h1 className="text-lg font-medium">Navigation</h1>
+  
+  <ul className='space-y-2 '>
     <li>Our Company </li>
     <li>Our Services </li>
     <li>Our Projects</li>
@@ -22,23 +29,43 @@ const Footer = () => {
     <li>Contact</li>
   </ul>
 </nav>
-      <div className='border-b p-4 border-primary flex flex-wrap gap-5 justify-center text-primary'>
-        <CiFacebook  size={40}/><BsInstagram  size={40}/> <img src={icon} className="h-10" alt="x" /> <ImLinkedin  size={40}/>
-        <FiYoutube  size={40}/>
-      </div>
 
-     
-     <p  className='border-r p-4 border-primary '>© 2024 BMCL Company
-All rights reserved</p>
-      <p className='col-span-2 border-r p-4 border-primary h-40'>BMCl, a leading construction firm, excels in delivering top-notch projects with a focus on quality and innovation. Renowned for its commitment to excellence, BMCl consistently sets industry benchmarks in construction services.</p>
 
-<div className='p-4 border-primary'>
+<div className="place-self-center">
+<h1 className="text-lg font-medium">OUR RECENT PROJECTS</h1>
+<ul>
+  <li>Modern Building</li>
+  <li>Interior Concept</li>
+  <li>Corporate concept</li>
+  <li>Corporate Tower</li>
+  <li>Sea side residence</li>
+</ul>
+
+</div>
+      <div className="place-self-center mx-auto grid-cols-2">
+       
+    <h1  className="text-center font-bold text-lg">Subscription</h1>
+      <div  className=' p-4 '>
   <label >
-    Subscription
   <input type="email" className='w-full rounded-full' placeholder='Enter Your Email' />
   </label>
 </div>
+       <div className="flex flex-wrap gap-5 justify-center text-muted mt-3">
+
+        <CiFacebook  size={30}/><BsInstagram  size={27}/> <img src={icon} className="h-7 filter invert" alt="x" /> <ImLinkedin  size={27}/>
+        <FiYoutube  size={27}/>
+       </div>
+      </div>
+
+     
+    
+   
+
+
 </div>
+
+<p  className='border-t p-4  border-primary  text-center '> © 2024 BMCL Company
+All rights reserved</p>
     </div>
   )
 }
