@@ -34,8 +34,8 @@ const BlogProject = () => {
             <div className='w-full md:w-[70%]'>
           {project && project.map(p => 
             <div className="">
-            <div className='h-[65vh]'>
-            <img src="https://anpsthemes.com/constructo-new-demos/4/wp-content/uploads/2014/12/4-360x267.jpg" alt="" className='w-full h-full' />            
+            <div className='h-[65vh] '>
+            <img src="https://anpsthemes.com/constructo-new-demos/4/wp-content/uploads/2014/12/4-360x267.jpg" alt="" className='rounded-md w-full h-full' />            
         </div>
         <div className="flex flex-wrap whitespace-nowrap items-center mt-3 gap-3">
             {p.project_name}

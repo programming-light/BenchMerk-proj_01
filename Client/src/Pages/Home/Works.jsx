@@ -39,7 +39,7 @@ const Works = () => {
     </div>
     <Swiper
     ref={sliderRef}
-    slidesPerView={2}
+    slidesPerView={1}
     spaceBetween={30}
         loop={true}
         pagination={{
@@ -54,11 +54,11 @@ const Works = () => {
         className={style.swiper}
         breakpoints={{
             640: {
-                slidesPerView: 2,
+                slidesPerView: 1,
                 spaceBetween: 0,
             },
             768: {
-                slidesPerView: 2,
+                slidesPerView: 1,
                 spaceBetween: 20,
             },
             1024: {

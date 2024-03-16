@@ -8,11 +8,13 @@ import icon from "../../assets/icon/x.png"
 const Footer = () => {
   return (
     <div className='mt-5 pt-10 bg-secondary text-fourth'>
+
 <div className='myContainer grid md:grid-cols-2 lg:grid-cols-4 2xl:grid-cols-5 items-start justify-center text-center md:text-start gap-6 py-3'>
      <div className='w-full md:col-span-2  align-top '>
-
-<div className="p-4 bg-muted rounded-lg " >
-      <img src={logo} height={100} width={100} className="mx-auto" />
+<div className="p-4  rounded-lg " >
+      <img src={logo} height={100} width={100} 
+      className=" custom-shadow mx-auto"
+       />
       <p className="text-primary text-center"><span className="text-thardary">BUILDING </span> FUTURE</p>
 </div>
       <p className='text-muted mt-2'>BMCl, a leading construction firm, excels in delivering top-notch projects with a focus on quality and innovation. Renowned for its commitment to excellence, BMCl consistently sets industry benchmarks in construction services.</p>
@@ -67,7 +69,7 @@ const Footer = () => {
 
 </div>
 
-<p  className='border-t p-4  border-primary  text-center '> © 2024 BMCL Company
+<p  className='border-t p-4  border-primary  text-center '> © {new Date().getFullYear()} - {new Date().getFullYear() + 1} BMCL Company
 All rights reserved</p>
     </div>
   )
