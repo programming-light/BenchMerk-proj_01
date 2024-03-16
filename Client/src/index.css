@@ -95,3 +95,41 @@ textShadow{
 	-webkit-text-shadow: 0 5px 4px rgba(0, 0, 0, 0.5) ; 
 	-moz-text-shadow: 0 5px 4px rgba(0, 0, 0, 0.5) ; 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+/* scrollbar */
+
+/* hide scrollbar  on Chrome , safari, opera , ...chrome Engin Browsers*/
+body::-webkit-scrollbar {
+  @apply hidden scroll-smooth hover:scroll-auto overflow-hidden;
+}
+
+.compScroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* hide Scrollbar on firefox */
+
+html {
+  scrollbar-width: none !important;
+}
+
+/* hide in Microsoft Edge , IE */
+body {
+  transition: all 1s;
+}
+
+/* style scrollbar */
+::-webkit-scrollbar {
+  width: none;
+}

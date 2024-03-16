@@ -1,8 +1,5 @@
-
 import  {useState} from 'react'
-
 import './Home.css'
-
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 // Import Swiper styles
