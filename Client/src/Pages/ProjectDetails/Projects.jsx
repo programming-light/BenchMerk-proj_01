@@ -165,7 +165,7 @@ const Projects = () => {
 
   return (
     <div className='w-full max-w-[1170px] mx-auto lg:px-0 px-8'>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 lg:gap-8 ">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 lg:gap-8 py-10 ">
 
         {projects.map(project=>
         <div className="w-full h-48 mb-10 lg:mb-6">
