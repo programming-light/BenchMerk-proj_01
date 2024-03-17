@@ -7,6 +7,7 @@ import Works from './Works'
 import Client from './Client'
 import Banner from './Banner'
 import ParallaxBanner from './ParallaxBanner'
+import AboutUsSection from './AboutUsSection'
 
 
 const Home = () => {
@@ -15,6 +16,7 @@ const Home = () => {
         <HeroSection />
         <Banner />
         <Services />
+        <AboutUsSection/>
         <WhatWeOffer />  
         <ParallaxBanner />      
         <Works />        

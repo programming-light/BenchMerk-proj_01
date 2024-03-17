@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Menu from './Menu'
 
@@ -14,6 +14,17 @@ import logo from '../../assets/BMCLlogo.svg'
 const Header = () => {
 const [open, setOpen] = useState(false)
 const [scroll, setScroll] = useState(false)
+const [ar, setAr] = useState(false)
+
+
+
+const path = window.location.pathname;
+useEffect(()=>{
+ if(path=== "/"){ 
+ setAr(false)}else{
+  setAr(true)
+ }
+},[path ==="/"])
 
 const onChange = () =>{
   if(window.scrollY >= 90){
@@ -24,32 +35,29 @@ const onChange = () =>{
 }
 window.addEventListener("scroll", onChange)
 
-
-const path = window.location.pathname;
-console.log(path)
   return (
-    <div className={` ${scroll ? " bg-slate-200 fixed  shadow pb-2" : `${path == "/" ? "fixed" : "relative"}`}  z-[9999] top-0 left-0 w-full  `}>
+    <div className={` ${scroll ? " bg-slate-200 fixed  shadow pb-2" : `${!ar? "fixed" : "relative"}`}  z-[9999] top-0 left-0 w-full  `}>
 <div className="relative container max-w-[1170px] mx-auto">
   <div className="flex justify-between items-center  px-2">
     <div className="relative  bg-white px-2 py-2 rounded-b-full">
     <img src={logo} alt="" className='h-12 w-18' />
     </div>
 
-    <ul className={`${scroll ?  "text-black" : `${path == "/" ? "text-white" : "text-black"}`} hidden md:flex md:gap-10`}>
+    <ul className={`${scroll ?  "text-black" : `${!ar ? "text-white" : "text-black"}`} hidden md:flex md:gap-10`}>
   
-    <Link to={"/"} className="block  font-semibold hover:text-indigo-400">
+    <Link onClick={()=>setAr(false)} to={"/"} className="block  font-semibold hover:text-indigo-400">
       Home
     </Link>            
-    <Link to={"/projects"} className="block  font-semibold hover:text-indigo-400">
+    <Link onClick={()=>setAr(true)}  to={"/projects"} className="block  font-semibold hover:text-indigo-400">
       Projects
     </Link>  
-    <Link to={"/blog/name"} className="block  font-semibold hover:text-indigo-400">
+    <Link onClick={()=>setAr(true)}  to={"/blog/name"} className="block  font-semibold hover:text-indigo-400">
       Blog
     </Link>            
-    <Link to={"/services"} className="block  font-semibold hover:text-indigo-400">
+    <Link  onClick={()=>setAr(true)}  to={"/services"} className="block  font-semibold hover:text-indigo-400">
       Services
     </Link>            
-    <Link to={"/contact"} className="block  font-semibold hover:text-indigo-400">
+    <Link onClick={()=>setAr(true)}  to={"/contact"} className="block  font-semibold hover:text-indigo-400">
       Contact
     </Link>  
 </ul>

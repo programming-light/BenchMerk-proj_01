@@ -58,7 +58,7 @@ const Works = () => {
   ];
 
   return (
-    <div className='max-w-[1170px] bg-green-700/5 py-20 mx-auto px-10 rounded-md'>
+  <div className='max-w-[1170px] bg-green-700/10 py-20 mx-auto px-10 rounded-md'>
       <div className='flex justify-between mb-10 items-center md:px-10'>
         <p className='text-primary md:text-2xl text-lg font-semibold'>FEATURED WORK</p>
 
