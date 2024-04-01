@@ -33,7 +33,7 @@
       --destructive: 0 84.2% 60.2%;
       --destructive-foreground: 210 40% 98%;
   
-      --border: 30 99% 61%; /*Orange Color*/
+      --border:  96, 100%, 27%; /*Orange Color*/
       --input: 214.3 31.8% 91.4%;
       --ring: 222.2 84% 4.9%;
   
@@ -96,6 +96,32 @@ textShadow{
 	-moz-text-shadow: 0 5px 4px rgba(0, 0, 0, 0.5) ; 
 }
 
+/* scrollbar */
+
+/* hide scrollbar  on Chrome , safari, opera , ...chrome Engin Browsers*/
+body::-webkit-scrollbar {
+  @apply hidden scroll-smooth hover:scroll-auto overflow-hidden;
+}
+
+.compScroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* hide Scrollbar on firefox */
+
+html {
+  scrollbar-width: none !important;
+}
+
+/* hide in Microsoft Edge , IE */
+body {
+  transition: all 1s;
+}
+
+/* style scrollbar */
+::-webkit-scrollbar {
+  width: none;
+}
 .custom-shadow {
   filter: 'drop-shadow(2px 1px 0px #fff)'
 } 
