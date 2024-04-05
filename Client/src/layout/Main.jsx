@@ -7,7 +7,7 @@ const Main = () => {
   return (
     <div>
         <Header />
-        <div className="">
+        <div className="min-h-[calc(100vh-80px)]">
             <Outlet />
         </div>
         <Footer />

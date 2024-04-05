@@ -36,16 +36,16 @@ const servicesData = [
 ]
 const Services = () => {
   return (
-    <section className='py-20 max-w-[1170px] mx-auto'>
+    <section className='relative -top-20 lg:px-0 px-5 py-10 max-w-[1170px] mx-auto'>
 
 
         {/* ================== Virtual Treatment Content ================ */}
        
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-16">
         {servicesData && servicesData.map((service, index)=>  
-          <div key={index}  className="">
+          <div key={index}  className="shadow-sm rounded-md p-4">
             <div className='h-[230px]'>
-            <img src={service.image} alt="mx-auto" className="h-full w-full object-cover" />
+            <img src={service.image} alt="mx-auto" className="h-full w-full object-cover rounded-md" />
             </div>
 
                 <h2 className="text-lg uppercase my-8">{service.title}</h2>

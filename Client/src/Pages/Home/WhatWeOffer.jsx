@@ -1,0 +1,145 @@
+import React, { useState } from 'react'
+import { ImCheckboxChecked } from "react-icons/im";
+
+
+const WhatWeOffer = () => {
+    const [tab, setTab] = useState("construction")
+  return (
+    <section className='max-w-[1170px] mx-auto md:py-10 '>
+      <div className="flex  flex-col-reverse  md:flex-row md:gap-10 md:overflow-hidden">
+        {/* ------ Side Tab ------ */}
+        <div className="w-full md:px-0 px-5 md:w-1/3">
+      <ul className='border-r  '>
+        <li onClick={()=>setTab("construction")} className={`${tab === "construction" && "border-l-[8px] border-l-secondary border-t"} cursor-pointer hover:text-thardary border-b py-5 md:text-right px-16 text-center `}>Construction  </li>
+        <li onClick={()=>setTab("renovations")} className={`${tab === "renovations" && "border-l-[8px] border-l-secondary "} cursor-pointer hover:text-thardary border-b py-5 md:text-right px-16 text-center `}>Renovations</li>
+        <li onClick={()=>setTab("consulting")} className={`${tab === "consulting" && "border-l-[8px] border-l-secondary "} cursor-pointer hover:text-thardary border-b py-5 md:text-right px-16 text-center `}>Consulting</li>
+        <li onClick={()=>setTab("architectural")} className={`${tab === "architectural" && "border-l-[8px] border-l-secondary "} cursor-pointer hover:text-thardary border-b py-5 md:text-right px-16 text-center `}>Architectural</li>
+        <li onClick={()=>setTab("planning")} className={`${tab === "planning" && "border-l-[8px] border-l-secondary "} cursor-pointer hover:text-thardary border-b py-5 md:text-right text-center px-16 `}>Planning</li>
+     
+        
+      </ul>
+        </div>
+    {/* -------- Tab Content ------- */}
+    {tab === "construction" && <div className={`relative transition transform  duration-300 ${tab === "construction" ? "translate-y-0" : "-translate-y-full"} md:w-2/3 flex flex-col md:flex-row gap-8 md:px-0 px-5 md:mb-0 mb-10`} > <Construction /> </div>} 
+    {tab === "renovations" && <div className={`relative transition transform  duration-300 ${tab === "renovations" ? "translate-y-0" : "-translate-y-full"} md:w-2/3 flex flex-col md:flex-row gap-8 md:px-0 px-5 md:mb-0 mb-10`} > <Renovation /> </div>}
+    {tab === "consulting" && <div className={`relative transition transform  duration-300 ${tab === "consulting" ? "translate-y-0" : "-translate-y-full"} md:w-2/3 flex flex-col md:flex-row gap-8 md:px-0 px-5 md:mb-0 mb-10`} > <Consulting /> </div>}
+    {tab === "architectural" && <div className={`relative transition transform  duration-300 ${tab === "architectural" ? "translate-y-0" : "-translate-y-full"} md:w-2/3 flex flex-col md:flex-row gap-8 md:px-0 px-5 md:mb-0 mb-10`} > <Archetectural /> </div>}
+    {tab === "planning" && <div className={`relative transition transform  duration-300 ${tab === "planning" ? "translate-y-0" : "-translate-y-full"} md:w-2/3 flex flex-col md:flex-row gap-8 md:px-0 px-5 md:mb-0 mb-10`} > <Planning /> </div>}
+      </div>
+    </section>
+  )
+}
+
+export default WhatWeOffer
+
+
+const Construction = () => {
+  return (
+    <>
+    
+      <div className="w-full md:w-2/3 md:justify-start">               
+          <h2 className='text-lg font-semibold mb-4 uppercase'>Construction</h2>
+          <ul>
+            <li className='flex text-sm gap-4 mb-5 items-center'><ImCheckboxChecked /> Wooden Houses</li>
+            <li className='flex text-sm gap-4 mb-5 items-center'><ImCheckboxChecked /> Brick construction</li>
+            <li className='flex text-sm gap-4 mb-5 items-center'> <ImCheckboxChecked /> Metal works</li>
+            
+          </ul>
+          <p className='text-justify text-sm text-gray-500 leading-7'>Maecenas sed diam eget risus varius blandit sit amet non magna. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Nulla vitae elit libero, a pharetra augue. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit. </p>          
+        </div>      
+      <div className=" w-full md:w-1/3">
+        <img src="https://anpsthemes.com/constructo-new-demos/4/wp-content/uploads/2014/11/worker2.jpg" alt="" />
+        <h2 className='text-lg font-semibold my-3 uppercase'>Construction</h2>
+        <p className='text-sm text-gray-500 leading-7'>Have an idea, a dream? We can make it happen. Join our family, we offer free consultation to achieve your goals with creativity and quality that you deserve.</p>
+      </div>    
+    </>
+  )
+}
+
+const Renovation = () => {
+  return (
+    <>    
+    <div className="w-full md:w-2/3 md:justify-start">               
+        <h2 className='text-lg font-semibold mb-4 uppercase'>Renovation</h2>
+        <ul>
+          <li className='flex text-sm gap-4 mb-5 items-center'><ImCheckboxChecked /> Wooden Houses</li>
+          <li className='flex text-sm gap-4 mb-5 items-center'><ImCheckboxChecked /> Brick construction</li>
+          <li className='flex text-sm gap-4 mb-5 items-center'> <ImCheckboxChecked /> Metal works</li>
+          
+        </ul>
+        <p className='text-justify text-sm text-gray-500 leading-7'>Maecenas sed diam eget risus varius blandit sit amet non magna. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Nulla vitae elit libero, a pharetra augue. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit. </p>          
+      </div>      
+    <div className=" w-full md:w-1/3">
+      <img src="https://anpsthemes.com/constructo-new-demos/4/wp-content/uploads/2014/11/worker2.jpg" alt="" />
+      <h2 className='text-lg font-semibold my-3 uppercase'>Renovation</h2>
+      <p className='text-sm text-gray-500 leading-7'>Have an idea, a dream? We can make it happen. Join our family, we offer free consultation to achieve your goals with creativity and quality that you deserve.</p>
+    </div>    
+  </>
+  )
+}
+
+const Consulting = () => {
+  return (
+    <>    
+    <div className="w-full md:w-2/3 md:justify-start">               
+        <h2 className='text-lg font-semibold mb-4 uppercase'>Consulting</h2>
+        <ul>
+          <li className='flex text-sm gap-4 mb-5 items-center'><ImCheckboxChecked /> Wooden Houses</li>
+          <li className='flex text-sm gap-4 mb-5 items-center'><ImCheckboxChecked /> Brick construction</li>
+          <li className='flex text-sm gap-4 mb-5 items-center'> <ImCheckboxChecked /> Metal works</li>
+          
+        </ul>
+        <p className='text-justify text-sm text-gray-500 leading-7'>Maecenas sed diam eget risus varius blandit sit amet non magna. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Nulla vitae elit libero, a pharetra augue. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit. </p>          
+      </div>      
+    <div className=" w-full md:w-1/3">
+      <img src="https://anpsthemes.com/constructo-new-demos/4/wp-content/uploads/2014/11/worker2.jpg" alt="" />
+      <h2 className='text-lg font-semibold my-3 uppercase'>Consulting</h2>
+      <p className='text-sm text-gray-500 leading-7'>Have an idea, a dream? We can make it happen. Join our family, we offer free consultation to achieve your goals with creativity and quality that you deserve.</p>
+    </div>    
+  </>
+  )
+}
+
+const Archetectural = () => {
+  return (
+    <>    
+    <div className="w-full md:w-2/3 md:justify-start">               
+        <h2 className='text-lg font-semibold mb-4 uppercase'>Archetectural</h2>
+        <ul>
+          <li className='flex text-sm gap-4 mb-5 items-center'><ImCheckboxChecked /> Wooden Houses</li>
+          <li className='flex text-sm gap-4 mb-5 items-center'><ImCheckboxChecked /> Brick construction</li>
+          <li className='flex text-sm gap-4 mb-5 items-center'> <ImCheckboxChecked /> Metal works</li>
+          
+        </ul>
+        <p className='text-justify text-sm text-gray-500 leading-7'>Maecenas sed diam eget risus varius blandit sit amet non magna. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Nulla vitae elit libero, a pharetra augue. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit. </p>          
+      </div>      
+    <div className=" w-full md:w-1/3">
+      <img src="https://anpsthemes.com/constructo-new-demos/4/wp-content/uploads/2014/11/worker2.jpg" alt="" />
+      <h2 className='text-lg font-semibold my-3 uppercase'>Archetectural</h2>
+      <p className='text-sm text-gray-500 leading-7'>Have an idea, a dream? We can make it happen. Join our family, we offer free consultation to achieve your goals with creativity and quality that you deserve.</p>
+    </div>    
+  </>
+  )
+}
+
+const Planning = () => {
+  return (
+    <>    
+    <div className="w-full md:w-2/3 md:justify-start">               
+        <h2 className='text-lg font-semibold mb-4 uppercase'>Planning</h2>
+        <ul>
+          <li className='flex text-sm gap-4 mb-5 items-center'><ImCheckboxChecked /> Wooden Houses</li>
+          <li className='flex text-sm gap-4 mb-5 items-center'><ImCheckboxChecked /> Brick construction</li>
+          <li className='flex text-sm gap-4 mb-5 items-center'> <ImCheckboxChecked /> Metal works</li>
+          
+        </ul>
+        <p className='text-justify text-sm text-gray-500 leading-7'>Maecenas sed diam eget risus varius blandit sit amet non magna. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Nulla vitae elit libero, a pharetra augue. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit. </p>          
+      </div>      
+    <div className=" w-full md:w-1/3">
+      <img src="https://anpsthemes.com/constructo-new-demos/4/wp-content/uploads/2014/11/worker2.jpg" alt="" />
+      <h2 className='text-lg font-semibold my-3 uppercase'>Planning</h2>
+      <p className='text-sm text-gray-500 leading-7'>Have an idea, a dream? We can make it happen. Join our family, we offer free consultation to achieve your goals with creativity and quality that you deserve.</p>
+    </div>    
+  </>
+  )
+}

@@ -1,6 +1,0 @@
-{
-    "scripts": {
-        "pull" : "git pull origin dev -f",
-        "push" : "git push origin bayzid"
-    }
-}

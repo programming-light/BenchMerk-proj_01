@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Menu from './Menu'
 
@@ -14,6 +14,17 @@ import logo from '../../assets/BMCLlogo.svg'
 const Header = () => {
 const [open, setOpen] = useState(false)
 const [scroll, setScroll] = useState(false)
+const [ar, setAr] = useState(false)
+
+
+
+const path = window.location.pathname;
+useEffect(()=>{
+ if(path=== "/"){ 
+ setAr(false)}else{
+  setAr(true)
+ }
+},[path ==="/"])
 
 const onChange = () =>{
   if(window.scrollY >= 90){
@@ -25,31 +36,34 @@ const onChange = () =>{
 window.addEventListener("scroll", onChange)
 
   return (
-    <div className={`fixed z-[9999] ${scroll && "bg-white pb-2"} w-full  `}>
+    <div className={` ${scroll ? " bg-slate-200 fixed  shadow pb-2" : `${!ar? "fixed" : "relative"}`}  z-[9999] top-0 left-0 w-full  `}>
 <div className="relative container max-w-[1170px] mx-auto">
   <div className="flex justify-between items-center  px-2">
     <div className="relative  bg-white px-2 py-2 rounded-b-full">
     <img src={logo} alt="" className='h-12 w-18' />
     </div>
 
-    <ul className={`${scroll ?  "text-black" : "text-black"} hidden md:flex gap-10`}>
+    <ul className={`${scroll ?  "text-black" : `${!ar ? "text-white" : "text-black"}`} hidden md:flex md:gap-10`}>
   
-    <Link to={"/home"} className="block  font-semibold hover:text-indigo-400">
+    <Link onClick={()=>setAr(false)} to={"/"} className="block  font-semibold hover:text-indigo-400">
       Home
     </Link>            
-    <Link to={"/about"} className="block  font-semibold hover:text-indigo-400">
-      About
+    <Link onClick={()=>setAr(true)}  to={"/projects"} className="block  font-semibold hover:text-indigo-400">
+      Projects
+    </Link>  
+    <Link onClick={()=>setAr(true)}  to={"/blog/name"} className="block  font-semibold hover:text-indigo-400">
+      Blog
     </Link>            
-    <Link to={"/Services"} className="block  font-semibold hover:text-indigo-400">
+    <Link  onClick={()=>setAr(true)}  to={"/services"} className="block  font-semibold hover:text-indigo-400">
       Services
     </Link>            
-    <Link to={"/Contact"} className="block  font-semibold hover:text-indigo-400">
+    <Link onClick={()=>setAr(true)}  to={"/contact"} className="block  font-semibold hover:text-indigo-400">
       Contact
     </Link>  
 </ul>
     <button
       onClick={()=> setOpen(!open)}
-      className="md:hidden text-gray-500 hover:text-gray-600"
+      className="md:hidden text-white "
       id="open-sidebar"
     >
       <svg
@@ -71,7 +85,7 @@ window.addEventListener("scroll", onChange)
   </div>
 </div>
 <div
-  className={`absolute bg-gray-800 text-white w-56 min-h-screen overflow-y-auto transition-transform transform
+  className={`fixed top-0 bg-gray-800 text-white w-4/5 min-h-screen overflow-y-auto transition-transform transform
    ${open ? "translate-x-0" : "-translate-x-full"} ease-in-out duration-300"
   id="sidebar`}
 >
