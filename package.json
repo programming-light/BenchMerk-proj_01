@@ -1,9 +1,0 @@
-{
-    "scripts": {
-        "pull": "git pull origin dev -f",
-        "push": "git push origin bayzid"
-    },
-    "dependencies": {
-        "react-parallax": "^3.5.1"
-    }
-}
