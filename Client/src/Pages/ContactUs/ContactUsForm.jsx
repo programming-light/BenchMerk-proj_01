@@ -1,43 +1,49 @@
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { Player } from '@lottiefiles/react-lottie-player';
+import { useNavigate } from 'react-router-dom';
 const ContactUsForm = () => {
 
-
+const navigate = useNavigate()
     const { register, handleSubmit, reset } = useForm();
 
-    const onSubmit = (data) => {
+    const onSubmit = ({message, phone, email, name}) => {
         // You can add your form submission logic here
-        console.log(data);
+
+const url = `https://api.whatsapp.com/send/?phone=+8801913737730&text=*Message%20From%20Benchmark%20Website*%0A*Name*%3A+${name}%0A*Email*%3A+${email}%0A*Phone*%3A+${phone}%0A*Message*%3A+${message}&type=phone_number&app_absent=0`
+console.log(url)
+
+window.open(url, '_blank');
         // Reset form fields after submission
-        reset();
+        // reset();
     };
 
     return (
-    <>
-<h1 className='text-center text-3xl text-primary my-5 mt-20 font-semibold'>GET IN TOUCH</h1>
+        <>
 
-    <form onSubmit={handleSubmit(onSubmit)} className='flex flex-col-reverse lg:flex-row gap-3 mb-8 shadow-md rounded-md p-5'>
+    <form onSubmit={handleSubmit(onSubmit)} className='flex flex-col-reverse bg-gradient-to-tr from-fourth  to-muted/50 lg:flex-row justify-center relative gap-3 my-20  rounded-md md:p-5'>
+
+        <div className='w-full shadow-lg max-w-3xl z-10  md:p-10 mx-auto bg-fourth/[97%] '>
+
+<h1 className='text-center text-xl  mt-5 font-semibold'><b className='text-thardary'>♦️</b> LET'S WORK TOGETHER <b className='text-thardary'>♦️</b></h1>
+<h1 className='text-center text-3xl mb-5 font-semibold'>GET IN TOUCH WITH US !</h1>
+        <div className='space-y-3'>
 
 
-        <div className='w-full'>
-
-            <div>
-                <label htmlFor="name" className='text-lg'>Name:</label>
                 <input
                 placeholder='Enter Your Name'
-                    className='w-full rounded-md border-b border-primary focus:outline-none focus:border-thardary '
+                    className='w-full  rounded-md outline-none border-none focus:ring-0 focus:outline-none bg-muted'
                     type="text"
                     id="name"
                     {...register('name', { required: true })}
                 />
-            </div>
+
 
 
             <div>
-                <label htmlFor="email" className='text-lg'>Email:</label>
+
                 <input
-                    className='w-full rounded-md border border-primary focus:outline-none focus:border-thardary '
+                    className='w-full rounded-md outline-none border-none focus:ring-0 focus:outline-none bg-muted'
                     type="email"
                     placeholder='Enter Your Email...'
                     id="email"
@@ -45,19 +51,19 @@ const ContactUsForm = () => {
                 />
             </div>
             <div>
-                <label htmlFor="phone" className='text-lg'>Phone:</label>
+    
                 <input
-                    className='w-full rounded-md border border-primary focus:outline-none focus:border-thardary '
-                    type="text"
+                    className='w-full rounded-md outline-none border-none focus:ring-0 focus:outline-none bg-muted'
+                    type="number"
                     id="phone"
                     placeholder='Enter phone number...'
                     {...register('phone', { required: true })} />
                 </div>
 <div>
-    <label htmlFor="message" className='text-lg'>Message:</label>
+
     <textarea
     placeholder='Leave Your Message'
-                    className='w-full rounded-md border border-primary focus:outline-none focus:border-thardary '
+                    className='w-full p-3 h-28 rounded-md outline-none border-none focus:ring-0 focus:outline-none bg-muted '
                     type="text"
                     id="message"
                     {...register('message', { required: true })}
@@ -68,15 +74,10 @@ const ContactUsForm = () => {
         </div>
 
 
-        <div className='w-full'>
-        <Player
-            autoplay
-            loop={true}
-            controls={true}
-            src="https://lottie.host/23f68a20-3bb1-4c80-bb5b-73b79acb0196/LFwCXhrwZr.json"
-            style={{ height: '300px', width: '300px' }}
-        ></Player>
+       
         </div>
+        <img src='https://i.ibb.co/1stWX4f/scatch.png' className='h-full w-full z-0 absolute' height={100} width={100}/>
+
     </form>
     </>
     );

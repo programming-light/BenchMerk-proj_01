@@ -54,14 +54,16 @@ export const HeroSection = () => {
         
         <div className='relative h-[500px] md:h-screen'>
           {/*--------------- Forward Arrow --------------*/}
-        <div className=" swiper-button image-swiper-button-next">
+        <div className='hidden sm:block'>
+        <div className=" swiper-button hidden sm:inline-block image-swiper-button-next">
         <IoIosArrowForward />
       </div>
 
           {/*--------------- Backwar Arrow --------------*/}
-      <div className="swiper-button image-swiper-button-prev">
+      <div className="swiper-button  image-swiper-button-prev">
         <IoIosArrowBack />
       </div>
+        </div>
       <Swiper      
         slidesPerView={1}
         // spaceBetween={30}
