@@ -12,7 +12,7 @@ const ParallaxImageBanner = ({bgImage ,title, subTitle, btnLink , btnText , heig
 
             <p className={`text-xl md:text-3xl font-bold uppercase mb-8 text-white ${tStyle}`}>{title}</p>
             {subTitle  &&  <p className={`text-muted mb-10 ${subStyle}`}>{subTitle}</p>}
-{btnText &&<Link href={btnLink || ""} className={`rounded-sm text-nowrap font-semibold bg-thardary px-10 py-3 text-fourth text-center  text-xl ${btnStyle}`}>{btnText}</Link>             }
+{btnText &&<Link to={btnLink || ""} className={`rounded-sm text-nowrap font-semibold bg-thardary px-10 py-3 text-fourth text-center  text-xl ${btnStyle}`}>{btnText}</Link>             }
             </div>
             
         </div>
