@@ -1,19 +1,12 @@
 import React from 'react'
 import { Parallax } from 'react-parallax'
+import ParallaxImageBanner from '../../component/ParallaxImageBanner/ParallaxImageBanner'
 
 
 const ParallaxBanner = () => {
   return (
     <div className='py-10'>
-        <Parallax strength={600} bgImage='https://i.ibb.co/R2PmN45/ideatoplan.jpg'>
-        <div className="content h-[30vh] relative">
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
-            <p className='text-xl md:text-3xl uppercase mb-8 text-white'>FROM IDEA, PLAN TO FINAL SOLUTION</p>
-            <a href="/contact" className='inline rounded-md text-nowrap bg-slate-600 px-10 py-3 text-white text-center font-light text-xl'>Buy Costrusto</a>            
-            </div>
-            
-        </div>
-        </Parallax>
+      <ParallaxImageBanner bgImage={'https://i.ibb.co/R2PmN45/ideatoplan.jpg'} title={"FROM IDEA, PLAN TO FINAL SOLUTION"} btnLink={"/contact"} btnText={"Buy Construct"}/>
 
     </div>
   )

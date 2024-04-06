@@ -6,6 +6,7 @@ import Layout from "../../layout/Layout";
 import Projects from "../../Pages/ProjectDetails/Projects";
 import BlogProject from "../../Pages/ProjectDetails/BlogProject";
 import SpecificProject from "../../Pages/ProjectDetails/SpecificProject";
+import ContactUs from "../../Pages/ContactUs/ContactUs";
 
 
 const router = createBrowserRouter([
@@ -20,6 +21,10 @@ const router = createBrowserRouter([
             {
                 path: "/home",
                 element: <Home />
+            },
+            {
+                path: "/contact",
+                element: <ContactUs />
             },
             {
                 path: "/blog/:name",
