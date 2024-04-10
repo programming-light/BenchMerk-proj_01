@@ -1,0 +1,151 @@
+[
+    {
+      "title": "ENVIRONMENTAL CONSULTANCY",
+      "img": "https://i.ibb.co/sCk2kyf/cevredanismanligi-1.jpg",
+      "description": "Benchmark has an excellent team of Environmental Consultants with specific academic and industry background who can provide various environmental services.",
+      "subServices": [
+        "Environmental Audit",
+        "Water Audit",
+        "Air Quality Monitoring",
+        "Initial Environmental Examination (IEE)",
+        "Environmental Impact Assessments (EIA)",
+        "Environmental Management Plan (EMP)",
+        "Environmental Management System (EMS)",
+        "Water & Effluent Treatment plant design, installation and modification",
+        "Chemical Management System (CMS)",
+        "Higg Index support and training",
+        "Zero Discharge of Hazardous Chemicals (ZDHC) programme"
+      ],
+      "details": [
+        {
+          "detailsTitle": "Preparation of the Environmental Risk Register (ERR)",
+          "description": "The Environmental Risk Register (ERR), also termed as Environmental Aspects and Impacts Register, is a detailed project-specific document which comprehensively outlines all the environmental risks and recommended mitigation measures. The ERR is a live document that should be updated by project owner throughout the project life-cycle and as new or unplanned project activities come into operation. The ERR is developed following international best practices, to rate the significance of environmental impacts in terms of consequence and likelihood of occurrence. Recommended mitigation measures are included in the ERR that effectively reduce the overall risk rating and impact of environmental aspects. Typical environmental aspects that pose significant environmental risk include, but are not limited to, the following:",
+          "subitems": [
+            "Site clearing and preparation",
+            "Dust and Noise generation due to site activities",
+            "General and Hazardous waste management",
+            "Hazardous materials management, storage, and handling",
+            "Traffic management and controls"
+          ]
+        },
+        {
+          "detailsTitle": "Third Party Environmental Inspections and Reports",
+          "description": "Benchmark can carry out periodic site inspections on mutually agreed dates to follow-up to ensure that client(s) are:",
+          "subitems": [
+            "Carrying out site inspections at the required frequency",
+            "Have in place an environmental reporting scheme and schedule",
+            "Preparing Monthly Environmental Monitoring Reports (as required)",
+            "Carrying out and updating their record-keeping (Aspect and Impact Register, Environmental Incidence Register, Records of Waste Generation and Disposal including Manifests)",
+            "In continued compliance with the CEMP"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ENERGY AUDIT & MANAGEMENT",
+      "img": "https://i.ibb.co/35KgQY8/unsplash-image-Ngdhrw-Ax0-J8.jpg",
+      "description": "Energy audit has become a growing interest in recent years due to its direct impact on production cost. It assesses how much energy an organization consumes and suggests measures to make the organization more energy-efficient, saving significant amounts of money over time. Energy audit not only has a direct impact on business benefits but also on our limited natural resources.",
+      "subServices": [
+        "Preliminary Energy-Use Analysis (PEA)",
+        "Unit-by-unit detailed building survey",
+        "Detection of leak at the system and energy waste due to leak",
+        "Detailed Energy Analysis",
+        "Breakdown of all Energy loads",
+        "Identify energy waste at the facility and opportunities for improvements",
+        "Quickly show how much money clients are losing due to energy waste in terms of real dollars/Taka",
+        "Detailed analysis of capital-intensive facility modifications"
+      ]
+    },
+    {
+      "title": "PROCESS SAFETY MANAGEMENT",
+      "img": "https://i.ibb.co/VYYNW1h/process-safety-management-foundation-course-1000x500p.webp",
+      "description": "Process safety is a disciplined framework for managing the integrity of operating systems and process handling hazardous substances. It is accomplished by applying good design principles, engineering, and operation and maintenance (O&M) practices. Benchmark helps clients by conducting gap analysis of their existing procedures/standards against 14 elements OSHA PSM 1910.119 standard or 20 elements CCPS Risk Based Process Safety guidelines. The PSM implementation team is established using personnel from different disciplines within the client company to support successful introduction of Process Safety Management System under Benchmark’s watch. Best practices are then transferred through the close interactions, one on one coaching and follow up to the members of the client company PSM implementation team."
+    
+    },
+    {
+      "title": "HEALTH AND SAFETY CONSULTANCY",
+      "img": "https://i.ibb.co/5kCsssd/i-Stock-1349092514-scaled.jpg",
+      "description": "Benchmark has highly qualified Health and Safety Professionals who can assist clients to develop the processes and procedures necessary to manage Health and Safety in their workplace. Additionally, our consultants can provide the training necessary to develop the competence for the on-going identification, evaluation and control of Hazards and risks in your workplace.",
+      "subServices": [
+        "Hazard Identification, evaluation and control",
+        "Risk Assessment, Workplace Inspection and auditing",
+        "Fire Risk Assessments",
+        "Health and Safety Performance Assessments",
+        "Manual Handling Assessments",
+        "Chemical Risk Assessments",
+        "Accident incident – Investigation and Analysis",
+        "The Development and Implementation of Safety Policies, Procedures (including Risk Exposure Reduction and Control) and work instructions",
+        "Contractor Evaluation, Management and Performance Monitoring",
+        "Regulatory and Corporate Policy Compliance Auditing for the oil and gas and construction sectors and",
+        "Occupational Health and Safety Training"
+      ]
+    },
+    {
+      "title": "INTERNAL ISO AUDIT & CONSULTING",
+      "img": "https://i.ibb.co/7GXxkXG/Internal-Supplier-and-HSE-Audits.jpg",
+      "description": "Benchmark Solutions helps client to take a systematic approach to implement ISO-based Quality Management System, Environment Management System, Food Safety Management System, Occupational Health & Safety Management System, and Energy Management System (ISO 9001, 14001. 22000, 45001, and 50001). Once an effective Management system is in place, companies get a lot of benefits from both internal and external parties including higher perceived quality, improved confidence in stakeholders, better credibility and image, greater customer demand, regulatory compliance, improved employee awareness, better quality, health, safety and environmental performances, increased operation efficiencies, improved process integration and thus creates a continual improvement culture. Benchmark Solutions prepare Quality, Environment, Food, Occupational Health & Safety, and Energy manual based on ISO-9001, 14001, 22000, 45001 and 50001 (ISO 45001 was known as OHSAS 18001 before) for organizations to ensure effective implementation. Proper implementation and uses of these management systems help clients to reduce operational cost and get competitive advantages in the market. Benchmark Solutions is committed for the continual improvement of its clients. It has IRCA approved certified professionals. They are able to Conduct Internal audit at planned intervals in the organization to evaluate the effectiveness of the Management system, identify nonconformities and correct at root causes and identify opportunities for improvements. Thus Benchmark helps client to implement effective management system."
+    },
+    {
+      "title": "TESTING",
+      "description": "Benchmark Solutions can provide the following testing services upon client’s request at their premises:",
+      "img": "https://i.ibb.co/crLxPnt/Getty-Images-1159856732.jpg",
+      "subServices": [
+        "Air/Noise/Light Quality Test",
+        "Temperature Test",
+        "Relative Humidity Test",
+        "Air Velocity Test",
+        "Suspended Particulate Matter (SPM) Test",
+        "Particulate Matter 2.5 (PM 2.5) Test",
+        "Particulate Matter 10 (PM 10) Test",
+        "Total Volatile Organic Compound (TVOC) Test",
+        "Oxygen (O2) Test",
+        "Ozone (O3) Test",
+        "Carbon Monoxide (CO) Test",
+        "Carbon Dioxide (CO2) Test",
+        "Formaldehyde (CH2O) Test",
+        "Hydrogen Sulfide (H2S) Test",
+        "Sulfur Oxides (SOx) Test",
+        "Nitrogen Oxides (NOx) Test",
+        "Light Level Test",
+        "Sound Level Test/Noise Monitoring",
+        "Water Quality Test",
+        "pH Test",
+        "Total Dissolved Solids (TDS) Test",
+        "Total Hardness Test",
+        "Conductivity Test",
+        "Dissolved Oxygen Test",
+        "Stack Emission/Flue Gas Analysis",
+        "Combustion Efficiency Test",
+        "Flue Gas Temperature Test",
+        "Excess Air (Excess O2) Test",
+        "Flue Gas Loss Test",
+        "Differential Temperature Test",
+        "Draught Test",
+        "Electrical System Test (Single & Three Phase)",
+        "Volts/Amps/Hertz Test",
+        "Power Test (Real, Apparent, Reactive, Harmonic, Unbalance, Fundamental Real, Fundamental Apparent)",
+        "Power Factor Test",
+        "Energy Test (Active, Apparent, Reactive, Forward, Reverse)",
+        "Energy Loss Test (Electricity) in Real Dollar/BDT Value due to Various Problems",
+        "Dips and Swells Test (in Volts/Amps/Hertz)",
+        "Harmonics Test (in Volts/Amps/Hertz)",
+        "Unbalance Test (in Volts/Amps/Hertz)",
+        "Inrush Test",
+        "Power Inverter Efficiency Test",
+        "Energy Logger Test (up to 7 days)",
+        "Leak Detection Test (Compressed Air Distribution System, Piping, Refrigeration System, Doors, Windows, and Building Envelope)"
+      ]
+    },
+    {
+      "title": "GREEN BUILDING",
+      "description": "Amidst a growing demand for land, water and electrical energy in Bangladesh, green buildings are turning into a new vogue in construction and maintenance. These structures count on renewable resources, like sun, water and wind, decrease demand on non-renewable assets and maximize use through reuse and recycling. LEED is the most broadly used green building rating program in the world and is one of the single most effective economic development tools for revitalizing and scaling sustainable constructions across the globe. LEED has emerged as a full-scale world movement, with almost 90,000 registered and certified initiatives across a hundred sixty five nations and territories. Benchmark’s LEED Accredited Professionals can assist developers, building owners, and architects with designing and certifying projects to various USGBC LEED standards. Our experience in building sciences and working with factories, plus our knowledge of the LEED Certification process allows us to help make valuable decisions early in the design process to offer the maximum cost-saving benefits to our clients. Whether it is a new construction project, major building renovation, existing building, Benchmark Solutions can assist you with all of your sustainable building needs.",
+      "img": "https://i.ibb.co/yBjcKDK/image.png",
+      "details": [
+        {
+          "detailsTitle": "Dynamic Line",
+          "description": "This is a dynamic line added to demonstrate the flexibility of the data structure."
+        }
+      ]
+    }
+  ]
+  

@@ -7,6 +7,7 @@ import Projects from "../../Pages/ProjectDetails/Projects";
 import BlogProject from "../../Pages/ProjectDetails/BlogProject";
 import SpecificProject from "../../Pages/ProjectDetails/SpecificProject";
 import ContactUs from "../../Pages/ContactUs/ContactUs";
+import Services from "../../Pages/Services/Services";
 
 
 const router = createBrowserRouter([
@@ -34,10 +35,14 @@ const router = createBrowserRouter([
                 path: "/projects",
                 element: <Projects />
             },
-            // {
-            //     path: "/projects/:id",
-            //     element: <ProjectDetails />
-            // },
+            {
+                path: "/services",
+                element: <Services/>
+            },
+            {
+                path: "/service/:id",
+                element: <ServiceDetails />
+            },
             {
                 path: "/projects/:id",
                 element: <SpecificProject />
