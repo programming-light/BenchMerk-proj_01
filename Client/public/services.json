@@ -1,8 +1,9 @@
 [
     {
-      "title": "ENVIRONMENTAL CONSULTANCY SERVICES",
+      "title": "ENVIRONMENTAL CONSULTANCY",
+      "img": "https://i.ibb.co/sCk2kyf/cevredanismanligi-1.jpg",
       "description": "Benchmark has an excellent team of Environmental Consultants with specific academic and industry background who can provide various environmental services.",
-      "subservices": [
+      "subServices": [
         "Environmental Audit",
         "Water Audit",
         "Air Quality Monitoring",
@@ -42,8 +43,9 @@
     },
     {
       "title": "ENERGY AUDIT & MANAGEMENT",
+      "img": "https://i.ibb.co/35KgQY8/unsplash-image-Ngdhrw-Ax0-J8.jpg",
       "description": "Energy audit has become a growing interest in recent years due to its direct impact on production cost. It assesses how much energy an organization consumes and suggests measures to make the organization more energy-efficient, saving significant amounts of money over time. Energy audit not only has a direct impact on business benefits but also on our limited natural resources.",
-      "subservices": [
+      "subServices": [
         "Preliminary Energy-Use Analysis (PEA)",
         "Unit-by-unit detailed building survey",
         "Detection of leak at the system and energy waste due to leak",
@@ -56,12 +58,15 @@
     },
     {
       "title": "PROCESS SAFETY MANAGEMENT",
+      "img": "https://i.ibb.co/VYYNW1h/process-safety-management-foundation-course-1000x500p.webp",
       "description": "Process safety is a disciplined framework for managing the integrity of operating systems and process handling hazardous substances. It is accomplished by applying good design principles, engineering, and operation and maintenance (O&M) practices. Benchmark helps clients by conducting gap analysis of their existing procedures/standards against 14 elements OSHA PSM 1910.119 standard or 20 elements CCPS Risk Based Process Safety guidelines. The PSM implementation team is established using personnel from different disciplines within the client company to support successful introduction of Process Safety Management System under Benchmark’s watch. Best practices are then transferred through the close interactions, one on one coaching and follow up to the members of the client company PSM implementation team."
+    
     },
     {
       "title": "HEALTH AND SAFETY CONSULTANCY",
+      "img": "https://i.ibb.co/5kCsssd/i-Stock-1349092514-scaled.jpg",
       "description": "Benchmark has highly qualified Health and Safety Professionals who can assist clients to develop the processes and procedures necessary to manage Health and Safety in their workplace. Additionally, our consultants can provide the training necessary to develop the competence for the on-going identification, evaluation and control of Hazards and risks in your workplace.",
-      "subservices": [
+      "subServices": [
         "Hazard Identification, evaluation and control",
         "Risk Assessment, Workplace Inspection and auditing",
         "Fire Risk Assessments",
@@ -76,14 +81,15 @@
       ]
     },
     {
-      "title": "INTERNAL/FIRST PARTY ISO AUDIT AND CONSULTING",
+      "title": "INTERNAL ISO AUDIT & CONSULTING",
+      "img": "https://i.ibb.co/7GXxkXG/Internal-Supplier-and-HSE-Audits.jpg",
       "description": "Benchmark Solutions helps client to take a systematic approach to implement ISO-based Quality Management System, Environment Management System, Food Safety Management System, Occupational Health & Safety Management System, and Energy Management System (ISO 9001, 14001. 22000, 45001, and 50001). Once an effective Management system is in place, companies get a lot of benefits from both internal and external parties including higher perceived quality, improved confidence in stakeholders, better credibility and image, greater customer demand, regulatory compliance, improved employee awareness, better quality, health, safety and environmental performances, increased operation efficiencies, improved process integration and thus creates a continual improvement culture. Benchmark Solutions prepare Quality, Environment, Food, Occupational Health & Safety, and Energy manual based on ISO-9001, 14001, 22000, 45001 and 50001 (ISO 45001 was known as OHSAS 18001 before) for organizations to ensure effective implementation. Proper implementation and uses of these management systems help clients to reduce operational cost and get competitive advantages in the market. Benchmark Solutions is committed for the continual improvement of its clients. It has IRCA approved certified professionals. They are able to Conduct Internal audit at planned intervals in the organization to evaluate the effectiveness of the Management system, identify nonconformities and correct at root causes and identify opportunities for improvements. Thus Benchmark helps client to implement effective management system."
     },
     {
       "title": "TESTING",
       "description": "Benchmark Solutions can provide the following testing services upon client’s request at their premises:",
-      "img": "testing.jpg",
-      "subservices": [
+      "img": "https://i.ibb.co/crLxPnt/Getty-Images-1159856732.jpg",
+      "subServices": [
         "Air/Noise/Light Quality Test",
         "Temperature Test",
         "Relative Humidity Test",
@@ -133,7 +139,7 @@
     {
       "title": "GREEN BUILDING",
       "description": "Amidst a growing demand for land, water and electrical energy in Bangladesh, green buildings are turning into a new vogue in construction and maintenance. These structures count on renewable resources, like sun, water and wind, decrease demand on non-renewable assets and maximize use through reuse and recycling. LEED is the most broadly used green building rating program in the world and is one of the single most effective economic development tools for revitalizing and scaling sustainable constructions across the globe. LEED has emerged as a full-scale world movement, with almost 90,000 registered and certified initiatives across a hundred sixty five nations and territories. Benchmark’s LEED Accredited Professionals can assist developers, building owners, and architects with designing and certifying projects to various USGBC LEED standards. Our experience in building sciences and working with factories, plus our knowledge of the LEED Certification process allows us to help make valuable decisions early in the design process to offer the maximum cost-saving benefits to our clients. Whether it is a new construction project, major building renovation, existing building, Benchmark Solutions can assist you with all of your sustainable building needs.",
-      "img": "green_building.jpg",
+      "img": "https://i.ibb.co/yBjcKDK/image.png",
       "details": [
         {
           "detailsTitle": "Dynamic Line",

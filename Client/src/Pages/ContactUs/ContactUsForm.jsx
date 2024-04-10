@@ -2,6 +2,7 @@ import React from 'react';
 import { useForm } from 'react-hook-form';
 import { Player } from '@lottiefiles/react-lottie-player';
 import { useNavigate } from 'react-router-dom';
+import PageTitle from '../../component/PageTitle/PageTitle';
 const ContactUsForm = () => {
 
 const navigate = useNavigate()
@@ -23,11 +24,10 @@ window.open(url, '_blank');
 
     <form onSubmit={handleSubmit(onSubmit)} className='flex flex-col-reverse bg-gradient-to-tr from-fourth  to-muted/50 lg:flex-row justify-center relative gap-3 my-20  rounded-md md:p-5'>
 
-        <div className='w-full shadow-lg max-w-3xl z-10  md:p-10 mx-auto bg-fourth/[97%] '>
+        <div className='w-full shadow-lg max-w-3xl z-10  md:p-10 mx-auto bg-fourth/[97%] rounded-lg'>
+<PageTitle subTitle={"LET'S WORK TOGETHER "} title={<h1 className='text-2xl md:text-3xl'>GET IN TOUCH WITH US !</h1>}/>
 
-<h1 className='text-center text-xl  mt-5 font-semibold'><b className='text-thardary'>♦️</b> LET'S WORK TOGETHER <b className='text-thardary'>♦️</b></h1>
-<h1 className='text-center text-3xl mb-5 font-semibold'>GET IN TOUCH WITH US !</h1>
-        <div className='space-y-3'>
+        <div className='space-y-3 p-2'>
 
 
                 <input
