@@ -6,8 +6,9 @@ import Layout from "../../layout/Layout";
 import Projects from "../../Pages/ProjectDetails/Projects";
 import BlogProject from "../../Pages/ProjectDetails/BlogProject";
 import SpecificProject from "../../Pages/ProjectDetails/SpecificProject";
-import ContactUs from "../../Pages/ContactUs/ContactUs";
 import Services from "../../Pages/Services/Services";
+import ServiceDetail from "../../Pages/Services/ServiceDetail";
+import ContactUs from "../../Pages/ContactUs/ContactUs";
 
 
 const router = createBrowserRouter([
@@ -40,8 +41,8 @@ const router = createBrowserRouter([
                 element: <Services/>
             },
             {
-                path: "/service/:id",
-                element: <ServiceDetails />
+                path: "/serviceDetails/:id",
+                element: <ServiceDetail />
             },
             {
                 path: "/projects/:id",
