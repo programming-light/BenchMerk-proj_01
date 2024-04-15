@@ -81,8 +81,8 @@ const ContactUs = () => {
            {/*  social Icon */}
 
            <div className="flex gap-4 justify-center items-center py-2 my-6 border-y  text-2xl text-thardary ">
-            <Link to="https://www.linkedin.com/company/benchmark-consultants-bd/"><FaFacebook /></Link>
-            <Link to="https://www.facebook.com/bmclbd/"><FiLinkedin /></Link>
+            <Link to="https://www.facebook.com/bmclbd/"><FaFacebook /></Link>
+            <Link to="https://www.linkedin.com/company/benchmark-consultants-bd/"><FiLinkedin /></Link>
             <Link to="https://www.youtube.com/bmclbd"><FaYoutube /></Link>
             
            </div>

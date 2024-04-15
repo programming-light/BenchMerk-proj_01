@@ -87,15 +87,12 @@ const Services = () => {
             <PageTitle title={<>We Provide Excellent <br /> Service To Our Customers</>} subTitle={"WHAT WE OFFER"} />
             <div className="grid md:grid-cols-2 lg:grid-cols-3  gap-5 myContainer mb-32 ">
 
-                {service?.map(({ title, description, img, subservices }) => <div className="px-5 pt-5 space-y-3 w-full rounded-md shadow-lg text-center border-t-4  h-full hover:border-thardary group transition-all duration-200">
-                    <img src={img} className="w-full h-52  rounded-md" />
+                {service?.map(({ title, description, img,details,subServices,_id }) => <div className="px-5 pt-5 space-y-3 w-full rounded-md shadow-lg text-center border-t-4  h-full hover:border-thardary group transition-all duration-200">
+                    <img src={img} className="w-full h-52  rounded-md grayscale group-hover:grayscale-0 duration-1000 transition-all" />
                     <h1 className="text-xl font-semibold">{title}</h1>
                     <p>{description.slice(0, 90)}...</p>
 
-
-                    <Link to={"/serviceDetails?category=interior-design"} className="text-lg font-semibold mt-10 w-full flex justify-center group items-center bg-primary hover:bg-transparent border-t-2 duration-300 transition-all border-x-2 border-primary hover:text-thardary px-3 py-1 rounded-t-full shadow-lg text-fourth gap-2">Related Projects <BsArrowRight className="-rotate-45 group-last:group-hover:rotate-0 duration-500 group-last:group-hover:animate-pulse" size={20} /></Link>
-
-
+                    <Link to={`/serviceDetails/${_id}`} className="text-lg font-semibold mt-10 w-full flex justify-center group items-center bg-primary hover:bg-transparent border-t-2 duration-300 transition-all border-x-2 border-primary hover:text-thardary px-3 py-1 rounded-t-full shadow-lg text-fourth gap-2">Related Projects <BsArrowRight className="-rotate-45 group-last:group-hover:rotate-0 duration-500 group-last:group-hover:animate-pulse" size={20} /></Link>
                 </div>)}
             </div>
 
