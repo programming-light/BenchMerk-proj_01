@@ -45,7 +45,7 @@ const ContactUs = () => {
     return (
         <div>
            <ParallaxImageBanner bgImage={"https://imgbb.host/images/sQsSb.jpeg"} title={"Contact Us"} subTitle={"Connect with Benchmark Construction: Your Trusted Partner for Quality Building Solutions and Unmatched Professionalism. Reach out to Us Today for Expert Guidance, Seamless Communication, and a Commitment to Excellence in Every Project."}  tStyle={"lg:text-5xl"}   ssTitle={"WE SUPPORT YOU 24/7"}
-           height={"h-[500px] md:h-[40vh]"}
+           height={"h-[500px] md:h-[40vh]"} ssStyle={"pt-10"} subStyle={"text-justify"}
            /> 
 
 

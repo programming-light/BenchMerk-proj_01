@@ -6,15 +6,15 @@ const WhatWeOffer = () => {
     const [tab, setTab] = useState("construction")
   return (
     <section className='max-w-[1170px] mx-auto md:py-10 '>
-      <div className="flex  flex-col-reverse  md:flex-row md:gap-10 md:overflow-hidden">
+      <div className="flex  flex-col  md:flex-row md:gap-10 md:overflow-hidden">
         {/* ------ Side Tab ------ */}
-        <div className="w-full md:px-0 px-5 md:w-1/3">
-      <ul className='border-r  '>
-        <li onClick={()=>setTab("construction")} className={`${tab === "construction" && "border-l-[8px] border-l-secondary border-t"} cursor-pointer hover:text-thardary border-b py-5 md:text-right px-16 text-center `}>Construction  </li>
-        <li onClick={()=>setTab("renovations")} className={`${tab === "renovations" && "border-l-[8px] border-l-secondary "} cursor-pointer hover:text-thardary border-b py-5 md:text-right px-16 text-center `}>Renovations</li>
-        <li onClick={()=>setTab("consulting")} className={`${tab === "consulting" && "border-l-[8px] border-l-secondary "} cursor-pointer hover:text-thardary border-b py-5 md:text-right px-16 text-center `}>Consulting</li>
-        <li onClick={()=>setTab("architectural")} className={`${tab === "architectural" && "border-l-[8px] border-l-secondary "} cursor-pointer hover:text-thardary border-b py-5 md:text-right px-16 text-center `}>Architectural</li>
-        <li onClick={()=>setTab("planning")} className={`${tab === "planning" && "border-l-[8px] border-l-secondary "} cursor-pointer hover:text-thardary border-b py-5 md:text-right text-center px-16 `}>Planning</li>
+        <div className="w-full font-semibold md:px-0 px-5 md:w-1/3">
+      <ul className='border md:border-l-0  flex md:block flex-wrap '>
+        <li onClick={()=>setTab("construction")} className={`${tab === "construction" && "border-x-[8px] md:border-r-0 border-x-thardary border-t bg-muted font-bold"} cursor-pointer hover:text-thardary border-b py-5 md:text-right px-16 text-center w-full`}>Construction  </li>
+        <li onClick={()=>setTab("renovations")} className={`${tab === "renovations" && "border-x-[8px] md:border-r-0 border-x-thardary bg-muted font-bold"} cursor-pointer hover:text-thardary border-b py-5 md:text-right px-16 text-center w-full`}>Renovations</li>
+        <li onClick={()=>setTab("consulting")} className={`${tab === "consulting" && "border-x-[8px] md:border-r-0 border-x-thardary bg-muted font-bold"} cursor-pointer hover:text-thardary border-b py-5 md:text-right px-16 text-center w-full`}>Consulting</li>
+        <li onClick={()=>setTab("architectural")} className={`${tab === "architectural" && "border-x-[8px] md:border-r-0 border-x-thardary bg-muted font-bold"} cursor-pointer hover:text-thardary border-b py-5 md:text-right px-16 text-center w-full`}>Architectural</li>
+        <li onClick={()=>setTab("planning")} className={`${tab === "planning" && "border-x-[8px] md:border-r-0 border-x-thardary bg-muted font-bold"} cursor-pointer hover:text-thardary border-b py-5 md:text-right text-center px-16 w-full`}>Planning</li>
      
         
       </ul>
@@ -40,12 +40,12 @@ const Construction = () => {
       <div className="w-full md:w-2/3 md:justify-start">               
           <h2 className='text-lg font-semibold mb-4 uppercase'>Construction</h2>
           <ul>
-            <li className='flex text-sm gap-4 mb-5 items-center'><ImCheckboxChecked /> Wooden Houses</li>
-            <li className='flex text-sm gap-4 mb-5 items-center'><ImCheckboxChecked /> Brick construction</li>
-            <li className='flex text-sm gap-4 mb-5 items-center'> <ImCheckboxChecked /> Metal works</li>
+            <li className='flex text-sm gap-4 mb-2 items-center'><ImCheckboxChecked /> Wooden Houses</li>
+            <li className='flex text-sm gap-4 mb-2 items-center'><ImCheckboxChecked /> Brick construction</li>
+            <li className='flex text-sm gap-4 mb-2 items-center'> <ImCheckboxChecked /> Metal works</li>
             
           </ul>
-          <p className='text-justify text-sm text-gray-500 leading-7'>Maecenas sed diam eget risus varius blandit sit amet non magna. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Nulla vitae elit libero, a pharetra augue. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit. </p>          
+          <p className='text-justify text-sm text-gray-500 mt-10 leading-7'>Maecenas sed diam eget risus varius blandit sit amet non magna. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Nulla vitae elit libero, a pharetra augue. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit. </p>          
         </div>      
       <div className=" w-full md:w-1/3">
         <img src="https://anpsthemes.com/constructo-new-demos/4/wp-content/uploads/2014/11/worker2.jpg" alt="" />
@@ -62,12 +62,12 @@ const Renovation = () => {
     <div className="w-full md:w-2/3 md:justify-start">               
         <h2 className='text-lg font-semibold mb-4 uppercase'>Renovation</h2>
         <ul>
-          <li className='flex text-sm gap-4 mb-5 items-center'><ImCheckboxChecked /> Wooden Houses</li>
-          <li className='flex text-sm gap-4 mb-5 items-center'><ImCheckboxChecked /> Brick construction</li>
-          <li className='flex text-sm gap-4 mb-5 items-center'> <ImCheckboxChecked /> Metal works</li>
+          <li className='flex text-sm gap-4 mb-2 items-center'><ImCheckboxChecked /> Wooden Houses</li>
+          <li className='flex text-sm gap-4 mb-2 items-center'><ImCheckboxChecked /> Brick construction</li>
+          <li className='flex text-sm gap-4 mb-2 items-center'> <ImCheckboxChecked /> Metal works</li>
           
         </ul>
-        <p className='text-justify text-sm text-gray-500 leading-7'>Maecenas sed diam eget risus varius blandit sit amet non magna. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Nulla vitae elit libero, a pharetra augue. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit. </p>          
+        <p className='text-justify text-sm text-gray-500 mt-10 leading-7'>Maecenas sed diam eget risus varius blandit sit amet non magna. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Nulla vitae elit libero, a pharetra augue. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit. </p>          
       </div>      
     <div className=" w-full md:w-1/3">
       <img src="https://anpsthemes.com/constructo-new-demos/4/wp-content/uploads/2014/11/worker2.jpg" alt="" />
@@ -84,12 +84,12 @@ const Consulting = () => {
     <div className="w-full md:w-2/3 md:justify-start">               
         <h2 className='text-lg font-semibold mb-4 uppercase'>Consulting</h2>
         <ul>
-          <li className='flex text-sm gap-4 mb-5 items-center'><ImCheckboxChecked /> Wooden Houses</li>
-          <li className='flex text-sm gap-4 mb-5 items-center'><ImCheckboxChecked /> Brick construction</li>
-          <li className='flex text-sm gap-4 mb-5 items-center'> <ImCheckboxChecked /> Metal works</li>
+          <li className='flex text-sm gap-4 mb-2 items-center'><ImCheckboxChecked /> Wooden Houses</li>
+          <li className='flex text-sm gap-4 mb-2 items-center'><ImCheckboxChecked /> Brick construction</li>
+          <li className='flex text-sm gap-4 mb-2 items-center'> <ImCheckboxChecked /> Metal works</li>
           
         </ul>
-        <p className='text-justify text-sm text-gray-500 leading-7'>Maecenas sed diam eget risus varius blandit sit amet non magna. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Nulla vitae elit libero, a pharetra augue. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit. </p>          
+        <p className='text-justify text-sm text-gray-500 mt-10 leading-7'>Maecenas sed diam eget risus varius blandit sit amet non magna. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Nulla vitae elit libero, a pharetra augue. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit. </p>          
       </div>      
     <div className=" w-full md:w-1/3">
       <img src="https://anpsthemes.com/constructo-new-demos/4/wp-content/uploads/2014/11/worker2.jpg" alt="" />
@@ -106,12 +106,12 @@ const Archetectural = () => {
     <div className="w-full md:w-2/3 md:justify-start">               
         <h2 className='text-lg font-semibold mb-4 uppercase'>Archetectural</h2>
         <ul>
-          <li className='flex text-sm gap-4 mb-5 items-center'><ImCheckboxChecked /> Wooden Houses</li>
-          <li className='flex text-sm gap-4 mb-5 items-center'><ImCheckboxChecked /> Brick construction</li>
-          <li className='flex text-sm gap-4 mb-5 items-center'> <ImCheckboxChecked /> Metal works</li>
+          <li className='flex text-sm gap-4 mb-2 items-center'><ImCheckboxChecked /> Wooden Houses</li>
+          <li className='flex text-sm gap-4 mb-2 items-center'><ImCheckboxChecked /> Brick construction</li>
+          <li className='flex text-sm gap-4 mb-2 items-center'> <ImCheckboxChecked /> Metal works</li>
           
         </ul>
-        <p className='text-justify text-sm text-gray-500 leading-7'>Maecenas sed diam eget risus varius blandit sit amet non magna. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Nulla vitae elit libero, a pharetra augue. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit. </p>          
+        <p className='text-justify text-sm text-gray-500 mt-10 leading-7'>Maecenas sed diam eget risus varius blandit sit amet non magna. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Nulla vitae elit libero, a pharetra augue. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit. </p>          
       </div>      
     <div className=" w-full md:w-1/3">
       <img src="https://anpsthemes.com/constructo-new-demos/4/wp-content/uploads/2014/11/worker2.jpg" alt="" />
@@ -128,12 +128,12 @@ const Planning = () => {
     <div className="w-full md:w-2/3 md:justify-start">               
         <h2 className='text-lg font-semibold mb-4 uppercase'>Planning</h2>
         <ul>
-          <li className='flex text-sm gap-4 mb-5 items-center'><ImCheckboxChecked /> Wooden Houses</li>
-          <li className='flex text-sm gap-4 mb-5 items-center'><ImCheckboxChecked /> Brick construction</li>
-          <li className='flex text-sm gap-4 mb-5 items-center'> <ImCheckboxChecked /> Metal works</li>
+          <li className='flex text-sm gap-4 mb-2 items-center'><ImCheckboxChecked /> Wooden Houses</li>
+          <li className='flex text-sm gap-4 mb-2 items-center'><ImCheckboxChecked /> Brick construction</li>
+          <li className='flex text-sm gap-4 mb-2 items-center'> <ImCheckboxChecked /> Metal works</li>
           
         </ul>
-        <p className='text-justify text-sm text-gray-500 leading-7'>Maecenas sed diam eget risus varius blandit sit amet non magna. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Nulla vitae elit libero, a pharetra augue. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit. </p>          
+        <p className='text-justify text-sm text-gray-500 mt-10 leading-7'>Maecenas sed diam eget risus varius blandit sit amet non magna. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Nulla vitae elit libero, a pharetra augue. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit. </p>          
       </div>      
     <div className=" w-full md:w-1/3">
       <img src="https://anpsthemes.com/constructo-new-demos/4/wp-content/uploads/2014/11/worker2.jpg" alt="" />
