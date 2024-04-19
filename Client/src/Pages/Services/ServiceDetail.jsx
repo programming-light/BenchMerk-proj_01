@@ -6,6 +6,12 @@ const ServiceDetail = () => {
 const {id} = useParams()
 
     const serviceData = service.find(service => service._id===id)
+
+
+React.useEffect(()=>{
+  window.scrollTo(0, 0);
+},[])
+
     return (
         <div className="bg-white text-black py-8 rounded-lg shadow-md ">
     {/* <div className='w-full h-[400px] overflow-hidden'> */}
