@@ -1,75 +1,87 @@
 import React from 'react'
-
+import { useParams } from 'react-router-dom'
+import projects  from "../../../public/projects.json"
+import GallerySlider from './GallerySlider'
 const SpecificProject = () => {
+  const {id} = useParams()
+  console.log(id)
+  const project = projects.filter(project=>project?._id == id)
+
+  if(project)console.log(project)
+  
   return (
     <div>
         <>
         <>
+       {project && project.map((item, index)=>
+        <div key={index} className="">
   <div className="flex md:flex-row flex-col">
     <div className="w-full md:w-1/2 bg-[url('https://demo.bravisthemes.com/graviton/wp-content/uploads/2023/12/ptt1-1.webp')] bg-left-top bg-purple-500 px-5 py-8">
       <p className="tracking-[2px] text-muted">LEARN MORE WORK WE HAS DONE</p>
-      <h3 className="text-4xl font-bold text-muted">Cascades Casino Delta</h3>
-      <p className="text-muted leading-9 text-lg mb-16">
+      <h3 className="text-4xl leading-[60px] font-bold text-muted">{item?.project_name}</h3>
+      <p className="text-muted leading-9 text-lg mb-8">
         Our diverse portfolio represents decades of construction experience
         backed by a passion for quality, outstanding client service and the
         latest industry technologies.
       </p>
-      <button className="bg-primary bg-opacity-50 px-5 py-3 mt-5 text-muted">
+      <button className="bg-primary bg-opacity-50 px-5 py-3  text-muted">
         Learn More
       </button>
     </div>
     <div className="w-full md:w-1/2">
       <img
-        src="https://demo.bravisthemes.com/graviton/wp-content/uploads/2023/12/ptt-project.webp"
+        src={item.thumbnail}
         alt=""
+        className='w-full h-full object-cover'
       />
     </div>
   </div>
   <div className="max-w-[1170px] mb-16 mx-auto">
     <h2 className="text-center py-10 text-5xl text-[#121315] font-semibold">
-      Cascades Casino Delta
+     {item.project_name}
     </h2>
     <div className="grid md:grid-cols-4 grid-cols-2 justify-center  gap-5">
       <div className="border-t-2 border-slate-200 ">
         <p className="mt-8 mb-3 font-light text-[#666666]">Client</p>
-        <p className="text-xl font-[500]">Gateway Casinos</p>
+        <p className="text-xl font-[500]">{item.client}</p>
       </div>
       <div className="border-t-2 border-slate-200 ">
         <p className="mt-8 mb-3 font-light text-[#666666]">Region</p>
-        <p className="text-xl font-[500]">Vancouver, BC</p>
+        <p className="text-xl font-[500]">{item.region}</p>
       </div>
       <div className="border-t-2 border-slate-200 ">
         <p className="mt-8 mb-3 font-light text-[#666666]">City</p>
-        <p className="text-xl font-[500]">New York</p>
+        <p className="text-xl font-[500]">{item.city}</p>
       </div>
       <div className="border-t-2 border-slate-200 ">
         <p className="mt-8 mb-3 font-light text-[#666666]">Budget</p>
-        <p className="text-xl font-[500]">$14 Million</p>
+        <p className="text-xl font-[500]">{item.budget}</p>
       </div>
       <div className="border-t-2 border-slate-200 ">
         <p className="mt-8 mb-3 font-light text-[#666666]">Year Completed</p>
-        <p className="text-xl font-[500]">2023</p>
+        <p className="text-xl font-[500]">{item.year_completed}</p>
       </div>
       <div className="border-t-2 border-slate-200 ">
         <p className="mt-8 mb-3 font-light text-[#666666]">Size</p>
-        <p className="text-xl font-[500]">160,000 sq. ft.</p>
+        <p className="text-xl font-[500]">{item.size}</p>
       </div>
       <div className="border-t-2 border-slate-200 ">
         <p className="mt-8 mb-3 font-light text-[#666666]">Sector</p>
-        <p className="text-xl font-[500]">Buildings</p>
+        <p className="text-xl font-[500]">{item.sector}</p>
       </div>
       <div className="border-t-2 border-slate-200 ">
         <p className="mt-8 mb-3 font-light text-[#666666]">Sub-Sector</p>
-        <p className="text-xl font-[500]">Culture &amp; Recreation</p>
+        <p className="text-xl font-[500]">{item.sub_sector}</p>
       </div>
     </div>
   </div>
+  <GallerySlider images={item.project_images}/>
   <div className="mx-auto max-w-[1170px]">
-    <img
+    {/* <img
       src="https://demo.bravisthemes.com/graviton/wp-content/uploads/2023/12/pro-single1.webp"
       className="mx-auto"
       alt=""
-    />
+    /> */}
     <h3 className="my-8 text-4xl text-[#121315] font-bold">About Project</h3>
     <p className="text-slate-600 text-justify mb-8">
       Cascades Casino Delta is a mid-size gaming and entertainment facility
@@ -167,6 +179,7 @@ const SpecificProject = () => {
       </div>
     </div>    
   </div>
+  </div>)}
 </>
 
 </>

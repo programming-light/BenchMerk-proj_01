@@ -1,8 +1,8 @@
 import React from 'react'
 import { BiSolidCheckboxChecked } from "react-icons/bi";
 
-
 const ProjectDetails = () => {
+   
   return (
     <section className='pb-20'>
         <div className="w-full md:w-[1170px] max-w-full mx-auto">
