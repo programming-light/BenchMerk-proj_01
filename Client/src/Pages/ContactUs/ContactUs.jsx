@@ -51,7 +51,7 @@ const ContactUs = () => {
       />
 
 
-      <div className='myContainer mt-10'>
+      <div data-aos="fade-down" ata-aos-anchor-placement="top-center"  className='myContainer mt-10'>
         <iframe
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3649.4653075784477!2d90.36688967604604!3d23.837605385421604!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c14970ca7485%3A0xd72ee54c1b61e245!2sBENCHMARK%20CONSULTANTS!5e0!3m2!1sen!2sbd!4v1712313824837!5m2!1sen!2sbd"
           width="100%"
@@ -65,11 +65,11 @@ const ContactUs = () => {
 
 
 
-        <h1 className='text-center text-2xl text-primary my-5 font-semibold'>WE ARE IN DHAKA, BD</h1>
+        <h1 data-aos="fade-down" ata-aos-anchor-placement="top-center"  className='text-center text-2xl text-primary my-5 font-semibold'>WE ARE IN DHAKA, BD</h1>
 
 
-        <div className='grid md:grid-cols-3 gap-10  text-center justify-center items-start'>
-          {contactInformation?.map(({ type, details, icon }, idx) => <div key={idx} className="flex flex-col gap-2 justify-center items-center">
+        <div  className='grid md:grid-cols-3 gap-10  text-center justify-center items-start'>
+          {contactInformation?.map(({ type, details, icon }, idx) => <div data-aos="fade-up" ata-aos-anchor-placement="top-center"  key={idx} className="flex flex-col gap-2 justify-center items-center">
             <h1 className='text-4xl text-thardary  '>{icon}</h1>
             <h2 className='text-lg font-semibold mb-2 -mt-2 text-thardary uppercase'>{type}</h2>
             <ul className='text-sm text-gray-500 leading-4'>
@@ -82,7 +82,7 @@ const ContactUs = () => {
 
         {/*  social Icon */}
 
-        <div className="flex gap-4 justify-center items-center py-2 my-6 border-y  text-2xl text-thardary ">
+        <div data-aos="fade-down" ata-aos-anchor-placement="bottom-center"  className="flex gap-4 justify-center items-center py-2 my-6 border-y  text-2xl text-thardary ">
           <Link to="https://www.facebook.com/bmclbd/"><FaFacebook /></Link>
           <Link to="https://www.linkedin.com/company/benchmark-consultants-bd/"><FiLinkedin /></Link>
           <Link to="https://www.youtube.com/bmclbd"><FaYoutube /></Link>

@@ -43,7 +43,9 @@ const Services = () => {
        
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-16">
         {servicesData && servicesData.map((service, index)=>  
-          <div key={index}  className="shadow-sm rounded-md p-4">
+          <div key={index}  className="shadow-sm rounded-md p-4"
+          data-aos="zoom-out-up"
+          >
             <div className='h-[230px]'>
             <img src={service.image} alt="mx-auto" className="h-full w-full object-cover rounded-md" />
             </div>
@@ -57,7 +59,7 @@ const Services = () => {
                 <a href={`/serviceDetails?category=${service.link}`} className="flex items-center"> 
                 <p className='mr-4 group-hover:text-green-400 hover:font-semibold'>Learn More</p>
                 <p className=' rounded-full border border-slate-300 group-hover:border-green-400'>
-                < MdKeyboardDoubleArrowRight className='w-6 h-6 p-1 group-hover:text-green-600'/>
+                < MdKeyboardDoubleArrowRight className='w-6 h-6 p-1 animate-pulse group-hover:text-green-600'/>
                 </p>
                 </a>
                 </p>

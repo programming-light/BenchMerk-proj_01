@@ -62,11 +62,11 @@ const Works = () => {
   ];
 
   return (
-  <div className='max-w-[1170px] bg-green-700/10 py-20 mx-auto px-2 md:px-10 rounded-md'>
+  <div className='max-w-[1170px] bg-green-700/10 py-20 mx-auto px-2 md:px-10 rounded-md overflow-hidden'>
       <div className='flex justify-between mb-10 items-center md:px-10'>
-        <p className='text-primary md:text-2xl text-lg font-semibold'>FEATURED WORK</p>
+        <p data-aos="zoom-in-right" className='text-primary md:text-2xl text-lg font-semibold'>FEATURED WORK</p>
 
-        <div className='flex gap-5 text-primary '>
+        <div data-aos="zoom-in-up" className='flex gap-5 text-primary '>
           <button onClick={handlePre} className='px-2 hover:text-thardary rounded-sm py-1.5 md:px-5 md:py-2 hover:bg-primary border-primary border'>
             <IoIosArrowBack />
           </button>
@@ -75,7 +75,8 @@ const Works = () => {
           </button>
         </div>
       </div>
-      <Swiper
+     <div data-aos="fade-left">
+     <Swiper
         ref={sliderRef}
         slidesPerView={1}
         spaceBetween={30}
@@ -106,7 +107,7 @@ const Works = () => {
         }}
       >
         {slides.map((slide, index) => (
-          <SwiperSlide key={index}>
+          <SwiperSlide key={index} >
             <Link to={`/projects/ads`} className='block card w-full lg:w-[250px] h-[250px] relative overflow-hidden group transition duration-300'>
               <div className='absolute top-0 left-0 h-full w-full'>
                 <img src={slide.imageUrl} alt='' srcSet='' className='h-full w-full object-cover group-hover:scale-110 transition duration-300' />
@@ -116,6 +117,7 @@ const Works = () => {
           </SwiperSlide>
         ))}
       </Swiper>
+     </div>
     </div>
   );
 };

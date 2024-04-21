@@ -1,7 +1,7 @@
 import { createBrowserRouter } from "react-router-dom";
 import { Home, ServiceDetails } from "../../Pages";
 import ProjectDetails from "../../Pages/ProjectDetails/ProjectDetails";
-import Main from "../../Layout/Main";
+
 import Layout from "../../layout/Layout";
 import Projects from "../../Pages/ProjectDetails/Projects";
 import BlogProject from "../../Pages/ProjectDetails/BlogProject";
@@ -12,6 +12,7 @@ import ContactUs from "../../Pages/ContactUs/ContactUs";
 import ErrorPage from "../../Pages/ErrorPage/ErrorPage";
 import Loading from "../../component/Loading/Loading";
 import Login from "../../Pages/Login/Login";
+import Main from "../../layout/Main";
 
 
 const router = createBrowserRouter([

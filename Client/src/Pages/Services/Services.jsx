@@ -68,7 +68,7 @@ const Services = () => {
             <ParallaxImageBanner height={"h-[500px]"} bgImage={"https://i.ibb.co/v1X7Kft/services.jpg"} title={"Our Services"} ssTitle={"FULL PROJECT MANAGEMENT"} subTitle={"We are one of the most-esteemed buildings construction company. We have earned this respect through the quality and long-lasting structures that we have developed over the years."} />
 
             {/*  Variety Of Construction Services */}
-            <div className='text-center w-full p-2 max-w-[1200px] mx-auto'>
+            <div data-aos="fade-down" ata-aos-anchor-placement="top-center"  className='text-center w-full p-2 max-w-[1200px] mx-auto'>
                 <h1 className='text-2xl md:text-3xl lg:text-5xl  font-bold mb-5 tracking-wider'>We Provide A Variety Of Construction Services</h1>
                 <p className='text-secondary-foreground leading-6'>Our partners and experienced staff are experts in the construction process and our focus on the needs of our clients separate us from the competition. Our team is backed by the full resources of our home office staff and a deep networking infrastructure. At  Benchmark we offer many services to accommodate all the needs of our clients making your project streamline.</p>
             </div>
@@ -76,7 +76,7 @@ const Services = () => {
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3  gap-5 myContainer my-20 ">
 
-                {cmQuality?.map(({ title, description, icon }) => <div className="p-5 w-full rounded-md shadow-lg text-center border-t-4 space-y-2 h-full hover:border-thardary group transition-all duration-200">
+                {cmQuality?.map(({ title, description, icon }, idx) => <div data-aos="fade-up"  data-aos-delay={10+idx} ata-aos-anchor-placement="top-center"  className="p-5 w-full rounded-md shadow-lg text-center border-t-4 space-y-2 h-full hover:border-thardary group transition-all duration-200">
                     <div className="group-hover:text-thardary transition-all duration-300 text-5xl flex justify-center group-hover:animate-pulse">{icon}</div>
                     <h1 className="text-3xl font-semibold">{title}</h1>
                     <p>{description}</p>
@@ -84,10 +84,10 @@ const Services = () => {
             </div>
 
 
-            <PageTitle title={<>We Provide Excellent <br /> Service To Our Customers</>} subTitle={"WHAT WE OFFER"} />
-            <div className="grid md:grid-cols-2 lg:grid-cols-3  gap-5 myContainer mb-32 ">
+            <PageTitle  title={<>We Provide Excellent <br /> Service To Our Customers</>} subTitle={"WHAT WE OFFER"} />
+            <div data-aos="fade-down" ata-aos-anchor-placement="top-center"  className="grid md:grid-cols-2 lg:grid-cols-3  gap-5 myContainer mb-32 ">
 
-                {service?.map(({ title, description, img,details,subServices,_id }) => <div className="px-5 pt-5 space-y-3 w-full rounded-md shadow-lg text-center border-t-4  h-full hover:border-thardary group transition-all duration-200">
+                {service?.map(({ title, description, img,details,subServices,_id }) => <div  data-aos="zoom-out-left" className="px-5 pt-5 space-y-3 w-full rounded-md shadow-lg text-center border-t-4  h-full hover:border-thardary group transition-all duration-200">
                     <img src={img} className="w-full h-52  rounded-md grayscale group-hover:grayscale-0 duration-1000 transition-all" />
                     <h1 className="text-xl font-semibold">{title}</h1>
                     <p>{description.slice(0, 90)}...</p>
@@ -110,7 +110,7 @@ const Services = () => {
 
             <div className="grid md:grid-cols-2   gap-5 myContainer my-20 ">
 
-                {processToWork?.map(({ title, step, description, icon }) => <div className="p-5 w-full relative rounded-md shadow-lg text-center border-t-4 space-y-2 h-full hover:border-thardary group transition-all duration-200">
+                {processToWork?.map(({ title, step, description, icon }) => <div  data-aos="zoom-out-right"  data-aos-duration="400" className="p-5 w-full relative rounded-md shadow-lg text-center border-t-4 space-y-2 h-full hover:border-thardary group transition-all duration-200">
                    <h1 className="text-3xl border-x-2 border-b-2  absolute group-hover:border-thardary font-bold top-0 left-5 rounded-b-2xl p-3 pt-6 text-primary group-hover:text-thardary">{step}</h1>
                     <div className="group-hover:text-thardary transition-all duration-300 text-5xl flex justify-center group-hover:animate-pulse">{icon}</div>
                     <h1 className="text-3xl font-semibold">{title}</h1>

@@ -36,7 +36,7 @@ const onChange = () =>{
 window.addEventListener("scroll", onChange)
 
   return (
-    <div className={` ${scroll ? " bg-slate-200 fixed  shadow pb-2" : `${!ar? "fixed" : "relative"}`}  z-[9999] top-0 left-0 w-full  `}>
+    <div  data-aos="fade-down" className={` ${scroll ? " bg-slate-200 fixed  shadow pb-2" : `${!ar? "fixed" : "relative"}`}  z-[9999] top-0 left-0 w-full  `}>
 <div className="relative container max-w-[1170px] mx-auto">
   <div className="flex justify-between items-center  px-2">
     <div className="relative  bg-white px-2 py-2 rounded-b-full">
