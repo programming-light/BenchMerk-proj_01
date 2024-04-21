@@ -53,9 +53,9 @@
       "title": "Director Operations and Sustainability",
       "feedback": "To say that this 3 month modernization was a Herculean task would be an understatement. I remain convinced at this time, 2 weeks prior to occupancy that no other construction firm in the Bay Area could have handled such a task and pulled it off successfully. Alten collaborated with the district and design team on cost savings including."
     },
-    "project_images": ["image1.jpg", "image2.jpg", "image3.jpg"],
-    "thumbnail": "thumbnail.jpg",
-    "project_video": "project_video.mp4",
+    "project_images": ["https://i.ibb.co/YWrFg1b/image.png", "https://i.ibb.co/zQkxQRh/image.png", "https://i.ibb.co/N7M6dRK/image.png","https://i.ibb.co/cLWHfXk/image.png", "https://i.ibb.co/xhgWBv3/image.png", "https://i.ibb.co/Yhn11nK/image.png", "https://i.ibb.co/NCBqZq0/image.png"],
+    "thumbnail": "https://i.ibb.co/xhgWBv3/image.png",
+    "project_video": "https://www.youtube.com/watch?v=EpvU12sqBOk",
     "three_d_image": "3d_image.jpg"
   },
   {
@@ -114,13 +114,15 @@
       "feedback": "We are thrilled with the outcome of Marina Bay Tower. The collaboration with our partners and the dedication of the construction team have truly brought our vision to life. This project sets a new standard for luxury living in Miami."
     },
     "project_images": [
-      "marina_bay_image1.jpg",
-      "marina_bay_image2.jpg",
-      "marina_bay_image3.jpg"
+      "https://i.ibb.co/Q6RY1LP/image.png",
+      "https://i.ibb.co/Z6zbsbj/image.png",
+      "https://i.ibb.co/FDbGRqs/image.png",
+      "https://i.ibb.co/YQHR5wc/795fe14285b114c63d4b0a1e655fbab3.jpg",
+      "https://i.ibb.co/BtqvKMH/image.png"
     ],
-    "thumbnail": "marina_bay_thumbnail.jpg",
-    "project_video": "marina_bay_video.mp4",
-    "three_d_image": "marina_bay_3d_image.jpg"
+    "thumbnail": "https://i.ibb.co/pvbDVKH/image.png",
+    "project_video": "https://youtu.be/H2RyOkgJHx4",
+    "three_d_image": "https://i.ibb.co/BtqvKMH/image.png"
   },
   {
     "_id": "3",
@@ -177,14 +179,15 @@
       "feedback": "Sunset Ridge Apartments has exceeded our expectations. The attention to detail and dedication of the construction team have resulted in a truly remarkable living space. We're proud to offer such a high-quality development to the residents of Los Angeles."
     },
     "project_images": [
-      "sunset_ridge_image1.jpg",
-      "sunset_ridge_image2.jpg",
-      "sunset_ridge_image3.jpg"
+      "https://i.ibb.co/pySD2X3/image.png",
+      "https://i.ibb.co/GpMp9Q1/image.png",
+      "https://i.ibb.co/NjKKKZM/R-54fb6a1d605ab0323fed3b3681cf8ad0-rik-neq2-ALGPQXa7-Eg-riu-http-images1-aptcdn.jpg",
+      "https://i.ibb.co/9w4nncp/b13299751e01e1089afcf134951688c3.jpg",
+      "https://i.ibb.co/kJQFkjd/OIP.jpg"
     ],
-    "thumbnail": "sunset_ridge_thumbnail.jpg",
-    "project_video": "sunset_ridge_video.mp4",
-    "three_d_image": "sunset_ridge_3d_image.jpg"
-  },
+    "thumbnail": "https://i.ibb.co/KN7NXhL/image.png",
+    "project_video": "https://youtu.be/H2RyOkgJHx4",
+    "three_d_image": "https://i.ibb.co/BtqvKMH/image.png"  },
   {
     "_id": "4",
     "project_name": "Oceanview Resort",
@@ -240,14 +243,13 @@
       "feedback": "Oceanview Resort has exceeded all expectations. The team's commitment to excellence and attention to detail have created a truly unforgettable experience for our guests. We look forward to welcoming visitors to this spectacular destination."
     },
     "project_images": [
-      "oceanview_resort_image1.jpg",
-      "oceanview_resort_image2.jpg",
-      "oceanview_resort_image3.jpg"
+      "https://i.ibb.co/kJQFkjd/OIP.jpg",
+      "https://i.ibb.co/KN7NXhL/image.png",
+      "https://i.ibb.co/BtqvKMH/image.png"
     ],
-    "thumbnail": "oceanview_resort_thumbnail.jpg",
-    "project_video": "oceanview_resort_video.mp4",
-    "three_d_image": "oceanview_resort_3d_image.jpg"
-  },
+    "thumbnail": "https://i.ibb.co/kJQFkjd/OIP.jpg",
+    "project_video": "https://youtu.be/H2RyOkgJHx4",
+    "three_d_image": "https://i.ibb.co/BtqvKMH/image.png"  },
   {
     "_id": "5",
     "project_name": "Skyline Corporate Center",
@@ -303,14 +305,13 @@
       "feedback": "Skyline Corporate Center has become the premier destination for businesses seeking a dynamic and innovative workspace. The design and functionality of the building have exceeded our expectations, and we're proud to provide such a high-quality facility to our tenants."
     },
     "project_images": [
-      "skyline_corporate_image1.jpg",
-      "skyline_corporate_image2.jpg",
-      "skyline_corporate_image3.jpg"
+      "https://i.ibb.co/kJQFkjd/OIP.jpg",
+      "https://i.ibb.co/pySD2X3/image.png",
+      "https://i.ibb.co/KN7NXhL/image.png"
     ],
-    "thumbnail": "skyline_corporate_thumbnail.jpg",
-    "project_video": "skyline_corporate_video.mp4",
-    "three_d_image": "skyline_corporate_3d_image.jpg"
-  },
+    "thumbnail": "https://i.ibb.co/pySD2X3/image.png",
+    "project_video": "https://youtu.be/H2RyOkgJHx4",
+    "three_d_image": "https://i.ibb.co/BtqvKMH/image.png"  },
   {
     "_id": "6",
     "project_name": "Central Park Plaza",
@@ -367,14 +368,13 @@
       "feedback": "Central Park Plaza has become a focal point of the community, bringing people together and revitalizing the surrounding area. The collaborative efforts of our team and partners have resulted in a project that we can all be proud of."
     },
     "project_images": [
-      "central_park_image1.jpg",
-      "central_park_image2.jpg",
-      "central_park_image3.jpg"
+      "https://i.ibb.co/kJQFkjd/OIP.jpg",
+      "https://i.ibb.co/9w4nncp/b13299751e01e1089afcf134951688c3.jpg",
+      "https://i.ibb.co/BtqvKMH/image.png"
     ],
-    "thumbnail": "central_park_thumbnail.jpg",
-    "project_video": "central_park_video.mp4",
-    "three_d_image": "central_park_3d_image.jpg"
-  },
+    "thumbnail": "https://i.ibb.co/FDbGRqs/image.png",
+    "project_video": "https://youtu.be/H2RyOkgJHx4",
+    "three_d_image": "https://i.ibb.co/BtqvKMH/image.png"  },
   {
     "_id": "7",
     "project_name": "MetroTech Innovation Center",
@@ -431,14 +431,13 @@
       "feedback": "MetroTech Innovation Center has exceeded our expectations as a catalyst for technological advancement. The facilities and resources provided have enabled startups to thrive and established companies to innovate. We're proud to be part of such a dynamic ecosystem."
     },
     "project_images": [
-      "metrotech_image1.jpg",
-      "metrotech_image2.jpg",
-      "metrotech_image3.jpg"
+      "https://i.ibb.co/gRRgNd4/image.png",
+      "https://i.ibb.co/kJQFkjd/OIP.jpg",
+      "https://i.ibb.co/pySD2X3/image.png"
     ],
-    "thumbnail": "metrotech_thumbnail.jpg",
-    "project_video": "metrotech_video.mp4",
-    "three_d_image": "metrotech_3d_image.jpg"
-  },
+    "thumbnail": "https://i.ibb.co/gRRgNd4/image.png",
+    "project_video": "https://youtu.be/H2RyOkgJHx4",
+    "three_d_image": "https://i.ibb.co/BtqvKMH/image.png"  },
   {
     "_id": "8",
     "project_name": "Riverview Residential Complex",
@@ -494,14 +493,13 @@
       "feedback": "Riverview Residential Complex has set a new standard for luxury living in Chicago. The quality of the apartments and amenities has exceeded our expectations, and the positive feedback from residents is a testament to the success of the project."
     },
     "project_images": [
-      "riverview_image1.jpg",
-      "riverview_image2.jpg",
-      "riverview_image3.jpg"
+      "https://i.ibb.co/yd8Gv5v/image.png",
+      "https://i.ibb.co/kJQFkjd/OIP.jpg",
+      "https://i.ibb.co/pySD2X3/image.png"
     ],
-    "thumbnail": "riverview_thumbnail.jpg",
-    "project_video": "riverview_video.mp4",
-    "three_d_image": "riverview_3d_image.jpg"
-  },
+    "thumbnail": "https://i.ibb.co/yd8Gv5v/image.png",
+    "project_video": "https://youtu.be/H2RyOkgJHx4",
+    "three_d_image": "https://i.ibb.co/BtqvKMH/image.png"  },
   {
     "_id": "9",
     "project_name": "Harborfront Convention Center",
@@ -557,12 +555,11 @@
       "feedback": "Harborfront Convention Center has exceeded our expectations as a premier event venue. The facilities and services provided have made it easy for us to host successful events, and the feedback from our clients has been overwhelmingly positive. We look forward to continuing our partnership with the Harborfront team."
     },
     "project_images": [
-      "harborfront_image1.jpg",
-      "harborfront_image2.jpg",
-      "harborfront_image3.jpg"
+      "https://i.ibb.co/gRRgNd4/image.png",
+      "https://i.ibb.co/R0McDpM/image.png",
+      "https://i.ibb.co/kJQFkjd/OIP.jpg"
     ],
-    "thumbnail": "harborfront_thumbnail.jpg",
-    "project_video": "harborfront_video.mp4",
-    "three_d_image": "harborfront_3d_image.jpg"
-  }
+    "thumbnail": "https://i.ibb.co/R0McDpM/image.png",
+    "project_video": "https://youtu.be/H2RyOkgJHx4",
+    "three_d_image": "https://i.ibb.co/BtqvKMH/image.png"  }
 ]
