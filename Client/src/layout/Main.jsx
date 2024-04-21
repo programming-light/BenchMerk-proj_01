@@ -4,6 +4,8 @@ import Header from '../component/Header/Header'
 import Footer from '../component/Footer/Footer'
 Outlet
 const Main = () => {
+
+ 
   return (
     <div>
         <Header />

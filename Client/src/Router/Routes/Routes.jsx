@@ -9,13 +9,21 @@ import SpecificProject from "../../Pages/ProjectDetails/SpecificProject";
 import Services from "../../Pages/Services/Services";
 import ServiceDetail from "../../Pages/Services/ServiceDetail";
 import ContactUs from "../../Pages/ContactUs/ContactUs";
+import ErrorPage from "../../Pages/ErrorPage/ErrorPage";
+import Loading from "../../component/Loading/Loading";
+import Login from "../../Pages/Login/Login";
 
 
 const router = createBrowserRouter([
     {
-        path:"/",
+        path: "/",
         element: <Main />,
+        errorElement: <ErrorPage />,
         children: [
+            {
+                path: "/loading",
+                element: <Loading />
+            },
             {
                 path: "/",
                 element: <Home />
@@ -38,7 +46,7 @@ const router = createBrowserRouter([
             },
             {
                 path: "/services",
-                element: <Services/>
+                element: <Services />
             },
             {
                 path: "/serviceDetails/:id",
@@ -53,7 +61,11 @@ const router = createBrowserRouter([
                 element: <ServiceDetails />
             }
         ]
-    }
+    },
+{
+    path:"/admin",
+    element: <Login/>
+}
 ])
 
 export default router;

@@ -162,6 +162,10 @@ const Projects = () => {
               }                      
     ]
 
+    
+    React.useEffect(()=>{
+      window.scrollTo(0, 0);
+    },[])
 
   return (
     <div className='w-full max-w-[1170px] mx-auto lg:px-0 px-8'>

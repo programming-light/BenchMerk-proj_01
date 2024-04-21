@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 
 const Banner = () => {
   return (
@@ -8,9 +9,9 @@ const Banner = () => {
     <p className="text-xl text-white md:pb-0 pb-10">
       FAST AND RELIABLE SERVICE FOR YOUR PROJECT OR A QUICK FIX, WE DO IT ALL!
     </p>
-    <a href='/about' className=" text-nowrap px-4 py-2 bg-black hover:bg-primary border-thardary hover:border text-white font-light text-2xl rounded-md">
+    <Link to='/aboutus' className="rounded-md text-nowrap font-semibold bg-thardary px-10 py-3 text-fourth text-center hover:bg-primary border-2 hover:border-thardary transition-all duration-200 text-xl">
       Get a quote
-    </a>
+    </Link>
   </div>
 </div>
 

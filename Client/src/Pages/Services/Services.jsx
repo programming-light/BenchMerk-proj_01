@@ -99,7 +99,7 @@ const Services = () => {
 
 {/* full project redirect banner */}
 
-<ParallaxImageBanner height={"h-[500px]"} btnText={"See All Projects"} btnLink={"/projects"} overlyImg={"https://i.ibb.co/ZB7JYML/stock-building-white.png"} OverlyImgStyle={"rotate-0 opacity-20"} bgImage={"https://i.ibb.co/KWLBDH4/projects.jpg"} subTitle={"Embark on a Journey Through Our Vast Array of Projects: From Groundbreaking Innovations to Successful Implementations, Our Portfolio Represents the Depth of Our Expertise and Creativity. Click Here to Explore and Uncover the Stories Behind Our Successes."}  title={<t>Building the Future of <br/>the Construction Industry, One <br/> Project at a Time.</t>} />
+<ParallaxImageBanner height={"h-[700px]  md:h-[500px]"} btnText={"See All Projects"} btnLink={"/projects"} overlyImg={"https://i.ibb.co/ZB7JYML/stock-building-white.png"} OverlyImgStyle={"rotate-0 opacity-20 hidden md:block"} bgImage={"https://i.ibb.co/KWLBDH4/projects.jpg"} subTitle={"Embark on a Journey Through Our Vast Array of Projects: From Groundbreaking Innovations to Successful Implementations, Our Portfolio Represents the Depth of Our Expertise and Creativity. Click Here to Explore and Uncover the Stories Behind Our Successes."}  title={<t>Building the Future of <br/>the Construction Industry, One <br/> Project at a Time.</t>} />
 
 
 

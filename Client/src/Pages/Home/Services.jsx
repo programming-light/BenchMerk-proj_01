@@ -41,7 +41,7 @@ const Services = () => {
 
         {/* ================== Virtual Treatment Content ================ */}
        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-16">
         {servicesData && servicesData.map((service, index)=>  
           <div key={index}  className="shadow-sm rounded-md p-4">
             <div className='h-[230px]'>

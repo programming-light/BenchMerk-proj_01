@@ -1,6 +1,5 @@
 import React from 'react';
 import { useForm } from 'react-hook-form';
-import { Player } from '@lottiefiles/react-lottie-player';
 import { useNavigate } from 'react-router-dom';
 import PageTitle from '../../component/PageTitle/PageTitle';
 const ContactUsForm = () => {
@@ -12,7 +11,7 @@ const navigate = useNavigate()
         // You can add your form submission logic here
 
 const url = `https://api.whatsapp.com/send/?phone=+8801913737730&text=*Message%20From%20Benchmark%20Website*%0A*Name*%3A+${name}%0A*Email*%3A+${email}%0A*Phone*%3A+${phone}%0A*Message*%3A+${message}&type=phone_number&app_absent=0`
-console.log(url)
+
 
 window.open(url, '_blank');
         // Reset form fields after submission
