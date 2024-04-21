@@ -8,7 +8,8 @@ const WhatWeOffer = () => {
     <section className='max-w-[1170px] mx-auto md:py-10 '>
       <div className="flex  flex-col  md:flex-row md:gap-10 md:overflow-hidden">
         {/* ------ Side Tab ------ */}
-        <div className="w-full font-semibold md:px-0 px-5 md:w-1/3">
+        <div data-aos="fade-right"  data-aos-delay="50"
+     data-aos-anchor-placement="center-bottom" className="w-full font-semibold md:px-0 px-5 md:w-1/3">
       <ul className='border md:border-l-0  flex md:block flex-wrap '>
         <li onClick={()=>setTab("construction")} className={`${tab === "construction" && "border-x-[8px] md:border-r-0 border-x-thardary border-t bg-muted font-bold"} cursor-pointer hover:text-thardary border-b py-5 md:text-right px-16 text-center w-full`}>Construction  </li>
         <li onClick={()=>setTab("renovations")} className={`${tab === "renovations" && "border-x-[8px] md:border-r-0 border-x-thardary bg-muted font-bold"} cursor-pointer hover:text-thardary border-b py-5 md:text-right px-16 text-center w-full`}>Renovations</li>
@@ -37,7 +38,8 @@ const Construction = () => {
   return (
     <>
     
-      <div className="w-full md:w-2/3 md:justify-start">               
+      <div data-aos="fade-right"  data-aos-delay="200"
+     data-aos-anchor-placement="center-bottom" className="w-full md:w-2/3 md:justify-start">               
           <h2 className='text-lg font-semibold mb-4 uppercase'>Construction</h2>
           <ul>
             <li className='flex text-sm gap-4 mb-2 items-center'><ImCheckboxChecked /> Wooden Houses</li>
@@ -47,7 +49,8 @@ const Construction = () => {
           </ul>
           <p className='text-justify text-sm text-gray-500 mt-10 leading-7'>Maecenas sed diam eget risus varius blandit sit amet non magna. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Nulla vitae elit libero, a pharetra augue. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit. </p>          
         </div>      
-      <div className=" w-full md:w-1/3">
+      <div data-aos="fade-left"  data-aos-delay="200"
+     data-aos-anchor-placement="center-bottom" className=" w-full md:w-1/3">
         <img src="https://anpsthemes.com/constructo-new-demos/4/wp-content/uploads/2014/11/worker2.jpg" alt="" />
         <h2 className='text-lg font-semibold my-3 uppercase'>Construction</h2>
         <p className='text-sm text-gray-500 leading-7'>Have an idea, a dream? We can make it happen. Join our family, we offer free consultation to achieve your goals with creativity and quality that you deserve.</p>
