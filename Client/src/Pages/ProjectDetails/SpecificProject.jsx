@@ -84,21 +84,9 @@ const SpecificProject = () => {
     /> */}
     <h3 className="my-8 text-4xl text-[#121315] font-bold">About Project</h3>
     <p className="text-slate-600 text-justify mb-8">
-      Cascades Casino Delta is a mid-size gaming and entertainment facility
-      located on a 400,000 sq. ft. site near the south end of the George Massey
-      Tunnel. The vision for this casino was a full-service entertainment
-      destination with a casual ambiance and the scale and amenities associated
-      with a big-city entertainment facility, including exceptional customer
-      service and attention to detail.
+     {item.about_project.description}
     </p>
-    <p className="text-slate-600 text-justify pb-10">
-      The project involved a total floor area of 161,000 sq. ft., which includes
-      a 42,227 sq. ft. casino floor and 124 guest rooms within an attached
-      five-storey hotel building (built by another developer). Guests can enjoy
-      over 500 slot machines and gaming tables. The casino also features dining
-      options such as MATCH Eatery &amp; Public House, Summit Bar, and The
-      Buffet.
-    </p>
+   
     <hr />
   </div>
   <div className="flex  md:flex-row flex-col max-w-[1170px] mx-auto py-10 gap-5">
@@ -107,12 +95,7 @@ const SpecificProject = () => {
         Our Client’s Challenge
       </h3>
       <p className="mt-10 text-slate-600">
-        Developing and maintaining transformation programs in finance,
-        logistics/supply chains, information technology, training and
-        procurement to help foster cost effectiveness and efficiency without the
-        loss of Defense capability. Taking advantage of opportunities to help
-        reduce costs while maintaining operational capability through
-        partnerships.
+        {item.client_challenge.description}
       </p>
       <ul className="my-10">
         <li className="mb-2">
@@ -134,11 +117,18 @@ const SpecificProject = () => {
       </ul>
     </div>
     <div className="md:w-2/5 h-full w-full">
-      <img
-        src="https://demo.bravisthemes.com/graviton/wp-content/uploads/2023/12/pro-single4.webp"
-        className="h-full w-full object-cover"
-        alt=""
-      />
+    {item.project_video ?
+    
+    <iframe 
+    className='h-full w-full min-h-[300px] min-w-[480px] object-cover'
+    src={item.project_video} title="Singapore Marina Bay Sands" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>:
+    <img
+    src="https://demo.bravisthemes.com/graviton/wp-content/uploads/2023/12/pro-single4.webp"
+    className="h-full w-full object-cover"
+    alt=""
+  />
+    }
+     
     </div>
     <hr />
   </div>
@@ -147,12 +137,7 @@ const SpecificProject = () => {
       Our Approach And Solution
     </h3>
     <p className="text-[#666] text-justify mb-12">
-      The expansion includes eight additional wide-body gates, four jet bridge
-      gates and four remote stand operation bus gates to increase capacity in
-      the international terminal. The new restaurants and bars, retail areas,
-      digital art and pet relief area improve the passenger experience. An
-      iconic showpiece within the expansion is an island forest, complete with
-      three live hemlock trees and contained within an open-air glass atrium.
+     {item.approach_and_solution.description}
     </p>
     <hr />
   </div>
@@ -161,11 +146,7 @@ const SpecificProject = () => {
       What Customers Say?
     </h3>
     <p className="text-[#121315] text-justify mb-12 leading-[33px] font-[500] text-[18px]">
-      “ To say that this 3 month modernization was a Herculean task would be an
-      understatement. I remain convinced at this time, 2 weeks prior to
-      occupancy that no other construction firm in the Bay Area could have
-      handled such a task and pulled it off successfully. Alten collaborated
-      with the district and design team on cost savings including. ”
+      "{item.customer_feedback?.feedback}"
     </p>
     <div className="relative flex py-10">
       <img
@@ -174,8 +155,8 @@ const SpecificProject = () => {
         alt=""
       />
       <div className="">
-        <h4 className="text-xl font-bold">Mr. R. Ramaanujam</h4>
-        <p className="text-[#666]">Director Operations and Sustainability</p>
+        <h4 className="text-xl font-bold">{item.customer_feedback.customer_name}</h4>
+        <p className="text-[#666]">{item.customer_feedback.title}</p>
       </div>
     </div>    
   </div>

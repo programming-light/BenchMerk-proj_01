@@ -122,7 +122,7 @@
       "https://i.ibb.co/BtqvKMH/image.png"
     ],
     "thumbnail": "https://i.ibb.co/pvbDVKH/image.png",
-    "project_video": "https://youtu.be/H2RyOkgJHx4",
+    "project_video": "https://www.youtube.com/embed/H2RyOkgJHx4",
     "three_d_image": "https://i.ibb.co/BtqvKMH/image.png"
   },
   {
@@ -187,7 +187,7 @@
       "https://i.ibb.co/kJQFkjd/OIP.jpg"
     ],
     "thumbnail": "https://i.ibb.co/KN7NXhL/image.png",
-    "project_video": "https://youtu.be/H2RyOkgJHx4",
+    "project_video": "https://www.youtube.com/embed/H2RyOkgJHx4",
     "three_d_image": "https://i.ibb.co/BtqvKMH/image.png"  },
   {
     "_id": "4",
@@ -249,7 +249,7 @@
       "https://i.ibb.co/BtqvKMH/image.png"
     ],
     "thumbnail": "https://i.ibb.co/kJQFkjd/OIP.jpg",
-    "project_video": "https://youtu.be/H2RyOkgJHx4",
+    "project_video": "https://www.youtube.com/embed/H2RyOkgJHx4",
     "three_d_image": "https://i.ibb.co/BtqvKMH/image.png"  },
   {
     "_id": "5",
@@ -311,7 +311,7 @@
       "https://i.ibb.co/KN7NXhL/image.png"
     ],
     "thumbnail": "https://i.ibb.co/pySD2X3/image.png",
-    "project_video": "https://youtu.be/H2RyOkgJHx4",
+    "project_video": "https://www.youtube.com/embed/H2RyOkgJHx4",
     "three_d_image": "https://i.ibb.co/BtqvKMH/image.png"  },
   {
     "_id": "6",
@@ -374,7 +374,7 @@
       "https://i.ibb.co/BtqvKMH/image.png"
     ],
     "thumbnail": "https://i.ibb.co/FDbGRqs/image.png",
-    "project_video": "https://youtu.be/H2RyOkgJHx4",
+    "project_video": "https://www.youtube.com/embed/H2RyOkgJHx4",
     "three_d_image": "https://i.ibb.co/BtqvKMH/image.png"  },
   {
     "_id": "7",
@@ -437,7 +437,7 @@
       "https://i.ibb.co/pySD2X3/image.png"
     ],
     "thumbnail": "https://i.ibb.co/gRRgNd4/image.png",
-    "project_video": "https://youtu.be/H2RyOkgJHx4",
+    "project_video": "https://www.youtube.com/embed/H2RyOkgJHx4",
     "three_d_image": "https://i.ibb.co/BtqvKMH/image.png"  },
   {
     "_id": "8",
@@ -499,7 +499,7 @@
       "https://i.ibb.co/pySD2X3/image.png"
     ],
     "thumbnail": "https://i.ibb.co/yd8Gv5v/image.png",
-    "project_video": "https://youtu.be/H2RyOkgJHx4",
+    "project_video": "https://www.youtube.com/embed/H2RyOkgJHx4",
     "three_d_image": "https://i.ibb.co/BtqvKMH/image.png"  },
   {
     "_id": "9",
@@ -561,6 +561,6 @@
       "https://i.ibb.co/kJQFkjd/OIP.jpg"
     ],
     "thumbnail": "https://i.ibb.co/R0McDpM/image.png",
-    "project_video": "https://youtu.be/H2RyOkgJHx4",
+    "project_video": "https://www.youtube.com/embed/H2RyOkgJHx4",
     "three_d_image": "https://i.ibb.co/BtqvKMH/image.png"  }
 ]
