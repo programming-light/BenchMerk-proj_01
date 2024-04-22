@@ -1,30 +1,38 @@
 import React from 'react'
+import { NavLink } from 'react-router-dom'
+import logo from '../../assets/BMCLlogo.svg'
 
-const Menu = () => {
+
+const Menu = ({setOpen, open}) => {
   return (
     <div className="p-4">
-        <h1 className="text-2xl font-semibold">Sidebar</h1>
+        <img src={logo} alt="" className='w-24' />
         <ul className="mt-4">
-          <li className="mb-8">
-            <a href="#" className="block hover:text-indigo-400">
+          <li onClick={()=>setOpen(!open)} className="mb-8">
+            <NavLink to={"/"} className={({isActive})=>isActive ? "block  font-semibold text-red-600 hover:text-indigo-400" : "block  font-semibold hover:text-indigo-400" }>
               Home
-            </a>
+            </NavLink>
           </li>
-          <li className="mb-8">
-            <a href="#" className="block hover:text-indigo-400">
-              About
-            </a>
+          <li onClick={()=>setOpen(!open)} className="mb-8">
+            <NavLink to={"/projects"} className={({isActive})=>isActive ? "block  font-semibold text-red-600 hover:text-indigo-400" : "block  font-semibold hover:text-indigo-400" }>
+              Projects
+            </NavLink>
           </li>
-          <li className="mb-8">
-            <a href="#" className="block hover:text-indigo-400">
-              Services
-            </a>
+          <li onClick={()=>setOpen(!open)} className="mb-8">
+            <NavLink to={"/blog/name"} className={({isActive})=>isActive ? "block  font-semibold text-red-600 hover:text-indigo-400" : "block  font-semibold hover:text-indigo-400" }>
+              Blog
+            </NavLink>
           </li>
-          <li className="mb-8">
-            <a href="#" className="block hover:text-indigo-400">
+          <li onClick={()=>setOpen(!open)} className="mb-8">
+            <NavLink to={"/services"} className={({isActive})=>isActive ? "block  font-semibold text-red-600 hover:text-indigo-400" : "block  font-semibold hover:text-indigo-400" }>
+              Service
+            </NavLink>
+          </li>
+          <li onClick={()=>setOpen(!open)} className="mb-8">
+            <NavLink to={"/contact"} className={({isActive})=>isActive ? "block  font-semibold text-red-600 hover:text-indigo-400" : "block  font-semibold hover:text-indigo-400" }>
               Contact
-            </a>
-          </li>
+            </NavLink>
+          </li>          
         </ul>
       </div>
   )

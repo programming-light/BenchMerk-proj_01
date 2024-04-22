@@ -50,7 +50,7 @@ const Services = () => {
             <img src={service.image} alt="mx-auto" className="h-full w-full object-cover rounded-md" />
             </div>
 
-                <h2 className="text-lg uppercase my-8">{service.title}</h2>
+                <h2 className="text-lg uppercase my-8 text-nowrap overflow-hidden text-ellipsis">{service.title}</h2>
                   <p>{service.description}</p>
 
                   {/* ------ Linking ----- button ----- */}
