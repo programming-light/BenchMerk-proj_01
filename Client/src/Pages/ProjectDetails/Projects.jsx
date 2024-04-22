@@ -1,9 +1,9 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { FaLink } from "react-icons/fa";
-
+import projects from "../../../public/projects.json"
 const Projects = () => {
-    const projects = [    
+    const projectsData = [    
               {
                 "project_id": 1,
                 "project_name": "High-rise Apartment Building",
@@ -162,8 +162,8 @@ const Projects = () => {
               }                      
     ]
 
-    
-    React.useEffect(()=>{
+    console.log(projects)
+      React.useEffect(()=>{
       window.scrollTo(0, 0);
     },[])
 
@@ -173,13 +173,14 @@ const Projects = () => {
 
         {projects.map(project=>
         <div className="w-full h-48 mb-10 lg:mb-6">
-         <Link to={`/projects/${project.project_name}`} class="block w-full h-full relative overflow-hidden group">
+         <Link to={`/projects/${project?._id}`} class="block w-full h-full relative overflow-hidden group">
          <div className='absolute top-0 left-0 h-full w-full'>
- <img src={project.img} alt="" srcset="" className='h-full w-full object-cover group-hover:scale-110 transition duration-400' />
+          <img src={project?.thumbnail} alt="" srcset=""  className='h-full w-full object-cover group-hover:scale-110 transition'/>
+ <img alt="" srcset="" className='h-full w-full object-cover group-hover:scale-110 transition duration-400' />
      <div className="hidden absolute top-0 left-0 h-full w-full group-hover:flex items-center justify-center bg-black/40 text-white text-xl"><FaLink /></div>
          </div>     
     </Link>   
-    <a href={`projects/${project.project_name}`} className='block mx-auto my-2 text-center  font-semibold'>{project.project_name}</a>
+    <a href={`projects/${project._id}`} className='block mx-auto my-2 text-center  font-semibold'>{project.project_name} </a>
     
     </div>
             )}

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { NavLink } from 'react-router-dom'
 import Menu from './Menu'
+import { IoMdClose } from "react-icons/io";
 
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
@@ -45,29 +46,29 @@ window.addEventListener("scroll", onChange)
 
     <ul className={`${scroll ?  "text-black" : `${!ar ? "text-white" : "text-black"}`} hidden md:flex md:gap-10`}>
   
-    <Link onClick={()=>setAr(false)} to={"/"} className="block  font-semibold hover:text-indigo-400">
+    <NavLink to={"/"} className={({isActive})=>isActive ? "block  font-semibold text-red-600 hover:text-indigo-400" : "block  font-semibold hover:text-indigo-400" } onClick={()=>setAr(false)} >
       Home
-    </Link>            
-    <Link onClick={()=>setAr(true)}  to={"/projects"} className="block  font-semibold hover:text-indigo-400">
+    </NavLink>            
+    <NavLink onClick={()=>setAr(true)}  to={"/projects"} className={({isActive})=>isActive ? "block  font-semibold text-red-600 hover:text-indigo-400" : "block  font-semibold hover:text-indigo-400" }>
       Projects
-    </Link>  
-    <Link onClick={()=>setAr(true)}  to={"/blog/name"} className="block  font-semibold hover:text-indigo-400">
+    </NavLink >  
+    <NavLink  onClick={()=>setAr(true)}  to={"/blog/name"} className={({isActive})=>isActive ? "block  font-semibold text-red-600 hover:text-indigo-400" : "block  font-semibold hover:text-indigo-400" }>
       Blog
-    </Link>            
-    <Link  onClick={()=>setAr(true)}  to={"/services"} className="block  font-semibold hover:text-indigo-400">
+    </NavLink >            
+    <NavLink   onClick={()=>setAr(true)}  to={"/services"} className={({isActive})=>isActive ? "block  font-semibold text-red-600 hover:text-indigo-400" : "block  font-semibold hover:text-indigo-400" }>
       Services
-    </Link>            
-    <Link onClick={()=>setAr(true)}  to={"/contact"} className="block  font-semibold hover:text-indigo-400">
+    </NavLink >            
+    <NavLink  onClick={()=>setAr(true)}  to={"/contact"} className={({isActive})=>isActive ? "block  font-semibold text-red-600 hover:text-indigo-400" : "block  font-semibold hover:text-indigo-400" }>
       Contact
-    </Link>  
+    </NavLink >  
 </ul>
-    <button
+    {!open ? <button
       onClick={()=> setOpen(!open)}
-      className="md:hidden text-white "
+      className="md:hidden text-primary "
       id="open-sidebar"
     >
       <svg
-        className="w-6 h-6"
+        className="w-8 h-8"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
@@ -80,17 +81,19 @@ window.addEventListener("scroll", onChange)
           d="M4 6h16M4 12h16M4 18h16"
         />
       </svg>
-    </button>
+    </button>: <IoMdClose 
+      onClick={()=> setOpen(!open)}
+      className='w-8 h-8 text-primary'/>}
    
   </div>
 </div>
 <div
-  className={`fixed top-0 bg-gray-800 text-white w-4/5 min-h-screen overflow-y-auto transition-transform transform
+  className={`fixed md:hidden top-0 bg-gray-800 text-white w-4/5 min-h-screen overflow-y-auto transition-transform transform
    ${open ? "translate-x-0" : "-translate-x-full"} ease-in-out duration-300"
   id="sidebar`}
 >
   {/* Your Sidebar Content */}
-  <Menu />
+  <Menu setOpen={setOpen} open={open} />
  </div>
  </div>  
   )
