@@ -71,6 +71,15 @@
     }
   }
 
+  html, body {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    animation-duration: 0.2s; /* 200 milliseconds */
+    transition-duration: 0.2s; /* 200 milliseconds */
+  }
+
 .myContainer{
     @apply max-w-[1400px] w-[99%] md:w-[95%] mx-auto px-2 md:px-10
 }
@@ -125,3 +134,10 @@ body {
 .custom-shadow {
   filter: 'drop-shadow(2px 1px 0px #fff)'
 } 
+
+.btn-primary{
+  @apply rounded-md text-nowrap font-semibold bg-thardary pl-5 p-2  text-fourth text-center hover:bg-primary hover:border-2 border-thardary transition-all duration-200 text-xl 
+}
+
+
+
