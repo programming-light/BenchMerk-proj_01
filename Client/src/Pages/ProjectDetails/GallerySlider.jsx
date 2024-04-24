@@ -21,7 +21,7 @@ const GallerySlider = ({images}) => {
     },[])
 console.log(images)
   return (
-    <div className='max-w-[1170px] mx-auto my-10'>
+    <div className='myContainer  my-10'>
         <Swiper
         ref={sliderRef}
         slidesPerView={1}

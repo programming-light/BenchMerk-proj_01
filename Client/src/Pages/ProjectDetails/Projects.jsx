@@ -31,7 +31,7 @@ setActiveTab(activeData)
 
   return (
    <>
-   <ParallaxImageBanner height={"h-[700px]  md:h-[500px]"}  overlyImg={"https://i.ibb.co/ZB7JYML/stock-building-white.png"} OverlyImgStyle={"rotate-0 opacity-20 hidden md:block"} bgImage={"https://i.ibb.co/KWLBDH4/projects.jpg"} subTitle={"Embark on a Journey Through Our Vast Array of Projects: From Groundbreaking Innovations to Successful Implementations, Our Portfolio Represents the Depth of Our Expertise and Creativity. Click Here to Explore and Uncover the Stories Behind Our Successes."}  title={"PROJECTS SHOWCASE"} />
+   <ParallaxImageBanner height={"h-[500px]"}  overlyImg={"https://i.ibb.co/ZB7JYML/stock-building-white.png"} OverlyImgStyle={"rotate-0 opacity-20 hidden md:block"} bgImage={"https://i.ibb.co/KWLBDH4/projects.jpg"} subTitle={"Embark on a Journey Through Our Vast Array of Projects: From Groundbreaking Innovations to Successful Implementations, Our Portfolio Represents the Depth of Our Expertise and Creativity. Click Here to Explore and Uncover the Stories Behind Our Successes."}  title={"PROJECTS SHOWCASE"} />
 
     <div className='w-full max-w-[1170px] mx-auto lg:px-0 px-8'>
 
