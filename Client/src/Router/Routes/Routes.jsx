@@ -1,19 +1,31 @@
 import { createBrowserRouter } from "react-router-dom";
 import { Home, ServiceDetails } from "../../Pages";
 import ProjectDetails from "../../Pages/ProjectDetails/ProjectDetails";
-import Main from "../../Layout/Main";
+
 import Layout from "../../layout/Layout";
 import Projects from "../../Pages/ProjectDetails/Projects";
 import BlogProject from "../../Pages/ProjectDetails/BlogProject";
 import SpecificProject from "../../Pages/ProjectDetails/SpecificProject";
+import Services from "../../Pages/Services/Services";
+import ServiceDetail from "../../Pages/Services/ServiceDetail";
 import ContactUs from "../../Pages/ContactUs/ContactUs";
+import ErrorPage from "../../Pages/ErrorPage/ErrorPage";
+import Loading from "../../component/Loading/Loading";
+import Login from "../../Pages/Login/Login";
+import Main from "../../layout/Main";
+import AboutUs from "../../Pages/aboutus/AboutUs";
 
 
 const router = createBrowserRouter([
     {
-        path:"/",
+        path: "/",
         element: <Main />,
+        errorElement: <ErrorPage />,
         children: [
+            {
+                path: "/loading",
+                element: <Loading />
+            },
             {
                 path: "/",
                 element: <Home />
@@ -34,10 +46,14 @@ const router = createBrowserRouter([
                 path: "/projects",
                 element: <Projects />
             },
-            // {
-            //     path: "/projects/:id",
-            //     element: <ProjectDetails />
-            // },
+            {
+                path: "/services",
+                element: <Services />
+            },
+            {
+                path: "/serviceDetails/:id",
+                element: <ServiceDetail />
+            },
             {
                 path: "/projects/:id",
                 element: <SpecificProject />
@@ -45,9 +61,17 @@ const router = createBrowserRouter([
             {
                 path: "/serviceDetails",
                 element: <ServiceDetails />
+            },
+            {
+                path: "/aboutus",
+                element: <AboutUs />
             }
         ]
-    }
+    },
+{
+    path:"/admin",
+    element: <Login/>
+}
 ])
 
 export default router;

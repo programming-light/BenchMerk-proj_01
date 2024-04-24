@@ -1,0 +1,611 @@
+
+ [
+  {
+    "_id": "1",
+    "project_name": "Cascades Casino Delta",
+    "service": {
+      "service_id": "1",
+      "service_name":"ENVIRONMENTAL CONSULTANCY"
+    },
+    "isFeatured": true,
+    "subtitle": "Creating a Premier Entertainment Destination",
+    "description": "Experience the excitement of gaming, dining, and entertainment at Cascades Casino Delta. Situated near the George Massey Tunnel, this vibrant destination offers an array of amenities and exceptional service in a casual and welcoming atmosphere.",
+    "client": "Gateway Casinos",
+    "region": "Vancouver, BC",
+    "city": "New York",
+    "budget": "$14 Million",
+    "year_completed": 2023,
+    "size": "160,000 sq. ft.",
+    "sector": "Buildings",
+    "sub_sector": "Culture & Recreation",
+    "about_project": {
+      "description": "Cascades Casino Delta is a mid-size gaming and entertainment facility located on a 400,000 sq. ft. site near the south end of the George Massey Tunnel. The vision for this casino was a full-service entertainment destination with a casual ambiance and the scale and amenities associated with a big-city entertainment facility, including exceptional customer service and attention to detail.",
+      "total_floor_area": "161,000 sq. ft.",
+      "casino_floor_area": "42,227 sq. ft.",
+      "guest_rooms": 124,
+        "contributors": [
+      {
+        "name": "John Smith",
+        "designation": "Lead Engineer",
+        "experience": "Over 20 years of experience in construction engineering",
+        "specialization": "Specializes in casino and entertainment facility construction"
+      },
+      {
+        "name": "Emily Johnson",
+        "designation": "Project Manager",
+        "experience": "10 years of experience in managing construction projects",
+        "specialization": "Expertise in coordinating complex construction schedules"
+      },
+      {
+        "name": "Michael Brown",
+        "designation": "Architect",
+        "experience": "15 years of experience in architectural design",
+        "specialization": "Focuses on creating innovative and functional entertainment spaces"
+      }
+    ],
+      "amenities": [
+        "Over 500 slot machines and gaming tables",
+        "Dining options such as MATCH Eatery & Public House, Summit Bar, and The Buffet"
+      ]
+    },
+    "client_challenge": {
+      "description": "Developing and maintaining transformation programs in finance, logistics/supply chains, information technology, training and procurement to help foster cost effectiveness and efficiency without the loss of Defense capability. Taking advantage of opportunities to help reduce costs while maintaining operational capability through partnerships."
+    },
+    "approach_and_solution": {
+      "description": "The expansion includes eight additional wide-body gates, four jet bridge gates and four remote stand operation bus gates to increase capacity in the international terminal. The new restaurants and bars, retail areas, digital art and pet relief area improve the passenger experience. An iconic showpiece within the expansion is an island forest, complete with three live hemlock trees and contained within an open-air glass atrium."
+    },
+    "customer_feedback": {
+      "customer_name": "Mr. R. Ramaanujam",
+      "title": "Director Operations and Sustainability",
+      "feedback": "To say that this 3 month modernization was a Herculean task would be an understatement. I remain convinced at this time, 2 weeks prior to occupancy that no other construction firm in the Bay Area could have handled such a task and pulled it off successfully. Alten collaborated with the district and design team on cost savings including."
+    },
+    "project_images": ["https://i.ibb.co/YWrFg1b/image.png", "https://i.ibb.co/zQkxQRh/image.png", "https://i.ibb.co/N7M6dRK/image.png","https://i.ibb.co/cLWHfXk/image.png", "https://i.ibb.co/xhgWBv3/image.png", "https://i.ibb.co/Yhn11nK/image.png", "https://i.ibb.co/NCBqZq0/image.png"],
+    "thumbnail": "https://i.ibb.co/xhgWBv3/image.png",
+    "project_video": "https://www.youtube.com/watch?v=EpvU12sqBOk",
+    "three_d_image": "3d_image.jpg"
+  },
+  {
+    "_id": "2",
+    "project_name": "Marina Bay Tower",
+    "subtitle": "Elevating Urban Living",
+    "description": "Discover a new standard of luxury living at Marina Bay Tower. Nestled in the heart of the bustling city, this iconic tower offers unparalleled views and exquisite amenities, providing residents with an urban oasis.",
+    "client": "Marina Development Group",
+    "service": {
+      "service_id": "1",
+      "service_name":"ENVIRONMENTAL CONSULTANCY"
+    },
+    "isFeatured": true,
+    "region": "Miami, FL",
+    "city": "Miami",
+    "budget": "$50 Million",
+    "year_completed": 2024,
+    "size": "250,000 sq. ft.",
+    "sector": "Buildings",
+    "sub_sector": "Residential",
+    "about_project": {
+      "description": "Marina Bay Tower stands as a testament to modern architecture and urban sophistication. Boasting 40 floors of luxury condominiums, this tower redefines the skyline while offering residents an unparalleled living experience.",
+      "total_floor_area": "260,000 sq. ft.",
+      "residential_units": 200,
+        "contributors": [
+      {
+        "name": "John Smith",
+        "designation": "Lead Engineer",
+        "experience": "Over 20 years of experience in construction engineering",
+        "specialization": "Specializes in casino and entertainment facility construction"
+      },
+      {
+        "name": "Emily Johnson",
+        "designation": "Project Manager",
+        "experience": "10 years of experience in managing construction projects",
+        "specialization": "Expertise in coordinating complex construction schedules"
+      },
+      {
+        "name": "Michael Brown",
+        "designation": "Architect",
+        "experience": "15 years of experience in architectural design",
+        "specialization": "Focuses on creating innovative and functional entertainment spaces"
+      }
+    ],
+      "amenities": [
+        "Rooftop infinity pool",
+        "State-of-the-art fitness center",
+        "Sky lounge with panoramic views",
+        "Private marina access"
+      ]
+    },
+    "client_challenge": {
+      "description": "Balancing luxury and functionality, the challenge was to create a residential tower that not only exudes elegance but also provides the utmost comfort and convenience for its residents."
+    },
+    "approach_and_solution": {
+      "description": "Through meticulous planning and innovative design, Marina Bay Tower integrates luxury amenities seamlessly into its architectural vision. From the stunning rooftop pool to the exclusive marina access, every detail is crafted to enhance the urban living experience."
+    },
+    "customer_feedback": {
+      "customer_name": "Ms. A. Rodriguez",
+      "title": "President, Marina Development Group",
+      "feedback": "We are thrilled with the outcome of Marina Bay Tower. The collaboration with our partners and the dedication of the construction team have truly brought our vision to life. This project sets a new standard for luxury living in Miami."
+    },
+    "project_images": [
+      "https://i.ibb.co/Q6RY1LP/image.png",
+      "https://i.ibb.co/Z6zbsbj/image.png",
+      "https://i.ibb.co/FDbGRqs/image.png",
+      "https://i.ibb.co/YQHR5wc/795fe14285b114c63d4b0a1e655fbab3.jpg",
+      "https://i.ibb.co/BtqvKMH/image.png"
+    ],
+    "thumbnail": "https://i.ibb.co/pvbDVKH/image.png",
+    "project_video": "https://www.youtube.com/embed/H2RyOkgJHx4",
+    "three_d_image": "https://i.ibb.co/BtqvKMH/image.png"
+  },
+  {
+    "_id": "3",
+    "project_name": "Sunset Ridge Apartments",
+    "subtitle": "Modern Urban Living Redefined",
+    "description": "Sunset Ridge Apartments offers a blend of contemporary design and comfort in the heart of the city. With spacious layouts and top-notch amenities, it's the perfect place to call home.",
+    "client": "Urban Living Developments",
+    "service": {
+      "service_id": "1",
+      "service_name":"ENVIRONMENTAL CONSULTANCY"
+    },
+    "isFeatured": true,
+    "region": "Los Angeles, CA",
+    "city": "Los Angeles",
+    "budget": "$30 Million",
+    "year_completed": 2023,
+    "size": "200,000 sq. ft.",
+    "sector": "Buildings",
+    "sub_sector": "Residential",
+    "about_project": {
+      "description": "Sunset Ridge Apartments is a luxury residential complex featuring modern architecture and upscale finishes. With a range of floor plans to choose from and amenities such as a rooftop lounge and fitness center, residents can enjoy the ultimate urban lifestyle.",
+      "total_floor_area": "210,000 sq. ft.",
+      "residential_units": 150,
+        "contributors": [
+      {
+        "name": "John Smith",
+        "designation": "Lead Engineer",
+        "experience": "Over 20 years of experience in construction engineering",
+        "specialization": "Specializes in casino and entertainment facility construction"
+      },
+      {
+        "name": "Emily Johnson",
+        "designation": "Project Manager",
+        "experience": "10 years of experience in managing construction projects",
+        "specialization": "Expertise in coordinating complex construction schedules"
+      },
+      {
+        "name": "Michael Brown",
+        "designation": "Architect",
+        "experience": "15 years of experience in architectural design",
+        "specialization": "Focuses on creating innovative and functional entertainment spaces"
+      }
+    ],
+      "amenities": [
+        "Rooftop lounge with city views",
+        "Fitness center with state-of-the-art equipment",
+        "Private parking garage"
+      ]
+    },
+    "client_challenge": {
+      "description": "The challenge was to create a residential community that offers both luxury and affordability, catering to the diverse needs of urban dwellers."
+    },
+    "approach_and_solution": {
+      "description": "Through innovative design and efficient use of space, Sunset Ridge Apartments maximizes comfort and functionality. By offering a range of amenities and flexible lease options, the project meets the demands of modern city living."
+    },
+    "customer_feedback": {
+      "customer_name": "Mr. J. Thompson",
+      "title": "CEO, Urban Living Developments",
+      "feedback": "Sunset Ridge Apartments has exceeded our expectations. The attention to detail and dedication of the construction team have resulted in a truly remarkable living space. We're proud to offer such a high-quality development to the residents of Los Angeles."
+    },
+    "project_images": [
+      "https://i.ibb.co/pySD2X3/image.png",
+      "https://i.ibb.co/GpMp9Q1/image.png",
+      "https://i.ibb.co/NjKKKZM/R-54fb6a1d605ab0323fed3b3681cf8ad0-rik-neq2-ALGPQXa7-Eg-riu-http-images1-aptcdn.jpg",
+      "https://i.ibb.co/9w4nncp/b13299751e01e1089afcf134951688c3.jpg",
+      "https://i.ibb.co/kJQFkjd/OIP.jpg"
+    ],
+    "thumbnail": "https://i.ibb.co/KN7NXhL/image.png",
+    "project_video": "https://www.youtube.com/embed/H2RyOkgJHx4",
+    "three_d_image": "https://i.ibb.co/BtqvKMH/image.png"  },
+  {
+    "_id": "4",
+    "project_name": "Oceanview Resort",
+    "subtitle": "Luxury Retreat by the Sea",
+    "description": "Escape to paradise at Oceanview Resort, where luxury meets coastal charm. Nestled along the pristine coastline, this exclusive retreat offers unparalleled views and world-class amenities.",
+    "client": "Seaside Resorts LLC",
+    "service": {
+      "service_id": "1",
+      "service_name":"GREEN BUILDING"
+    },
+    "isFeatured": true,
+    "region": "Malibu, CA",
+    "city": "Malibu",
+    "budget": "$80 Million",
+    "year_completed": 2024,
+    "size": "300,000 sq. ft.",
+    "sector": "Buildings",
+    "sub_sector": "Hospitality & Tourism",
+    "about_project": {
+      "description": "Oceanview Resort is a premier luxury resort featuring elegant accommodations, gourmet dining, and recreational activities. Whether relaxing by the pool or exploring the nearby beaches, guests can indulge in the ultimate seaside escape.",
+      "total_floor_area": "320,000 sq. ft.",
+      "guest_rooms": 100,
+        "contributors": [
+      {
+        "name": "John Smith",
+        "designation": "Lead Engineer",
+        "experience": "Over 20 years of experience in construction engineering",
+        "specialization": "Specializes in casino and entertainment facility construction"
+      },
+      {
+        "name": "Emily Johnson",
+        "designation": "Project Manager",
+        "experience": "10 years of experience in managing construction projects",
+        "specialization": "Expertise in coordinating complex construction schedules"
+      },
+      {
+        "name": "Michael Brown",
+        "designation": "Architect",
+        "experience": "15 years of experience in architectural design",
+        "specialization": "Focuses on creating innovative and functional entertainment spaces"
+      }
+    ],
+      "amenities": [
+        "Infinity pool overlooking the ocean",
+        "Fine dining restaurant with ocean views",
+        "Private beach access"
+      ]
+    },
+    "client_challenge": {
+      "description": "The challenge was to create a luxury resort that seamlessly blends with the natural surroundings while providing exceptional service and amenities."
+    },
+    "approach_and_solution": {
+      "description": "By preserving the natural landscape and incorporating sustainable design principles, Oceanview Resort harmonizes with its coastal environment. With personalized service and exclusive amenities, guests experience the epitome of luxury living by the sea."
+    },
+    "customer_feedback": {
+      "customer_name": "Ms. S. Anderson",
+      "title": "CEO, Seaside Resorts LLC",
+      "feedback": "Oceanview Resort has exceeded all expectations. The team's commitment to excellence and attention to detail have created a truly unforgettable experience for our guests. We look forward to welcoming visitors to this spectacular destination."
+    },
+    "project_images": [
+      "https://i.ibb.co/kJQFkjd/OIP.jpg",
+      "https://i.ibb.co/KN7NXhL/image.png",
+      "https://i.ibb.co/BtqvKMH/image.png"
+    ],
+    "thumbnail": "https://i.ibb.co/kJQFkjd/OIP.jpg",
+    "project_video": "https://www.youtube.com/embed/H2RyOkgJHx4",
+    "three_d_image": "https://i.ibb.co/BtqvKMH/image.png"  },
+  {
+    "_id": "5",
+    "project_name": "Skyline Corporate Center",
+    "subtitle": "Where Business Meets Innovation",
+    "description": "Skyline Corporate Center offers a dynamic workspace in the heart of the city. With state-of-the-art facilities and flexible office spaces, it's the ideal location for businesses to thrive.",
+    "client": "Skyline Developments Inc.",
+    "service": {
+      "service_id": "1",
+      "service_name":"GREEN BUILDING"
+    },
+    "isFeatured": true,
+    "region": "San Francisco, CA",
+    "city": "San Francisco",
+    "budget": "$60 Million",
+    "year_completed": 2023,
+    "size": "400,000 sq. ft.",
+    "sector": "Buildings",
+    "sub_sector": "Commercial",
+    "about_project": {
+      "description": "Skyline Corporate Center is a modern office complex designed to inspire creativity and collaboration. Featuring sleek architecture and cutting-edge technology, it provides a dynamic environment for businesses to innovate and grow.",
+      "total_floor_area": "420,000 sq. ft.",
+      "office_spaces": 300,
+        "contributors": [
+      {
+        "name": "John Smith",
+        "designation": "Lead Engineer",
+        "experience": "Over 20 years of experience in construction engineering",
+        "specialization": "Specializes in casino and entertainment facility construction"
+      },
+      {
+        "name": "Emily Johnson",
+        "designation": "Project Manager",
+        "experience": "10 years of experience in managing construction projects",
+        "specialization": "Expertise in coordinating complex construction schedules"
+      },
+      {
+        "name": "Michael Brown",
+        "designation": "Architect",
+        "experience": "15 years of experience in architectural design",
+        "specialization": "Focuses on creating innovative and functional entertainment spaces"
+      }
+    ],
+      "amenities": [
+        "Conference facilities",
+        "Fitness center",
+        "On-site dining options"
+      ]
+    },
+    "client_challenge": {
+      "description": "The challenge was to create a corporate center that fosters productivity and innovation while offering the convenience and amenities that modern businesses demand."
+    },
+    "approach_and_solution": {
+      "description": "By incorporating flexible office layouts and advanced technology infrastructure, Skyline Corporate Center adapts to the evolving needs of businesses. With collaborative spaces and on-site amenities, it promotes a vibrant work environment and facilitates networking opportunities."
+    },
+    "customer_feedback": {
+      "customer_name": "Mr. E. Chang",
+      "title": "CEO, Skyline Developments Inc.",
+      "feedback": "Skyline Corporate Center has become the premier destination for businesses seeking a dynamic and innovative workspace. The design and functionality of the building have exceeded our expectations, and we're proud to provide such a high-quality facility to our tenants."
+    },
+    "project_images": [
+      "https://i.ibb.co/kJQFkjd/OIP.jpg",
+      "https://i.ibb.co/pySD2X3/image.png",
+      "https://i.ibb.co/KN7NXhL/image.png"
+    ],
+    "thumbnail": "https://i.ibb.co/pySD2X3/image.png",
+    "project_video": "https://www.youtube.com/embed/H2RyOkgJHx4",
+    "three_d_image": "https://i.ibb.co/BtqvKMH/image.png"  },
+  {
+    "_id": "6",
+    "project_name": "Central Park Plaza",
+    "subtitle": "Urban Oasis in the Heart of the City",
+    "description": "Central Park Plaza offers a vibrant mix of retail, dining, and entertainment in a prime location. With lush green spaces and modern architecture, it's the perfect destination for city dwellers and visitors alike.",
+    "client": "Urban Redevelopment Group",
+    "service": {
+      "service_id": "1",
+      "service_name":"GREEN BUILDING"
+    },
+    "isFeatured": true,
+    "region": "New York, NY",
+    "city": "New York",
+    "budget": "$70 Million",
+    "year_completed": 2024,
+    "size": "350,000 sq. ft.",
+    "sector": "Buildings",
+    "sub_sector": "Mixed-Use",
+    "about_project": {
+      "description": "Central Park Plaza is a mixed-use development that revitalizes a prime urban area. Featuring retail shops, restaurants, and recreational facilities, it creates a vibrant community hub where people can live, work, and play.",
+      "total_floor_area": "370,000 sq. ft.",
+      "retail_space": "150,000 sq. ft.",
+      "office_space": "100,000 sq. ft.",
+        "contributors": [
+      {
+        "name": "John Smith",
+        "designation": "Lead Engineer",
+        "experience": "Over 20 years of experience in construction engineering",
+        "specialization": "Specializes in casino and entertainment facility construction"
+      },
+      {
+        "name": "Emily Johnson",
+        "designation": "Project Manager",
+        "experience": "10 years of experience in managing construction projects",
+        "specialization": "Expertise in coordinating complex construction schedules"
+      },
+      {
+        "name": "Michael Brown",
+        "designation": "Architect",
+        "experience": "15 years of experience in architectural design",
+        "specialization": "Focuses on creating innovative and functional entertainment spaces"
+      }
+    ],
+      "amenities": [
+        "Outdoor seating areas",
+        "Event spaces",
+        "Public art installations"
+      ]
+    },
+    "client_challenge": {
+      "description": "The challenge was to transform a neglected urban area into a vibrant destination that attracts residents, visitors, and businesses."
+    },
+    "approach_and_solution": {
+      "description": "By integrating green spaces and pedestrian-friendly design, Central Park Plaza creates an inviting environment for social interaction and community engagement. With a diverse mix of retail and entertainment options, it fosters economic growth and enhances the quality of urban life."
+    },
+    "customer_feedback": {
+      "customer_name": "Ms. L. Martinez",
+      "title": "CEO, Urban Redevelopment Group",
+      "feedback": "Central Park Plaza has become a focal point of the community, bringing people together and revitalizing the surrounding area. The collaborative efforts of our team and partners have resulted in a project that we can all be proud of."
+    },
+    "project_images": [
+      "https://i.ibb.co/kJQFkjd/OIP.jpg",
+      "https://i.ibb.co/9w4nncp/b13299751e01e1089afcf134951688c3.jpg",
+      "https://i.ibb.co/BtqvKMH/image.png"
+    ],
+    "thumbnail": "https://i.ibb.co/FDbGRqs/image.png",
+    "project_video": "https://www.youtube.com/embed/H2RyOkgJHx4",
+    "three_d_image": "https://i.ibb.co/BtqvKMH/image.png"  },
+  {
+    "_id": "7",
+    "project_name": "MetroTech Innovation Center",
+    "subtitle": "Catalyst for Technological Advancement",
+    "description": "MetroTech Innovation Center is a hub for technology and innovation, providing cutting-edge facilities and resources for startups and established companies alike. With state-of-the-art labs and collaborative workspaces, it fosters creativity and entrepreneurship.",
+    "client": "TechHub Ventures",
+    "service": {
+      "service_id": "1",
+      "service_name":"GREEN BUILDING"
+    },
+    "isFeatured": true,
+    "region": "San Francisco, CA",
+    "city": "San Francisco",
+    "budget": "$90 Million",
+    "year_completed": 2023,
+    "size": "500,000 sq. ft.",
+    "sector": "Buildings",
+    "sub_sector": "Technology & Innovation",
+    "about_project": {
+      "description": "MetroTech Innovation Center is a collaborative workspace designed to support the growth of technology-driven businesses. With flexible office layouts and access to resources such as mentorship programs and funding opportunities, it empowers entrepreneurs to turn their ideas into reality.",
+      "total_floor_area": "520,000 sq. ft.",
+      "office_spaces": 400,
+      "labs": 20,
+        "contributors": [
+      {
+        "name": "John Smith",
+        "designation": "Lead Engineer",
+        "experience": "Over 20 years of experience in construction engineering",
+        "specialization": "Specializes in casino and entertainment facility construction"
+      },
+      {
+        "name": "Emily Johnson",
+        "designation": "Project Manager",
+        "experience": "10 years of experience in managing construction projects",
+        "specialization": "Expertise in coordinating complex construction schedules"
+      },
+      {
+        "name": "Michael Brown",
+        "designation": "Architect",
+        "experience": "15 years of experience in architectural design",
+        "specialization": "Focuses on creating innovative and functional entertainment spaces"
+      }
+    ],
+      "amenities": [
+        "Startup incubator",
+        "Tech conference facilities",
+        "Networking events"
+      ]
+    },
+    "client_challenge": {
+      "description": "The challenge was to create a dynamic environment that fosters collaboration and innovation among technology startups and established companies."
+    },
+    "approach_and_solution": {
+      "description": "By providing state-of-the-art facilities and a supportive ecosystem, MetroTech Innovation Center cultivates a thriving community of entrepreneurs and innovators. Through strategic partnerships and targeted programs, it accelerates the growth of technology-driven businesses and contributes to the advancement of the industry."
+    },
+    "customer_feedback": {
+      "customer_name": "Mr. S. Patel",
+      "title": "CEO, TechHub Ventures",
+      "feedback": "MetroTech Innovation Center has exceeded our expectations as a catalyst for technological advancement. The facilities and resources provided have enabled startups to thrive and established companies to innovate. We're proud to be part of such a dynamic ecosystem."
+    },
+    "project_images": [
+      "https://i.ibb.co/gRRgNd4/image.png",
+      "https://i.ibb.co/kJQFkjd/OIP.jpg",
+      "https://i.ibb.co/pySD2X3/image.png"
+    ],
+    "thumbnail": "https://i.ibb.co/gRRgNd4/image.png",
+    "project_video": "https://www.youtube.com/embed/H2RyOkgJHx4",
+    "three_d_image": "https://i.ibb.co/BtqvKMH/image.png"  },
+  {
+    "_id": "8",
+    "project_name": "Riverview Residential Complex",
+    "subtitle": "Redefining Urban Living",
+    "description": "Riverview Residential Complex offers modern living spaces with stunning views of the river and city skyline. With luxurious amenities and convenient access to downtown, it's the perfect blend of comfort and convenience.",
+    "client": "Riverfront Properties",
+    "service": {
+      "service_id": "1",
+      "service_name":"GREEN BUILDING"
+    },
+    "isFeatured": true,
+    "region": "Chicago, IL",
+    "city": "Chicago",
+    "budget": "$40 Million",
+    "year_completed": 2022,
+    "size": "300,000 sq. ft.",
+    "sector": "Buildings",
+    "sub_sector": "Residential",
+    "about_project": {
+      "description": "Riverview Residential Complex is a luxury apartment building located along the riverfront. Offering spacious layouts and upscale finishes, it provides residents with a refined urban living experience.",
+      "total_floor_area": "320,000 sq. ft.",
+      "residential_units": 250,
+        "contributors": [
+      {
+        "name": "John Smith",
+        "designation": "Lead Engineer",
+        "experience": "Over 20 years of experience in construction engineering",
+        "specialization": "Specializes in casino and entertainment facility construction"
+      },
+      {
+        "name": "Emily Johnson",
+        "designation": "Project Manager",
+        "experience": "10 years of experience in managing construction projects",
+        "specialization": "Expertise in coordinating complex construction schedules"
+      },
+      {
+        "name": "Michael Brown",
+        "designation": "Architect",
+        "experience": "15 years of experience in architectural design",
+        "specialization": "Focuses on creating innovative and functional entertainment spaces"
+      }
+    ],
+      "amenities": [
+        "Rooftop terrace with panoramic views",
+        "Fitness center with yoga studio",
+        "Dog park"
+      ]
+    },
+    "client_challenge": {
+      "description": "The challenge was to create a residential complex that offers both luxury and affordability, appealing to a diverse range of residents."
+    },
+    "approach_and_solution": {
+      "description": "By optimizing space and incorporating premium amenities, Riverview Residential Complex delivers exceptional value to residents. With flexible lease options and convenient access to public transportation, it meets the lifestyle needs of urban dwellers."
+    },
+    "customer_feedback": {
+      "customer_name": "Ms. L. Johnson",
+      "title": "CEO, Riverfront Properties",
+      "feedback": "Riverview Residential Complex has set a new standard for luxury living in Chicago. The quality of the apartments and amenities has exceeded our expectations, and the positive feedback from residents is a testament to the success of the project."
+    },
+    "project_images": [
+      "https://i.ibb.co/yd8Gv5v/image.png",
+      "https://i.ibb.co/kJQFkjd/OIP.jpg",
+      "https://i.ibb.co/pySD2X3/image.png"
+    ],
+    "thumbnail": "https://i.ibb.co/yd8Gv5v/image.png",
+    "project_video": "https://www.youtube.com/embed/H2RyOkgJHx4",
+    "three_d_image": "https://i.ibb.co/BtqvKMH/image.png"  },
+  {
+    "_id": "9",
+    "project_name": "Harborfront Convention Center",
+    "subtitle": "Where Events Come to Life",
+    "description": "Harborfront Convention Center is a premier venue for conferences, trade shows, and special events. With versatile spaces and state-of-the-art facilities, it provides the perfect backdrop for unforgettable gatherings.",
+    "client": "Harborfront Events Group",
+    "service": {
+      "service_id": "1",
+      "service_name":"ENVIRONMENTAL CONSULTANCY"
+    },
+    "isFeatured": true,
+    "region": "Boston, MA",
+    "city": "Boston",
+    "budget": "$100 Million",
+    "year_completed": 2023,
+    "size": "600,000 sq. ft.",
+    "sector": "Buildings",
+    "sub_sector": "Events & Conventions",
+    "about_project": {
+      "description": "Harborfront Convention Center offers flexible event spaces and comprehensive support services to meet the needs of event planners and attendees. With advanced technology and customizable options, it's the ultimate venue for hosting successful events.",
+      "total_floor_area": "620,000 sq. ft.",
+      "event_spaces": 20,
+        "contributors": [
+      {
+        "name": "John Smith",
+        "designation": "Lead Engineer",
+        "experience": "Over 20 years of experience in construction engineering",
+        "specialization": "Specializes in casino and entertainment facility construction"
+      },
+      {
+        "name": "Emily Johnson",
+        "designation": "Project Manager",
+        "experience": "10 years of experience in managing construction projects",
+        "specialization": "Expertise in coordinating complex construction schedules"
+      },
+      {
+        "name": "Michael Brown",
+        "designation": "Architect",
+        "experience": "15 years of experience in architectural design",
+        "specialization": "Focuses on creating innovative and functional entertainment spaces"
+      }
+    ],
+      "amenities": [
+        "Exhibition halls",
+        "Meeting rooms",
+        "Ballroom with waterfront views"
+      ]
+    },
+    "client_challenge": {
+      "description": "The challenge was to create a convention center that provides a seamless and memorable experience for event organizers and participants."
+    },
+    "approach_and_solution": {
+      "description": "Through careful planning and innovative design, Harborfront Convention Center maximizes functionality and aesthetics. With a focus on flexibility and sustainability, it adapts to a variety of event formats while minimizing environmental impact."
+    },
+    "customer_feedback": {
+      "customer_name": "Mr. D. Smith",
+      "title": "CEO, Harborfront Events Group",
+      "feedback": "Harborfront Convention Center has exceeded our expectations as a premier event venue. The facilities and services provided have made it easy for us to host successful events, and the feedback from our clients has been overwhelmingly positive. We look forward to continuing our partnership with the Harborfront team."
+    },
+    "project_images": [
+      "https://i.ibb.co/gRRgNd4/image.png",
+      "https://i.ibb.co/R0McDpM/image.png",
+      "https://i.ibb.co/kJQFkjd/OIP.jpg"
+    ],
+    "thumbnail": "https://i.ibb.co/R0McDpM/image.png",
+    "project_video": "https://www.youtube.com/embed/H2RyOkgJHx4",
+    "three_d_image": "https://i.ibb.co/BtqvKMH/image.png"  }
+]

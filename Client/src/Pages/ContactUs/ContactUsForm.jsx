@@ -1,7 +1,7 @@
 import React from 'react';
 import { useForm } from 'react-hook-form';
-import { Player } from '@lottiefiles/react-lottie-player';
 import { useNavigate } from 'react-router-dom';
+import PageTitle from '../../component/PageTitle/PageTitle';
 const ContactUsForm = () => {
 
 const navigate = useNavigate()
@@ -11,7 +11,7 @@ const navigate = useNavigate()
         // You can add your form submission logic here
 
 const url = `https://api.whatsapp.com/send/?phone=+8801913737730&text=*Message%20From%20Benchmark%20Website*%0A*Name*%3A+${name}%0A*Email*%3A+${email}%0A*Phone*%3A+${phone}%0A*Message*%3A+${message}&type=phone_number&app_absent=0`
-console.log(url)
+
 
 window.open(url, '_blank');
         // Reset form fields after submission
@@ -21,13 +21,12 @@ window.open(url, '_blank');
     return (
         <>
 
-    <form onSubmit={handleSubmit(onSubmit)} className='flex flex-col-reverse bg-gradient-to-tr from-fourth  to-muted/50 lg:flex-row justify-center relative gap-3 my-20  rounded-md md:p-5'>
+    <form onSubmit={handleSubmit(onSubmit)} className='aos flex flex-col-reverse bg-gradient-to-tr from-fourth  to-muted/50 lg:flex-row justify-center relative gap-3 my-20  rounded-md md:p-5'>
 
-        <div className='w-full shadow-lg max-w-3xl z-10  md:p-10 mx-auto bg-fourth/[97%] '>
+        <div data-aos="zoom-out-down" data-aos-duration="500" className='w-full shadow-lg max-w-3xl z-10  md:p-10 mx-auto bg-fourth/[97%] rounded-lg'>
+<PageTitle subTitle={"LET'S WORK TOGETHER "} title={<h1 className='text-2xl md:text-3xl'>GET IN TOUCH WITH US !</h1>}/>
 
-<h1 className='text-center text-xl  mt-5 font-semibold'><b className='text-thardary'>♦️</b> LET'S WORK TOGETHER <b className='text-thardary'>♦️</b></h1>
-<h1 className='text-center text-3xl mb-5 font-semibold'>GET IN TOUCH WITH US !</h1>
-        <div className='space-y-3'>
+        <div className='space-y-3 p-2'>
 
 
                 <input

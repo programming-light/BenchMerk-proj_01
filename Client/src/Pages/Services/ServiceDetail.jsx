@@ -1,0 +1,54 @@
+import React from 'react';
+import { Link, useParams } from 'react-router-dom';
+import service from '../../../public/services.json'
+import ParallaxImageBanner from '../../component/ParallaxImageBanner/ParallaxImageBanner';
+const ServiceDetail = () => {
+const {id} = useParams()
+
+    const serviceData = service.find(service => service._id===id)
+
+
+React.useEffect(()=>{
+  window.scrollTo(0, 0);
+},[])
+
+    return (
+        <div className="bg-white text-black py-8 rounded-lg shadow-md ">
+    {/* <div className='w-full h-[400px] overflow-hidden'> */}
+<ParallaxImageBanner bgImage={serviceData?.img}  title={serviceData?.title} overlyImg={"as.jpg"} OverlyImgStyle={"bg-green-800/70 inset-0 rotate-0 "} height={"h-[450px]  shadow-lg hover:scale-105 transition-transform duration-500"}/>
+     {/* <img
+        src={serviceData?.img}
+        alt={serviceData?.title}
+        className=" mb-8 rounded-lg shadow-lg hover:scale-105 transition-transform duration-500"
+    /> */}
+    <h1 className="text-4xl font-bold mb-8 text-center hover:text-primary transition-colors duration-300">
+      {serviceData?.title}
+</h1>
+        {/* </div> */}
+      <p className="text-lg mb-8 myContainer">{serviceData?.description}</p>
+      <div className='myContainer'>
+        {serviceData?.subServices?.length >0 && <h2 className="text-2xl font-bold mb-4 text-secondary">Services Offered</h2>}
+        <ul className="list-disc pl-6 mb-8">
+          {serviceData?.subServices?.map((subService, index) => (
+            <li key={index} className="hover:text-primary transition-colors duration-300">{subService}</li>
+          ))}
+        </ul>
+        
+       {serviceData?.details?.length>0 && <h2 className="text-2xl font-bold mb-4 text-secondary">Details</h2>}
+        {serviceData?.details?.map((detail, index) => (
+          <div key={index} className="mb-8">
+            <h3 className="text-xl font-bold mb-4 text-thardary hover:text-primary transition-colors duration-300">{detail?.detailsTitle}</h3>
+            <p className="mb-4">{detail?.description}</p>
+            <ul className="list-disc pl-6">
+              {detail?.subitems?.map((subitem, subIndex) => (
+                <li key={subIndex} className="hover:text-primary transition-colors duration-300">{subitem}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+    );
+};
+
+export default ServiceDetail;

@@ -5,6 +5,7 @@ import { CiFacebook } from "react-icons/ci";
 import React from 'react'
 import logo from "../../assets/BMCLlogo.svg"
 import icon from "../../assets/icon/x.png"
+import { Link } from "react-router-dom";
 const Footer = () => {
   return (
     <div className='mt-5 pt-10 bg-secondary text-fourth'>
@@ -57,8 +58,13 @@ const Footer = () => {
 </div>
        <div className="flex flex-wrap gap-5 justify-center items-center text-muted mt-3">
 
-        <CiFacebook  size={33}/><BsInstagram  size={27}/> <img src={icon} className="h-7 filter invert" alt="x" /> <ImLinkedin  size={27}/>
-        <FiYoutube  size={33}/>
+        <Link to={"https://www.facebook.com/bmclbd/"}><CiFacebook  size={33}/></Link>
+        <Link to={"https://www.linkedin.com/company/benchmark-consultants-bd/"}><ImLinkedin  size={27}/></Link>
+        {/* <Link to={"https://www.linkedin.com/company/benchmark-consultants-bd/"}><img src={icon} className="h-7 filter invert" alt="x" /></Link> */}
+        {/* <Link to={"https://www.linkedin.com/company/benchmark-consultants-bd/"}><BsInstagram  size={27}/> </Link> */}
+        <Link to={"https://www.linkedin.com/company/benchmark-consultants-bd/"}> <FiYoutube  size={33}/></Link>
+       
+       
        </div>
       </div>
 
