@@ -13,7 +13,7 @@ const Members = () => {
             <PageTitle subTitle={"OUR PROFESSIONALS"} title={"Meet Our Leadership"} />
             <p className='text-center max-w-[700px] mx-auto text-secondary-foreground'>We are driven to improve the lives of our clients, our employees, and our community through our commitment to leadership, excellence in craft, and attention to detail.</p>
 
-            <div className='grid md:grid-cols-2 lg:grid-cols-3 gap-5 justify-center myContainer mt-10 aos'>
+            <div className='grid md:grid-cols-2 lg:grid-cols-3 gap-5 justify-center myContainer mt-10 pb-5 aos'>
                 {
                     members?.map((member, idx) => idx === 0 ? "" : <div data-aos="fade-right" data-aos-delay="200" data-aos-duration="200" key={idx} className='shadow-md rounded-md group'>
                         <div className='w-full h-96 overflow-hidden relative'>
