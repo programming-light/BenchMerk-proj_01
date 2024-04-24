@@ -18,15 +18,15 @@ const SpecificProject = () => {
             <div key={index} className="">
               <div className="flex md:flex-row flex-col-reverse max-h-[550px]">
                 <div className="w-full flex items-center  md:w-1/2 bg-[url('https://demo.bravisthemes.com/graviton/wp-content/uploads/2023/12/ptt1-1.webp')] bg-left-top bg-primary px-5 py-8">
-                  <div className='bg-secondary/35 px-3 md:px-5 py-10 rounded-md'>
-                    <p className="tracking-[2px] text-muted">LEARN MORE WORK WE HAS DONE</p>
-                    <h3 className="text-4xl leading-[60px] font-bold text-muted">{item?.project_name}</h3>
-                    <p className="text-muted leading-9 text-lg mb-8">
+                  <div className='bg-secondary/35  aos px-3 md:px-5 py-10 rounded-md'>
+                    <p data-aos="fade-right" className="tracking-[2px] text-muted">LEARN MORE WORK WE HAS DONE</p>
+                    <h3 data-aos="fade-right" className="text-4xl leading-[60px] font-bold text-muted">{item?.project_name}</h3>
+                    <p data-aos="fade-right" className="text-muted leading-9 text-lg mb-8">
                       Our diverse portfolio represents decades of construction experience
                       backed by a passion for quality, outstanding client service and the
                       latest industry technologies.
                     </p>
-                    <button onClick={() => scrollToElement('project_details')} className="btn-primary">
+                    <button data-aos="fade-right" onClick={() => scrollToElement('project_details')} className="btn-primary">
                       Learn More
                     </button>
                   </div>

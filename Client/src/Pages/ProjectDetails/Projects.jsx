@@ -35,18 +35,18 @@ setActiveTab(activeData)
 
     <div className='w-full max-w-[1170px] mx-auto lg:px-0 px-8'>
 
-<div className='flex justify-end mt-10'>
+<div className='flex justify-end mt-10 aos'>
   
-<select onChange={(e)=>handleTab(e.target.value)} className='rounded-full  border-primary overflow-hidden space-y-2 text-primary border-2 px-5 py-2 font-medium duration-200 focus:border-thardary'>
+<select data-aos="fade-left" onChange={(e)=>handleTab(e.target.value)} className='rounded-full  border-primary overflow-hidden space-y-2 text-primary border-2 px-5 py-2 font-medium duration-200 focus:border-thardary'>
   <option defaultChecked>All</option>
   {allServices?.map((service, idx)=> <option key={idx}  className={` text-secondary border-b`}>{service}</option>)}
 </select>
 </div>
 <Hr/>
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 lg:gap-8 py-10 ">
+        <div className="grid aos sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 lg:gap-8 py-10 ">
 
         {projects.map(project=>
-        <div className="w-full h-48 mb-10 lg:mb-6 rounded-md shadow-lg p-1">
+        <div data-aos="fade-up" className="w-full h-48 mb-10 lg:mb-6 rounded-md shadow-lg p-1">
          <Link to={`/projects/${project?._id}`} className="block w-full h-full relative overflow-hidden group">
          <div className='absolute top-0 overflow-hidden shadow-md rounded-md left-0 h-full w-full'>
           <img src={project?.thumbnail} alt="" srcset=""  className=' h-full w-full object-cover duration-200 group-hover:scale-110 overflow-hidden transition'/>

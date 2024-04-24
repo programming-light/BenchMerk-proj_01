@@ -19,13 +19,22 @@ const Menu = ({setOpen, open}) => {
             </NavLink>
           </li>
           <li onClick={()=>setOpen(!open)} className="border-b-2 border-gray-200 pb-3">
-            <NavLink to={"/blog/name"} className={({isActive})=>isActive ? "block  font-semibold text-red-600 hover:text-indigo-400" : "block  font-semibold hover:text-indigo-400" }>
-              Blog
-            </NavLink>
-          </li>
-          <li onClick={()=>setOpen(!open)} className="border-b-2 border-gray-200 pb-3">
             <NavLink to={"/services"} className={({isActive})=>isActive ? "block  font-semibold text-red-600 hover:text-indigo-400" : "block  font-semibold hover:text-indigo-400" }>
               Service
+            </NavLink>
+          </li>
+          
+          <li onClick={()=>setOpen(!open)} className="border-b-2 border-gray-200 pb-3">
+            <NavLink to={"/aboutus"} className={({isActive})=>isActive ? "block  font-semibold text-red-600 hover:text-indigo-400" : "block  font-semibold hover:text-indigo-400" }>
+            About Us
+            </NavLink>
+          </li>
+          
+        
+
+          <li onClick={()=>setOpen(!open)} className="border-b-2 border-gray-200 pb-3">
+            <NavLink to={"/blog/name"} className={({isActive})=>isActive ? "block  font-semibold text-red-600 hover:text-indigo-400" : "block  font-semibold hover:text-indigo-400" }>
+              Blog
             </NavLink>
           </li>
           <li onClick={()=>setOpen(!open)} className="border-b-2 border-gray-200 pb-3">
