@@ -1,0 +1,118 @@
+[
+  {
+    "_id": 1,
+    "job": "Chief Marketing",
+    "name": "Guy Hawkins",
+    "contact": {
+      "phone": "(308) 555-0121",
+      "email": "robert@example.com"
+    },
+    "biography": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.\n\nNemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum.",
+    "education": [
+      "Bachelor of Science, Civil Engineering – University of Alberta",
+      "Ivey Executive Program – University of Western Ontario",
+      "CCA Gold-Seal certified project manager"
+    ],
+    "profilePicture": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+  },
+
+  {
+    "_id": 8,
+    "job": "CEO",
+    "name": "Engr. Moshiur Rahman",
+    "education": ["B Sc. in CIVIL Engg. (MIST)", "M Sc. in Environmental Science & Management, (BUP)"],
+    "contact": {
+      "phone": "+8801913737730",
+      "email": "moshiur@bconsbd.com"
+    },
+    "biography": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis vehicula odio nec justo lacinia, sit amet scelerisque leo venenatis. Integer in lacinia velit. Proin vel felis vel eros aliquet vestibulum.",
+    "profilePicture": "https://images.unsplash.com/photo-1549237511-6b64e006ce65?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+  },
+  {
+    "_id": 2,
+    "job": "Accounts & Purchasing Manager",
+    "name": "MD. Abul Kalam Azad",
+    "education": ["BCom (Hons), MCom Accounting "],
+    "passingYear": "1997",
+    "profilePicture": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "contact": {
+      "phone": "(308) 555-0121",
+      "email": "robert@example.com"
+    },
+    "biography": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.\n\nNemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum."
+  },
+  {
+    "_id": 3,
+    "job": "Draftsman RC & Steel Structure",
+    "name": "MD. SHOFIQUL ISLAM",
+    "education": ["BSc in Civil Engineering (UU) -2023"],
+    "passingYear": "2023",
+
+    "contact": {
+      "phone": "(308) 555-0121",
+      "email": "robert@example.com"
+    },
+    "biography": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.\n\nNemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum.",
+
+    "profilePicture": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+  },
+  {
+    "_id": 4,
+    "job": "Jr. Structural Engineer",
+    "name": "Engr. Sayed Anisur Rahman",
+    "education": ["BSc in Civil Engineering (MIST) -2023"],
+    "contact": {
+      "phone": "(308) 555-0121",
+      "email": "robert@example.com"
+    },
+    "biography": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.\n\nNemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum.",
+
+    "profilePicture": "https://i.ibb.co/7jTQnch/anis.jpg",
+    "passingYear": "2023"
+  },
+  {
+    "_id": 5,
+    "job": "Jr. Architect",
+    "name": "Ar. Shafiur Rahman",
+    "education": ["BSc in Architecture (DIU) -2022 ", "MIAB"],
+    "contact": {
+      "phone": "(308) 555-0121",
+      "email": "robert@example.com"
+    },
+    "biography": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.\n\nNemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum.",
+
+    "profilePicture": "https://images.unsplash.com/photo-1639149888905-fb39731f2e6c?q=80&w=1964&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "passingYear": "2022"
+  },
+  {
+    "_id": 6,
+    "job": "Structural Engineer",
+    "name": "Engr. Md. Abdul Khaled",
+    "education": [
+      "BSc in Civil Engineering (MIST) -2018",
+      "MSc in Structural Engineering"
+    ],
+    "contact": {
+      "phone": "(308) 555-0121",
+      "email": "robert@example.com"
+    },
+    "biography": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.\n\nNemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum.",
+
+    "profilePicture": "https://i.ibb.co/jZjPjm6/khaled-vai.jpg",
+    "passingYear": "2018"
+  },
+  {
+    "_id": 7,
+    "job": "Sr. Architect",
+    "name": "Ar. Emdadul Habib Polok",
+    "education": ["BArch", "MIAB", "RAJUK", "CoxDA"],
+    "contact": {
+      "phone": "(308) 555-0121",
+      "email": "robert@example.com"
+    },
+    "biography": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.\n\nNemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum.",
+
+    "profilePicture": "https://plus.unsplash.com/premium_photo-1664536392779-049ba8fde933?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "passingYear": "2004"
+  }
+]

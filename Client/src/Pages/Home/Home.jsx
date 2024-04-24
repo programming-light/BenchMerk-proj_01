@@ -7,6 +7,8 @@ import Client from './Client'
 import Banner from './Banner'
 import ParallaxBanner from './ParallaxBanner'
 import AboutUsSection from './AboutUsSection'
+import ProjectsCountUp from '../../component/ProjectsCountUp/ProjectsCountUp'
+import Hr from '../../component/HR/Hr'
 
 
 const Home = () => {
@@ -16,6 +18,11 @@ const Home = () => {
         <Banner />
         <Services />
         <AboutUsSection/>
+        <div className='myContainer my-20'>
+        <Hr/>
+        <ProjectsCountUp/>
+        <Hr/>
+        </div>
         <WhatWeOffer />  
         <ParallaxBanner />      
         <Works />        

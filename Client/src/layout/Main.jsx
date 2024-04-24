@@ -30,9 +30,9 @@ const Main = () => {
   
   });
   return (
-    <div>
+    <div className='aos'>
         <Header />
-        <div className="min-h-[calc(100vh-80px)]">
+        <div className="min-h-[calc(100vh-80px)] aos">
             <Outlet />
         </div>
         <Footer />

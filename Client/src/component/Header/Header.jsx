@@ -37,7 +37,7 @@ const onChange = () =>{
 window.addEventListener("scroll", onChange)
 
   return (
-    <div  data-aos="fade-down" className={` ${scroll ? " bg-slate-200 fixed  shadow pb-2" : `${!ar? "fixed" : "relative"}`}  z-[9999] top-0 left-0 w-full  `}>
+    <div className={` ${scroll ? " bg-slate-200 fixed  shadow pb-2 duration-200 transition-all" : `${!ar? "fixed" : "relative"}`}  z-[9999] top-0 left-0 w-full duration-200 transition-all `}>
 <div className="relative container max-w-[1170px] mx-auto">
   <div className="flex justify-between items-center  px-2">
     <div className="relative  bg-white px-2 py-2 rounded-b-full">
@@ -52,11 +52,14 @@ window.addEventListener("scroll", onChange)
     <NavLink onClick={()=>setAr(true)}  to={"/projects"} className={({isActive})=>isActive ? "block  font-semibold text-red-600 hover:text-indigo-400" : "block  font-semibold hover:text-indigo-400" }>
       Projects
     </NavLink >  
-    <NavLink  onClick={()=>setAr(true)}  to={"/blog/name"} className={({isActive})=>isActive ? "block  font-semibold text-red-600 hover:text-indigo-400" : "block  font-semibold hover:text-indigo-400" }>
-      Blog
-    </NavLink >            
     <NavLink   onClick={()=>setAr(true)}  to={"/services"} className={({isActive})=>isActive ? "block  font-semibold text-red-600 hover:text-indigo-400" : "block  font-semibold hover:text-indigo-400" }>
       Services
+    </NavLink >            
+    <NavLink   onClick={()=>setAr(true)}  to={"/aboutus"} className={({isActive})=>isActive ? "block  font-semibold text-red-600 hover:text-indigo-400" : "block  font-semibold hover:text-indigo-400" }>
+      About Us
+    </NavLink >            
+    <NavLink  onClick={()=>setAr(true)}  to={"/blog/name"} className={({isActive})=>isActive ? "block  font-semibold text-red-600 hover:text-indigo-400" : "block  font-semibold hover:text-indigo-400" }>
+      Blog
     </NavLink >            
     <NavLink  onClick={()=>setAr(true)}  to={"/contact"} className={({isActive})=>isActive ? "block  font-semibold text-red-600 hover:text-indigo-400" : "block  font-semibold hover:text-indigo-400" }>
       Contact
@@ -83,12 +86,12 @@ window.addEventListener("scroll", onChange)
       </svg>
     </button>: <IoMdClose 
       onClick={()=> setOpen(!open)}
-      className='w-8 h-8 text-primary'/>}
+      className='w-10 h-10 text-thardary p-2  bg-fourth rounded-full shadow-md relative z-[999]  '/>}
    
   </div>
 </div>
 <div
-  className={`fixed md:hidden top-0 bg-gray-800 text-white w-4/5 min-h-screen overflow-y-auto transition-transform transform
+  className={`fixed md:hidden top-0 bg-muted w-full text-secondary min-h-screen overflow-y-auto transition-transform transform
    ${open ? "translate-x-0" : "-translate-x-full"} ease-in-out duration-300"
   id="sidebar`}
 >

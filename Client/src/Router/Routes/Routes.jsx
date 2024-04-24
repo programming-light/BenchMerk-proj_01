@@ -13,6 +13,7 @@ import ErrorPage from "../../Pages/ErrorPage/ErrorPage";
 import Loading from "../../component/Loading/Loading";
 import Login from "../../Pages/Login/Login";
 import Main from "../../layout/Main";
+import AboutUs from "../../Pages/aboutus/AboutUs";
 
 
 const router = createBrowserRouter([
@@ -60,6 +61,10 @@ const router = createBrowserRouter([
             {
                 path: "/serviceDetails",
                 element: <ServiceDetails />
+            },
+            {
+                path: "/aboutus",
+                element: <AboutUs />
             }
         ]
     },
