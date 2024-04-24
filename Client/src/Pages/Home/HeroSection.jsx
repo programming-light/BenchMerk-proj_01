@@ -88,7 +88,7 @@ export const HeroSection = () => {
           <img src={img} alt="" srcSet="" className='block h-full lg:h-auto lg:-mt-40 w-full'/>
           <div className=' w-full h-full  absolute bg-black/70 inset-0 top-0 left-0'></div>
 
-          <div  className="absolute  py-4 px-6 w-[95%] mx-auto md:w-2/3  top-1/2 transform  -translate-y-1/2 md:translate-x-[25%]    ">
+          <div  className="absolute  aos py-4 px-6 w-[95%] mx-auto md:w-2/3  top-1/2 transform  -translate-y-1/2 md:translate-x-[25%]    ">
         <h1  data-aos-duration="1000"   data-aos-delay="50" data-aos="flip-up" className="text-2xl text-nowrap md:text-4xl lg:text-6xl text-center font-semibold text-fourth textShadow">{title}</h1>
         <p   data-aos-duration="1000"  data-aos-delay="50" data-aos="flip-down" className='text-fourth sm:text-xl md:text-2xl max-w-lg mx-auto mt-8 text-center textShadow '>{des}
         </p>

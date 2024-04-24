@@ -5,7 +5,7 @@ const Banner = () => {
   return (
     <div className="bg-[url('https://i.ibb.co/PYrqH33/qote.jpg')] bg-center bg-cover bg-no-repeat">
         
-  <div className="max-w-[1170px] mx-auto w-full flex md:flex-row flex-col items-center justify-between px-12 pt-10 pb-28">
+  <div className="aos max-w-[1170px] mx-auto w-full flex md:flex-row flex-col items-center justify-between px-12 pt-10 pb-28">
     <p className="text-xl text-white md:pb-0 pb-10"
     data-aos="fade-right"
     data-aos-offset="300"

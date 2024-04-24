@@ -23,38 +23,47 @@ const Works = () => {
 
   const slides = [
     {
+     _id: "1",
       imageUrl: 'https://i.ibb.co/BTP7tC8/2LAPVyjA.jpg',
       title: 'Sonrgaon 1',
     },
     {
+     _id: "2",
       imageUrl: 'https://i.ibb.co/Qdr44Mx/E2-BHrCA.jpg',
       title: 'Sonrgaon 2',
     },
     {
+     _id: "3",
       imageUrl: 'https://i.ibb.co/x3JVMYX/8MGWpEi9.jpg',
       title: 'Duplex CUMILLA',
     },
     {
+     _id: "4",
       imageUrl: 'https://i.ibb.co/bJtH8WT/7kmZPp-w.jpg',
       title: 'Duplex Borguna',
     },
     {
+     _id: "5",
       imageUrl: 'https://i.ibb.co/56hhVcK/R0GLI7fA.jpg',
       title: 'G JUS',
     },
     {
+     _id: "6",
       imageUrl: 'https://i.ibb.co/80593yy/wpHnmyhw.jpg',
       title: 'Segufta Bridge view 2',
     },
     {
+     _id: "7",
       imageUrl: 'https://i.ibb.co/GdzkYFb/lFCLkNWw.jpg',
       title: 'Segufta Bridge',
     },
     {
+     _id: "8",
       imageUrl: 'https://i.ibb.co/ZBpHtzs/cM1a12bA.jpg',
       title: 'Sheild Gate',
     },
     {
+     _id: "9",
       imageUrl: 'https://i.ibb.co/BPT1fyh/lZyek-Vg.jpg',
       title: 'D2',
     },
@@ -62,8 +71,8 @@ const Works = () => {
   ];
 
   return (
-  <div className='max-w-[1170px] bg-green-700/10 py-20 mx-auto px-2 md:px-10 rounded-md overflow-hidden'>
-      <div className='flex justify-between mb-10 items-center md:px-10'>
+  <div className='max-w-[1170px] bg-green-700/10 py-20 mx-auto px-2 md:px-10 rounded-md overflow-hidden aos'>
+      <div className='flex justify-between mb-10 items-center md:px-10 aos'>
         <p data-aos="zoom-in-right" className='text-primary md:text-2xl text-lg font-semibold'>FEATURED WORK</p>
 
         <div data-aos="zoom-in-up" className='flex gap-5 text-primary '>
@@ -108,7 +117,7 @@ const Works = () => {
       >
         {slides.map((slide, index) => (
           <SwiperSlide key={index} >
-            <Link to={`/projects/ads`} className='block card w-full lg:w-[250px] h-[250px] relative overflow-hidden group transition duration-300'>
+            <Link to={`projects/${slide?._id}`} className='block card w-full lg:w-[250px] h-[250px] relative overflow-hidden group transition duration-300'>
               <div className='absolute top-0 left-0 h-full w-full'>
                 <img src={slide.imageUrl} alt='' srcSet='' className='h-full w-full object-cover group-hover:scale-110 transition duration-300' />
                 <div className='absolute top-0 left-0 h-full w-full flex items-center justify-center bg-black/40 text-white text-xl'>{slide.title}</div>

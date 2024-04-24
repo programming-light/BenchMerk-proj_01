@@ -83,12 +83,12 @@ window.addEventListener("scroll", onChange)
       </svg>
     </button>: <IoMdClose 
       onClick={()=> setOpen(!open)}
-      className='w-8 h-8 text-primary'/>}
+      className='w-10 h-10 text-thardary p-2  bg-fourth rounded-full shadow-md relative z-[999]  '/>}
    
   </div>
 </div>
 <div
-  className={`fixed md:hidden top-0 bg-gray-800 text-white w-4/5 min-h-screen overflow-y-auto transition-transform transform
+  className={`fixed md:hidden top-0 bg-muted w-full text-secondary min-h-screen overflow-y-auto transition-transform transform
    ${open ? "translate-x-0" : "-translate-x-full"} ease-in-out duration-300"
   id="sidebar`}
 >

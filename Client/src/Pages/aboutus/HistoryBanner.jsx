@@ -5,9 +5,9 @@ import { Link } from 'react-router-dom';
 const HistoryBanner = () => {
     const date = new Date()
     return (
-        <div className='myContainer flex items-center  gap-8'>
-            <div className='w-full min-h-[500px] flex items-center justify-center relative'>
-<img src='https://i.ibb.co/hBk4Fyk/image.png' className='w-full absolute h-full'/>
+        <div className='myContainer flex flex-col justify-center lg:flex-row items-center aos  gap-8'>
+            <div data-aos="fade-right" className='w-full overflow-hidden group rounded-md min-h-[500px] flex items-center justify-center relative'>
+<img src='https://i.ibb.co/hBk4Fyk/image.png' className='w-full group-hover:scale-110 absolute h-full duration-300'/>
 
 <div className='bg-primary z-10 p-10  text-fourth text-center'>
     <h1 className='text-5xl font-bold border-y border-fourth py-2 mb-4'>{date?.getFullYear()-2008 }</h1>
@@ -15,9 +15,9 @@ const HistoryBanner = () => {
 </div>
             </div>
             <div>
-            <div className="w-full space-y-4">
+            <div data-aos="fade-left" className="w-full space-y-4">
 <p className='text-secondary-foreground'><b className='text-thardary'>♦️</b> OUR HISTORY</p>
-<h1 className="text-5xl font-bold">Our Journey to Become America’s Largest Contractor.
+<h1 className="text-2xl md:text-5xl font-bold">Our Journey to Become America’s Largest Contractor.
 </h1>
 <p>From humble roots to shaping the future of construction, learn more about PCL’s history of proven performance and innovation by visiting our interactive timeline. Morbi vel ex rhoncus purus tincidunt finibus. Aliquam in neque nibh. Aenean non nisi ac urna .</p>
 

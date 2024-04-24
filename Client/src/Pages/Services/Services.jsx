@@ -64,7 +64,7 @@ const Services = () => {
 
 
     return (
-        <div>
+        <div className="aos">
             <ParallaxImageBanner height={"h-[500px]"} bgImage={"https://i.ibb.co/v1X7Kft/services.jpg"} title={"Our Services"} ssTitle={"FULL PROJECT MANAGEMENT"} subTitle={"We are one of the most-esteemed buildings construction company. We have earned this respect through the quality and long-lasting structures that we have developed over the years."} />
 
             {/*  Variety Of Construction Services */}
@@ -74,7 +74,7 @@ const Services = () => {
             </div>
 
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3  gap-5 myContainer my-20 ">
+            <div className="grid md:grid-cols-2 aos lg:grid-cols-3  gap-5 myContainer my-20 ">
 
                 {cmQuality?.map(({ title, description, icon }, idx) => <div data-aos="fade-up"  data-aos-delay={10+idx} ata-aos-anchor-placement="top-center"  className="p-5 w-full rounded-md shadow-lg text-center border-t-4 space-y-2 h-full hover:border-thardary group transition-all duration-200">
                     <div className="group-hover:text-thardary transition-all duration-300 text-5xl flex justify-center group-hover:animate-pulse">{icon}</div>
@@ -85,7 +85,7 @@ const Services = () => {
 
 
             <PageTitle  title={<>We Provide Excellent <br /> Service To Our Customers</>} subTitle={"WHAT WE OFFER"} />
-            <div data-aos="fade-down" ata-aos-anchor-placement="top-center"  className="grid md:grid-cols-2 lg:grid-cols-3  gap-5 myContainer mb-32 ">
+            <div className="aos grid md:grid-cols-2 lg:grid-cols-3  gap-5 myContainer mb-32 ">
 
                 {service?.map(({ title, description, img,details,subServices,_id }) => <div  data-aos="zoom-out-left" className="px-5 pt-5 space-y-3 w-full rounded-md shadow-lg text-center border-t-4  h-full hover:border-thardary group transition-all duration-200">
                     <img src={img} className="w-full h-52  rounded-md grayscale group-hover:grayscale-0 duration-1000 transition-all" />
@@ -108,7 +108,7 @@ const Services = () => {
 
             <p className="text-center w-full p-2 max-w-[900px] mx-auto">We celebrate the opportunity each project brings and leverage our 30+ years of experience to deliver customized construction solutions. Flexibility is essential in today’s world, and every project is unique.</p>
 
-            <div className="grid md:grid-cols-2   gap-5 myContainer my-20 ">
+            <div className="grid aos md:grid-cols-2 gap-5 myContainer my-20 ">
 
                 {processToWork?.map(({ title, step, description, icon }) => <div  data-aos="zoom-out-right"  data-aos-duration="400" className="p-5 w-full relative rounded-md shadow-lg text-center border-t-4 space-y-2 h-full hover:border-thardary group transition-all duration-200">
                    <h1 className="text-3xl border-x-2 border-b-2  absolute group-hover:border-thardary font-bold top-0 left-5 rounded-b-2xl p-3 pt-6 text-primary group-hover:text-thardary">{step}</h1>

@@ -6,7 +6,7 @@ const WhatWeOffer = () => {
     const [tab, setTab] = useState("construction")
   return (
     <section className='max-w-[1170px] mx-auto md:py-10 '>
-      <div className="flex  flex-col  md:flex-row md:gap-10 md:overflow-hidden">
+      <div className="flex  flex-col  md:flex-row md:gap-10 md:overflow-hidden aos">
         {/* ------ Side Tab ------ */}
         <div data-aos="fade-right"  data-aos-delay="50"
      data-aos-anchor-placement="center-bottom" className="w-full font-semibold md:px-0 px-5 md:w-1/3 relative z-50 bg-fourth">
@@ -36,7 +36,7 @@ export default WhatWeOffer
 
 const Construction = () => {
   return (
-    <>
+    <div className='aos flex gap-5 mt-3 flex-col justify-center sm:flex-row'>
     
       <div data-aos="fade-right"  data-aos-delay="200"
      data-aos-anchor-placement="center-bottom" className="w-full md:w-2/3 md:justify-start">               
@@ -55,13 +55,13 @@ const Construction = () => {
         <h2 className='text-lg font-semibold my-3 uppercase'>Construction</h2>
         <p className='text-sm text-gray-500 leading-7'>With precision and expertise, our construction team brings dreams to life, crafting each structure with care and attention to detail.</p>
       </div>    
-    </>
+    </div>
   )
 }
 
 const Renovation = () => {
   return (
-    <>    
+    <div className='aos flex gap-5 mt-3 flex-col justify-center sm:flex-row'>    
     <div data-aos="fade-right"  data-aos-delay="200"
      data-aos-anchor-placement="center-bottom" className="w-full md:w-2/3 md:justify-start">               
         <h2 className='text-lg font-semibold mb-4 uppercase'>Renovation</h2>
@@ -79,13 +79,13 @@ const Renovation = () => {
       <h2 className='text-lg font-semibold my-3 uppercase'>Renovation</h2>
       <p className='text-sm text-gray-500 leading-7'>Breathing new life into spaces, our renovation services reimagine the possibilities of existing structures.</p>
     </div>    
-  </>
+  </div>
   )
 }
 
 const Consulting = () => {
   return (
-    <>    
+    <div className='aos flex gap-5 mt-3 flex-col justify-center sm:flex-row'>    
     <div data-aos="fade-right"  data-aos-delay="200"
      data-aos-anchor-placement="center-bottom" className="w-full md:w-2/3 md:justify-start">               
         <h2 className='text-lg font-semibold mb-4 uppercase'>Consulting</h2>
@@ -103,13 +103,13 @@ const Consulting = () => {
       <h2 className='text-lg font-semibold my-3 uppercase'>Consulting</h2>
       <p className='text-sm text-gray-500 leading-7'>Guiding clients through every stage of their project journey, our consulting services offer expert advice and strategic insight.</p>
     </div>    
-  </>
+  </div>
   )
 }
 
 const Archetectural = () => {
   return (
-    <>    
+    <div className='aos flex gap-5 mt-3 flex-col justify-center sm:flex-row'>    
     <div data-aos="fade-right"  data-aos-delay="200"
      data-aos-anchor-placement="center-bottom" className="w-full md:w-2/3 md:justify-start">               
         <h2 className='text-lg font-semibold mb-4 uppercase'>Archetectural</h2>
@@ -127,13 +127,13 @@ const Archetectural = () => {
       <h2 className='text-lg font-semibold my-3 uppercase'>Archetectural</h2>
       <p className='text-sm text-gray-500 leading-7'>Nestled amidst the urban hustle, this architectural gem stands as a beacon of modernity and sophistication. </p>
     </div>    
-  </>
+  </div>
   )
 }
 
 const Planning = () => {
   return (
-    <>    
+    <div className='aos flex gap-5 mt-3 flex-col justify-center sm:flex-row'>    
     <div data-aos="fade-right"  data-aos-delay="200"
      data-aos-anchor-placement="center-bottom" className="w-full md:w-2/3 md:justify-start">               
         <h2 className='text-lg font-semibold mb-4 uppercase'>Planning</h2>
@@ -151,6 +151,6 @@ const Planning = () => {
       <h2 className='text-lg font-semibold my-3 uppercase'>Planning</h2>
       <p className='text-sm text-gray-500 leading-7'>At the heart of every successful project lies meticulous planning. </p>
     </div>    
-  </>
+  </div>
   )
 }

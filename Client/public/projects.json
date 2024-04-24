@@ -212,7 +212,7 @@
     "client": "Seaside Resorts LLC",
     "service": {
       "service_id": "1",
-      "service_name":"ENVIRONMENTAL CONSULTANCY"
+      "service_name":"GREEN BUILDING"
     },
     "isFeatured": true,
     "region": "Malibu, CA",
@@ -279,7 +279,7 @@
     "client": "Skyline Developments Inc.",
     "service": {
       "service_id": "1",
-      "service_name":"ENVIRONMENTAL CONSULTANCY"
+      "service_name":"GREEN BUILDING"
     },
     "isFeatured": true,
     "region": "San Francisco, CA",
@@ -346,7 +346,7 @@
     "client": "Urban Redevelopment Group",
     "service": {
       "service_id": "1",
-      "service_name":"ENVIRONMENTAL CONSULTANCY"
+      "service_name":"GREEN BUILDING"
     },
     "isFeatured": true,
     "region": "New York, NY",
@@ -414,7 +414,7 @@
     "client": "TechHub Ventures",
     "service": {
       "service_id": "1",
-      "service_name":"ENVIRONMENTAL CONSULTANCY"
+      "service_name":"GREEN BUILDING"
     },
     "isFeatured": true,
     "region": "San Francisco, CA",
@@ -482,7 +482,7 @@
     "client": "Riverfront Properties",
     "service": {
       "service_id": "1",
-      "service_name":"ENVIRONMENTAL CONSULTANCY"
+      "service_name":"GREEN BUILDING"
     },
     "isFeatured": true,
     "region": "Chicago, IL",

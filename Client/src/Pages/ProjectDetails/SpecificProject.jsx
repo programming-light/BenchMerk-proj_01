@@ -16,7 +16,7 @@ const SpecificProject = () => {
         <>
           {project && project.map((item, index) =>
             <div key={index} className="">
-              <div className="flex md:flex-row flex-col">
+              <div className="flex md:flex-row flex-col-reverse max-h-[550px]">
                 <div className="w-full flex items-center  md:w-1/2 bg-[url('https://demo.bravisthemes.com/graviton/wp-content/uploads/2023/12/ptt1-1.webp')] bg-left-top bg-primary px-5 py-8">
                   <div className='bg-secondary/35 px-2 md:px-5 py-10 rounded-md'>
                     <p className="tracking-[2px] text-muted">LEARN MORE WORK WE HAS DONE</p>
@@ -31,12 +31,13 @@ const SpecificProject = () => {
                     </button>
                   </div>
                 </div>
-                <div className="w-full md:w-1/2">
+                <div className="w-full relative md:w-1/2">
                   <img
                     src={item.thumbnail}
                     alt=""
                     className='w-full h-full object-cover'
                   />
+                  <div className='inset-0 z-10 absolute top-0 left-0 bg-secondary/30 h-full w-full'></div>
                 </div>
               </div>
               <br id='project_details' />

@@ -139,5 +139,7 @@ body {
   @apply rounded-md text-nowrap font-semibold bg-thardary pl-5 p-2  text-fourth text-center hover:bg-primary hover:border-2 border-thardary transition-all duration-200 text-xl 
 }
 
-
-
+.aos{
+overflow-x: hidden;
+overflow: hidden;
+}
