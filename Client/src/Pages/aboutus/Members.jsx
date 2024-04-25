@@ -42,8 +42,8 @@ const Members = () => {
                 }
             </div>
             <ModalViewer showModal={showModal} setShowModal={setShowModal}>
-                <div className="flex gap-5 overflow-y-scroll lg:overflow-y-hidden flex-col-reverse md:flex-row justify-center relative">
-                    <div className="p-5 w-full">
+                <div className="flex gap-5 overflow-y-scroll lg:overflow-y-hidden flex-col-reverse lg:flex-row justify-center relative">
+                    <div className="p-5 overflow-y-scroll w-full">
                         <h2 className="text-secondary-foreground">{member?.job}</h2>
                         <h2 className='text-3xl font-bold'>{member?.name}</h2>
 
@@ -53,7 +53,8 @@ const Members = () => {
                         </div>
 <Hr/>
 
-                        <h2 className='text-2xl font-bold'>Biography</h2>
+                       <div className="hidden md:block">
+                       <h2 className='text-2xl font-bold'>Biography</h2>
                         <p className="text-secondary-foreground mt-2 text-justify" dangerouslySetInnerHTML={{ __html: member?.biography?.replace(/\n/g, "<br/>") }}></p>
 
                         <h2 className='text-2xl mt-5 font-bold'>Education</h2>
@@ -61,6 +62,7 @@ const Members = () => {
                             {member?.education?.map((inst,idx)=>  <li key={idx}>{inst}</li>)}
                            
                         </ul>
+                       </div>
 
                         
                     </div>
