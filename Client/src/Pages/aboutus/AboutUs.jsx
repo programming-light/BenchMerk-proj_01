@@ -87,9 +87,9 @@ const AboutUs = () => {
 <div className='myContainer'>
 {/* company projects short info */}
 
-{/* <Hr/> */}
+<Hr/>
 <ProjectsCountUp/>
-{/* <Hr/> */}
+<Hr/>
 
 
 {/* committed section */}
