@@ -15,7 +15,7 @@ const Members = () => {
 
             <div className='grid md:grid-cols-2 lg:grid-cols-3 gap-5 justify-center myContainer mt-10 pb-5 aos'>
                 {
-                    members?.map((member, idx) => idx === 0 ? "" : <div data-aos="fade-right" data-aos-delay="200" data-aos-duration="200" key={idx} className='shadow-md rounded-md group'>
+                    members?.map((member, idx) => idx === 0 ? "" : <div data-aos="fade-right" data-aos-delay="300" data-aos-duration="500" key={idx} className='shadow-md rounded-md group'>
                         <div className='w-full h-96 overflow-hidden relative'>
 
                             <img className=' w-full rounded-md ' src={member?.profilePicture} />
