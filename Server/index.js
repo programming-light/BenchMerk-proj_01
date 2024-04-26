@@ -3,6 +3,7 @@ const express = require("express");
 const app = express();
 const cors = require("cors");
 const port = process.env.Port || process.env.PORT;
+const jsonFile = require("./db/users.json");
 
 const clientsRoute = require("./routes/clients.routes");
 const blogRoute = require("./routes/blog.routes");
@@ -24,6 +25,9 @@ const userRoute = require("./routes/user.routes");
 app.get("/", (req, res) => {
   res.json({ message: "benchMark Server is running" });
 });
+app.get("/users", (req, res)=>{
+  res.status(200).send(jsonFile)
+})
 
 app.use(projRoute);
 app.use(blogRoute);
