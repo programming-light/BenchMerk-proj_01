@@ -1,4 +1,6 @@
 const express = require("express");
+const url =process.env.API_URL
+
 const {
   getClient,
   postClient,
@@ -6,8 +8,8 @@ const {
 } = require("../controllers/client.controller");
 const router = express.Router();
 
-router.get("/clients", getClient);
-router.post("/clients", postClient);
-router.put("/clients", putClient);
+router.get(`${url}/clients`, getClient);
+router.post(`${url}/clients`, postClient);
+router.put(`${url}/clients`, putClient);
 
 module.exports = router;

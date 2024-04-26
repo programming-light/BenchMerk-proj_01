@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 const ParallaxImageBanner = ({bgImage ,title, OverlyImgStyle, subTitle, btnLink , btnText , height, tStyle, subStyle, btnStyle, ssTitle,ssStyle, isHome, overlyImg}) => {
     return (
         <div className='aos'>
-        <Parallax strength={600} bgImage={bgImage}>
+        <Parallax lazy  strength={600} bgImage={bgImage}>
        {!isHome && <img src={overlyImg || 'https://i.ibb.co/f2pTscR/ptt1-1.webp'} loading='lazy' className={`absolute -right-52 -top-5 -rotate-12 ${OverlyImgStyle}`}/>} 
         <div className={` py-5 flex justify-center items-center
          relative ${height || "h-[40vh]"}`}>

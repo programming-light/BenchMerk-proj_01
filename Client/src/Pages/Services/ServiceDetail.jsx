@@ -1,12 +1,18 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import service from '../../../public/services.json'
+import projects from '../../../public/projects.json'
 import ParallaxImageBanner from '../../component/ParallaxImageBanner/ParallaxImageBanner';
+import PageTitle from '../../component/PageTitle/PageTitle';
+import Works from '../Home/Works';
+import Hr from '../../component/HR/Hr';
+
 const ServiceDetail = () => {
 const {id} = useParams()
 
     const serviceData = service.find(service => service._id===id)
-
+    const relatedProjects = projects.filter(projects => projects?.service?.service_id ===id) || []
+console.log(relatedProjects)
 
 React.useEffect(()=>{
   window.scrollTo(0, 0);
@@ -21,12 +27,12 @@ React.useEffect(()=>{
         alt={serviceData?.title}
         className=" mb-8 rounded-lg shadow-lg hover:scale-105 transition-transform duration-500"
     /> */}
-    <h1 className="text-4xl font-bold mb-8 text-center hover:text-primary transition-colors duration-300">
+    <h1 className="text-4xl font-bold mt-20 m text-center hover:text-primary transition-colors duration-300">
       {serviceData?.title}
 </h1>
         {/* </div> */}
-      <p className="text-lg mb-8 myContainer">{serviceData?.description}</p>
-      <div className='myContainer'>
+      <p className="text-lg my-8 myContainer">{serviceData?.description}</p>
+      <div className='myContainer mb-52'>
         {serviceData?.subServices?.length >0 && <h2 className="text-2xl font-bold mb-4 text-secondary">Services Offered</h2>}
         <ul className="list-disc pl-6 mb-8">
           {serviceData?.subServices?.map((subService, index) => (
@@ -47,6 +53,14 @@ React.useEffect(()=>{
           </div>
         ))}
       </div>
+
+      <PageTitle title={"Associated Endeavors: Expanding Horizons"} subTitle={"Related Projects"}/>
+     <div className='myContainer'>
+     <Hr/>
+      <Works relatedProjects={relatedProjects} title={"Related Projects"}/>
+      <Hr/>
+     </div>
+
     </div>
     );
 };

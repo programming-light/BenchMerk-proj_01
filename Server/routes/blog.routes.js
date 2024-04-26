@@ -1,4 +1,7 @@
+
 const express = require("express");
+const url =process.env.API_URL
+console.log(url)
 const {
   getBlog,
   postBlog,
@@ -6,8 +9,7 @@ const {
 } = require("../controllers/blog.controllers");
 const router = express.Router();
 
-router.get("/blogs", getBlog);
-router.post("/blogs", postBlog);
-router.put("/blogs", putBlog);
-
+router.get(`${url}/blogs`, getBlog);
+router.post(`${url}/blogs`, postBlog);
+router.put(`${url}/blogs`, putBlog);
 module.exports = router;

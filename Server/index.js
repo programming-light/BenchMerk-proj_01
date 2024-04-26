@@ -1,8 +1,8 @@
+require('dotenv').config();
 const express = require("express");
 const app = express();
 const cors = require("cors");
-
-const port = process.env.Port || 3000;
+const port = process.env.Port || process.env.PORT;
 
 const clientsRoute = require("./routes/clients.routes");
 const blogRoute = require("./routes/blog.routes");
@@ -30,6 +30,15 @@ app.use(blogRoute);
 app.use(userRoute);
 app.use(clientsRoute);
 
+
+
+// Error handling middleware
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).send('Something went wrong!');
+});
+
+// Start server
 app.listen(port, () => {
   console.log("BenchMark Server is listening on port:", port);
 });

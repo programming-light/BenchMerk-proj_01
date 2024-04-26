@@ -15,7 +15,7 @@ const Members = () => {
 
             <div className='grid md:grid-cols-2 lg:grid-cols-3 gap-5 justify-center myContainer mt-10 pb-5 aos'>
                 {
-                    members?.map((member, idx) => idx === 0 ? "" : <div data-aos="fade-right" data-aos-delay="200" data-aos-duration="200" key={idx} className='shadow-md rounded-md group'>
+                    members?.map((member, idx) => idx === 0 ? "" : <div data-aos="fade-right" data-aos-delay="300" data-aos-duration="500" key={idx} className='shadow-md rounded-md group'>
                         <div className='w-full h-96 overflow-hidden relative'>
 
                             <img className=' w-full rounded-md ' src={member?.profilePicture} />
@@ -42,8 +42,8 @@ const Members = () => {
                 }
             </div>
             <ModalViewer showModal={showModal} setShowModal={setShowModal}>
-                <div className="flex gap-5 overflow-y-scroll lg:overflow-y-hidden flex-col-reverse md:flex-row justify-center relative">
-                    <div className="p-5 w-full">
+                <div className="flex gap-5 overflow-y-scroll lg:overflow-y-hidden flex-col-reverse lg:flex-row justify-center relative">
+                    <div className="p-5 overflow-y-scroll w-full">
                         <h2 className="text-secondary-foreground">{member?.job}</h2>
                         <h2 className='text-3xl font-bold'>{member?.name}</h2>
 
@@ -53,7 +53,8 @@ const Members = () => {
                         </div>
 <Hr/>
 
-                        <h2 className='text-2xl font-bold'>Biography</h2>
+                       <div className="hidden md:block">
+                       <h2 className='text-2xl font-bold'>Biography</h2>
                         <p className="text-secondary-foreground mt-2 text-justify" dangerouslySetInnerHTML={{ __html: member?.biography?.replace(/\n/g, "<br/>") }}></p>
 
                         <h2 className='text-2xl mt-5 font-bold'>Education</h2>
@@ -61,12 +62,15 @@ const Members = () => {
                             {member?.education?.map((inst,idx)=>  <li key={idx}>{inst}</li>)}
                            
                         </ul>
+                       </div>
 
                         
                     </div>
                     <div className="w-full flex items-center justify-center relative">
-                        <img src={member?.profilePicture} className=" rounded-md shadow-md w-fit z-10 relative  h-80"/>
-                        <div className="md:min-h-full min-h-40  min-w-full md:min-w-40 bg-muted ml-auto rounded-md absolute -bottom-4 md:top-0 right-0 z-0"></div>
+                        <div className=" rounded-md shadow-lg p-1 bg-fourth overflow-hidden  z-10 relative  ">
+                        <img src={member?.profilePicture} className="rounded-md shadow-md w-fit h-80"/>
+                        </div>
+                        <div className="lg:min-h-full min-h-40  min-w-full lg:min-w-40 bg-muted ml-auto rounded-md absolute -bottom-4 lg:top-0 right-0 z-0"></div>
                     </div>
                 </div>
             </ModalViewer>

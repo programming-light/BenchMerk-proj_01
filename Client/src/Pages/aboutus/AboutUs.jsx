@@ -58,28 +58,27 @@ const AboutUs = () => {
 
 
          </div>
-        <div  data-aos="fade-up" className='h-[450px] rounded-b-md w-full myContainer bg-muted   overflow-hidden relative'>
+        <div   data-aos="fade-up" className='h-[450px] bg-[url("https://i.ibb.co/JRbPGLT/image.png")] bg-cover bg-bottom flex items-center justify-center origin-bottom rounded-b-md w-full myContainer bg-muted   overflow-hidden relative'>
           <button onClick={()=>setShowModal(true)} >
 
           <Player 
            loop
             hover
             src="https://lottie.host/955df8d5-8669-40a9-bae0-fdd31005e4b6/Y98vzSb68w.json"
-            className='h-40 absolute z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 cursor-pointer'
+            className='h-40  z-50  cursor-pointer'
             ></Player>
             </button>
-          <img src="https://i.ibb.co/JRbPGLT/image.png" className='w-full absolute left-0 h-full md:h-auto -bottom-20 ' />
         </div>
       </div>
 
 
 <ModalViewer setShowModal={setShowModal} showModal={showModal}>
 <iframe
-        width="860"
-        height="515"
+       className="w-full mt-32 md:mt-2 h-96 md:h-[450px] rounded-md md:w-[700px] lg:w-[900px]"
         src={src}
         title="Benchmark"
-        allow="accelerometer; clipboard-write; encrypted-media; gyroscope"
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; allow"
+        allowFullScreen
         referrerPolicy="strict-origin-when-cross-origin"
       ></iframe>
       
@@ -87,9 +86,9 @@ const AboutUs = () => {
 <div className='myContainer'>
 {/* company projects short info */}
 
-{/* <Hr/> */}
+<Hr/>
 <ProjectsCountUp/>
-{/* <Hr/> */}
+<Hr/>
 
 
 {/* committed section */}
