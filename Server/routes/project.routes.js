@@ -1,4 +1,6 @@
 const express = require("express");
+const url =process.env.API_URL
+
 const {
   getProjects,
   postProjects,
@@ -6,8 +8,8 @@ const {
 } = require("../controllers/project.controller");
 const router = express.Router();
 
-router.get("/project", getProjects);
-router.post("/project", postProjects);
-router.put("/project", putProjects);
+router.get(`${url}/project`, getProjects);
+router.post(`${url}/project`, postProjects);
+router.put(`${url}/project`, putProjects);
 
 module.exports = router;

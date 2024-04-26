@@ -211,7 +211,7 @@
     "description": "Escape to paradise at Oceanview Resort, where luxury meets coastal charm. Nestled along the pristine coastline, this exclusive retreat offers unparalleled views and world-class amenities.",
     "client": "Seaside Resorts LLC",
     "service": {
-      "service_id": "1",
+      "service_id": "7",
       "service_name":"GREEN BUILDING"
     },
     "isFeatured": true,
@@ -278,7 +278,7 @@
     "description": "Skyline Corporate Center offers a dynamic workspace in the heart of the city. With state-of-the-art facilities and flexible office spaces, it's the ideal location for businesses to thrive.",
     "client": "Skyline Developments Inc.",
     "service": {
-      "service_id": "1",
+      "service_id": "7",
       "service_name":"GREEN BUILDING"
     },
     "isFeatured": true,
@@ -345,7 +345,7 @@
     "description": "Central Park Plaza offers a vibrant mix of retail, dining, and entertainment in a prime location. With lush green spaces and modern architecture, it's the perfect destination for city dwellers and visitors alike.",
     "client": "Urban Redevelopment Group",
     "service": {
-      "service_id": "1",
+      "service_id": "7",
       "service_name":"GREEN BUILDING"
     },
     "isFeatured": true,
@@ -413,7 +413,7 @@
     "description": "MetroTech Innovation Center is a hub for technology and innovation, providing cutting-edge facilities and resources for startups and established companies alike. With state-of-the-art labs and collaborative workspaces, it fosters creativity and entrepreneurship.",
     "client": "TechHub Ventures",
     "service": {
-      "service_id": "1",
+      "service_id": "7",
       "service_name":"GREEN BUILDING"
     },
     "isFeatured": true,
@@ -481,7 +481,7 @@
     "description": "Riverview Residential Complex offers modern living spaces with stunning views of the river and city skyline. With luxurious amenities and convenient access to downtown, it's the perfect blend of comfort and convenience.",
     "client": "Riverfront Properties",
     "service": {
-      "service_id": "1",
+      "service_id": "7",
       "service_name":"GREEN BUILDING"
     },
     "isFeatured": true,

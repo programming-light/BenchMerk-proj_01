@@ -4,9 +4,10 @@ import Header from '../component/Header/Header'
 import Footer from '../component/Footer/Footer'
 import AOS from 'aos';
 import 'aos/dist/aos.css';
+import ModalViewer from '../utility/Modal/Modal';
 
 const Main = () => {
-
+const [showModal, setShowModal] = React.useState(false)
   AOS.init({
     // Global settings:
     disable: false, // accepts following values: 'phone', 'tablet', 'mobile', boolean, expression or function
@@ -29,12 +30,22 @@ const Main = () => {
     anchorPlacement: 'top-bottom', // defines which position of the element regarding to window should trigger the animation
   
   });
+
+  React.useEffect(()=>{
+setShowModal(true)
+  },[])
   return (
     <div className='aos'>
         <Header />
         <div className="min-h-[calc(100vh-80px)] aos">
             <Outlet />
         </div>
+<ModalViewer setShowModal={setShowModal} showModal={showModal}>
+<h1 className='text-2xl font-bold text-thardary'>This Site is Under Development</h1>
+<p className='text-secondary-foreground'>If you encounter any inconvenience, please accept our apologies!</p>
+
+</ModalViewer>
+
         <Footer />
     </div>
   )

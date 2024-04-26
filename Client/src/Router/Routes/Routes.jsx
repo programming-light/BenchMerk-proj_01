@@ -11,9 +11,10 @@ import ServiceDetail from "../../Pages/Services/ServiceDetail";
 import ContactUs from "../../Pages/ContactUs/ContactUs";
 import ErrorPage from "../../Pages/ErrorPage/ErrorPage";
 import Loading from "../../component/Loading/Loading";
-import Login from "../../Pages/Login/Login";
 import Main from "../../layout/Main";
 import AboutUs from "../../Pages/aboutus/AboutUs";
+import Login from "../../Pages/Auth/Login";
+import SignUp from "../../Pages/Auth/SignUp";
 
 
 const router = createBrowserRouter([
@@ -71,6 +72,10 @@ const router = createBrowserRouter([
 {
     path:"/admin",
     element: <Login/>
+},
+{
+    path:"/register-user",
+    element: <SignUp/>
 }
 ])
 
