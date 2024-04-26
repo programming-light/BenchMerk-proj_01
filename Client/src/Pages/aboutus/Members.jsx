@@ -67,8 +67,10 @@ const Members = () => {
                         
                     </div>
                     <div className="w-full flex items-center justify-center relative">
-                        <img src={member?.profilePicture} className=" rounded-md shadow-md w-fit z-10 relative  h-80"/>
-                        <div className="md:min-h-full min-h-40  min-w-full md:min-w-40 bg-muted ml-auto rounded-md absolute -bottom-4 md:top-0 right-0 z-0"></div>
+                        <div className=" rounded-md shadow-lg p-1 bg-fourth overflow-hidden  z-10 relative  ">
+                        <img src={member?.profilePicture} className="rounded-md shadow-md w-fit h-80"/>
+                        </div>
+                        <div className="lg:min-h-full min-h-40  min-w-full lg:min-w-40 bg-muted ml-auto rounded-md absolute -bottom-4 lg:top-0 right-0 z-0"></div>
                     </div>
                 </div>
             </ModalViewer>
