@@ -1,6 +1,6 @@
 const mongoose = require("mongoose")
 const users = require("../db/users.json");
-const userSchema = require("../schemas/usersSchema/userschema");
+const userSchema = require("../../schemas/usersSchema/userschema");
 const User = new mongoose.model("Users", userSchema)
 
 exports.getUsers = (req, res) => {
