@@ -14,7 +14,7 @@ const userRoute = require("./src/routes/user.routes");
 app.use(cors())
 app.use(express.json())
 const url = process.env.API_URL
-mongoose.connect("mongodb://localhost:27017/Benchmark", { useNewUrlParser: true, useUnifiedTopology: true }).then(() => console.log("connected")).catch(e => console.log(e))
+mongoose.connect("mongodb://localhost:27017/Benchmark").then(() => console.log("connected")).catch(e => console.log(e))
 // MONGO DB COnnect
 
 // main().catch((err) => console.log(err));
