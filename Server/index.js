@@ -4,12 +4,12 @@ const mongoose = require("mongoose");
 const app = express();
 const cors = require("cors");
 const port = process.env.Port || process.env.PORT;
-const jsonFile = require("./db/users.json");
+const jsonFile = require("./src/db/users.json");
 // routes files
-const clientsRoute = require("./routes/clients.routes");
-const blogRoute = require("./routes/blog.routes");
-const projRoute = require("./routes/project.routes");
-const userRoute = require("./routes/user.routes");
+const clientsRoute = require("./src/routes/clients.routes");
+const blogRoute = require("./src/routes/blog.routes");
+const projRoute = require("./src/routes/project.routes");
+const userRoute = require("./src/routes/user.routes");
 
 app.use(cors())
 app.use(express.json())
