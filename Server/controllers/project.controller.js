@@ -3,3 +3,10 @@ exports.getProjects = (req, res) => {
 };
 exports.postProjects = (req, res) => {};
 exports.putProjects = (req, res) => {};
+
+
+// single project
+exports.getSingleProject=(req, res)=>{
+const {id}= req.params
+res.json({ message: "you  project updated successfully: "+ id })
+};
