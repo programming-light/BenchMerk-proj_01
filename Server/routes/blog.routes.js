@@ -1,11 +1,11 @@
 
 const express = require("express");
+const router = express.Router();  
 const {
   getBlog,
   postBlog,
   putBlog,
 } = require("../controllers/blog.controllers");
-const router = express.Router();
 
 router.get(`/`, getBlog);
 router.post(`/`, postBlog);

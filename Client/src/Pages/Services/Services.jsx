@@ -61,7 +61,9 @@ const Services = () => {
         }
     ]
 
-
+React.useEffect(()=>{
+    scrollTo(0,0)
+},[])
 
     return (
         <div className="aos">

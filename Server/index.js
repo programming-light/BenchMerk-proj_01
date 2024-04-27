@@ -5,15 +5,16 @@ const app = express();
 const cors = require("cors");
 const port = process.env.Port || process.env.PORT;
 const jsonFile = require("./db/users.json");
-
-
-const url = process.env.API_URL
 // routes files
 const clientsRoute = require("./routes/clients.routes");
 const blogRoute = require("./routes/blog.routes");
 const projRoute = require("./routes/project.routes");
 const userRoute = require("./routes/user.routes");
-mongoose.connect("mongodb://localhost:27017/", { useNewUrlParser: true, useUnifiedTopology: true }).then(() => console.log("connected")).catch(e => console.log(e))
+
+app.use(cors())
+app.use(express.json())
+const url = process.env.API_URL
+mongoose.connect("mongodb://localhost:27017/Benchmark", { useNewUrlParser: true, useUnifiedTopology: true }).then(() => console.log("connected")).catch(e => console.log(e))
 // MONGO DB COnnect
 
 // main().catch((err) => console.log(err));
@@ -34,10 +35,10 @@ app.get("/users", (req, res) => {
   res.status(200).json(jsonFile)
 })
 
-app.use(`${url}/projects`, projRoute);
-app.use(`${url}/blogs`, blogRoute);
-app.use(`${url}/users`, userRoute);
-app.use(`${url}/clients`, clientsRoute);
+app.use(`/api/v1/projects`, projRoute);
+app.use(`/api/v1/blogs`, blogRoute);
+app.use(`/api/v1/users`, userRoute);
+app.use(`/api/v1/clients`, clientsRoute);
 
 
 
