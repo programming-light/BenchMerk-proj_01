@@ -1,5 +1,4 @@
 const express = require("express");
-const url =process.env.API_URL
 
 const {
   getClient,
