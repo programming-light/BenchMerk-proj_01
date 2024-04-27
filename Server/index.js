@@ -34,10 +34,10 @@ app.get("/users", (req, res) => {
   res.status(200).json(jsonFile)
 })
 
-app.use(`${url}/projects`, projRoute);
-app.use(`${url}/blogs`, blogRoute);
-app.use(`${url}/users`, userRoute);
-app.use(`${url}/clients`, clientsRoute);
+app.use(`/api/v1/projects`, projRoute);
+app.use(`/api/v1/blogs`, blogRoute);
+app.use(`/api/v1/users`, userRoute);
+app.use(`/api/v1/clients`, clientsRoute);
 
 
 
