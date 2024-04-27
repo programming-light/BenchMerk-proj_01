@@ -1,15 +1,19 @@
 require('dotenv').config();
 const express = require("express");
+const mongoose = require("mongoose");
 const app = express();
 const cors = require("cors");
 const port = process.env.Port || process.env.PORT;
 const jsonFile = require("./db/users.json");
 
+
+const url = process.env.API_URL
+// routes files
 const clientsRoute = require("./routes/clients.routes");
 const blogRoute = require("./routes/blog.routes");
 const projRoute = require("./routes/project.routes");
 const userRoute = require("./routes/user.routes");
-
+mongoose.connect("mongodb://localhost:27017/", { useNewUrlParser: true, useUnifiedTopology: true }).then(() => console.log("connected")).catch(e => console.log(e))
 // MONGO DB COnnect
 
 // main().catch((err) => console.log(err));
@@ -22,23 +26,24 @@ const userRoute = require("./routes/user.routes");
 //   }
 // }
 
+
 app.get("/", (req, res) => {
   res.json({ message: "benchMark Server is running" });
 });
-app.get("/users", (req, res)=>{
-  res.status(200).send(jsonFile)
+app.get("/users", (req, res) => {
+  res.status(200).json(jsonFile)
 })
 
-app.use(projRoute);
-app.use(blogRoute);
-app.use(userRoute);
-app.use(clientsRoute);
+app.use(`${url}/projects`, projRoute);
+app.use(`${url}/blogs`, blogRoute);
+app.use(`${url}/users`, userRoute);
+app.use(`${url}/clients`, clientsRoute);
 
 
 
 // Error handling middleware
 app.use((err, req, res, next) => {
-  console.error(err.stack);
+  console.error(err);
   res.status(500).send('Something went wrong!');
 });
 

@@ -8,8 +8,8 @@ const {
 } = require("../controllers/client.controller");
 const router = express.Router();
 
-router.get(`${url}/clients`, getClient);
-router.post(`${url}/clients`, postClient);
-router.put(`${url}/clients`, putClient);
+router.get(`/`, getClient);
+router.post(`/client`, postClient);
+router.put(`/client/:id`, putClient);
 
 module.exports = router;
