@@ -4,7 +4,7 @@ const {
   getClient,
   postClient,
   putClient,
-} = require("../controllers/client.controller");
+} = require("../../controllers/client.controller");
 const router = express.Router();
 
 router.get(`/`, getClient);

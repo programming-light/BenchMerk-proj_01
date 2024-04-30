@@ -5,7 +5,7 @@ const {
   postProjects,
   putProjects,
   getSingleProject,
-} = require("../controllers/project.controller");
+} = require("../../controllers/project.controller");
 const router = express.Router();
 
 router.get(`/`, getProjects);
