@@ -1,33 +1,32 @@
-require('dotenv').config();
 const express = require("express");
 const mongoose = require("mongoose");
-const app = express();
 const cors = require("cors");
-const port = process.env.Port || process.env.PORT;
-const jsonFile = require("./src/db/users.json");
-// routes files
-const clientsRoute = require("./src/routes/clients.routes");
-const blogRoute = require("./src/routes/blog.routes");
-const projRoute = require("./src/routes/project.routes");
-const userRoute = require("./src/routes/user.routes");
+require('dotenv').config();
 
+// external imports
+const configs = require('./src/config/configs');
+const jsonFile = require("./src/db/users.json");
+const dbConnection = require('./src/db/dbConnection')
+const routes = require("./src/routes/routes");
+
+const app = express();
+const port = process.env.PORT || configs.env;
+
+
+
+// db Connection
+dbConnection()
+
+
+
+// request parser
 app.use(cors())
 app.use(express.json())
-const url = process.env.API_URL
-mongoose.connect("mongodb://localhost:27017/Benchmark").then(() => console.log("connected")).catch(e => console.log(e))
-// MONGO DB COnnect
-
-// main().catch((err) => console.log(err));
-
-// async function main() {
-//   try {
-//     await mongoose.connect(process.env.MONGODB_URL);
-//   } catch (error) {
-//     console.log(error);
-//   }
-// }
 
 
+
+
+// routes
 app.get("/", (req, res) => {
   res.json({ message: "benchMark Server is running" });
 });
@@ -35,17 +34,20 @@ app.get("/users", (req, res) => {
   res.status(200).json(jsonFile)
 })
 
-app.use(`/api/v1/projects`, projRoute);
-app.use(`/api/v1/blogs`, blogRoute);
-app.use(`/api/v1/users`, userRoute);
-app.use(`/api/v1/clients`, clientsRoute);
+
+app.use('/api/v1/', routes)
+
 
 
 
 // Error handling middleware
 app.use((err, req, res, next) => {
+if(res.headersSent){
+return next(err)
+}else{
   console.error(err);
-  res.status(500).send('Something went wrong!');
+  res.status(500).json({error: err});
+}
 });
 
 // Start server

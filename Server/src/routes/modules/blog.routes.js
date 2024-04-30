@@ -5,7 +5,7 @@ const {
   getBlog,
   postBlog,
   putBlog,
-} = require("../controllers/blog.controllers");
+} = require("../../controllers/blog.controllers");
 
 router.get(`/`, getBlog);
 router.post(`/`, postBlog);
