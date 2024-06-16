@@ -5,7 +5,7 @@ const { registerValidate, registerValidationHandler } = require("../../middlewar
 const router = express.Router();
 
 router.get(`/`, getUsers);
-router.post(`/user`,registerValidate, registerValidationHandler , postUsers);
+router.post(`/register-user` , postUsers);
 router.post(`/login`, loginUser);
 router.put(`/user`, putUsers);
 

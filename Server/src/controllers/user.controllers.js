@@ -3,8 +3,7 @@ const bcrypt = require('bcrypt');
 const jwt = require("jsonwebtoken")
 
 const users = require("../db/users.json");
-const People = require("../schemas/userSchema");
-const User = People
+const User = require('../schemas/userSchema');
 
 exports.getUsers = (req, res) => {
   res.status(200).json(users);
@@ -30,16 +29,15 @@ exports.loginUser = async (req, res) => {
       // Create a copy of findUser and remove password and tempPassword properties
       const userDataToSend = { ...findUser.toObject() };
       delete userDataToSend.password;
-      console.log(userDataToSend)
-      const token = jwt.sign(userDataToSend, process.env.PRIVATE_CRYPTO_CODE, { expiresIn: '3h' });
+      const token = jwt.sign(userDataToSend, process.env.JWT_SECRET, { expiresIn: '3h' });
+      console.log(token)
 
-      
-      res.status(200).send({ message: "Login Successful 😊", access_token : token });
+      res.status(200).json({ message: "Login Successful 😊", access_token : token });
     } else {
       res.status(401).send({ error: "Authentication Error!!!" });
     }
-  } catch (error) {
-    res.status(500).send({ error: "Internal Server Error" });
+  } catch (err) {
+    res.status(500).send({ error: "Internal Server Error" , errorDetails: err});
   }
 };
 
@@ -55,11 +53,11 @@ exports.postUsers = async (req, res) => {
       tempPassword: data?.password,
     });
     
-    console.log(newUser);
-    await newUser.save();
+    const result = await newUser.save();
+    console.log(result)
     res.status(200).send({ message: "Signup was Successful" });
   } catch (error) {
-    res.status(500).send({ error: "There was a server side error to post user" });
+    res.status(500).send({ error: "There was a server side error to post user" , details: error});
   }
 };
 
