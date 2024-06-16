@@ -6,26 +6,27 @@ import logo from '../../assets/BMCLlogo.svg'
 import PageTitle from '../../component/PageTitle/PageTitle';
 import { useForm } from 'react-hook-form';
 import { Link } from 'react-router-dom';
-const SignUp = () => {
 
+import { useDispatch } from "react-redux";
+const SignUp = () => {
+const dispatch = useDispatch()
   const [hide, setHide] = React.useState(false)
 
   const { register, handleSubmit, reset } = useForm();
 
   const onSubmit = (data) => {
     console.log(data)
+    // dispatch(registerUser(data))
     reset();
   };
 
   return (
-    <div className='lg:h-screen lg:overflow-hidden relative'>
+    <div className='h-full lg:overflow-hidden relative'>
       <div className='md:p-10 p-4 bg-fourth h-full w-full '>
-        <Link to={"/"} className=' relative z-20'>
-          <img src={logo} className='h-20' />
-        </Link>
+       
 
         <div className='h-full flex justify-center items-center relative z-20'>
-          <div className='w-[80%] -mt-20  border-2 bg-fourth/70 p-5  rounded-md border-muted   shadow-lg'>
+          <div className='w-[80%]   border-2 bg-fourth/70 p-5  rounded-md border-muted   shadow-lg'>
             <PageTitle title={"Welcome to Secret Portal"} subTitle={"Login with Valid Info"} />
 
             <div className='flex justify-between gap-5 items-center'>

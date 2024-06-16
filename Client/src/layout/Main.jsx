@@ -41,7 +41,7 @@ setShowModal(true)
             <Outlet />
         </div>
 <ModalViewer setShowModal={setShowModal} showModal={showModal}>
-<h1 className='text-2xl font-bold text-thardary'>This Site is Under Development</h1>
+<h1 className='text-2xl font-bold text-thardary mt-5'>This Site is Under Development</h1>
 <p className='text-secondary-foreground'>If you encounter any inconvenience, please accept our apologies!</p>
 
 </ModalViewer>

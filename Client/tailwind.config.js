@@ -3,6 +3,8 @@ export default {
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
+    'node_modules/flowbite-react/lib/esm/**/*.js'
+
   ],
   prefix: "",
   theme: {
@@ -82,6 +84,6 @@ export default {
   },
   plugins: [
     require('flowbite/plugin')
-  ],
+]
 }
 
