@@ -1,0 +1,194 @@
+
+
+[
+  {
+    "_id": "1",
+    "title": "Environmental Impact Assessment",
+    "img": "https://i.ibb.co/sCk2kyf/cevredanismanligi-1.jpg",
+    "description": "Our Environmental Impact Assessment services ensure that your projects comply with all environmental regulations and standards, minimizing negative impacts on the environment.",
+    "subServices": [
+      "Scoping and Screening",
+      "Baseline Environmental Studies",
+      "Impact Prediction and Evaluation",
+      "Mitigation Measures",
+      "Environmental Management Plans",
+      "Public Consultation and Participation"
+    ],
+    "details": [
+      {
+        "detailsTitle": "Comprehensive Environmental Assessments",
+        "description": "Our team conducts thorough assessments to identify potential environmental impacts of proposed projects and provides strategies for minimizing adverse effects.",
+        "subitems": [
+          "Flora and Fauna Studies",
+          "Soil and Water Analysis",
+          "Air Quality Monitoring",
+          "Noise Impact Assessments",
+          "Socio-Economic Impact Studies"
+        ]
+      },
+      {
+        "detailsTitle": "Regulatory Compliance and Reporting",
+        "description": "We ensure that your project complies with all relevant environmental regulations and provide detailed reports to support regulatory submissions.",
+        "subitems": [
+          "Preparation of Environmental Impact Statements (EIS)",
+          "Development of Environmental Management Plans (EMP)",
+          "Consultation with Regulatory Bodies",
+          "Compliance Audits",
+          "Monitoring and Follow-up"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "2",
+    "title": "Architectural Design",
+    "img": "https://i.ibb.co/x7dnLhP/house-design-example.png",
+    "description": "Our Architectural Design services focus on creating innovative and functional designs that meet the needs of our clients and the communities they serve.",
+    "subServices": [
+      "Concept Design",
+      "Schematic Design",
+      "Design Development",
+      "Construction Documents",
+      "3D Visualization",
+      "Sustainable Design"
+    ],
+    "details": [
+      {
+        "detailsTitle": "Innovative Design Solutions",
+        "description": "We offer innovative design solutions that are tailored to meet the unique requirements of each project, ensuring functionality and aesthetic appeal.",
+        "subitems": [
+          "Residential Design",
+          "Commercial Design",
+          "Public Buildings",
+          "Urban Design",
+          "Landscape Architecture"
+        ]
+      },
+      {
+        "detailsTitle": "Sustainable and Eco-Friendly Designs",
+        "description": "Our designs incorporate sustainable practices to minimize environmental impact and promote energy efficiency.",
+        "subitems": [
+          "Green Building Certification",
+          "Energy Efficient Building Materials",
+          "Passive Solar Design",
+          "Water Conservation Strategies",
+          "Renewable Energy Integration"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "3",
+    "title": "Interior Design",
+    "img": "https://i.ibb.co/G7D3L1p/rumson-new-jersey-interior-design-kati-curtis-design-3-768x512.jpg",
+    "description": "Our Interior Design services transform spaces into aesthetically pleasing and functional environments tailored to the client's vision and needs.",
+    "subServices": [
+      "Space Planning",
+      "Furniture Selection",
+      "Lighting Design",
+      "Color Consultation",
+      "Custom Millwork",
+      "Decor and Styling"
+    ],
+    "details": [
+      {
+        "detailsTitle": "Customized Interior Solutions",
+        "description": "We provide personalized interior design solutions that reflect the client's style and preferences while optimizing space and functionality.",
+        "subitems": [
+          "Residential Interiors",
+          "Commercial Interiors",
+          "Hospitality Interiors",
+          "Retail Interiors",
+          "Healthcare Interiors"
+        ]
+      },
+      {
+        "detailsTitle": "Sustainable Interior Design",
+        "description": "Our interior designs emphasize sustainability by incorporating eco-friendly materials and practices.",
+        "subitems": [
+          "Use of Recycled Materials",
+          "Low VOC Paints",
+          "Energy Efficient Lighting",
+          "Sustainable Furnishings",
+          "Indoor Air Quality Improvements"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "4",
+    "title": "Structural Design",
+    "img": "https://i.ibb.co/vHJGL6t/rt4ss-NPjq-Yjim-HEOkuvly-WYZYNis-PO-hk-ZUq-Llhr8c-WUKo-Jlnwl-IJd0zu-Pd7-Na-Uhar6fp-XHSDLnfvqj-FBq-Ex.png",
+    "description": "Our Structural Design services ensure that buildings and structures are safe, durable, and capable of withstanding various loads and forces.",
+    "subServices": [
+      "Structural Analysis",
+      "Load Calculations",
+      "Foundation Design",
+      "Seismic Design",
+      "Steel and Concrete Structures",
+      "Retrofitting and Rehabilitation"
+    ],
+    "details": [
+      {
+        "detailsTitle": "Advanced Structural Analysis",
+        "description": "We utilize advanced structural analysis techniques to design safe and efficient structures.",
+        "subitems": [
+          "Finite Element Analysis",
+          "Dynamic Load Analysis",
+          "Wind Load Analysis",
+          "Earthquake Resistance",
+          "Vibration Control"
+        ]
+      },
+      {
+        "detailsTitle": "Innovative Structural Solutions",
+        "description": "Our team provides innovative structural solutions that enhance the strength and stability of buildings.",
+        "subitems": [
+          "Pre-engineered Buildings",
+          "Modular Construction",
+          "High-rise Structures",
+          "Bridge Design",
+          "Industrial Structures"
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "5",
+    "title": "Construction Management",
+    "img": "https://i.ibb.co/4gjSGc3/two-men-in-orange-hard-hats-pointing-at-bridge.jpg",
+    "description": "Our Construction Management services oversee the entire construction process, ensuring projects are completed on time, within budget, and to the highest quality standards.",
+    "subServices": [
+      "Project Planning",
+      "Cost Estimation",
+      "Scheduling",
+      "Quality Control",
+      "Safety Management",
+      "Contract Administration"
+    ],
+    "details": [
+      {
+        "detailsTitle": "Comprehensive Project Planning",
+        "description": "We provide comprehensive project planning services to ensure all aspects of construction are carefully coordinated and managed.",
+        "subitems": [
+          "Feasibility Studies",
+          "Resource Planning",
+          "Risk Management",
+          "Procurement Strategies",
+          "Stakeholder Engagement"
+        ]
+      },
+      {
+        "detailsTitle": "Effective Construction Oversight",
+        "description": "Our construction management services include effective oversight to ensure projects meet quality standards and are completed on schedule.",
+        "subitems": [
+          "On-site Supervision",
+          "Quality Assurance",
+          "Safety Inspections",
+          "Progress Reporting",
+          "Budget Tracking"
+        ]
+      }
+    ]
+  }
+]

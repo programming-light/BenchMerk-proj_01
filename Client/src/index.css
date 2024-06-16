@@ -84,7 +84,9 @@
     @apply max-w-[1400px] w-[99%] md:w-[95%] mx-auto px-2 md:px-10
 }
 
-
+.DSideNavLink{
+  @apply flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 
+}
 
 @layer base {
   * {
