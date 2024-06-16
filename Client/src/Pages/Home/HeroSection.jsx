@@ -1,16 +1,6 @@
-import  {useState} from 'react'
-import './home.css'
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
-// Import Swiper styles
+import { useState } from 'react'
 import 'swiper/css';
 
-// import 'swiper/css/navigation';
-
-// import './styles.css';
-
-// import required modules
-import { Autoplay,  Navigation } from 'swiper/modules';
 import Carousel from '../../component/Carusel/HeroCarusel';
 
 
@@ -33,31 +23,27 @@ export const HeroSection = () => {
       title: "Steel Symphony Bridge",
       des: "Engineering marvel connecting communities with strength and style."
     },
-   
+
   ];
-  
 
 
-  const onChange = () =>{
-    if(window.scrollY >= 90){
-        setScroll(true)
-    }else{
-        setScroll(false)
+
+  const onChange = () => {
+    if (window.scrollY >= 90) {
+      setScroll(true)
+    } else {
+      setScroll(false)
     }
   }
   window.addEventListener("scroll", onChange)
-  
-  
+
+
   return (
-   
     <div >
-        
-        
-        <div className='relative top-12 h-[500px] md:h-screen'>
-          {/*--------------- Forward Arrow --------------*/}
-      <Carousel/>
-    </div>
-        
+      <div className='relative top-12 h-[500px] md:h-screen'>
+        <Carousel />
+      </div>
+
     </div>
   )
 }
