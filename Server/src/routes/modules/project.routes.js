@@ -9,8 +9,8 @@ const {
 const router = express.Router();
 
 router.get(`/`, getProjects);
-router.post(`/`, postProjects);
-router.put(`/`, putProjects);
+router.post(`/add-project`, postProjects);
+router.put(`/update-project`, putProjects);
 // get single projects
 router.get(`/single_project/:id`, getSingleProject);
 

@@ -1,5 +1,5 @@
 import  {useState} from 'react'
-import './Home.css'
+import './home.css'
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 // Import Swiper styles
@@ -53,8 +53,9 @@ export const HeroSection = () => {
     <div >
         
         
-        <div className='relative h-[500px] md:h-screen'>
-        <Carousel/>
+        <div className='relative top-12 h-[500px] md:h-screen'>
+          {/*--------------- Forward Arrow --------------*/}
+      <Carousel/>
     </div>
         
     </div>

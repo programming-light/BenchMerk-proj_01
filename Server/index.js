@@ -8,7 +8,7 @@ const configs = require('./src/config/configs');
 const jsonFile = require("./src/db/users.json");
 const dbConnection = require('./src/db/dbConnection')
 const routes = require("./src/routes/routes");
-
+const limiter = require('./src/middlewares/rateLimit');
 const app = express();
 const port = process.env.PORT || configs.env;
 
@@ -23,6 +23,8 @@ dbConnection()
 app.use(cors())
 app.use(express.json())
 
+// rate limit
+app.use(limiter.useLimiter)
 
 
 

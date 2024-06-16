@@ -6,15 +6,21 @@ import logo from '../../assets/BMCLlogo.svg'
 import PageTitle from '../../component/PageTitle/PageTitle';
 import { useForm } from 'react-hook-form';
 import { Link } from 'react-router-dom';
-const Login = () => {
+import {useDispatch} from 'react-redux' 
 
+const Login = () => {
+const dispatch = useDispatch()
+// const [singInUser , {}]= loginUser()
 const [hide, setHide] = React.useState(false)
 
     const { register, handleSubmit, reset } = useForm();
 
     const onSubmit = (data) => {
         console.log(data)
-        reset();
+        
+        // const result = dispatch(singInUser(data))
+console.log(result)
+        // reset();
     };
 
     return (

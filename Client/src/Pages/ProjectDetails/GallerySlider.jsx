@@ -19,7 +19,7 @@ const GallerySlider = ({images}) => {
         if(!sliderRef.current) return;   
         sliderRef.current.swiper.slideNext()     
     },[])
-
+console.log(images)
   return (
     <div className='myContainer  my-10'>
         <Swiper
