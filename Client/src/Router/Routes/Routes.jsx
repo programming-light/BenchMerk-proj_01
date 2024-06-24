@@ -164,6 +164,10 @@ const router = createBrowserRouter([
                 element: <ManageProjects />
             },
             {
+                path: 'manage-projects/:access_id', 
+                element: <ManageProjects />
+            },
+            {
                 path: 'manage-service', 
                 element: <ManageServices />
             },

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import 'swiper/css';
 
-import Carousel from '../../component/Carusel/HeroCarusel';
+import Carousel from '@/component/Carusel/HeroCarusel';
 
 
 export const HeroSection = () => {
