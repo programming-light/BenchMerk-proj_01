@@ -270,12 +270,8 @@ const AddProject = () => {
                     <div className="shadow-sm bg-muted/10 w-full p-3 mt-1 font-semibold text-sm rounded-md border border-gray-300">
                         <div className="flex items-center justify-between gap-3">
                             <label htmlFor="isFeatured">3D Model</label>
+{is3dModel && <DropBoxUploadFileChooser files={p3dModel} setFiles={setP3dModel} />}
 
-                            {/* {is3dModel && <p className="cursor-pointer" onClick={()=>proj3dModelRef?.current?.click()}>{p3dModel?.name || 'Choose a 3D file ex: .gbl, .obj'}</p>}
-<input type="file" accept=".glb, .obj" className="hidden" ref={proj3dModelRef} onChange={(e)=>setP3dModel(e.target.files[0])} /> */}
-                            <DropBoxUploadFileChooser
-                                btnText={p3dModel?.name || 'Choose a 3D file ex: .gbl, .obj'}
-                                files={p3dModel} setFiles={setP3dModel} />
                             <CSwitch
                                 id="is3dMode"
                                 defaultCheck={is3dModel}
