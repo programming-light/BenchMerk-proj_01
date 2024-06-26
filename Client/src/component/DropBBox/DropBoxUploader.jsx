@@ -42,6 +42,7 @@ const DropboxUploader = () => {
     const CLIENT_ID = 'l08ecx3avfenzno';
     const REDIRECT_URI = 'http://localhost:5173/dashboard';
     const authUrl = `https://www.dropbox.com/oauth2/authorize?client_id=${CLIENT_ID}&response_type=token&redirect_uri=${REDIRECT_URI}`;
+   `https://www.dropbox.com/oauth2/authorize?client_id=l08ecx3avfenzno&response_type=token&redirect_uri=http://localhost:5173/dashboard`
     window.location.href = authUrl;
 };
 

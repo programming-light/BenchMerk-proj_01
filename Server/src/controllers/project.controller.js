@@ -2,7 +2,7 @@
 const Project = require("../schemas/projectSchema");
 
 exports.getProjects = async(req, res) => {
- 
+ res.send('hello')
 };
 exports.postProjects = async(req, res) => {
   try {
@@ -36,6 +36,7 @@ res.status(200).send({ success: true, data: result });
     res.status(500).send({ success: false, message: "Internal Server Error" });
   }
 };
+
 
 
 // single project

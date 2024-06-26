@@ -14,6 +14,7 @@
     "pull dev": "git pull origin dev"
   },
   "dependencies": {
+    "@googleapis/youtube": "^18.0.0",
     "bcrypt": "^5.1.1",
     "cookie-parser": "^1.4.6",
     "cors": "^2.8.5",

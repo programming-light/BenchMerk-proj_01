@@ -1,41 +1,43 @@
-import React, { useState } from 'react';
-import DropboxChooser from 'react-dropbox-chooser'
+import React, { useEffect } from 'react';
+import DropboxChooser from 'react-dropbox-chooser';
 
-const DropBoxUploadFileChooser = () => {
-const [files, setFiles] = useState([])
+const DropBoxUploadFileChooser = ({ btnText, files = [], setFiles, isMultiple }) => {
+    const dropbox_app_key = import.meta.env.VITE_dropbox_app_key;
+
+    useEffect(() => {
+        console.log("Dropbox app key:", dropbox_app_key);
+    }, [dropbox_app_key]);
+
     const onSuccess = (files) => {
+        console.log("Dropbox Success Callback triggered with files:", files);
+        if (files && files.length > 0) {
+            const filesURL = files.map(file => {
+                console.log("File received:", file);
+                // Convert the file link
+                const fileLink = file.link.replace('www.dropbox.com', 'dl.dropboxusercontent.com');
+                return { url: fileLink, name: file.name };
+            });
+            setFiles(filesURL);
+            console.log("Files URL after processing:", filesURL);
+        } else {
+            console.log('No files selected.');
+        }
+    };
 
-        const filesURL = files.map(file => {
-            console.log("🚀 ~ filesURL ~ file:", file)
-            // converting the file link from
-            // https://www.dropbox.com/scl/fi/qvxti3jm0sxs7zue27bbn/avocado.glb?rlkey=isxdr0hsclmzdahyxp29cmdsy&dl=0   
-            // to 'www.dropbox.com', 'dl.dropboxusercontent.com'
-            const fileLink = file.link.replace('www.dropbox.com', 'dl.dropboxusercontent.com')
-            return {url: fileLink, name:file.name}
-        })
-        setFiles(filesURL)
-        console.log("🚀 ~ filesURL ~ filesURL:", filesURL)
-    }
     const onCancel = () => {
-        console.log('closed')
-    }
-
+        console.log('Dropbox Cancel Callback triggered');
+    };
 
     return (
-       <> <DropboxChooser
-       appKey={'l08ecx3avfenzno'}
-       success={onSuccess}
-       cancel={onCancel}
-       multiselect={true}
-       extensions={['.glb', '.obj',]} >
-       <button className="btn-secondary dropbox-button">Click me!</button>
-   </DropboxChooser>
-   
-   
-   <div className='mt-10 rounded p-3 space-y-2'>
-{files.map(file=> <a className='mb-2 block text-xl' target='_blank' href={file.url} >{file?.name}</a>)}
-   </div>
-   </>
+        <DropboxChooser
+            appKey={dropbox_app_key}
+            success={files => this.onSuccess(files)}
+            cancel={() => this.onCancel()}
+            multiselect={isMultiple}
+            extensions={['.glb', '.obj']}
+        >
+            <button className="btn-secondary dropbox-button">{btnText}</button>
+        </DropboxChooser>
     );
 };
 

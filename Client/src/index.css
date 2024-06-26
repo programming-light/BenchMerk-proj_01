@@ -535,8 +535,8 @@ body {
 
 /* input field */
 .input {
-    @apply w-full p-2 border-x-0 border-t-0 border-b-2 border-slate-400 focus:border-primary focus:outline-none
+    @apply w-full p-2 border-x-0 border-t-0 border-b-2 text-black focus:text-primary border-slate-400 focus:border-primary focus:outline-none
 }
 .textarea{
-    @apply w-full px-3 py-2 border-2 border-muted-foreground rounded-sm focus:outline-primary
+    @apply w-full px-3 py-2 border-2 border-muted-foreground text-black  rounded-sm focus:outline-primary
 }
