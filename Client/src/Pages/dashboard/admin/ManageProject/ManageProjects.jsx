@@ -18,11 +18,11 @@ const ManageProjects = () => {
             {
                 name: 'Manage Projects',
                 icon: <FaLayerGroup size={22} />,
-                name2: 3
+                name2: 3,
+              
             }
 
         ],
-        tabStyle: {}
     }
     return (
         <div>
