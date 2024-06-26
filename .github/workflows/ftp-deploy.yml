@@ -2,6 +2,8 @@ name: FTP Deploy
 
 on:
   push:
+    branches:
+      - dev
     paths:
       - 'dist/**'  # Trigger on changes in the dist folder
 
