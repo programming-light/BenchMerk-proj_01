@@ -1,0 +1,35 @@
+name: FTP Deploy
+
+on:
+  push:
+    paths:
+      - 'dist/**'  # Trigger on changes in the dist folder
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: FTP Upload
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASS: ${{ secrets.FTP_PASS }}
+        run: |
+          HOST="$FTP_HOST"
+          USER="$FTP_USER"
+          PASSWD="$FTP_PASS"
+          LOCAL_DIR="dist"
+          REMOTE_DIR="www"
+
+          # Upload files via FTP
+          ftp -inv $HOST << EOF
+          user $USER $PASSWD
+          cd $REMOTE_DIR
+          lcd $LOCAL_DIR
+          mput *
+          bye
+          EOF
