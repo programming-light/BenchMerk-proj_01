@@ -220,8 +220,6 @@ const handleTriggerUploadVideo = ()=>{
                             <RxCross2 onClick={() => handleDelete(id)} className="text-thardary absolute font-black cursor-pointer -top-1 -right-1 bg-white rounded-full p-1 border-thardary border" size={25} />
                             <img src={url} className="h-full w-full rounded-md" />
                         </div>)}
-
-                  benchmark-server
                     </div>
 
                     <hr className="w-full border border-muted rounded my-5" />
