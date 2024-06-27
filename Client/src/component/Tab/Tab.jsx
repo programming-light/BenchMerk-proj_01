@@ -1,6 +1,6 @@
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { setTabValue } from '../../redux/features/tabs/tabSlice';
+import { setTabValue } from '../../redux/features/tabsAndModal/tabSlice';
 
 const Tab = ({ data }) => {
     const dispatch = useDispatch()

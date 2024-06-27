@@ -9,7 +9,7 @@ const config = require('../../config/configs');
 const oauth2Client = new google.auth.OAuth2(
   config.youtube.client_id,
   config.youtube.client_secret,
-  'http://localhost:3000/api/v1/project/youtube/oauth2callback'
+  config.server_url+'/project/youtube/oauth2callback'
 );
 
 // Function to update .env file
@@ -50,13 +50,13 @@ exports.Oauth2Callback = async (req, res) => {
     oauth2Client.setCredentials(tokens);
 
     // Store tokens in .env file
-    updateEnvFile({
-      access_token: tokens.access_token,
-      expiry_date_of_access_token: tokens.expiry_date,
-      refresh_token: tokens.refresh_token,
-    });
+    // updateEnvFile({
+    //   access_token: tokens.access_token,
+    //   expiry_date_of_access_token: tokens.expiry_date,
+    //   refresh_token: tokens.refresh_token,
+    // });
 
-    res.redirect(config.client_url + `/dashboard/manage-projects?expiry_date_of_access_token=${tokens.expiry_date}`);
+    res.redirect(config.client_url + `/dashboard/manage-projects?expiry_date_of_access_token=${tokens.expiry_date}&access_token=${tokens.access_token}`);
   } catch (error) {
     console.error('Error during OAuth callback:', error);
     res.status(500).send('Authentication failed');
@@ -86,7 +86,7 @@ exports.uploadVideoToYoutube = async (req, res) => {
       });
     } catch (error) {
       console.error('Error refreshing access token:', error);
-      return  res.redirect(config.server_url+'/api/v1/project/youtube/auth-url')
+      return  res.redirect(config.server_url+'/project/youtube/auth-url')
 
       // return res.status(500).send('Error refreshing access token');
     }
