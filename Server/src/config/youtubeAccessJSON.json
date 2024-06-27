@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "atiqur-427403",
+  "private_key_id": "e61c71b700702efe37c6d95e51dc73d7f33bcebe",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQC96bFcIDsbQ8QD\nK2Cbsza5lPoTLBcor3umdrhXBvOYsOsrBgt3wEwQLAnIfxnb1qZ+jkQQmmQi+WFg\nFQEJ5uJQiFqLc3++w6hajwTG61LWJAFH96jV/TWWGZw4iELaFp+vinyi6Lsnte3z\nOG8nlKLugP/v4CZmE1+nirqi8G3CG8u++2hY4UT9rmsdoCINrwCFh8BRVeYrmnO+\nR0AfWaHIVm9wV3QkQzNq56PSwrulhEpNDTbU2GeGUfWVSUo0SItKTE9jI4qVvfqp\nprZMFNQqYq4aZUDUuPTiuK8723EQu+HaqWp5cKrdy5cPPP+OHBbHw8299ibo+1f9\nUcrioE3TAgMBAAECggEABeDQXQ4gVjk0PXbfwCH9bSQX03UXaGp6FM5y6TqtWooL\nVWMUAspgcFW0ndCVT9EmiR9FKxBkThLS+ULdK93KHn0B9HQIPbLXqKnpl3CcOUWX\nBo+7WZhDStiTFcrd6tstaSULs40pkdKXQWJ7SknW+zPh+B5DggBSgyCPo1B2zT26\nTuHVFalosyL6jWpy4i9JUYBRf+bsdrEYvTkGzXhqA2gj+VP66+vs2pdAiuZ4X3+a\nPqmR0eByaBnlpGZETWeZUCTL+B00lK+r82IMEAy8WF8S5HfKpIgcOIIl27DMcE4e\n/QNqbG8OM7RwZ6lrVOkjcKNvTDoDqqw1TPQ3p+PPrQKBgQDwXpvSCcKAbA+YCVqI\nap6tmLzZ9gVTap0FqjBra76JT5VNwsMG0KJJL8WLowOSx2EoUSQjdiqG7TBgCkkk\nJxAMkuB+tib8y2b54X1LiexpWmMrjQ6K+5XwTxwGbU5MFdfm511fXzDo/Mxn2pA6\nbvhLh1EIdH1OemL4wOTR7jVblwKBgQDKQyPVueM32Sd6Hs8/k0Rht6T549/kZEmJ\nzXIicTJJhgydfF3whpH9CHMphR7ZXVn/8HMUUrgwqsLW0Jy9SFvN0HVUQI6rtr8q\nS5nemWuR2768OJIzUJ4op8H4BMxa6wtxwJN7QG19AMglieIXTORFMNCsNzJP6925\nIlzeL7yXJQKBgGncUOXVFIs4jDmaTPvtcQrlTK71kezl9FetV3vHzPduTEQd9YSH\n2CFBX9AasBUxqBF4guD3Rs17oqV5gjLg3UmcWjCUCmGlNynv7B2blbnka+6fRfth\nx+w4+w+9jhEmQZrY5J9/Lew+gctvT7vcaY/h/YcqvpEUh4gkc+Ic9fTrAoGAKRij\nO1XduQdCYinIal590m0B9FQ8tac62ekIe78MPKwj/Au8+pYdK5B/9bu6nOe+1aYB\ne+uiySCpHgSdFEiTfqoQbOIBGxqylOFvji8WEDjZ9Fx6ODr1J8WOP9qZuw9u79n1\nHWHl3TQ/doEhkyJobzaP7633Zw3Bq1A0FmEUrJECgYEAvn6J70m3jwUbwm0umQkx\nDNdXNR/4R8gmwkNCnos9kzs06+1PqmCKddX3Tb91dg43dh9EfIIR6QeOC1iPrRqh\nfEMx3JHp/6TmNhUPT6gpYLtuVLPjyVeUvStA0CBRtLxIDE+aWTrBN20uKzA7TqAW\nI16+nS+mhWgiyCJGaLxNAA8=\n-----END PRIVATE KEY-----\n",
+  "client_email": "atiqur@atiqur-427403.iam.gserviceaccount.com",
+  "client_id": "106247133264460447257",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/atiqur%40atiqur-427403.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
