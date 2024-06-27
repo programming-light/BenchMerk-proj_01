@@ -350,6 +350,8 @@ const AddProject = () => {
                 </div>
             </div>
 
+            
+
             <fieldset className="space-y-4 border-t-2 p-4  mt-5 text-primary">
                 <legend className=" text-center px-4 text-base font-semibold  border-2 rounded-full">Descriptions & Others</legend>
                 <textarea title="About Project" className="textarea" placeholder="Type About this Project..." rows="4" ></textarea>
