@@ -2,11 +2,10 @@ name: Deploy website on push
 
 on: 
   push:
-    branches:
-      - atik
-      - dev
+    branches: [atik]
     paths:
       - 'Client/dist/**'  # Trigger on changes in the Client/dist folder
+    
 
 jobs:
   web-deploy:
