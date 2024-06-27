@@ -169,13 +169,14 @@ const AddProject = () => {
 
 
     // useEffect(() => {
-    //     if (window.location.hash.includes('#access_token')) 
+    // const access_token = window.location.hash.includes('access_token')
+    //     if (access_token) 
+    // console.log(access_token)
     //     }
     // }, [])
 
     return (
         <form >
-
             <div className="xl:flex gap-1 p-2 ">
                 <div className="w-full xl:w-[60%]  mt-5">
                     {/* thumbnail */}
@@ -191,7 +192,6 @@ const AddProject = () => {
                             onChange={handleThumbnailChange}
                         />
                     </div>
-
 
                     {/*Project Slider Images*/}
                     <h2 className="flex gap-2  items-center text-center text-lg font-semibold"> <RiContactsBookUploadFill className="text-primary" size={25} /> Upload Slider Images</h2>
@@ -308,7 +308,6 @@ const AddProject = () => {
                             />
                             <CustomModal
                                 id="taskCompletionModal"
-                                // triggerText="Open Task Completion Modal"
                                 title="Upload Video "
                                 description="The task has been successfully completed."
                                 content={<div className="relative ">
@@ -327,7 +326,6 @@ const AddProject = () => {
                                 <textarea onChange={e => setShortDesLength(180 - e.target.value.length)} maxLength="180" title="Short Description" className="textarea" rows="3" placeholder="Type a short Description Here..." ></textarea>
                             </div>
                         </fieldset>
-
 
                         {!isProjectVideo && <h1 className="text-base font-semibold tracking-widest text-center hidden md:block">. . .</h1>}
                         <fieldset className="space-y-4 border-2 p-4 rounded text-primary">
@@ -350,8 +348,6 @@ const AddProject = () => {
                 </div>
             </div>
 
-            
-
             <fieldset className="space-y-4 border-t-2 p-4  mt-5 text-primary">
                 <legend className=" text-center px-4 text-base font-semibold  border-2 rounded-full">Descriptions & Others</legend>
                 <textarea title="About Project" className="textarea" placeholder="Type About this Project..." rows="4" ></textarea>
@@ -359,7 +355,7 @@ const AddProject = () => {
                 <textarea title="amenities" className="textarea" placeholder="Type amenities" rows="4" ></textarea>
                 <textarea title="Approach and Solution Description" className="textarea" placeholder="Type Approach and Solution Description" rows="4" ></textarea>
             </fieldset>
-            
+
             <div className="text-center">
                 <button className="px-4 py-2 bg-primary text-lg font-bold min-w-[250px] text-white rounded-lg mb-10" type="submit">Submit</button>
             </div>
