@@ -1,0 +1,28 @@
+name: Deploy website on push
+
+on: 
+  push:
+    branches:
+      - atik
+      - dev
+    paths:
+      - 'Client/dist/**'  # Trigger on changes in the Client/dist folder
+
+jobs:
+  web-deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get latest code
+        uses: actions/checkout@v3
+
+      - name: Sync files
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USER }}
+          password: ${{ secrets.FTP_PASS }}
+          protocol: ftps
+          server-dir: WWW
+          local-dir: Client/dist  # Specify the local directory containing the files to upload
