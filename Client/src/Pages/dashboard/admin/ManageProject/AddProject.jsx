@@ -122,11 +122,7 @@ const handleTriggerUploadVideo = ()=>{
 
         if (checkExist && checkUrlExist) {
             const updatedImagePreview = recordedImageUrl.filter(UrlData => UrlData.id !== id)
-            console.log("🚀 ~ handleDelete ~ updatedImagePreview:", updatedImagePreview)
             const updatedImageFile = recordedImageFile.filter(fileData => fileData.id !== id)
-            console.log("🚀 ~ handleDelete ~ updatedImageFile:", updatedImageFile)
-
-
             setImageFile(updatedImageFile)
             setImagePreview(updatedImagePreview)
         }
