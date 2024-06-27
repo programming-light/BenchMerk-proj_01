@@ -3,6 +3,11 @@ on:
     branches:
       -dev
       -main
+  
+  pull_request:
+    branches:
+      - atik
+      - dev
 
 name: 🚀 Deploy website on push
 jobs:

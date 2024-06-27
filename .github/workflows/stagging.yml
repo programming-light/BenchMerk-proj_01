@@ -2,8 +2,12 @@ on:
   push:
     branches:
       -atik
+  
+  pull_request:
+    branches:
+      -atik
       
-
+  
 name: 🚀 Deploy website on push
 jobs:
   web-deploy:
