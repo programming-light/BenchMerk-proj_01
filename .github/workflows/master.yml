@@ -25,5 +25,5 @@ jobs:
         username: ${{ secrets.FTP_USER }}
         password: ${{ secrets.FTP_PASS }}
         port: 2121
-        local-dir: Client/dist
-        server-dir: /WWW
+          local-dir: Client/dist/ 
+          server-dir: www/    

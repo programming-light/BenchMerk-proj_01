@@ -25,4 +25,4 @@ jobs:
           password: ${{ secrets.FTP_PASS }}
           port: 2121
           local-dir: Client/dist/  # Ensure it ends with a '/'
-          server-dir: WWW/        
+          server-dir: www/        
