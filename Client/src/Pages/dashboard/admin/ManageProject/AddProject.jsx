@@ -26,7 +26,7 @@ const AddProject = () => {
 
     const [isFeatured, setIsFeatured] = useState(true);
     const [isProjectVideo, setIsProjectVideo] = useState(true);
-    
+
     const [is3dModel, setIs3dModel] = useState(true);
     const [p3dModel, setP3dModel] = useState([]);
     const [status, setStatus] = useState('publish');
@@ -73,9 +73,9 @@ const AddProject = () => {
             dispatch(openModal('taskCompletionModal'));
         }
     }
-const handleTriggerUploadVideo = ()=>{
+    const handleTriggerUploadVideo = () => {
 
-}
+    }
 
     // slider Images
     const handleSliderImage = () => {
@@ -169,8 +169,7 @@ const handleTriggerUploadVideo = ()=>{
 
 
     // useEffect(() => {
-    //     if (window.location.hash.includes('#access_token')) {
-    //         dispatch(setDropboxStatus(true))
+    //     if (window.location.hash.includes('#access_token')) 
     //     }
     // }, [])
 
@@ -319,7 +318,7 @@ const handleTriggerUploadVideo = ()=>{
 
                                 footer={
                                     <div className="flex gap-2 items-center justify-center w-full">     <button className=" iconButton bg-thardary text-white"><FaYoutube /> Youtube</button>
-                                      </div>
+                                    </div>
                                 }
                             />
 
@@ -358,8 +357,10 @@ const handleTriggerUploadVideo = ()=>{
                 <textarea title="amenities" className="textarea" placeholder="Type amenities" rows="4" ></textarea>
                 <textarea title="Approach and Solution Description" className="textarea" placeholder="Type Approach and Solution Description" rows="4" ></textarea>
             </fieldset>
-
-            <button className="px-4 py-2 bg-blue-500 text-white rounded-lg mb-10" type="submit">Submit</button>
+            
+            <div className="text-center">
+                <button className="px-4 py-2 bg-blue-500 text-white rounded-lg mb-10" type="submit">Submit</button>
+            </div>
         </form>
     );
 };
