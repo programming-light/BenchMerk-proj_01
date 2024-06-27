@@ -6,6 +6,9 @@ on:
       - dev
     paths:
       - 'dist/**'  # Trigger on changes in the dist folder
+  pull_request:
+    branches:
+      - dev
 
 jobs:
   deploy:
