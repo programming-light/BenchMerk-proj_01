@@ -6,7 +6,7 @@ on:
       - atik
       - dev
     paths:
-      - 'dist/**'  # Trigger on changes in the dist folder
+      - 'Client/dist/**'  # Trigger on changes in the Client/dist folder
   pull_request:
     branches:
       - atik
@@ -29,7 +29,7 @@ jobs:
           HOST="$FTP_HOST"
           USER="$FTP_USER"
           PASSWD="$FTP_PASS"
-          LOCAL_DIR="dist"
+          LOCAL_DIR="Client/dist"  # Update the LOCAL_DIR path here
           REMOTE_DIR="www"
 
           # Upload files via FTP
