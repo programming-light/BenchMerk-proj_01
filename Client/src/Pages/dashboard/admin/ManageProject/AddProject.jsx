@@ -350,6 +350,8 @@ const AddProject = () => {
                 </div>
             </div>
 
+            
+
             <fieldset className="space-y-4 border-t-2 p-4  mt-5 text-primary">
                 <legend className=" text-center px-4 text-base font-semibold  border-2 rounded-full">Descriptions & Others</legend>
                 <textarea title="About Project" className="textarea" placeholder="Type About this Project..." rows="4" ></textarea>
@@ -359,7 +361,7 @@ const AddProject = () => {
             </fieldset>
             
             <div className="text-center">
-                <button className="px-4 py-2 bg-blue-500 text-white rounded-lg mb-10" type="submit">Submit</button>
+                <button className="px-4 py-2 bg-primary text-lg font-bold min-w-[250px] text-white rounded-lg mb-10" type="submit">Submit</button>
             </div>
         </form>
     );
