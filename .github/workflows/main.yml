@@ -24,5 +24,6 @@ jobs:
           username: ${{ secrets.FTP_USER }}
           password: ${{ secrets.FTP_PASS }}
           protocol: ftps
+          port: 2121 
           server-dir: WWW
           local-dir: Client/dist  # Specify the local directory containing the files to upload
