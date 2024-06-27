@@ -3,11 +3,13 @@ name: FTP Deploy
 on:
   push:
     branches:
+      - atik
       - dev
     paths:
       - 'dist/**'  # Trigger on changes in the dist folder
   pull_request:
     branches:
+      - atik
       - dev
 
 jobs:
