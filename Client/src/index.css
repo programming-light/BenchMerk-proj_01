@@ -533,7 +533,7 @@ body {
 /* dashboard */
 
 .DSideNavLink {
-    @apply flex gap-2 text-base font-semibold my-2 p-2 w-full rounded-md
+    @apply flex gap-2 text-base font-semibold my-2 p-2 w-full rounded-md 
 }
 
 /* input field */
