@@ -1,8 +1,8 @@
 #!/bin/bash
 
-HOST='bconsbd.com'
-USER='bcons593'
-PASSWD='EX3n:gQC'
+HOST=bconsbd.com
+USER=${{ secrets.FTP_USER }}
+PASSWD=${{ secrets.FTP_PASS }}
 LOCAL_DIR='/Client/dist'
 REMOTE_DIR='/www'
 
