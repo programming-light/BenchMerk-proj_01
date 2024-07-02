@@ -1,4 +1,3 @@
-// components/CustomModal.jsx
 import {
   Dialog,
   DialogContent,
@@ -22,20 +21,23 @@ const CustomModal = ({ id, triggerText, title, description, content, footer }) =
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => open ? dispatch(openModal(id)) : handleClose()}>
-      <DialogTrigger onClick={() => dispatch(openModal(id))}>{triggerText}</DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{title}</DialogTitle>
-          <DialogDescription>{description}</DialogDescription>
-        </DialogHeader>
-        {content}
-
-        {footer && <DialogFooter>
-          {footer}
-        </DialogFooter>}
-      </DialogContent>
-    </Dialog>
+    <div className="absolute">
+      <Dialog open={isOpen} onOpenChange={(open) => open ? dispatch(openModal(id)) : handleClose()}>
+        <DialogTrigger onClick={() => dispatch(openModal(id))}>{triggerText}</DialogTrigger>
+        <DialogContent className="max-w-full w-auto p-4">
+          <DialogHeader>
+            <DialogTitle>{title}</DialogTitle>
+            <DialogDescription>{description}</DialogDescription>
+          </DialogHeader>
+          <div className="overflow-auto">
+            {content}
+          </div>
+          {footer && <DialogFooter>
+            {footer}
+          </DialogFooter>}
+        </DialogContent>
+      </Dialog>
+    </div>
   );
 };
 

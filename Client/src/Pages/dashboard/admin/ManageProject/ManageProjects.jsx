@@ -5,9 +5,14 @@ import Tab from '../../../../component/Tab/Tab';
 import { useSelector } from "react-redux";
 import EditProjects from "./EditProjects";
 import AddProject from "./AddProject";
+import { useGetYoutubeOauthMutation } from "@/redux/features/addProject/addProjectApi";
+import { decryptDataFromStore, encryptDataAndStore } from "@/utility/encryptAnDycript";
+import { useNavigate } from "react-router-dom";
 
 const ManageProjects = () => {
+    const navigate = useNavigate()
     const { tabValue } = useSelector(state => state.tabSlice)
+    const [getYoutubeOauth, { isLoading, data: OauthData }] = useGetYoutubeOauthMutation()
     const tabsData = {
         tabs: [
             {
@@ -19,11 +24,40 @@ const ManageProjects = () => {
                 name: 'Manage Projects',
                 icon: <FaLayerGroup size={22} />,
                 name2: 3,
-              
+
             }
 
         ],
     }
+
+    const handleOauth = async () => {
+        const data = await getYoutubeOauth()
+        console.log("🚀 ~ handleOauth ~ data:", data)
+
+        try {
+            if (data?.error?.data) window.location.href = data?.error?.data;
+        } catch (error) {
+            console.error('Error initiating OAuth flow:', error);
+        }
+    };
+
+
+    const expiryDate = window.location.search?.split('&')[0]?.replace('?expiry_date_of_access_token=', '')
+    const access_token = window.location.search?.split('&')[1]?.replace('access_token=', '')
+    const existAccessToken = localStorage.getItem('YtToken')
+
+    React.useEffect(() => {
+        if (tabValue === 'Add Project' && !access_token && !existAccessToken && access_token !== 'false') {
+            handleOauth();
+        }
+        if (access_token && expiryDate && access_token !== 'false') {
+            encryptDataAndStore('YtToken', JSON.stringify({ access_token, expiryDate }))
+            const access_tokenRepURL = window.location.href.replace(access_token, "false")
+            const freshURL = access_tokenRepURL.replace(expiryDate, 0)
+            if (freshURL) window.location.href = freshURL
+        }
+    }, [tabValue === 'Add Project', access_token])
+
     return (
         <div>
             {/* tabs */}
@@ -36,7 +70,7 @@ const ManageProjects = () => {
                     {/* manage Projects */}
                     <EditProjects /> </> : <>
                     {/* // Add Project */}
-                    <AddProject />
+                    <AddProject handleOauth={handleOauth} />
                 </>
             }
 

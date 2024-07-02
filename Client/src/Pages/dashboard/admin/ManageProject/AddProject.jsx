@@ -1,42 +1,70 @@
+import { AiFillCloseSquare } from "react-icons/ai";
+import { AiFillSave } from "react-icons/ai";
 import { RiUploadCloud2Fill } from "react-icons/ri";
 import { AiFillSetting } from "react-icons/ai";
-import { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { RxCross2, RxUpdate } from "react-icons/rx";
 import { RiImageAddFill } from "react-icons/ri";
 import { RiContactsBookUploadFill } from "react-icons/ri";
 import { ImCloudUpload } from "react-icons/im";
 import CSwitch from "@/component/Switch/CSwitch";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { unstable_usePrompt, useBlocker, useNavigate } from "react-router-dom";
 import DropBoxUploadFileChooser from "@/component/DropBBox/DropBoxChooser";
 import CustomModal from "@/component/modal/CustomModal";
-import { openModal } from "@/redux/features/tabsAndModal/modalSlice";
-import { FaDropbox, FaYoutube } from "react-icons/fa";
+import { closeModal, openModal, resetModal } from "@/redux/features/tabsAndModal/modalSlice";
+import { FaYoutube } from "react-icons/fa";
+import { decryptDataFromStore, encryptDataAndStore } from "@/utility/encryptAnDycript";
+import { useForm } from "react-hook-form";
+import {
+    setUniqueID,
+    setThumbnailPrev,
+    setProjectVideoURL,
+    setIsProjectVideo,
+    setImagePreview,
+    setIsDragging,
+    setShortDesLength,
+    setIsFeatured,
+    setIs3dModel,
+    setP3dModel,
+    setStatus,
+    setProjectStatus,
+    setIsYtUploading
+} from "@/redux/features/addProject/addProjectSlice";
 
-const AddProject = () => {
+const AddProject = ({ handleOauth }) => {
     const dispatch = useDispatch()
-    const [uniqueID, setUniqueID] = useState(1)
-    const [thumbnail, setThumbnail] = useState(null)
-    const [thumbnailPrev, setThumbnailPrev] = useState('')
-    const [uploadedVideo, setUploadedVideo] = useState(null)
-    const [projectVideoURL, setProjectVideoURL] = useState('')
-    const [imageFile, setImageFile] = useState([])
-    const [imagePreview, setImagePreview] = useState([])
-    const [isDragging, setIsDragging] = useState(false)
-    const [shortDesLength, setShortDesLength] = useState(180)
+    const navigate = useNavigate();
 
-    const [isFeatured, setIsFeatured] = useState(true);
-    const [isProjectVideo, setIsProjectVideo] = useState(true);
+    // const prompt = unstable_usePrompt();
 
-    const [is3dModel, setIs3dModel] = useState(true);
-    const [p3dModel, setP3dModel] = useState([]);
-    const [status, setStatus] = useState('publish');
-    const [projectStatus, setProjectStatus] = useState('Completed');
+    const {
+        uniqueID,
+        thumbnailPrev,
+        projectVideoURL,
+        isProjectVideo,
+        isYtUploading,
+        imagePreview,
+        isDragging,
+        shortDesLength,
+        isFeatured,
+        is3dModel,
+        p3dModel,
+        status,
+        projectStatus
+    } = useSelector((state) => state.addProjectSlice);
+    // const [isModalOpen, setIsModalOpen] = useState(false);
+    const [isBlocking, setIsBlocking] = useState(true);
+    const [thumbnail, setThumbnail] = useState(null);
+    const [uploadedPVideo, setUploadedPVideo] = useState(null);
+    const [imageFile, setImageFile] = useState([]);
 
+    // refs
     const thumbnailRef = useRef(null);
     const videoUploadRef = useRef(null);
     const sliderImageRef = useRef(null);
-    const proj3dModelRef = useRef(null);
 
+    // dropdowns data
     const allStatus = ['publish', 'pending', 'private']
     const allProjectStatus = ['Completed', 'On Going']
 
@@ -48,7 +76,7 @@ const AddProject = () => {
         const thumbFile = e.target.files[0]
         if (thumbFile) {
             const url = URL.createObjectURL(thumbFile)
-            setThumbnailPrev(url)
+            dispatch(setThumbnailPrev(url))
             setThumbnail(thumbFile)
         }
     }
@@ -58,24 +86,53 @@ const AddProject = () => {
     }
     const handleVideoChange = (e) => {
         const videoFile = e.target.files[0]
-        console.log("🚀 ~ handleVideoChange ~ videoFile:", videoFile)
-
         if (videoFile) {
             const url = URL.createObjectURL(videoFile)
-            console.log("🚀 ~ handleVideoChange ~ url:", url)
-
-            setProjectVideoURL(url)
-            setUploadedVideo(videoFile)
-            setTimeout(() => {
-                console.log(projectVideoURL)
-                console.log(uploadedVideo)
-            }, 2000);
-            dispatch(openModal('taskCompletionModal'));
+            dispatch(setProjectVideoURL(url))
+            setUploadedPVideo(videoFile)
+            dispatch(openModal('projectVideoModal'));
         }
     }
-    const handleTriggerUploadVideo = () => {
+    const handleTriggerUploadVideo = async () => {
+        dispatch(setIsYtUploading(true))
+        const ytToken = decryptDataFromStore('YtToken');
 
-    }
+        if (uploadedPVideo && ytToken) {
+            const formData = new FormData();
+            formData.append('video', uploadedPVideo);
+            formData.append('name', 'Project 120 Portfolio Video');
+            formData.append('description', 'this project 120 description');
+            formData.append('tags', JSON.stringify(['project 120', 'construction']));
+
+            try {
+                const response = await fetch(import.meta.env.VITE_SERVER_BASE_URL + '/project/youtube/upload', {
+                    method: 'POST',
+                    body: formData,
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to upload video');
+                }
+
+                const res = await response.json();
+                const videoId = res.videoId
+                if (videoId) encryptDataAndStore('videoId', videoId)
+
+                if (res?.refAuth) {
+                    handleOauth()
+                }
+                dispatch(setIsYtUploading(false))
+                // Handle further actions based on the response if  
+            } catch (error) {
+                console.error('Error uploading video:', error);
+                dispatch(setIsYtUploading(false))
+                // Handle error scenarios, e.g., show error message to user
+            }
+        }
+    };
+
+
+
 
     // slider Images
     const handleSliderImage = () => {
@@ -97,18 +154,16 @@ const AddProject = () => {
             for (let i = 0; i < fileArray.length; i++) {
                 const element = fileArray[i];
                 const newID = `image${uniqueID + i}`;
-                console.log(element);
-
                 newImageFiles.push({ file: element, id: newID });
-
                 const url = URL.createObjectURL(element);
                 newImagePreviews.push({ url, id: newID });
             }
 
-            setImageFile(newImageFiles);
-            setImagePreview(newImagePreviews);
-            setUniqueID(uniqueID + fileArray.length);
-
+            if (imageFile.length + fileArray.length === newImageFiles.length) {
+                setImageFile(newImageFiles)
+                dispatch(setImagePreview(newImagePreviews))
+                dispatch(setUniqueID(uniqueID + fileArray.length))
+            }
 
         }
     };
@@ -124,23 +179,23 @@ const AddProject = () => {
             const updatedImagePreview = recordedImageUrl.filter(UrlData => UrlData.id !== id)
             const updatedImageFile = recordedImageFile.filter(fileData => fileData.id !== id)
             setImageFile(updatedImageFile)
-            setImagePreview(updatedImagePreview)
+            dispatch(setImagePreview(updatedImagePreview))
         }
     }
 
     // DRAG IMAGES TO UPLOAD
     const onDragOver = (e) => {
         e.preventDefault()
-        setIsDragging(true)
+        dispatch(setIsDragging(true))
         e.dataTransfer.dropEffect = 'copy'
     }
     const DragLeave = (e) => {
         e.preventDefault()
-        setIsDragging(false)
+        dispatch(setIsDragging(false))
     }
     const onDrop = (e) => {
         e.preventDefault()
-        setIsDragging(false)
+        dispatch(setIsDragging(false))
         const fileArray = e.dataTransfer.files
 
         if (fileArray.length > 0) {
@@ -157,26 +212,70 @@ const AddProject = () => {
                 const url = URL.createObjectURL(element);
                 newImagePreviews.push({ url, id: newID });
             }
+            if (imageFile.length + fileArray.length === newImageFiles.length) {
+                dispatch(setImageFile(newImageFiles))
+                dispatch(setImagePreview(newImagePreviews))
+                dispatch(setUniqueID(uniqueID + fileArray.length))
+            }
 
-            setImageFile(newImageFiles);
-            setImagePreview(newImagePreviews);
-            setUniqueID(uniqueID + fileArray.length);
 
 
         }
     }
 
 
+    const { register, handleSubmit, reset, watch, formState } = useForm();
+    const { isDirty } = formState
+    const onSubmit = (data) => {
+        console.log(data)
 
-    // useEffect(() => {
-    // const access_token = window.location.hash.includes('access_token')
-    //     if (access_token) 
-    // console.log(access_token)
-    //     }
-    // }, [])
+        // const result = dispatch(singInUser(data))
+        console.log(result)
+        // reset();
+    };
 
-    return (
-        <form >
+
+
+
+
+    const handleModalClose = () => {
+
+        dispatch(closeModal('promptModal')); // Dispatch action to close modal
+        dispatch(resetModal()); // Dispatch action to close modal
+    };
+
+    const handleSaveAndLeave = () => {
+        dispatch(closeModal('promptModal')); // Dispatch action to close modal
+
+    }
+    useBlocker((tx) => {
+        if (isDirty) {
+
+            dispatch(openModal('promptModal'));
+        } else {
+            tx.retry();
+        }
+    }, isBlocking);
+
+    useEffect(() => {
+        const handleBeforeUnload = (event) => {
+            if (isDirty) {
+                event.preventDefault();
+                event.returnValue = ''; // Required for some browsers
+                dispatch(openModal('promptModal'));
+            }
+        };
+
+        window.addEventListener('beforeunload', handleBeforeUnload);
+
+        return () => {
+            window.removeEventListener('beforeunload', handleBeforeUnload);
+        };
+    }, [isDirty, dispatch]);
+
+    return (<>
+        <form onSubmit={handleSubmit(onSubmit)} >
+
             <div className="xl:flex gap-1 p-2 ">
                 <div className="w-full xl:w-[60%]  mt-5">
                     {/* thumbnail */}
@@ -284,21 +383,21 @@ const AddProject = () => {
                         <fieldset className="space-y-4 border-2  p-4 rounded text-primary">
                             <legend className=" text-center px-4  border-2 rounded-full">Basic Info</legend>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
-                                <input title="Project Name" className="input" type="text" placeholder="Project Name" />
-                                <input title="Service Name" className="input" type="text" placeholder="Service Name" />
+                                <input title="Project Name" className="input"    {...register('projectName', { required: true })} type="text" placeholder="Project Name" />
+                                <input title="Service Name" className="input"    {...register('serviceName', { required: true })} type="text" placeholder="Service Name" />
                             </div>
 
                             <div className="w-full">
-                                <input title="Subtitle" className="input w-full" type="text" placeholder="Subtitle" />
+                                <input title="Subtitle" className="input"    {...register('subtitle', { required: true })} type="text" placeholder="Subtitle" />
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
-                                <input title="Sector" className="input" type="text" placeholder="Sector" />
-                                <input title="Service Name" className="input" type="text" placeholder="Service Name" />
+                                <input title="Sector" className="input"    {...register('sector', { required: true })} type="text" placeholder="Sector" />
+                                <input title="Service Name" className="input"    {...register('serviceName', { required: true })} type="text" placeholder="Service Name" />
                             </div>
 
 
-                            {isProjectVideo && <div className="relative"><input className="input" title="Project Video URL" type="url" placeholder="If project video URL Available (if not  click upload)" /> <RiUploadCloud2Fill onClick={() => projectVideoURL ? dispatch(openModal('taskCompletionModal')) : handleUploadVideo()} className="text-thardary absolute cursor-pointer right-0 top-1/2 -translate-y-1/2" size={25} /></div>}
+                            {isProjectVideo && <div className="relative"><input className="input"    {...register('videoURL', { required: true })} title="Project Video URL" type="url" placeholder="If project video URL Available (if not  click upload)" /> <RiUploadCloud2Fill onClick={() => projectVideoURL ? dispatch(openModal('projectVideoModal')) : handleUploadVideo()} className="text-thardary absolute cursor-pointer right-0 top-1/2 -translate-y-1/2" size={25} /></div>}
                             <input
                                 ref={videoUploadRef}
                                 type="file"
@@ -307,7 +406,7 @@ const AddProject = () => {
                                 onChange={handleVideoChange}
                             />
                             <CustomModal
-                                id="taskCompletionModal"
+                                id="projectVideoModal"
                                 title="Upload Video "
                                 description="The task has been successfully completed."
                                 content={<div className="relative ">
@@ -316,33 +415,33 @@ const AddProject = () => {
                                 </div>}
 
                                 footer={
-                                    <div className="flex gap-2 items-center justify-center w-full">     <button className=" iconButton bg-thardary text-white"><FaYoutube /> Youtube</button>
+                                    <div className="flex gap-2 items-center justify-center w-full">     <button onClick={handleTriggerUploadVideo} className=" iconButton bg-thardary text-white"><FaYoutube /> Youtube</button>
                                     </div>
                                 }
                             />
 
                             <div className="w-full relative">
                                 <span className="absolute left-2 bottom-2 text-secondary-foreground">{shortDesLength}</span>
-                                <textarea onChange={e => setShortDesLength(180 - e.target.value.length)} maxLength="180" title="Short Description" className="textarea" rows="3" placeholder="Type a short Description Here..." ></textarea>
+                                <textarea    {...register('shortDes', { required: true })} onChange={e => setShortDesLength(180 - e.target.value.length)} maxLength="180" title="Short Description" className="textarea" rows="3" placeholder="Type a short Description Here..." ></textarea>
                             </div>
                         </fieldset>
 
                         {!isProjectVideo && <h1 className="text-base font-semibold tracking-widest text-center hidden md:block">. . .</h1>}
                         <fieldset className="space-y-4 border-2 p-4 rounded text-primary">
                             <legend className=" text-center px-4  border-2 rounded-full">Client Info</legend>
-                            <input title='Client Name' className="input" type="text" placeholder="Client Name" />
+                            <input title='Client Name' className="input"    {...register('clientName', { required: true })} type="text" placeholder="Client Name" />
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                                <input title='Client Designation' className="input" type="text" placeholder="Client Designation" />
-                                <input title='region' className="input" type="text" placeholder="region" />
-                                <input title='city' className="input" type="text" placeholder="city" />
+                                <input title='Client Designation' className="input"    {...register('clientDesignation', { required: true })} type="text" placeholder="Client Designation" />
+                                <input title='region' className="input"    {...register('region', { required: true })} type="text" placeholder="region" />
+                                <input title='city' className="input"    {...register('city', { required: true })} type="text" placeholder="city" />
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                                <input title='budget' className="input" type="text" placeholder="budget" />
-                                <input title='year completed' className="input" type="text" placeholder="year completed" />
-                                <input title='size' className="input" type="text" placeholder="size" />
+                                <input title='budget' className="input"    {...register('budget', { required: true })} type="text" placeholder="budget" />
+                                <input title='year completed' className="input"    {...register('yearCompleted', { required: true })} type="text" placeholder="year completed" />
+                                <input title='size' className="input"    {...register('size', { required: true })} type="text" placeholder="size" />
                             </div>
-                            <textarea title="textarea" className="textarea" placeholder="Customer Feedback" rows="4" ></textarea>
+                            <textarea    {...register('customerFeedback', { required: true })} title="Customer Feedback" className="textarea" placeholder="Customer Feedback" rows="4" ></textarea>
                         </fieldset>
                     </div>
                 </div>
@@ -350,16 +449,24 @@ const AddProject = () => {
 
             <fieldset className="space-y-4 border-t-2 p-4  mt-5 text-primary">
                 <legend className=" text-center px-4 text-base font-semibold  border-2 rounded-full">Descriptions & Others</legend>
-                <textarea title="About Project" className="textarea" placeholder="Type About this Project..." rows="4" ></textarea>
-                <textarea title="Client Challenge Description" className="textarea" placeholder="Type Client Challenge Description..." rows="4" ></textarea>
-                <textarea title="amenities" className="textarea" placeholder="Type amenities" rows="4" ></textarea>
-                <textarea title="Approach and Solution Description" className="textarea" placeholder="Type Approach and Solution Description" rows="4" ></textarea>
+                <textarea    {...register('aboutProject', { required: true })} title="About Project" className="textarea" placeholder="Type About this Project..." rows="4" ></textarea>
+                <textarea    {...register('clientChallengeDes', { required: true })} title="Client Challenge Description" className="textarea" placeholder="Type Client Challenge Description..." rows="4" ></textarea>
+                <textarea    {...register('amenities', { required: true })} title="amenities" className="textarea" placeholder="Type amenities" rows="4" ></textarea>
+                <textarea    {...register('ApproachSolutionDes', { required: true })} title="Approach and Solution Description" className="textarea" placeholder="Type Approach and Solution Description" rows="4" ></textarea>
             </fieldset>
 
             <div className="text-center">
                 <button className="px-4 py-2 bg-primary text-lg font-bold min-w-[250px] text-white rounded-lg mb-10" type="submit">Submit</button>
             </div>
         </form>
+
+        {/* prompt modal */}
+        <CustomModal id="promptModal" title="Unsaved Changes !!!" content={<p>You have unsaved changes. Do you really want to leave?</p>} footer={<><button className="iconButton" onClick={handleSaveAndLeave
+
+        }><AiFillSave /> Save</button>
+            <button className="iconButton" onClick={handleModalClose}><AiFillCloseSquare /> Close</button></>} />
+
+    </>
     );
 };
 export default AddProject;

@@ -1,17 +1,18 @@
 import { configureStore } from '@reduxjs/toolkit'
-// import authSlice from './features/authSlice'
-import { baseApi } from './features/baseApi/baseApi'
 import tabSlice from './features/tabsAndModal/tabSlice'
 import dropBoxSlice from './features/dropbox/dropBoxSlice'
 import modalSlice from './features/tabsAndModal/modalSlice'
+import { baseApi } from './features/baseApi/baseApi'
+import addProjectSlice from './features/addProject/addProjectSlice'
 
 export const store = configureStore({
   reducer: {
     [baseApi.reducerPath]: baseApi.reducer,
-
-    // user: authSlice,
-    tabSlice: tabSlice,
-    dropBoxSlice: dropBoxSlice,
-    modalSlice: modalSlice,
+    tabSlice,
+    dropBoxSlice,
+    modalSlice,
+    addProjectSlice:addProjectSlice,
   },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(baseApi.middleware),
 })

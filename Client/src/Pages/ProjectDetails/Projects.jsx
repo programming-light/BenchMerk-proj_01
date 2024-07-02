@@ -46,11 +46,11 @@ setActiveTab(activeData)
         <div className="grid aos sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 lg:gap-8 py-10 ">
 
         {projects.map(project=>
-        <div data-aos="fade-up" className="w-full h-48 mb-10 lg:mb-6 rounded-md shadow-lg p-1">
+        <div key={project?._id} data-aos="fade-up" className="w-full h-48 mb-10 lg:mb-6 rounded-md shadow-lg p-1">
          <Link to={`/projects/${project?._id}`} className="block w-full h-full relative overflow-hidden group">
          <div className='absolute top-0 overflow-hidden shadow-md rounded-md left-0 h-full w-full'>
-          <img src={project?.thumbnail} alt="" srcset=""  className=' h-full w-full object-cover duration-200 group-hover:scale-110 overflow-hidden transition'/>
- <img alt="" srcset="" className='h-full w-full object-cover group-hover:scale-110 transition duration-400' />
+          <img src={project?.thumbnail} alt="" srcSet=""  className=' h-full w-full object-cover duration-200 group-hover:scale-110 overflow-hidden transition'/>
+ <img alt="" srcSet="" className='h-full w-full object-cover group-hover:scale-110 transition duration-400' />
      <div className="hidden absolute top-0 left-0 h-full w-full group-hover:flex items-center justify-center bg-black/40 text-white text-xl"><FaLink /></div>
          </div>     
     </Link>   

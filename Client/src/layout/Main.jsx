@@ -4,10 +4,13 @@ import Header from '../component/Header/Header'
 import Footer from '../component/Footer/Footer'
 import AOS from 'aos';
 import 'aos/dist/aos.css';
-import ModalViewer from '../utility/Modal/Modal';
+
+import CustomModal from '@/component/modal/CustomModal';
+import { useDispatch } from 'react-redux';
+import { openModal } from '@/redux/features/tabsAndModal/modalSlice';
 
 const Main = () => {
-const [showModal, setShowModal] = React.useState(false)
+const dispatch = useDispatch()
   AOS.init({
     // Global settings:
     disable: false, // accepts following values: 'phone', 'tablet', 'mobile', boolean, expression or function
@@ -32,19 +35,15 @@ const [showModal, setShowModal] = React.useState(false)
   });
 
   React.useEffect(()=>{
-setShowModal(true)
+    dispatch(openModal('developmentModal'))
   },[])
   return (
     <div className='aos'>
         <Header />
         <div className="min-h-[calc(100vh-80px)] aos">
+        <CustomModal id="developmentModal"  title='This Site is Under Development' description={'If you encounter any inconvenience, please accept our apologies!'}/>
             <Outlet />
         </div>
-<ModalViewer setShowModal={setShowModal} showModal={showModal}>
-<h1 className='text-2xl font-bold text-thardary mt-5'>This Site is Under Development</h1>
-<p className='text-secondary-foreground'>If you encounter any inconvenience, please accept our apologies!</p>
-
-</ModalViewer>
 
         <Footer />
     </div>

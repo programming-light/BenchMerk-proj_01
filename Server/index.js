@@ -9,6 +9,7 @@ const jsonFile = require("./src/db/users.json");
 const dbConnection = require('./src/db/dbConnection')
 const routes = require("./src/routes/routes");
 const limiter = require('./src/middlewares/rateLimit');
+const config = require("./src/config/configs");
 const app = express();
 const port = process.env.PORT || configs.env;
 
@@ -20,7 +21,10 @@ dbConnection()
 
 
 // request parser
-app.use(cors())
+app.use(cors({
+  origin: config.client_url,
+  credentials: true,
+}))
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }));
 
@@ -45,12 +49,12 @@ app.use('/api/v1/', routes)
 
 // Error handling middleware
 app.use((err, req, res, next) => {
-if(res.headersSent){
-return next(err)
-}else{
-  console.error(err);
-  res.status(500).json({error: err});
-}
+  if (res.headersSent) {
+    return next(err)
+  } else {
+    console.error(err);
+    res.status(500).json({ error: err });
+  }
 });
 
 // Start server
