@@ -34,7 +34,8 @@
         --thardary: 360, 100%, 50%;
         /*red Color*/
 
-        --fourth: 0 0% 100%; /*white Color*/
+        --fourth: 0 0% 100%;
+        /*white Color*/
 
 
         --muted: 210 40% 96.1%;
@@ -172,18 +173,19 @@ header a {
 
 .carousel .list .item .author {
     font-weight: bold;
-    letter-spacing: 10px;
+    letter-spacing: 2px;
 }
 
 .carousel .list .item .title,
 .carousel .list .item .topic {
-    font-size: 5em;
+
     font-weight: bold;
     line-height: 1.3em;
 }
 
 .carousel .list .item .topic {
     color: #3bd100;
+    @apply text-4xl md:text-7xl
 }
 
 .carousel .list .item .buttons {
@@ -223,10 +225,9 @@ header a {
 }
 
 .thumbnail .item {
-    width: 150px;
-    height: 220px;
     flex-shrink: 0;
     position: relative;
+    @apply h-52 w-36
 }
 
 .thumbnail .item img {
@@ -237,6 +238,7 @@ header a {
 }
 
 .thumbnail .item .content {
+    text-shadow: 0px 4px 13px rgba(0, 0, 0, 0.61), 0px 4px 13px rgba(0, 0, 0, 0.61),0px 4px 13px rgba(0, 0, 0, 0.61);
     color: #fff;
     position: absolute;
     bottom: 10px;
@@ -446,7 +448,7 @@ header a {
     }
 
     .carousel .list .item .content .title {
-        font-size: 30px;
+        @apply text-xl lg:text-2xl
     }
 }
 
@@ -518,9 +520,10 @@ body {
     @apply rounded-md text-nowrap font-semibold pl-5 p-2 text-center hover:border-2 transition-all duration-200 text-xl
 }
 
-.iconButton{
-   @apply flex border-2 px-3 py-1 rounded items-center gap-1 text-base font-semibold
+.iconButton {
+    @apply flex border-2 px-3 py-1 rounded items-center gap-1 text-base font-semibold
 }
+
 .aos {
     overflow-x: hidden;
     overflow: hidden;
@@ -533,13 +536,14 @@ body {
 /* dashboard */
 
 .DSideNavLink {
-    @apply flex gap-2 text-base font-semibold my-2 p-2 w-full rounded-md 
+    @apply flex gap-2 text-base font-semibold my-2 p-2 w-full rounded-md
 }
 
 /* input field */
 .input {
     @apply w-full p-2 border-x-0 border-t-0 border-b-2 text-black focus:text-primary border-slate-400 focus:border-primary focus:outline-none
 }
-.textarea{
-    @apply w-full px-3 py-2 border-2 border-muted-foreground text-black  rounded-sm focus:outline-primary
+
+.textarea {
+    @apply w-full px-3 py-2 border-2 border-muted-foreground text-black rounded-sm focus:outline-primary
 }

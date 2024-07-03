@@ -1,7 +1,7 @@
 {
   "scripts": {
-    "build-client": "cd client && npm run build && cd .. && git add .",
-    "devC": "cd Client && npm run dev",
-    "devS": "cd Server && npm run dev"
+    "build": "cd client && npm run build && cd .. && git add .",
+    "devc": "cd Client && npm run dev",
+    "devs": "cd Server && npm run dev"
     }
 }

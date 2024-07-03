@@ -31,6 +31,7 @@ import {
     setProjectStatus,
     setIsYtUploading
 } from "@/redux/features/addProject/addProjectSlice";
+import { deleteImgBBImage, uploadImages } from "@/utility/uploadToImgBB";
 
 const AddProject = ({ handleOauth }) => {
     const dispatch = useDispatch()
@@ -135,53 +136,37 @@ const AddProject = ({ handleOauth }) => {
 
 
     // slider Images
-    const handleSliderImage = () => {
+    const handleSliderImage = async() => {
         if (sliderImageRef.current) {
             sliderImageRef.current.click();
         }
     };
 
-    const handleFileChange = (event) => {
+    const handleFileChange = async(event) => {
         // const file = event.target.files[0];
         const fileArray = event.target.files;
-
-        // const fileArray = [...files];
+        console.log("🚀 ~ handleFileChange ~ fileArray:", fileArray)
 
         if (fileArray.length > 0) {
-            const newImageFiles = [...imageFile];
-            const newImagePreviews = [...imagePreview];
-
-            for (let i = 0; i < fileArray.length; i++) {
-                const element = fileArray[i];
-                const newID = `image${uniqueID + i}`;
-                newImageFiles.push({ file: element, id: newID });
-                const url = URL.createObjectURL(element);
-                newImagePreviews.push({ url, id: newID });
-            }
-
-            if (imageFile.length + fileArray.length === newImageFiles.length) {
-                setImageFile(newImageFiles)
-                dispatch(setImagePreview(newImagePreviews))
-                dispatch(setUniqueID(uniqueID + fileArray.length))
-            }
-
+            const urls = await uploadImages(fileArray, imagePreview, dispatch, setImagePreview)
+            console.log("🚀 ~ handleFileChange ~ urls:", urls)
         }
     };
 
     // DELETE THE IMAGE
-    const handleDelete = (id) => {
-        const recordedImageUrl = [...imagePreview]
-        const recordedImageFile = [...imageFile]
-        const checkExist = recordedImageFile.find(imgID => imgID.id === id)
-        const checkUrlExist = recordedImageUrl.find(urlID => urlID.id === id)
+    // const handleDelete = (id) => {
+    //     const recordedImageUrl = [...imagePreview]
+    //     const recordedImageFile = [...imageFile]
+    //     const checkExist = recordedImageFile.find(imgID => imgID.id === id)
+    //     const checkUrlExist = recordedImageUrl.find(urlID => urlID.id === id)
 
-        if (checkExist && checkUrlExist) {
-            const updatedImagePreview = recordedImageUrl.filter(UrlData => UrlData.id !== id)
-            const updatedImageFile = recordedImageFile.filter(fileData => fileData.id !== id)
-            setImageFile(updatedImageFile)
-            dispatch(setImagePreview(updatedImagePreview))
-        }
-    }
+    //     if (checkExist && checkUrlExist) {
+    //         const updatedImagePreview = recordedImageUrl.filter(UrlData => UrlData.id !== id)
+    //         const updatedImageFile = recordedImageFile.filter(fileData => fileData.id !== id)
+    //         setImageFile(updatedImageFile)
+    //         dispatch(setImagePreview(updatedImagePreview))
+    //     }
+    // }
 
     // DRAG IMAGES TO UPLOAD
     const onDragOver = (e) => {
@@ -200,26 +185,7 @@ const AddProject = ({ handleOauth }) => {
 
         if (fileArray.length > 0) {
             const newImageFiles = [...imageFile];
-            const newImagePreviews = [...imagePreview];
-
-            for (let i = 0; i < fileArray.length; i++) {
-                const element = fileArray[i];
-                const newID = `image${uniqueID + i}`;
-                console.log(element);
-
-                newImageFiles.push({ file: element, id: newID });
-
-                const url = URL.createObjectURL(element);
-                newImagePreviews.push({ url, id: newID });
-            }
-            if (imageFile.length + fileArray.length === newImageFiles.length) {
-                dispatch(setImageFile(newImageFiles))
-                dispatch(setImagePreview(newImagePreviews))
-                dispatch(setUniqueID(uniqueID + fileArray.length))
-            }
-
-
-
+            uploadImages(newImageFiles, imagePreview, dispatch, setImagePreview)
         }
     }
 
@@ -309,8 +275,9 @@ const AddProject = ({ handleOauth }) => {
                             onChange={handleFileChange}
                             multiple
                         />
-                        {imagePreview?.map(({ url, id }) => <div key={id} className="h-28 w-40 rounded-md relative bg-white  flex items-center justify-center shadow-sm ">
-                            <RxCross2 onClick={() => handleDelete(id)} className="text-thardary absolute font-black cursor-pointer -top-1 -right-1 bg-white rounded-full p-1 border-thardary border" size={25} />
+
+                        {imagePreview?.map(({ url, deleteUrl }) => <div key={url} className="h-28 w-40 rounded-md relative bg-white  flex items-center justify-center shadow-sm ">
+                            <RxCross2 onClick={() => deleteImgBBImage(deleteUrl, imagePreview, dispatch, setImagePreview)} className="text-thardary absolute font-black cursor-pointer -top-1 -right-1 bg-white rounded-full p-1 border-thardary border" size={25} />
                             <img src={url} className="h-full w-full rounded-md" />
                         </div>)}
                     </div>

@@ -18,4 +18,27 @@ export default defineConfig({
       },
     },
   },
+  server: {
+    proxy: {
+      '/api/imgbb': {
+        target: 'https://api.imgbb.com/1/upload',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api\/imgbb/, ''),
+      },
+      '/api/imgbb/delete': {
+        target: 'https://i.ibb.co/',
+        changeOrigin: true,
+        configure: (proxy, options) => {
+          proxy.on('proxyRes', (proxyRes, req, res) => {
+            proxyRes.headers['Access-Control-Allow-Origin'] = '*';
+          });
+        },
+        rewrite: (path) => path.replace(/^\/api\/imgbb\/delete/, ''),
+      },
+
+
+    
+    
+    }
+  }
 });
