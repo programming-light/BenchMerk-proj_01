@@ -136,13 +136,13 @@ const AddProject = ({ handleOauth }) => {
 
 
     // slider Images
-    const handleSliderImage = async() => {
+    const handleSliderImage = async () => {
         if (sliderImageRef.current) {
             sliderImageRef.current.click();
         }
     };
 
-    const handleFileChange = async(event) => {
+    const handleFileChange = async (event) => {
         // const file = event.target.files[0];
         const fileArray = event.target.files;
         console.log("🚀 ~ handleFileChange ~ fileArray:", fileArray)
@@ -167,27 +167,6 @@ const AddProject = ({ handleOauth }) => {
     //         dispatch(setImagePreview(updatedImagePreview))
     //     }
     // }
-
-    // DRAG IMAGES TO UPLOAD
-    const onDragOver = (e) => {
-        e.preventDefault()
-        dispatch(setIsDragging(true))
-        e.dataTransfer.dropEffect = 'copy'
-    }
-    const DragLeave = (e) => {
-        e.preventDefault()
-        dispatch(setIsDragging(false))
-    }
-    const onDrop = (e) => {
-        e.preventDefault()
-        dispatch(setIsDragging(false))
-        const fileArray = e.dataTransfer.files
-
-        if (fileArray.length > 0) {
-            const newImageFiles = [...imageFile];
-            uploadImages(newImageFiles, imagePreview, dispatch, setImagePreview)
-        }
-    }
 
 
     const { register, handleSubmit, reset, watch, formState } = useForm();
@@ -260,12 +239,20 @@ const AddProject = ({ handleOauth }) => {
 
                     {/*Project Slider Images*/}
                     <h2 className="flex gap-2  items-center text-center text-lg font-semibold"> <RiContactsBookUploadFill className="text-primary" size={25} /> Upload Slider Images</h2>
-                    <div onDragOver={onDragOver} onDragLeave={DragLeave} onDrop={onDrop} className={`grid grid-cols-3 shadow-sm gap-3 bg-muted justify-start p-3 items-center   min-h-52 rounded-md ${isDragging && 'border-2 border-dashed'}`}>
+                    <div className={`grid grid-cols-3 shadow-sm gap-3 bg-muted justify-start p-3 items-center   min-h-52 rounded-md ${isDragging && 'border-2 border-dashed'}`}>
+                        <DropBoxUploadFileChooser btnText={<div className="h-28 w-40 bg-white border-2 cursor-pointer border-dashed flex flex-col items-center justify-center shadow-sm rounded">
+                            <RiImageAddFill className="text-primary" size={25} />
+                            <p>Click here..</p>
+                        </div>
+                        } files={p3dModel} setFiles={setP3dModel} />
 
-                        <div onClick={handleSliderImage} className="h-28 w-40 bg-white border-2 cursor-pointer border-dashed flex flex-col items-center justify-center shadow-sm rounded">
+
+
+                        {/* <div onClick={handleSliderImage} className="h-28 w-40 bg-white border-2 cursor-pointer border-dashed flex flex-col items-center justify-center shadow-sm rounded">
                             <RiImageAddFill className="text-primary" size={25} />
                             {isDragging ? <p>Drop Files Here</p> : <p>Drag Here or Click</p>}
-                        </div>
+                        </div> */}
+
 
                         <input
                             ref={sliderImageRef}

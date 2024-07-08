@@ -66,4 +66,4 @@ const authApi = baseApi
     }),
   });
 
-export const { } = authApi;
+export const { useRegisterUserMutation, useLoginUserMutation } = authApi;

@@ -8,22 +8,29 @@ import { useForm } from 'react-hook-form';
 import { Link } from 'react-router-dom';
 
 import { useDispatch } from "react-redux";
+import { useRegisterUserMutation } from "@/redux/features/auth/authApi";
 const SignUp = () => {
-const dispatch = useDispatch()
+  const [postUser, { isLoading, isError, error, isSuccess, data }] = useRegisterUserMutation()
   const [hide, setHide] = React.useState(false)
 
   const { register, handleSubmit, reset } = useForm();
 
   const onSubmit = (data) => {
     console.log(data)
-    // dispatch(registerUser(data))
-    reset();
+    postUser(data)
+    if(isError){
+      console.log(error)
+    }
+    if(isSuccess){
+      console.log(data)
+      reset();
+    }
   };
 
   return (
     <div className='h-full lg:overflow-hidden relative'>
       <div className='md:p-10 p-4 bg-fourth h-full w-full '>
-       
+
 
         <div className='h-full flex justify-center items-center relative z-20'>
           <div className='w-[80%]   border-2 bg-fourth/70 p-5  rounded-md border-muted   shadow-lg'>
@@ -40,30 +47,34 @@ const dispatch = useDispatch()
 
               </div>
               <div className='w-full'>
-                <form onSubmit={handleSubmit(onSubmit)} className='w-full flex flex-col gap-2'>
-                  <label className='text-primary'>Full Name
-                  <input type='text' className='w-full border-2 border-primary rounded-md bg-muted' placeholder='Enter Your Full Email'
+                <form onSubmit={handleSubmit(onSubmit)} className='w-full flex flex-col gap-2 items-center'>
+                  {/* <label className='text-primary'>Full Name */}
+                  <input type='text' className='w-full input text-base font-semibold border-b-4' placeholder='Enter Your Full Name'
                     {...register('name', { required: true })}
-                  /></label>
-                  <label className='text-primary'>Email
-                  <input type='email' className='w-full border-2 border-primary rounded-md bg-muted' placeholder='Enter Your Email'
+                  />
+                  {/* </label> */}
+                  {/* <label className='text-primary'>Email */}
+                  <input type='email' className='w-full input text-base font-semibold border-b-4' placeholder='Enter Your Email'
                     {...register('email', { required: true })}
-                  /></label>
-                  <label className='text-primary'>Password
-                  <div className='relative'>
-                    <input type={hide ? 'password' : "text"} className='w-full border-2 border-primary rounded-md bg-muted' placeholder='Enter Password'
+                  />
+                  {/* </label> */}
+                  {/* <label className='text-primary'>Password */}
+                  <div className='relative w-full'>
+                    <input type={hide ? 'password' : "text"} className='w-full input text-base font-semibold border-b-4' placeholder='Enter Password'
                       {...register('password', { required: true })}
                     />
                     <span onClick={() => setHide(!hide)} className="text-2xl absolute top-1/2 -translate-y-1/2 right-2 text-primary">{hide ? <AiFillEye /> : <AiFillEyeInvisible />}</span>
-                  </div></label>
-                  <label className='text-primary'>Confirm Password
-                  <div className='relative'>
-                    <input type={hide ? 'password' : "text"} className='w-full border-2 border-primary rounded-md bg-muted' placeholder='Enter Confirm Password'
+                  </div>
+                  {/* </label> */}
+                  {/* <label className='text-primary'>Confirm Password */}
+                  <div className='relative w-full'>
+                    <input type={hide ? 'password' : "text"} className='w-full input text-base font-semibold border-b-4' placeholder='Enter Confirm Password'
                       {...register('confirm_password', { required: true })}
                     />
                     <span onClick={() => setHide(!hide)} className="text-2xl absolute top-1/2 -translate-y-1/2 right-2 text-primary">{hide ? <AiFillEye /> : <AiFillEyeInvisible />}</span>
-                  </div></label>
-                  <button className='w-full bg-primary text-white rounded-md py-2 font-bold'>Register</button>
+                  </div>
+                  {/* </label> */}
+                  <button className='text-base border-4 border-primary w-[200px] text-primary hover:bg-primary hover:text-white rounded-md  py-2 mt-4  font-extrabold'>Register</button>
                 </form>
               </div>
             </div>

@@ -7,20 +7,23 @@ import PageTitle from '../../component/PageTitle/PageTitle';
 import { useForm } from 'react-hook-form';
 import { Link } from 'react-router-dom';
 import {useDispatch} from 'react-redux' 
+import { useLoginUserMutation } from "@/redux/features/auth/authApi";
 
 const Login = () => {
 const dispatch = useDispatch()
-// const [singInUser , {}]= loginUser()
+const [singInUser , {isLoading, isError, isSuccess, error, data}]= useLoginUserMutation()
 const [hide, setHide] = React.useState(false)
 
     const { register, handleSubmit, reset } = useForm();
 
-    const onSubmit = (data) => {
+    const onSubmit = async(data) => {
         console.log(data)
         
-        // const result = dispatch(singInUser(data))
-console.log(result)
-        // reset();
+        const result = await singInUser(data)
+        console.log("🚀 ~ onSubmit ~ result:", result)
+        console.log("🚀 ~ onSubmit ~ error:", error)
+
+
     };
 
     return (
@@ -45,19 +48,19 @@ console.log(result)
     
 </div>
 <div className='w-full'>
-<form onSubmit={handleSubmit(onSubmit)} className='w-full flex flex-col gap-2'>
-        <label className='text-primary'>Email</label>
-        <input type='text' className='w-full border-2 border-primary rounded-md bg-muted' placeholder='Email' 
+<form onSubmit={handleSubmit(onSubmit)} className='w-full flex items-center flex-col gap-2'>
+        {/* <label className='text-primary'>Email</label> */}
+        <input  title="Email Address" type='text' className='input text-base font-semibold border-b-4' placeholder='Email' 
          {...register('email', { required: true })}
         />
-        <label className='text-primary'>Password</label>
-        <div className='relative'>
-        <input type={hide?'password' : "text"} className='w-full border-2 border-primary rounded-md bg-muted'  placeholder='Password'
+        {/* <label className='text-primary'>Password</label> */}
+        <div className='relative w-full' title="Password">
+        <input type={hide?'password' : "text"} className='input text-base font-semibold border-b-4'  placeholder='Password'
          {...register('password', { required: true })}
         />
       <span onClick={()=>setHide(!hide)} className="text-2xl absolute top-1/2 -translate-y-1/2 right-2 text-primary">{hide ? <AiFillEye /> :  <AiFillEyeInvisible />}</span>
         </div>
-        <button className='w-full bg-primary text-white rounded-md py-2 font-bold'>Login</button>
+        <button className='text-base border-4 border-primary w-[200px] text-primary hover:bg-primary hover:text-white rounded-md  py-2 mt-4  font-extrabold'>Login</button>
     </form>
 </div>
 </div>

@@ -19,6 +19,7 @@ import ManageServices from "../../Pages/dashboard/admin/ManageServices";
 import MangeClients from "../../Pages/dashboard/admin/MangeClients";
 import DashboardLayout from "../../layout/DashboardLayout";
 import ManageProjects from "../../Pages/dashboard/admin/ManageProject/ManageProjects";
+import DashboardProtector from "@/Protector/DashboardProtector";
 
 
 const router = createBrowserRouter([
@@ -152,32 +153,32 @@ const router = createBrowserRouter([
     },
     {
         path: "/dashboard",
-        element: <DashboardLayout />,
+        element: <DashboardProtector><DashboardLayout /></DashboardProtector>,
         errorElement: <ErrorPage />,
         children: [
             {
                 path: 'home', 
-                element: <DashboardHome />
+                element: <DashboardProtector><DashboardHome /></DashboardProtector>
             },
             {
                 path: 'manage-projects', 
-                element: <ManageProjects />
+                element: <DashboardProtector><ManageProjects /></DashboardProtector>
             },
             {
                 path: 'manage-projects/:access_id', 
-                element: <ManageProjects />
+                element:<DashboardProtector> <ManageProjects /></DashboardProtector>
             },
             {
                 path: 'manage-service', 
-                element: <ManageServices />
+                element: <DashboardProtector><ManageServices /></DashboardProtector>
             },
             {
                 path: 'manage-client', 
-                element: <MangeClients />
+                element:<DashboardProtector> <MangeClients /></DashboardProtector>
             },
             {
                 path: 'manage-users', 
-                element: <ManageUsers />
+                element: <DashboardProtector><ManageUsers /></DashboardProtector>
             },
             {
                 path: "register-user",
