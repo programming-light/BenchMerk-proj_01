@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 
 const DashboardProtector = ({ children }) => {
     const navigate = useNavigate()
-    const user = true
+    const user = false
 
     if (user) {
         return children;

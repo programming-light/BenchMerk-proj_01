@@ -77,7 +77,7 @@ exports.postUsers = async (req, res) => {
       const info = await transporter.sendMail({
         from: `"Benchmark Mail Test 👻" <${process.env.gmail}>`, // sender address
         to: "atik.devoloper@gmail.com", // list of receivers
-        subject: "Hello ✔", // Subject line
+        subject: "User", // Subject line
         text: "Hello world?", // plain text body
         html: "<b>Hello world?</b>", // html body
       });
