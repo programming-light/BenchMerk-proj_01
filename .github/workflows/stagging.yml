@@ -23,6 +23,6 @@ jobs:
           username: ${{ secrets.FTP_USER }}
           password: ${{ secrets.FTP_PASS }}
           port: 2121  # Specify your SFTP port here
-          protocol: sftp
+          protocol: fpt
           local-dir: Client/dist/
           server-dir: www/
