@@ -1,4 +1,5 @@
 import cryptoJs from "crypto-js";
+
 const cryptoJs_SP = import.meta.env.VITE_cryptoJs_SP
 
 export const encryptData = (data) => {
@@ -10,7 +11,8 @@ export const decryptData = (encryptedData) => {
     return decrypted;
 }
 
-export const encryptDataAndStore = (storName, data) => {
+export const encryptDataAndStore = (storName, recevedData) => {
+    const data = JSON.stringify(recevedData)
     const encrypted = cryptoJs.AES.encrypt(data, cryptoJs_SP).toString();
     localStorage.setItem(storName, encrypted)
 }
@@ -18,11 +20,16 @@ export const encryptDataAndStore = (storName, data) => {
 
 export const decryptDataFromStore = (storName) => {
     const encryptedData = localStorage.getItem(storName)
-    if(encryptedData){
+
+    if (encryptedData) {
         const decryptData = cryptoJs.AES.decrypt(encryptedData, cryptoJs_SP).toString(cryptoJs.enc.Utf8)
-        return decryptData
+        console.log("🚀 ~ decryptDataFromStore ~ encryptedData:", JSON.parse(decryptData))
+        return JSON.parse(decryptData)
     }
 }
 
 
+export const removeFromStore = (storName) => {
+    localStorage.removeItem(storName)
+}
 

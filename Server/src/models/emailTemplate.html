@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        img {
+            align-items: center;
+            align-self: center;
+            width: 200;
+        }
+        .container { max-width: 600px; margin: auto; padding: 20px; border: 1px solid #ddd; border-radius: 10px; }
+        .header { color: #333; }
+        .table { width: 100%; margin: 20px 0; border-collapse: collapse; }
+        .th, .td { padding: 8px; border-bottom: 1px solid #ddd; }
+        .th { text-align: left; background: #f2f2f2; }
+        .button { display: inline-block; padding: 10px 20px; color: #fff; background: #28a745; border-radius: 5px; text-decoration: none; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="header">User Authentication</h1>
+        <p>Assalamualaikum {{name}},</p>
+        <p>Welcome to Benchmark!</p>
+        <img src="https://i.ibb.co/Ks5qPd8/BMCLlogo.webp" height="200px"  width="200px"/>
+        <table class="table">
+            <tr>
+                <th class="th">Name</th>
+                <td class="td">{{name}}</td>
+            </tr>
+            <tr>
+                <th class="th">Email</th>
+                <td class="td">{{email}}</td>
+            </tr>
+            <tr>
+                <th class="th">Password</th>
+                <td class="td">{{password}}</td>
+            </tr>
+        </table>
+        <p style="text-align: center;">
+            <a href="https://bconsbd.com/login" class="button">Login</a>
+        </p>
+        <p>Thank you,<br/>Benchmark Team</p>
+    </div>
+</body>
+</html>

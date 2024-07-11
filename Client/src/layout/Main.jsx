@@ -8,6 +8,8 @@ import 'aos/dist/aos.css';
 import CustomModal from '@/component/modal/CustomModal';
 import { useDispatch } from 'react-redux';
 import { openModal } from '@/redux/features/tabsAndModal/modalSlice';
+import { decryptDataFromStore } from '@/utility/encryptAnDycript';
+import { setCredentials, setLoading } from '@/redux/features/auth/authSlice';
 
 const Main = () => {
 const dispatch = useDispatch()
@@ -36,6 +38,15 @@ const dispatch = useDispatch()
 
   React.useEffect(()=>{
     dispatch(openModal('developmentModal'))
+    const user = decryptDataFromStore('user')
+    const token = decryptDataFromStore('acToken')
+    if(user){
+      dispatch(setCredentials({token, user}))
+      dispatch(setLoading(false))
+    }else{
+      dispatch(setLoading(false))
+    }
+    
   },[])
   return (
     <div className='aos'>

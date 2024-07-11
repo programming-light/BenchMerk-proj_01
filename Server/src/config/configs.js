@@ -24,7 +24,12 @@ const config = {
   youtube: {
     client_id: process.env.client_id,
     client_secret: process.env.client_secret,
-  }
+  },
+  gmail:{
+    id: process.env.gmail,
+    pass: process.env.mailPassword
+  },
+  salt: process.env.encryptSalt
 }
 
 

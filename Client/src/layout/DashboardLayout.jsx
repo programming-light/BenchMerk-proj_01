@@ -1,12 +1,20 @@
 import { AiOutlineClose } from "react-icons/ai";
 import React from 'react';
 import logo from '/BMCLlogo.svg'
-import { Link, NavLink, Outlet, useNavigate, useNavigation, useParams } from "react-router-dom";
-import { useDispatch } from "react-redux";
+import { Link, NavLink, Outlet, useNavigate} from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
 import { setDropboxStatus } from "@/redux/features/dropbox/dropBoxSlice";
+import { Toaster } from "@/components/ui/toaster";
+
+import useLogout from "@/utility/Hooks/useLogout";
+import { logOut } from "@/redux/features/auth/authSlice";
+import { removeFromStore } from "@/utility/encryptAnDycript";
+
 const DashboardLayout = () => {
+   const { user } = useSelector((state) => state.authSlice);
    const dispatch = useDispatch()
    const navigate = useNavigate()
+   const {handleLogout} = useLogout()
    // states
    const [showProfile, setShowProfile] = React.useState(false)
    const [showSidebar, setShowSidebar] = React.useState(false)
@@ -19,7 +27,7 @@ const DashboardLayout = () => {
       }, 100);
    };
 
-// menu navigation
+   // menu navigation
    const navLinkStyle = ({ isActive }) => isActive ? 'bg-gray-100 DSideNavLink group' : ' DSideNavLink group';
    const menu = <ul className=" font-medium flex flex-col ">
       <li>
@@ -66,7 +74,7 @@ const DashboardLayout = () => {
          </NavLink>
       </li>
       <li>
-         <NavLink to={'/admin'} className={navLinkStyle + 'mt-auto'}>
+         <NavLink to={'/login'} className={navLinkStyle + 'mt-auto'}>
             <svg className="flex-shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 16">
                <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M1 8h11m0 0L8 4m4 4-4 4m4-11h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-3" />
             </svg>
@@ -84,8 +92,7 @@ const DashboardLayout = () => {
          </NavLink>
       </li>
    </ul>
-
-
+// logout
 
 
 
@@ -94,13 +101,14 @@ const DashboardLayout = () => {
    // route auto redirect to home 
    const route = (window.location?.pathname)?.split('/')
    const lastPathIndex = route.length - 1
-   
+
    React.useEffect(() => {
-      if(window.location.hash.includes('#access_token')){
+      if (window.location.hash.includes('#access_token')) {
          dispatch(setDropboxStatus(true))
       }
       if (route[lastPathIndex] === '') navigate('./home')
    }, [])
+
 
    return (
       <>
@@ -144,16 +152,16 @@ const DashboardLayout = () => {
                         <div>
                            <button onClick={() => setShowProfile(!showProfile)} type="button" className="flex text-sm bg-gray-800 rounded-full focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600" aria-expanded="false" data-dropdown-toggle="dropdown-user">
                               <span className="sr-only">Open user menu</span>
-                              <img className="w-8 h-8 rounded-full" src="https://flowbite.com/docs/images/people/profile-picture-5.jpg" alt="user photo" />
+                              <img className="w-8 h-8 rounded-full" src={user?.avatar} alt="user photo" />
                            </button>
                         </div>
                         <div className={`z-50  my-4 text-base list-none bg-white divide-y divide-gray-100 rounded shadow dark:bg-gray-700 dark:divide-gray-600 ${showProfile ? 'absolute top-8 right-2' : 'hidden'}`} id="dropdown-user">
                            <div className="px-4 py-3" role="none">
                               <p className="text-sm text-gray-900 dark:text-white" role="none">
-                                 Neil Sims
+                                 {user?.name}
                               </p>
                               <p className="text-sm font-medium text-gray-900 truncate dark:text-gray-300" role="none">
-                                 user@gmail.com
+                                 {user?.email}
                               </p>
                            </div>
                            <ul className="py-1" role="none">
@@ -166,8 +174,8 @@ const DashboardLayout = () => {
                               <li>
                                  <Link to={'./'} className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white" role="menuitem">Earnings</Link>
                               </li>
-                              <li>
-                                 <Link to={'./'} className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white" role="menuitem">Sign out</Link>
+                              <li onClick={()=>handleLogout()}>
+                                 <Link className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white" role="menuitem">Sign out</Link>
                               </li>
                            </ul>
                         </div>
@@ -193,7 +201,7 @@ const DashboardLayout = () => {
             <div className="p-4 border-2 min-h-[calc(100vh-90px)] border-gray-200 border-dashed rounded-lg mb-4 dark:border-gray-700 mt-14">
 
                <Outlet />
-
+               <Toaster />
             </div>
          </div>
 

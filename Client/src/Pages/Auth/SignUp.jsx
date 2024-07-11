@@ -9,22 +9,34 @@ import { Link } from 'react-router-dom';
 
 import { useDispatch } from "react-redux";
 import { useRegisterUserMutation } from "@/redux/features/auth/authApi";
+import { useToast } from "@/components/ui/use-toast";
+import Spiner from "@/component/Loading/Spiner";
 const SignUp = () => {
-  const [postUser, { isLoading, isError, error, isSuccess, data }] = useRegisterUserMutation()
+  const { toast } = useToast()
+  const [postUser, { isLoading, isError, error, isSuccess, }] = useRegisterUserMutation()
   const [hide, setHide] = React.useState(false)
 
   const { register, handleSubmit, reset } = useForm();
 
-  const onSubmit = (data) => {
-    console.log(data)
-    postUser(data)
-    if(isError){
-      console.log(error)
+  const onSubmit = async (data) => {
+    const result = await postUser(data)
+    if (result?.data?.success) {
+      toast({
+        title: result?.data?.message,
+        description: "I have send a mail with the auth, kindly ask to check the address you provided."
+      })
+      reset()
+    }else{
+      console.log("false",result?.error?.data?.error)
+      toast({
+        variant: "destructive",
+        title: result?.error?.data?.error,
+        description: "Please try with another email or forget password",
+      })
     }
-    if(isSuccess){
-      console.log(data)
-      reset();
-    }
+    // if (isError) {
+    //   console.log("🚀 ~ onSubmit ~ isError:", error)
+    // }
   };
 
   return (
@@ -70,11 +82,11 @@ const SignUp = () => {
                   <div className='relative w-full'>
                     <input type={hide ? 'password' : "text"} className='w-full input text-base font-semibold border-b-4' placeholder='Enter Confirm Password'
                       {...register('confirm_password', { required: true })}
-                    />
+                    /> 
                     <span onClick={() => setHide(!hide)} className="text-2xl absolute top-1/2 -translate-y-1/2 right-2 text-primary">{hide ? <AiFillEye /> : <AiFillEyeInvisible />}</span>
                   </div>
                   {/* </label> */}
-                  <button className='text-base border-4 border-primary w-[200px] text-primary hover:bg-primary hover:text-white rounded-md  py-2 mt-4  font-extrabold'>Register</button>
+                  <button className='text-base border-4 h-12 border-primary w-[200px] text-primary hover:bg-primary hover:text-white rounded-md  py-2 mt-4  font-extrabold' disabled={isLoading}> {isLoading ? <div className="h-12"><Spiner hieght={"30px"}/></div> : "Register"} </button>
                 </form>
               </div>
             </div>
