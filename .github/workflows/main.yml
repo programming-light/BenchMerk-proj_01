@@ -5,7 +5,6 @@ on:
     branches: [atik]
     paths:
       - 'Client/dist/**'  # Trigger on changes in the Client/dist folder
-    
 
 jobs:
   web-deploy:
@@ -25,4 +24,11 @@ jobs:
           protocol: ftps
           port: 2121 
           server-dir: WWW
-          local-dir: Client/dist  # Specify the local directory containing the files to upload
+          local-dir: Client/dist  # Ensure this path is correct and points to the folder containing all files
+          exclude: |
+            **/.git*
+            **/.github/*
+            **/node_modules/*
+            **/src/*
+          delete: true  # This will delete old files on the server that are not in the current deployment
+          log-level: debug  # Enable debug logging for detailed output
