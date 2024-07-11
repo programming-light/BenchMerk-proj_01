@@ -22,9 +22,7 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USER }}
           password: ${{ secrets.FTP_PASS }}
-          port: 2121
-          protocol: ftps
-          local-dir: Client/dist/  # Ensure it ends with a '/'
+          port: 2222  # Specify your SFTP port here
+          protocol: sftp
+          local-dir: Client/dist/
           server-dir: www/
-          dangerous-clean-slate: true  # This will ensure old files are deleted
-          log-level: verbose  # Use a valid log level
