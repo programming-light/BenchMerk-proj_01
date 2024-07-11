@@ -26,5 +26,5 @@ jobs:
           protocol: ftps
           local-dir: Client/dist/  # Ensure it ends with a '/'
           server-dir: www/
-          delete: true  # This will ensure old files are deleted
-          log-level: debug  # Enable debug logging for detailed output
+          dangerous-clean-slate: true  # This will ensure old files are deleted
+          log-level: verbose  # Use a valid log level

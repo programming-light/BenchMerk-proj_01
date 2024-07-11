@@ -18,8 +18,6 @@ const Header = () => {
   const [scroll, setScroll] = useState(false)
   const [ar, setAr] = useState(false)
 
-
-
   const path = window.location.pathname;
   useEffect(() => {
     if (path === "/") {
