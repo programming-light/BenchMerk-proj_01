@@ -1,6 +1,6 @@
 {
   "scripts": {
-    "build": "cd client && npm run build && cd .. && git add .",
+    "build": "cd client && npm run build &&  cd .. && cd Sever && vercel --prod && cd .. && git add . ",
     "devc": "cd Client && npm run dev",
     "devs": "cd Server && npm run dev"
     }

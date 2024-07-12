@@ -7,8 +7,6 @@ import { setDropboxStatus } from "@/redux/features/dropbox/dropBoxSlice";
 import { Toaster } from "@/components/ui/toaster";
 
 import useLogout from "@/utility/Hooks/useLogout";
-import { logOut } from "@/redux/features/auth/authSlice";
-import { removeFromStore } from "@/utility/encryptAnDycript";
 
 const DashboardLayout = () => {
    const { user } = useSelector((state) => state.authSlice);

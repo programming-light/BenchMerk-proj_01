@@ -1,12 +1,13 @@
-name: 🚀 Deploy website on push
-
 on:
   push:
     branches:
       - atik
+  
   pull_request:
     branches:
       - atik
+      
+name: 🚀 Deploy website on push
 
 jobs:
   web-deploy:
@@ -15,14 +16,13 @@ jobs:
     steps:
       - name: 🚚 Get latest code
         uses: actions/checkout@v4
-
+    
       - name: 📂 Sync files
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.FTP_SERVER }}
+          server: bconsbd.com
           username: ${{ secrets.FTP_USER }}
           password: ${{ secrets.FTP_PASS }}
-          port: 2121  # Specify your SFTP port here
-          protocol: fpt
-          local-dir: Client/dist/
-          server-dir: www/
+          port: 2121
+          local-dir: Client/dist/  # Ensure it ends with a '/'
+          server-dir: www/        

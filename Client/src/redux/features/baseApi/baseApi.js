@@ -2,6 +2,7 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { logOut, setCredentials } from "../auth/authSlice";
 import { decryptDataFromStore, encryptDataAndStore } from "@/utility/encryptAnDycript";
 import { useNavigate } from "react-router-dom";
+import useLogout from "@/utility/Hooks/useLogout";
 
 
 // constant variables 
@@ -15,8 +16,9 @@ const baseQuery = fetchBaseQuery({
     // const token = getToken();
     if (token) {
       headers.set('Authorization', `Bearer ${token}`);
+    }else{
+      headers.set('Content-Type', 'application/json');
     }
-    headers.set('Content-Type', 'application/json');
     return headers;
   },
 });
@@ -26,9 +28,8 @@ const baseQuery = fetchBaseQuery({
 const baseQueryWithReOauth = async (args, api, extraOptions) => {
   let result = await baseQuery(args, api, extraOptions);
   if (result.error && result.error.status === 401) {
-    api.dispatch(logOut());
-    const navigate = useNavigate();
-    navigate('/login');
+   const {handleLogout} = useLogout()
+   handleLogout()
   }
   return result;
 };

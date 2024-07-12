@@ -32,10 +32,10 @@ import {
     setIsYtUploading
 } from "@/redux/features/addProject/addProjectSlice";
 import { deleteImgBBImage, uploadImages } from "@/utility/uploadToImgBB";
-
 const AddProject = ({ handleOauth }) => {
     const dispatch = useDispatch()
     const navigate = useNavigate();
+    const {token} = useSelector((state)=> state.authSlice)
 
     // const prompt = unstable_usePrompt();
 
@@ -109,6 +109,10 @@ const AddProject = ({ handleOauth }) => {
                 const response = await fetch(import.meta.env.VITE_SERVER_BASE_URL + '/project/youtube/upload', {
                     method: 'POST',
                     body: formData,
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                      },
+                    credentials: 'include'
                 });
 
                 if (!response.ok) {

@@ -15,22 +15,29 @@ const port = process.env.PORT || configs.env;
 
 
 
-// db Connection
-dbConnection()
-
-
-
-// request parser
-app.use(cors({
-  origin: config.client_url,
+// CORS Configuration
+const corsOptions = {
+  origin: [config.client_url, 'http://localhost:5173', 'https://bconsbd.com'],
   credentials: true,
-}))
+  methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
+  allowedHeaders: 'Origin,X-Requested-With,Content-Type,Accept,Authorization'
+};
+
+app.use(cors(corsOptions));
+
+// Preflight request handling
+app.options('*', cors(corsOptions));
+
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }));
 
 // rate limit
 app.use(limiter.useLimiter)
 
+
+
+// db Connection
+dbConnection()
 
 
 // routes
