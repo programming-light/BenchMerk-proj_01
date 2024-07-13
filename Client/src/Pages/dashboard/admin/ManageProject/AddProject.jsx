@@ -1,3 +1,7 @@
+import { TiDelete } from "react-icons/ti";
+import { AiFillPlusCircle } from "react-icons/ai";
+import { FaUserPlus } from "react-icons/fa";
+import { TiUserAdd } from "react-icons/ti";
 import { AiFillCloseSquare } from "react-icons/ai";
 import { AiFillSave } from "react-icons/ai";
 import { RiUploadCloud2Fill } from "react-icons/ri";
@@ -9,13 +13,14 @@ import { RiContactsBookUploadFill } from "react-icons/ri";
 import { ImCloudUpload } from "react-icons/im";
 import CSwitch from "@/component/Switch/CSwitch";
 import { useDispatch, useSelector } from "react-redux";
-import { unstable_usePrompt, useBlocker, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import DropBoxUploadFileChooser from "@/component/DropBBox/DropBoxChooser";
 import CustomModal from "@/component/modal/CustomModal";
 import { closeModal, openModal, resetModal } from "@/redux/features/tabsAndModal/modalSlice";
 import { FaYoutube } from "react-icons/fa";
 import { decryptDataFromStore, encryptDataAndStore } from "@/utility/encryptAnDycript";
 import { useForm } from "react-hook-form";
+import users from "@/../public/members.json"
 import {
     setUniqueID,
     setThumbnailPrev,
@@ -29,13 +34,20 @@ import {
     setP3dModel,
     setStatus,
     setProjectStatus,
-    setIsYtUploading
+    setIsYtUploading,
+    setYtUploadedId,
+    setContributors,
+    setContributorsAll
 } from "@/redux/features/addProject/addProjectSlice";
-import { deleteImgBBImage, uploadImages } from "@/utility/uploadToImgBB";
+import Spiner from "@/component/Loading/Spiner";
+import { usePostProjectMutation } from "@/redux/features/addProject/addProjectApi";
+import { useToast } from "@/components/ui/use-toast";
 const AddProject = ({ handleOauth }) => {
+    const { toast } = useToast()
     const dispatch = useDispatch()
     const navigate = useNavigate();
-    const {token} = useSelector((state)=> state.authSlice)
+    const { token } = useSelector((state) => state.authSlice)
+    const [postProject, { isLoading }] = usePostProjectMutation()
 
     // const prompt = unstable_usePrompt();
 
@@ -45,6 +57,7 @@ const AddProject = ({ handleOauth }) => {
         projectVideoURL,
         isProjectVideo,
         isYtUploading,
+        ytUploadedVideoId,
         imagePreview,
         isDragging,
         shortDesLength,
@@ -52,14 +65,15 @@ const AddProject = ({ handleOauth }) => {
         is3dModel,
         p3dModel,
         status,
-        projectStatus
+        projectStatus,
+        contributors
     } = useSelector((state) => state.addProjectSlice);
     // const [isModalOpen, setIsModalOpen] = useState(false);
     const [isBlocking, setIsBlocking] = useState(true);
     const [thumbnail, setThumbnail] = useState(null);
     const [uploadedPVideo, setUploadedPVideo] = useState(null);
     const [imageFile, setImageFile] = useState([]);
-
+    const members = users?.map((u) => ({ _id: u?._id, name: u?.name, profilePicture: u?.profilePicture }))
     // refs
     const thumbnailRef = useRef(null);
     const videoUploadRef = useRef(null);
@@ -73,13 +87,20 @@ const AddProject = ({ handleOauth }) => {
     const handleThumbnail = (e) => {
         if (thumbnailRef.current) thumbnailRef.current.click()
     }
-    const handleThumbnailChange = (e) => {
-        const thumbFile = e.target.files[0]
-        if (thumbFile) {
-            const url = URL.createObjectURL(thumbFile)
-            dispatch(setThumbnailPrev(url))
-            setThumbnail(thumbFile)
-        }
+    // const handleThumbnailChange = (e) => {
+    //     const thumbFile = e.target.files[0]
+    //     if (thumbFile) {
+    //         const url = URL.createObjectURL(thumbFile)
+    //         dispatch(setThumbnailPrev(url))
+    //         setThumbnail(thumbFile)
+    //     }
+    // }
+
+    const handleThumbnailPrev = (thumb) => {
+        console.log("🚀 ~ handleThumbnailPrev ~ thumb:", thumb)
+        encryptDataAndStore("thumb", thumb[0]?.url)
+        dispatch(setThumbnailPrev(thumb[0]?.url))
+
     }
     // video Upload
     const handleUploadVideo = (e) => {
@@ -111,7 +132,7 @@ const AddProject = ({ handleOauth }) => {
                     body: formData,
                     headers: {
                         'Authorization': `Bearer ${token}`
-                      },
+                    },
                     credentials: 'include'
                 });
 
@@ -121,12 +142,17 @@ const AddProject = ({ handleOauth }) => {
 
                 const res = await response.json();
                 const videoId = res.videoId
-                if (videoId) encryptDataAndStore('videoId', videoId)
+                if (videoId) {
+                    encryptDataAndStore('videoId', videoId)
+                    dispatch(setYtUploadedId(videoId))
+                }
 
                 if (res?.refAuth) {
                     handleOauth()
                 }
                 dispatch(setIsYtUploading(false))
+                dispatch(closeModal('projectVideoModal'));
+                dispatch(resetModal());
                 // Handle further actions based on the response if  
             } catch (error) {
                 console.error('Error uploading video:', error);
@@ -146,15 +172,27 @@ const AddProject = ({ handleOauth }) => {
         }
     };
 
-    const handleFileChange = async (event) => {
-        // const file = event.target.files[0];
-        const fileArray = event.target.files;
-        console.log("🚀 ~ handleFileChange ~ fileArray:", fileArray)
+    // const handleFileChange = async (event) => {
+    //     // const file = event.target.files[0];
+    //     const fileArray = event.target.files;
+    //     console.log("🚀 ~ handleFileChange ~ fileArray:", fileArray)
 
-        if (fileArray.length > 0) {
-            const urls = await uploadImages(fileArray, imagePreview, dispatch, setImagePreview)
-            console.log("🚀 ~ handleFileChange ~ urls:", urls)
-        }
+    //     if (fileArray.length > 0) {
+    //         const urls = await uploadImages(fileArray, imagePreview, dispatch, setImagePreview)
+    //         console.log("🚀 ~ handleFileChange ~ urls:", urls)
+    //     }
+    // };
+    const handleImagePreview = async (files) => {
+        const allImages = [...imagePreview, ...files]
+        encryptDataAndStore('sImgP', allImages)
+        dispatch(setImagePreview(allImages))
+
+    };
+    const handleDeleteImagePreview = (url) => {
+        const result = imagePreview?.filter(img => img?.url !== url)
+        encryptDataAndStore('sImgP', result)
+        dispatch(setImagePreview(result))
+
     };
 
     // DELETE THE IMAGE
@@ -175,43 +213,36 @@ const AddProject = ({ handleOauth }) => {
 
     const { register, handleSubmit, reset, watch, formState } = useForm();
     const { isDirty } = formState
-    const onSubmit = (data) => {
-        console.log(data)
-
-        // const result = dispatch(singInUser(data))
+    const onSubmit = async (data) => {
+        const cont = contributors?.map(u => ({ _id: u?._id }))
+        data.contributors = cont
+        data.thumbnail = thumbnailPrev
+        data.isProjectVideo = isProjectVideo
+        data.imagePreview = imagePreview?.map(p => p?.url)
+        data.isFeature = isFeatured
+        data.is3dModel = is3dModel
+        data.p3dModel = (p3dModel?.find(p => p?.url))?.url
+        data.status = status
+        data.projectStatus = projectStatus
+        data.videoURL = ytUploadedVideoId
+        const result = await postProject(data)
         console.log(result)
-        // reset();
-    };
-
-
-
-
-
-    const handleModalClose = () => {
-
-        dispatch(closeModal('promptModal')); // Dispatch action to close modal
-        dispatch(resetModal()); // Dispatch action to close modal
-    };
-
-    const handleSaveAndLeave = () => {
-        dispatch(closeModal('promptModal')); // Dispatch action to close modal
-
-    }
-    useBlocker((tx) => {
-        if (isDirty) {
-
-            dispatch(openModal('promptModal'));
-        } else {
-            tx.retry();
+        if (result.success) {
+            toast({
+                title: result?.data?.message,
+                description: "You May Submit another Project"
+            })
+            reset();
         }
-    }, isBlocking);
+    };
 
     useEffect(() => {
         const handleBeforeUnload = (event) => {
             if (isDirty) {
+                const message = 'You have unsaved changes. Are you sure you want to leave?';
                 event.preventDefault();
-                event.returnValue = ''; // Required for some browsers
-                dispatch(openModal('promptModal'));
+                event.returnValue = message; // For most browsers
+                return message; // For some browsers
             }
         };
 
@@ -220,7 +251,25 @@ const AddProject = ({ handleOauth }) => {
         return () => {
             window.removeEventListener('beforeunload', handleBeforeUnload);
         };
-    }, [isDirty, dispatch]);
+    }, [isDirty]);
+
+
+    useEffect(() => {
+        const videoId = decryptDataFromStore("videoId")
+        if (videoId) dispatch(setYtUploadedId(videoId))
+
+        const sliderImage = decryptDataFromStore('sImgP')
+        if (sliderImage) dispatch(setImagePreview(sliderImage))
+
+        const thumb = decryptDataFromStore("thumb")
+        if (thumb) dispatch(setThumbnailPrev(thumb))
+
+        const contributors = decryptDataFromStore("contributors")
+        if (contributors) dispatch(setContributorsAll(contributors))
+        const model3d = decryptDataFromStore("model3d")
+        if (model3d) dispatch(setP3dModel(model3d))
+
+    }, [])
 
     return (<>
         <form onSubmit={handleSubmit(onSubmit)} >
@@ -228,7 +277,15 @@ const AddProject = ({ handleOauth }) => {
             <div className="xl:flex gap-1 p-2 ">
                 <div className="w-full xl:w-[60%]  mt-5">
                     {/* thumbnail */}
-                    <div onClick={handleThumbnail} className="bg-muted overflow-hidden relative mb-5 cursor-pointer font-bold  h-52 shadow-sm rounded-md flex items-center flex-col justify-center ">
+
+                    <DropBoxUploadFileChooser extensions={[".jpg", ".jpeg", ".png", ".webp"]} setFiles={setThumbnail} callBackFunc={handleThumbnailPrev} btnText={<div className="bg-muted overflow-hidden relative mb-5 cursor-pointer font-bold  h-52 shadow-sm rounded-md flex items-center flex-col justify-center ">
+                        {thumbnailPrev && <img src={thumbnailPrev} className={' w-full h-full absolute z-50 top-0 left-0'} />}
+                        <ImCloudUpload className="text-primary" size={35} />
+                        <h2>Thumbnail</h2>
+                    </div>} />
+
+
+                    {/* <div onClick={handleThumbnail} className="bg-muted overflow-hidden relative mb-5 cursor-pointer font-bold  h-52 shadow-sm rounded-md flex items-center flex-col justify-center ">
                         {thumbnailPrev && <img src={thumbnailPrev} className={' w-full h-full absolute z-50 top-0 left-0'} />}
                         <ImCloudUpload className="text-primary" size={35} />
                         <h2>Thumbnail</h2>
@@ -239,16 +296,16 @@ const AddProject = ({ handleOauth }) => {
                             accept="image/*"
                             onChange={handleThumbnailChange}
                         />
-                    </div>
+                    </div> */}
 
                     {/*Project Slider Images*/}
                     <h2 className="flex gap-2  items-center text-center text-lg font-semibold"> <RiContactsBookUploadFill className="text-primary" size={25} /> Upload Slider Images</h2>
                     <div className={`grid grid-cols-3 shadow-sm gap-3 bg-muted justify-start p-3 items-center   min-h-52 rounded-md ${isDragging && 'border-2 border-dashed'}`}>
-                        <DropBoxUploadFileChooser btnText={<div className="h-28 w-40 bg-white border-2 cursor-pointer border-dashed flex flex-col items-center justify-center shadow-sm rounded">
+                        <DropBoxUploadFileChooser extensions={[".jpg", ".jpeg", ".png", ".webp"]} setFiles={setImageFile} isMultiple={true} callBackFunc={handleImagePreview} btnText={<div className="h-28 w-40 bg-white border-2 cursor-pointer border-dashed flex flex-col items-center justify-center shadow-sm rounded">
                             <RiImageAddFill className="text-primary" size={25} />
                             <p>Click here..</p>
                         </div>
-                        } files={p3dModel} setFiles={setP3dModel} />
+                        } />
 
 
 
@@ -258,17 +315,17 @@ const AddProject = ({ handleOauth }) => {
                         </div> */}
 
 
-                        <input
+                        {/* <input
                             ref={sliderImageRef}
                             type="file"
                             style={{ display: 'none' }}
                             accept="image/*"
                             onChange={handleFileChange}
                             multiple
-                        />
+                        /> */}
 
-                        {imagePreview?.map(({ url, deleteUrl }) => <div key={url} className="h-28 w-40 rounded-md relative bg-white  flex items-center justify-center shadow-sm ">
-                            <RxCross2 onClick={() => deleteImgBBImage(deleteUrl, imagePreview, dispatch, setImagePreview)} className="text-thardary absolute font-black cursor-pointer -top-1 -right-1 bg-white rounded-full p-1 border-thardary border" size={25} />
+                        {imagePreview?.map(({ url }) => <div key={url} className="h-28 w-40 rounded-md relative bg-white  flex items-center justify-center shadow-sm ">
+                            <RxCross2 onClick={() => handleDeleteImagePreview(url)} className="text-thardary absolute font-black cursor-pointer -top-1 -right-1 bg-white rounded-full p-1 border-thardary border" size={25} />
                             <img src={url} className="h-full w-full rounded-md" />
                         </div>)}
                     </div>
@@ -322,7 +379,10 @@ const AddProject = ({ handleOauth }) => {
                     <div className="shadow-sm bg-muted/10 w-full p-3 mt-1 font-semibold text-sm rounded-md border border-gray-300">
                         <div className="flex items-center justify-between gap-3">
                             <label htmlFor="isFeatured">3D Model</label>
-                            {is3dModel && <DropBoxUploadFileChooser btnText={'3dModel'} files={p3dModel} setFiles={setP3dModel} />}
+                            {is3dModel && <DropBoxUploadFileChooser btnText={'3dModel'} files={p3dModel} callBackFunc={(e) => {
+                                dispatch(setP3dModel(e))
+                                encryptDataAndStore("model3d", e)
+                            }} setFiles={setP3dModel} />}
 
                             <CSwitch
                                 id="is3dMode"
@@ -355,7 +415,7 @@ const AddProject = ({ handleOauth }) => {
                             </div>
 
 
-                            {isProjectVideo && <div className="relative"><input className="input"    {...register('videoURL', { required: true })} title="Project Video URL" type="url" placeholder="If project video URL Available (if not  click upload)" /> <RiUploadCloud2Fill onClick={() => projectVideoURL ? dispatch(openModal('projectVideoModal')) : handleUploadVideo()} className="text-thardary absolute cursor-pointer right-0 top-1/2 -translate-y-1/2" size={25} /></div>}
+                            {isProjectVideo && <div className="relative"><input className="input"    {...register('videoURL', { required: true })} title="Project Video URL" type="url" defaultValue={ytUploadedVideoId && "https://www.youtube.com/embed/" + ytUploadedVideoId} placeholder="project video URL" /> <RiUploadCloud2Fill onClick={() => projectVideoURL ? dispatch(openModal('projectVideoModal')) : handleUploadVideo()} className="text-thardary absolute cursor-pointer right-0 top-1/2 -translate-y-1/2" size={25} /></div>}
                             <input
                                 ref={videoUploadRef}
                                 type="file"
@@ -373,7 +433,7 @@ const AddProject = ({ handleOauth }) => {
                                 </div>}
 
                                 footer={
-                                    <div className="flex gap-2 items-center justify-center w-full">     <button onClick={handleTriggerUploadVideo} className=" iconButton bg-thardary text-white"><FaYoutube /> Youtube</button>
+                                    <div className="flex gap-2 items-center justify-center w-full">     <button onClick={handleTriggerUploadVideo} disabled={isYtUploading} className=" iconButton bg-thardary text-white w-52 flex justify-center items-center max-h-10">{isYtUploading ? <Spiner height={"80px"} /> : <><FaYoutube /> Youtube</>}</button>
                                     </div>
                                 }
                             />
@@ -413,16 +473,50 @@ const AddProject = ({ handleOauth }) => {
                 <textarea    {...register('ApproachSolutionDes', { required: true })} title="Approach and Solution Description" className="textarea" placeholder="Type Approach and Solution Description" rows="4" ></textarea>
             </fieldset>
 
+
+            <fieldset className="space-y-4 border-t-2 p-4  mt-5 text-primary">
+                <legend className=" text-center px-4 text-base font-semibold  border-2 rounded-full">Contributors</legend>
+                <div className="flex gap-4 flex-wrap items-center text-base font-semibold">
+                    {contributors?.length > 0 ? contributors?.map(cont => <div key={cont?.name} className="border-2 border-primary rounded-full overflow-hidden cursor-pointer" title={cont?.name}> <img onClick={() => {
+                        const result = contributors?.filter(u => u?._id !== cont?._id)
+                        if (result) {
+                            dispatch(setContributorsAll(result))
+                            encryptDataAndStore("contributors", result)
+                        }
+                    }} src={cont?.profilePicture} className="h-16 w-16" /> </div>) : <p >Please Select Contributors of this Project</p>}
+                    <CustomModal title={<p className="mr-7">Select Contributor</p>} id={"contributorsModal"} triggerText={<button type="button" className=" text-2xl text-primary p-3 rounded-full bg-muted"><FaUserPlus />  </button>}
+                        content={<div className="max-h-[500px] overflow-y-auto compScroll rounded-md">
+                            <div className="text-right mb-2 w-full">
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        dispatch(setContributorsAll(members));
+                                        encryptDataAndStore("contributors", members);
+                                        dispatch(closeModal("contributorsModal"))
+                                    }} className="btn-primary"> Select All</button>
+                            </div>
+                            {members?.map(({ _id, name, profilePicture }) => <div key={_id} className="bg-muted rounded-md p-2 mb-2 flex gap-3 items-center">
+                                <img src={profilePicture} className="h-16 w-16 rounded-full" />
+                                <p className="text-sm font-medium">{name}</p>
+                                <AiFillPlusCircle onClick={() => {
+                                    dispatch(setContributors({ _id, name, profilePicture }))
+                                    dispatch(closeModal("contributorsModal"))
+                                    if (!(contributors?.find(u => u?._id === _id))) {
+                                        encryptDataAndStore('contributors', [...contributors, { _id, name, profilePicture }])
+                                    }
+                                }} className="text-xl cursor-pointer text-primary ml-auto" />
+                            </div>)}
+                        </div>}
+                    />
+                </div>
+            </fieldset>
+
+
             <div className="text-center">
-                <button className="px-4 py-2 bg-primary text-lg font-bold min-w-[250px] text-white rounded-lg mb-10" type="submit">Submit</button>
+                <button className="px-4 py-2 bg-primary text-lg font-bold min-w-[250px] text-white rounded-lg mb-10" type="submit" disabled={isLoading}> {isLoading ? <div className="h-12"><Spiner hieght={"30px"} /></div> : "Submit"}</button>
             </div>
         </form>
 
-        {/* prompt modal */}
-        <CustomModal id="promptModal" title="Unsaved Changes !!!" content={<p>You have unsaved changes. Do you really want to leave?</p>} footer={<><button className="iconButton" onClick={handleSaveAndLeave
-
-        }><AiFillSave /> Save</button>
-            <button className="iconButton" onClick={handleModalClose}><AiFillCloseSquare /> Close</button></>} />
 
     </>
     );

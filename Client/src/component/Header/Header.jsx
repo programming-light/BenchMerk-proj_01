@@ -65,7 +65,7 @@ const Header = () => {
               Contact
             </NavLink >
           { user?.name &&  
-            <NavLink onClick={() => setAr(true)} to={"/dashboard"} className={({ isActive }) => isActive ? "block  font-semibold text-red-600 hover:text-indigo-400" : "block  font-semibold hover:text-fourth px-4 py-2 rounded-full bg-primary "}>
+            <NavLink  to={"/dashboard/home"} className={ "block  font-semibold text-fourth hover:text-muted border-2 border-primary hover:border-thardary px-4 py-2 rounded-full bg-primary "}>
               Dashboard
             </NavLink >}
           </ul>

@@ -21,10 +21,10 @@ const CustomModal = ({ id, triggerText, title, description, content, footer }) =
   };
 
   return (
-    <div className="absolute">
-      <Dialog open={isOpen} onOpenChange={(open) => open ? dispatch(openModal(id)) : handleClose()}>
+    <Dialog  open={isOpen} onOpenChange={(open) => open ? dispatch(openModal(id)) : handleClose()}>
         <DialogTrigger onClick={() => dispatch(openModal(id))}>{triggerText}</DialogTrigger>
-        <DialogContent className="max-w-full w-auto p-4">
+        <div className="absolute">
+        <DialogContent className="max-w-full md:w-auto p-4">
           <DialogHeader>
             <DialogTitle>{title}</DialogTitle>
             <DialogDescription>{description}</DialogDescription>
@@ -36,8 +36,8 @@ const CustomModal = ({ id, triggerText, title, description, content, footer }) =
             {footer}
           </DialogFooter>}
         </DialogContent>
-      </Dialog>
     </div>
+      </Dialog>
   );
 };
 

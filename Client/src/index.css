@@ -508,16 +508,7 @@ body {
 }
 
 .btn-primary {
-    background-color: var(--thardary);
-    color: var(--fourth);
-
-    &:hover {
-        background-color: var(--primary);
-        border-color: var(--thardary);
-    }
-
-    ;
-    @apply rounded-md text-nowrap font-semibold pl-5 p-2 text-center hover:border-2 transition-all duration-200 text-xl
+    @apply rounded-md bg-thardary text-fourth hover:bg-primary border-2  border-thardary text-nowrap font-semibold pl-5 p-2 text-center hover:border-2 transition-all duration-200 text-sm
 }
 
 .iconButton {

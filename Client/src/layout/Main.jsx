@@ -51,9 +51,10 @@ const dispatch = useDispatch()
   return (
     <div className='aos'>
         <Header />
-        <div className="min-h-[calc(100vh-80px)] aos">
-        <CustomModal id="developmentModal"  title='This Site is Under Development' description={'If you encounter any inconvenience, please accept our apologies!'}/>
-            <Outlet />
+        <div className="min-h-[calc(100vh-80px)] aos" >
+          <div className='absolute'> <CustomModal id="developmentModal"  title='This Site is Under Development' description={'If you encounter any inconvenience, please accept our apologies!'}/>
+          </div>
+                   <Outlet />
         </div>
 
         <Footer />

@@ -7,7 +7,9 @@ const initialState = {
     uploadedPVideo: null,
     projectVideoURL: '',
     isProjectVideo: true,
+    isProjectVideo: true,
     isYtUploading: false,
+    ytUploadedVideoId: '',
     imageFile: [],
     imagePreview: [],
     isDragging: false,
@@ -17,6 +19,7 @@ const initialState = {
     p3dModel: [], // 3dModel File
     status: 'publish',
     projectStatus: 'Completed',
+    contributors: []
 };
 
 const addProjectSlice = createSlice({
@@ -44,12 +47,16 @@ const addProjectSlice = createSlice({
         setIsYtUploading(state, { payload }) {
             state.isYtUploading = payload
         },
+        setYtUploadedId(state, { payload }) {
+            state.ytUploadedVideoId = payload
+        },
         setImageFile(state, action) {
             state.imageFile = action.payload;
         },
         setImagePreview(state, action) {
             state.imagePreview = action.payload;
         },
+
         setIsDragging(state, action) {
             state.isDragging = action.payload;
         },
@@ -70,7 +77,17 @@ const addProjectSlice = createSlice({
         },
         setProjectStatus(state, action) {
             state.projectStatus = action.payload;
+        },
+        setContributors(state, { payload }) {
+            const exist = state.contributors?.find(cont => cont?._id === payload?._id)
+            if (!exist) {
+                state.contributors = [...state.contributors, payload]
+            }
+        },
+        setContributorsAll(state, { payload }) {
+            state.contributors = payload
         }
+
     }
 });
 
@@ -82,6 +99,7 @@ export const {
     setProjectVideoURL,
     setIsProjectVideo,
     setIsYtUploading,
+    setYtUploadedId,
     setImageFile,
     setImagePreview,
     setIsDragging,
@@ -90,7 +108,9 @@ export const {
     setIs3dModel,
     setP3dModel,
     setStatus,
-    setProjectStatus
+    setProjectStatus,
+    setContributors,
+    setContributorsAll
 } = addProjectSlice.actions;
 
 export default addProjectSlice.reducer;

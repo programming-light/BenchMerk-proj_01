@@ -2,6 +2,14 @@ import { baseApi } from "../baseApi/baseApi"
 
 const addProjectApi = baseApi.enhanceEndpoints({ addTagTypes: ['AddProject', 'youtube'] }).injectEndpoints({
     endpoints: builder => ({
+
+        postProject: builder.mutation({
+            query:(body)=>({
+                url: 'projects/add-project',
+                method: 'POST',
+                body,
+            })
+        }),
         // Youtube Api 
         // Youtube Oauth2.0
         getYoutubeOauth: builder.mutation({
@@ -23,4 +31,4 @@ const addProjectApi = baseApi.enhanceEndpoints({ addTagTypes: ['AddProject', 'yo
         })
     })
 })
-export const { useGetYoutubeOauthMutation, usePostYoutubeVideoMutation } = addProjectApi
+export const { useGetYoutubeOauthMutation, usePostYoutubeVideoMutation, usePostProjectMutation } = addProjectApi

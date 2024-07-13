@@ -7,16 +7,14 @@ const DropBoxUploadFileChooser = ({ btnText, files = [], setFiles, isMultiple, e
     const dropbox_app_key = import.meta.env.VITE_dropbox_app_key;
 
     const onSuccess = (files) => {
-        console.log("Dropbox Success Callback triggered with files:", files);
+
         if (files && files.length > 0) {
             const filesURL = files.map(file => {
-                console.log("File received:", file);
                 // Convert the file link
                 const fileLink = file.link.replace('www.dropbox.com', 'dl.dropboxusercontent.com');
                 return { url: fileLink, name: file.name };
             });
             setFiles(filesURL);
-            console.log("Files URL after processing:", filesURL);
             callBackFunc(filesURL)
         } else {
             console.log('No files selected.');
