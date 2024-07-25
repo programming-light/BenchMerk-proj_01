@@ -16,10 +16,15 @@ const initialState = {
     shortDesLength: 180,
     isFeatured: true,
     is3dModel: true,
-    p3dModel: [], // 3dModel File
+    p3dModel: '', // 3dModel File
+    allStatus: ['publish', 'pending', 'private'],
+    allProjectStatus: ['Completed', 'Under Construction', 'Upcoming Project'],
+    ytVisibility: ['Public', 'Unlisted'],
     status: 'publish',
     projectStatus: 'Completed',
-    contributors: []
+    contributors: [],
+    serviceID: ""
+
 };
 
 const addProjectSlice = createSlice({
@@ -86,6 +91,9 @@ const addProjectSlice = createSlice({
         },
         setContributorsAll(state, { payload }) {
             state.contributors = payload
+        },
+        setServiceID(state, { payload }) {
+            state.serviceID = payload
         }
 
     }
@@ -110,7 +118,8 @@ export const {
     setStatus,
     setProjectStatus,
     setContributors,
-    setContributorsAll
+    setContributorsAll,
+    setServiceID
 } = addProjectSlice.actions;
 
 export default addProjectSlice.reducer;

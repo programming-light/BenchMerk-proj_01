@@ -10,13 +10,12 @@ const checkLogin = async (req, res, next) => {
 
             const decoded = await jwt.verify(token, config.jwt.secret);
             req.email = decoded?.email
-            console.log("req: ", req)
             next()
         } else {
             // next("Authentication Failure 🤔")
             res.status(401).send({ success: false, error: "Authentication Failure 🤔"})
         }
-    } catch {
+    } catch (error){
 
         if (error.name === 'TokenExpiredError') {
             res.status(401).send({ success: false, error: "Token expired, please log in again." });

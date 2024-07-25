@@ -23,8 +23,7 @@ export const decryptDataFromStore = (storName) => {
 
     if (encryptedData) {
         const decryptData = cryptoJs.AES.decrypt(encryptedData, cryptoJs_SP).toString(cryptoJs.enc.Utf8)
-        console.log("🚀 ~ decryptDataFromStore ~ encryptedData:", JSON.parse(decryptData))
-        return JSON.parse(decryptData)
+             return JSON.parse(decryptData)
     }
 }
 

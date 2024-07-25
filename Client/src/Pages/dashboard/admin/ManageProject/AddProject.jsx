@@ -1,3 +1,4 @@
+import { BiArrowBack } from "react-icons/bi";
 import { TiDelete } from "react-icons/ti";
 import { AiFillPlusCircle } from "react-icons/ai";
 import { FaUserPlus } from "react-icons/fa";
@@ -13,21 +14,19 @@ import { RiContactsBookUploadFill } from "react-icons/ri";
 import { ImCloudUpload } from "react-icons/im";
 import CSwitch from "@/component/Switch/CSwitch";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import DropBoxUploadFileChooser from "@/component/DropBBox/DropBoxChooser";
 import CustomModal from "@/component/modal/CustomModal";
 import { closeModal, openModal, resetModal } from "@/redux/features/tabsAndModal/modalSlice";
 import { FaYoutube } from "react-icons/fa";
 import { decryptDataFromStore, encryptDataAndStore } from "@/utility/encryptAnDycript";
 import { useForm } from "react-hook-form";
-import users from "@/../public/members.json"
 import {
     setUniqueID,
     setThumbnailPrev,
     setProjectVideoURL,
     setIsProjectVideo,
     setImagePreview,
-    setIsDragging,
     setShortDesLength,
     setIsFeatured,
     setIs3dModel,
@@ -40,9 +39,23 @@ import {
     setContributorsAll
 } from "@/redux/features/addProject/addProjectSlice";
 import Spiner from "@/component/Loading/Spiner";
-import { usePostProjectMutation } from "@/redux/features/addProject/addProjectApi";
+import { useGetSingleProjectMutation, useGetSingleProjectQuery, usePostProjectMutation, useUpdateProjectMutation } from "@/redux/features/addProject/addProjectApi";
 import { useToast } from "@/components/ui/use-toast";
+import users from "@/../public/members.json"
+// import services from "@/../public/services.json"
+import { useGetAllServicesQuery } from "@/redux/features/service/serviceApi";
+import Loading from "@/component/Loading/Loading";
+import { setTabValue } from "@/redux/features/tabsAndModal/tabSlice";
 const AddProject = ({ handleOauth }) => {
+    const { id } = useParams()
+    const { data: service = [], isLoading: serLoading } = useGetAllServicesQuery('?_id=1')
+    // const [setIdToGetExistProject, { data: exist, isLoading:ePLoading }] = useGetSingleProjectMutation(id)
+    const { data: exist, isLoading: ePLoading } = useGetSingleProjectQuery(id)
+    const [updateProject, { updateLoading }] = useUpdateProjectMutation()
+
+    const uData = exist?.data || {}
+    console.log("🚀 ~ AddProject ~ uData:", uData)
+    const services = service?.data || []
     const { toast } = useToast()
     const dispatch = useDispatch()
     const navigate = useNavigate();
@@ -52,7 +65,6 @@ const AddProject = ({ handleOauth }) => {
     // const prompt = unstable_usePrompt();
 
     const {
-        uniqueID,
         thumbnailPrev,
         projectVideoURL,
         isProjectVideo,
@@ -66,11 +78,15 @@ const AddProject = ({ handleOauth }) => {
         p3dModel,
         status,
         projectStatus,
-        contributors
+        contributors,
+        allStatus,
+        allProjectStatus,
+        ytVisibility,
     } = useSelector((state) => state.addProjectSlice);
-    // const [isModalOpen, setIsModalOpen] = useState(false);
-    const [isBlocking, setIsBlocking] = useState(true);
+
+
     const [thumbnail, setThumbnail] = useState(null);
+    const [defaultService, setDefaultService] = useState("select");
     const [uploadedPVideo, setUploadedPVideo] = useState(null);
     const [imageFile, setImageFile] = useState([]);
     const members = users?.map((u) => ({ _id: u?._id, name: u?.name, profilePicture: u?.profilePicture }))
@@ -80,8 +96,14 @@ const AddProject = ({ handleOauth }) => {
     const sliderImageRef = useRef(null);
 
     // dropdowns data
-    const allStatus = ['publish', 'pending', 'private']
-    const allProjectStatus = ['Completed', 'On Going']
+
+    const { register, handleSubmit, reset, watch, formState } = useForm();
+    const { isDirty } = formState
+    const projectName = watch('projectName')
+    const shortDes = watch('shortDes')
+    const tags = watch('tags')
+    const visibility = watch('ytVisibilityStatus')
+
 
     // thumbnail
     const handleThumbnail = (e) => {
@@ -112,76 +134,78 @@ const AddProject = ({ handleOauth }) => {
             const url = URL.createObjectURL(videoFile)
             dispatch(setProjectVideoURL(url))
             setUploadedPVideo(videoFile)
-            dispatch(openModal('projectVideoModal'));
+            setTimeout(() => {
+                dispatch(openModal('projectVideoModal'));
+            }, 1000);
         }
     }
+
+
     const handleTriggerUploadVideo = async () => {
         dispatch(setIsYtUploading(true))
         const ytToken = decryptDataFromStore('YtToken');
+        const tagsArr = tags?.split(',')
 
-        if (uploadedPVideo && ytToken) {
-            const formData = new FormData();
-            formData.append('video', uploadedPVideo);
-            formData.append('name', 'Project 120 Portfolio Video');
-            formData.append('description', 'this project 120 description');
-            formData.append('tags', JSON.stringify(['project 120', 'construction']));
+        if (!projectName) {
+            dispatch(setIsYtUploading(false))
+            return toast({
+                variant: "destructive",
+                title: 'Unfilled Project Name',
+                description: "Please Fill up the 'Project Name' input field"
+            })
+        } else {
+            if (uploadedPVideo && ytToken && projectName) {
+                const formData = new FormData();
+                formData.append('video', uploadedPVideo);
+                formData.append('name', projectName);
+                formData.append('description', shortDes);
+                if (tagsArr[0]) {
+                    formData.append('tags', JSON.stringify(tags?.split(',')));
+                }
+                if (visibility) {
+                    formData.append('visibility', visibility);
 
-            try {
-                const response = await fetch(import.meta.env.VITE_SERVER_BASE_URL + '/project/youtube/upload', {
-                    method: 'POST',
-                    body: formData,
-                    headers: {
-                        'Authorization': `Bearer ${token}`
-                    },
-                    credentials: 'include'
-                });
-
-                if (!response.ok) {
-                    throw new Error('Failed to upload video');
                 }
 
-                const res = await response.json();
-                const videoId = res.videoId
-                if (videoId) {
-                    encryptDataAndStore('videoId', videoId)
-                    dispatch(setYtUploadedId(videoId))
-                }
+                try {
+                    const response = await fetch(import.meta.env.VITE_SERVER_BASE_URL + '/project/youtube/upload', {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'Authorization': `Bearer ${token}`
+                        },
+                        credentials: 'include'
+                    });
 
-                if (res?.refAuth) {
-                    handleOauth()
+                    if (!response.ok) {
+                        throw new Error('Failed to upload video');
+                    }
+
+                    const res = await response.json();
+                    const videoId = res.videoId
+                    if (videoId) {
+                        encryptDataAndStore('videoId', videoId)
+                        dispatch(setYtUploadedId(videoId))
+                    }
+
+                    if (res?.refAuth) {
+                        handleOauth()
+                    }
+                    dispatch(setIsYtUploading(false))
+                    dispatch(closeModal('projectVideoModal'));
+                    dispatch(resetModal());
+                    // Handle further actions based on the response if  
+                } catch (error) {
+                    console.error('Error uploading video:', error);
+                    dispatch(setIsYtUploading(false))
+                    // Handle error scenarios, e.g., show error message to user
                 }
-                dispatch(setIsYtUploading(false))
-                dispatch(closeModal('projectVideoModal'));
-                dispatch(resetModal());
-                // Handle further actions based on the response if  
-            } catch (error) {
-                console.error('Error uploading video:', error);
-                dispatch(setIsYtUploading(false))
-                // Handle error scenarios, e.g., show error message to user
             }
         }
+
     };
 
 
-
-
-    // slider Images
-    const handleSliderImage = async () => {
-        if (sliderImageRef.current) {
-            sliderImageRef.current.click();
-        }
-    };
-
-    // const handleFileChange = async (event) => {
-    //     // const file = event.target.files[0];
-    //     const fileArray = event.target.files;
-    //     console.log("🚀 ~ handleFileChange ~ fileArray:", fileArray)
-
-    //     if (fileArray.length > 0) {
-    //         const urls = await uploadImages(fileArray, imagePreview, dispatch, setImagePreview)
-    //         console.log("🚀 ~ handleFileChange ~ urls:", urls)
-    //     }
-    // };
     const handleImagePreview = async (files) => {
         const allImages = [...imagePreview, ...files]
         encryptDataAndStore('sImgP', allImages)
@@ -195,44 +219,64 @@ const AddProject = ({ handleOauth }) => {
 
     };
 
-    // DELETE THE IMAGE
-    // const handleDelete = (id) => {
-    //     const recordedImageUrl = [...imagePreview]
-    //     const recordedImageFile = [...imageFile]
-    //     const checkExist = recordedImageFile.find(imgID => imgID.id === id)
-    //     const checkUrlExist = recordedImageUrl.find(urlID => urlID.id === id)
-
-    //     if (checkExist && checkUrlExist) {
-    //         const updatedImagePreview = recordedImageUrl.filter(UrlData => UrlData.id !== id)
-    //         const updatedImageFile = recordedImageFile.filter(fileData => fileData.id !== id)
-    //         setImageFile(updatedImageFile)
-    //         dispatch(setImagePreview(updatedImagePreview))
-    //     }
-    // }
 
 
-    const { register, handleSubmit, reset, watch, formState } = useForm();
-    const { isDirty } = formState
     const onSubmit = async (data) => {
         const cont = contributors?.map(u => ({ _id: u?._id }))
-        data.contributors = cont
-        data.thumbnail = thumbnailPrev
-        data.isProjectVideo = isProjectVideo
-        data.imagePreview = imagePreview?.map(p => p?.url)
-        data.isFeature = isFeatured
-        data.is3dModel = is3dModel
-        data.p3dModel = (p3dModel?.find(p => p?.url))?.url
-        data.status = status
-        data.projectStatus = projectStatus
-        data.videoURL = ytUploadedVideoId
-        const result = await postProject(data)
-        console.log(result)
-        if (result.success) {
+
+        const projectData = {
+            project_name: data?.projectName,
+            service: data?.service,
+            subtitle: data?.subtitle,
+            short_description: data?.shortDes,
+            sector: data?.sector,
+            sub_sector: data?.sub_sector,
+            about_project: {
+                city: data?.city,
+                region: data?.region,
+                fullAddress: data?.fullAddress,
+                budget: data?.budget,
+                size: data?.size,
+                year_completed: data?.yearCompleted,
+                description: data?.aboutProject,
+                amenities: data?.amenities?.split(',')
+            },
+            contributors: cont.map(contributor => ({ _id: contributor?._id })),
+            client_challenge_des: data?.approachSolutionDes,
+            approach_and_solution_des: data?.approachSolutionDes,
+            about_description: data?.aboutProject,
+            client: {
+                name: data?.clientName,
+                title: data?.clientDesignation,
+                number: data?.clientNumber,
+                feedback: data?.customerFeedback
+            },
+            project_images: imagePreview?.map(p => p?.url?.replace('https://dl.dropboxusercontent.com/scl/fi/', '')),
+            thumbnail: thumbnailPrev?.replace('https://dl.dropboxusercontent.com/scl/fi/', ''),
+            project_video: ytUploadedVideoId,
+            three_d_image: p3dModel,
+            settings: {
+                status: status,
+                project_status: projectStatus,
+                isFeatured: isFeatured,
+                is3dModel: is3dModel,
+                isHeroSlider: false,
+
+            }
+        };
+
+        let result
+        if (id) {
+            result = await updateProject({ id, data: { ...projectData } })
+        } else {
+            result = await postProject(projectData)
+        }
+        if (result?.data?.success) {
+            reset();
             toast({
                 title: result?.data?.message,
-                description: "You May Submit another Project"
+                description: `You May ${id ? "Update" : "Submit"} another Project`
             })
-            reset();
         }
     };
 
@@ -255,6 +299,11 @@ const AddProject = ({ handleOauth }) => {
 
 
     useEffect(() => {
+        if (id && uData?.service !== undefined) {
+            setDefaultService(uData?.service)
+            dispatch(setYtUploadedId(uData?.project_video))
+            console.log("🚀 ~ useEffect ~ uData?.service:", ytUploadedVideoId)
+        }
         const videoId = decryptDataFromStore("videoId")
         if (videoId) dispatch(setYtUploadedId(videoId))
 
@@ -268,12 +317,14 @@ const AddProject = ({ handleOauth }) => {
         if (contributors) dispatch(setContributorsAll(contributors))
         const model3d = decryptDataFromStore("model3d")
         if (model3d) dispatch(setP3dModel(model3d))
-
     }, [])
-
+    if (ePLoading && serLoading) <Loading />
     return (<>
         <form onSubmit={handleSubmit(onSubmit)} >
-
+            {id && <div className="flex flex-col justify-center gap-2 w-full">
+                <button type="button" onClick={() => history.back()} className="iconButton btn-primary ml-auto"><BiArrowBack /> Back</button>
+                <h1 className="text-center  text-lg text-primary font-bold underline">Update {uData?.project_name}</h1>
+            </div>}
             <div className="xl:flex gap-1 p-2 ">
                 <div className="w-full xl:w-[60%]  mt-5">
                     {/* thumbnail */}
@@ -398,20 +449,30 @@ const AddProject = ({ handleOauth }) => {
                     {/* form input fields */}
                     <div className="w-full space-y-8 text-base font-medium">
 
-                        <fieldset className="space-y-4 border-2  p-4 rounded text-primary">
+                        <fieldset className="space-y-4 border-2  px-4 py-1 rounded text-primary">
                             <legend className=" text-center px-4  border-2 rounded-full">Basic Info</legend>
+
+
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
-                                <input title="Project Name" className="input"    {...register('projectName', { required: true })} type="text" placeholder="Project Name" />
-                                <input title="Service Name" className="input"    {...register('serviceName', { required: true })} type="text" placeholder="Service Name" />
+
+                                <input title="Project Name" className="input" defaultValue={projectName || uData?.project_name}   {...register('projectName', { required: true })} type="text" placeholder="Project Name" />
+                                <select {...register("service", { required: true })} defaultChecked={defaultService} defaultValue={defaultService} className="outline-none primary border-b-2 ">
+                                    {!id && <option disabled value={"select"}>Select a Service</option>}
+                                    {services?.map(ser => <option key={ser?._id} defaultChecked={defaultService} defaultValue={defaultService} value={ser?._id}>{ser?.title}</option>)}
+
+                                </select>
+
                             </div>
+
 
                             <div className="w-full">
-                                <input title="Subtitle" className="input"    {...register('subtitle', { required: true })} type="text" placeholder="Subtitle" />
+                                <input title="Subtitle" className="input" defaultValue={uData?.subtitle}    {...register('subtitle', { required: true })} type="text" placeholder="Subtitle" />
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
-                                <input title="Sector" className="input"    {...register('sector', { required: true })} type="text" placeholder="Sector" />
-                                <input title="Service Name" className="input"    {...register('serviceName', { required: true })} type="text" placeholder="Service Name" />
+                                <input title="Sector" className="input" defaultValue={uData?.sector}   {...register('sector', { required: true })} type="text" placeholder="Sector" />
+                                <input title="Sub Sector" className="input" defaultValue={uData?.sub_sector} {...register('sub_sector', { required: true })} type="text" placeholder="sub sector" />
+
                             </div>
 
 
@@ -423,43 +484,68 @@ const AddProject = ({ handleOauth }) => {
                                 accept="video/*"
                                 onChange={handleVideoChange}
                             />
-                            <CustomModal
-                                id="projectVideoModal"
-                                title="Upload Video "
-                                description="The task has been successfully completed."
-                                content={<div className="relative ">
-                                    {projectVideoURL && <RxUpdate onClick={handleUploadVideo} size={30} className="text-thardary cursor-pointer top-2 z-40 left-2 rounded-full bg-muted border-thardary border p-2 absolute" />}
-                                    {projectVideoURL && <video src={projectVideoURL} controls className={' w-full h-full  z-50 top-0 left-0'} />}
-                                </div>}
+                            {(uploadedPVideo || ytUploadedVideoId) &&
+                                <CustomModal
+                                    id="projectVideoModal"
+                                    title="Upload Video "
+                                    description="The task has been successfully completed."
+                                    content={<div className="relative ">
+                                        {projectVideoURL && <RxUpdate onClick={handleUploadVideo} size={30} className="text-thardary cursor-pointer top-2 z-40 left-2 rounded-full bg-muted border-thardary border p-2 absolute" />}
+                                        {projectVideoURL && <video src={projectVideoURL} controls className={' rounded-md mb-1 w-full h-full  z-50 top-0 left-0'} />}
 
-                                footer={
-                                    <div className="flex gap-2 items-center justify-center w-full">     <button onClick={handleTriggerUploadVideo} disabled={isYtUploading} className=" iconButton bg-thardary text-white w-52 flex justify-center items-center max-h-10">{isYtUploading ? <Spiner height={"80px"} /> : <><FaYoutube /> Youtube</>}</button>
-                                    </div>
-                                }
-                            />
+                                        <div className="space-y-2">
+                                            <input title="Project Name" className="input text-base" defaultValue={uData?.project_name || projectName}   {...register('projectName')} type="text" placeholder="Project Name" />
+                                            <div className="md:flex gap-3 w-full">
+                                                <input type="text" {...register('tags')} title="Enter Tags ex: BMCL, project" className="input text-base" placeholder="Enter Tags ex: BMCL, project, etc" ></input>
+                                                <select title="Visibility" {...register("ytVisibilityStatus")} defaultValue={"Public"} className="px-2 outline-none primary border-b-2 w-full md:w-auto mt-2 md:mt-0  text-base font-semibold">
+
+                                                    {ytVisibility?.map(st => <option key={st} value={st}>{st}</option>)}
+
+                                                </select>
+                                            </div>
+                                            <div className="w-full relative">
+                                                <span className="absolute left-2 bottom-2 text-secondary-foreground">{shortDesLength}</span>
+                                                <textarea defaultValue={id ? uData?.description || shortDes : shortDes}   {...register('shortDes')} onChange={e => setShortDesLength(180 - e.target.value.length)} maxLength="180" title="Short Description" className="textarea" rows="3" placeholder="Type a short Description Here..." ></textarea>
+                                            </div>
+
+                                        </div>
+
+                                    </div>}
+
+                                    footer={
+                                        <div className="flex gap-2 items-center justify-center w-full">     <button onClick={handleTriggerUploadVideo} disabled={isYtUploading} className=" iconButton bg-thardary text-white w-52 flex justify-center items-center max-h-10">{isYtUploading ? <Spiner height={"80px"} /> : <><FaYoutube /> Youtube</>}</button>
+                                        </div>
+                                    }
+                                />}
 
                             <div className="w-full relative">
                                 <span className="absolute left-2 bottom-2 text-secondary-foreground">{shortDesLength}</span>
-                                <textarea    {...register('shortDes', { required: true })} onChange={e => setShortDesLength(180 - e.target.value.length)} maxLength="180" title="Short Description" className="textarea" rows="3" placeholder="Type a short Description Here..." ></textarea>
+                                <textarea defaultValue={id ? uData?.description : shortDes}  {...register('shortDes', { required: true })} onChange={e => setShortDesLength(180 - e.target.value.length)} maxLength="180" title="Short Description" className="textarea" rows="3" placeholder="Type a short Description Here..." ></textarea>
                             </div>
                         </fieldset>
 
                         {!isProjectVideo && <h1 className="text-base font-semibold tracking-widest text-center hidden md:block">. . .</h1>}
+
+                        {/* client Info */}
                         <fieldset className="space-y-4 border-2 p-4 rounded text-primary">
                             <legend className=" text-center px-4  border-2 rounded-full">Client Info</legend>
-                            <input title='Client Name' className="input"    {...register('clientName', { required: true })} type="text" placeholder="Client Name" />
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                                <input title='Client Designation' className="input"    {...register('clientDesignation', { required: true })} type="text" placeholder="Client Designation" />
-                                <input title='region' className="input"    {...register('region', { required: true })} type="text" placeholder="region" />
-                                <input title='city' className="input"    {...register('city', { required: true })} type="text" placeholder="city" />
+                                <input title='Client Name' defaultValue={uData?.client?.name} className="input"    {...register('clientName', { required: true })} type="text" placeholder="Client Name" />
+                                <input title='Client Designation' defaultValue={uData?.client?.title} className="input"    {...register('clientDesignation', { required: true })} type="text" placeholder="Client Designation" />
+                                <input title='Client Name' className="input" defaultValue={uData?.client?.number} {...register('clientNumber', { required: true })} type="tel" placeholder="Client Number" />
+                            </div>
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <input title='region' defaultValue={uData?.about_project?.region} className="input"    {...register('region', { required: true })} type="text" placeholder="region" />
+                                <input title='city' defaultValue={uData?.about_project?.city} className="input"    {...register('city', { required: true })} type="text" placeholder="city" />
+                                <input title='Full Address' defaultValue={uData?.about_project?.fullAddress} className="input"    {...register('fullAddress', { required: true })} type="text" placeholder="Full Address" />
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                                <input title='budget' className="input"    {...register('budget', { required: true })} type="text" placeholder="budget" />
-                                <input title='year completed' className="input"    {...register('yearCompleted', { required: true })} type="text" placeholder="year completed" />
-                                <input title='size' className="input"    {...register('size', { required: true })} type="text" placeholder="size" />
+                                <input title='budget' defaultValue={uData?.about_project?.budget} className="input"    {...register('budget', { required: true })} type="text" placeholder="budget" />
+                                <input title='year completed' defaultValue={uData?.about_project?.year_completed} className="input"    {...register('yearCompleted', { required: true })} type="number" placeholder="year completed" />
+                                <input title='size' className="input" defaultValue={uData?.about_project?.size}  {...register('size', { required: true })} type="text" placeholder="size" />
                             </div>
-                            <textarea    {...register('customerFeedback', { required: true })} title="Customer Feedback" className="textarea" placeholder="Customer Feedback" rows="4" ></textarea>
+                            <textarea defaultValue={uData?.client?.feedback}  {...register('customerFeedback', { required: true })} title="Customer Feedback" className="textarea" placeholder="Customer Feedback" rows="4" ></textarea>
                         </fieldset>
                     </div>
                 </div>
@@ -467,10 +553,10 @@ const AddProject = ({ handleOauth }) => {
 
             <fieldset className="space-y-4 border-t-2 p-4  mt-5 text-primary">
                 <legend className=" text-center px-4 text-base font-semibold  border-2 rounded-full">Descriptions & Others</legend>
-                <textarea    {...register('aboutProject', { required: true })} title="About Project" className="textarea" placeholder="Type About this Project..." rows="4" ></textarea>
-                <textarea    {...register('clientChallengeDes', { required: true })} title="Client Challenge Description" className="textarea" placeholder="Type Client Challenge Description..." rows="4" ></textarea>
-                <textarea    {...register('amenities', { required: true })} title="amenities" className="textarea" placeholder="Type amenities" rows="4" ></textarea>
-                <textarea    {...register('ApproachSolutionDes', { required: true })} title="Approach and Solution Description" className="textarea" placeholder="Type Approach and Solution Description" rows="4" ></textarea>
+                <textarea defaultValue={uData?.about_description} {...register('aboutProject', { required: true })} title="About Project" className="textarea" placeholder="Type About this Project..." rows="4" ></textarea>
+                <textarea defaultValue={uData?.client_challenge_des} {...register('clientChallengeDes', { required: true })} title="Client Challenge Description" className="textarea" placeholder="Type Client Challenge Description..." rows="4" ></textarea>
+                <textarea defaultValue={id && uData?.about_project?.amenities?.join(', ')} {...register('amenities', { required: true })} title="amenities" className="textarea" placeholder="Type amenities" rows="4" ></textarea>
+                <textarea defaultValue={uData?.approach_and_solution_des} {...register('approachSolutionDes', { required: true })} title="Approach and Solution Description" className="textarea" placeholder="Type Approach and Solution Description" rows="4" ></textarea>
             </fieldset>
 
 

@@ -42,7 +42,7 @@ exports.GoogleOauth = (req, res) => {
     ],
     // prompt: 'consent',  // This ensures that the user is prompted for consent every time
   });
-  console.log(authUrl)
+
   res.redirect(authUrl)
 };
 

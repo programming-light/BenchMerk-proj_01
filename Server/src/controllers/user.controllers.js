@@ -6,7 +6,6 @@ const fs = require('fs');
 const path = require('path');
 
 // internal Imports
-const users = require("../db/users.json");
 const User = require('../schemas/userSchema');
 const config = require("../config/configs");
 
@@ -27,8 +26,18 @@ let htmlTemplate = fs.readFileSync(templatePath, 'utf8');
 
 
 
-exports.getUsers = (req, res) => {
-  res.status(200).json(users);
+exports.getUsers = async (req, res) => {
+  try {
+    const users = await User.find().select({
+      __v: 0,
+      passingYear: 0,
+      tempPassword: 0
+    })
+    res.status(200).send({ success: true, message: "All Users List is here...", data: users });
+  } catch (error) {
+    res.status(500).send({ success: false, message: "Users data gathering failed", error });
+
+  }
 };
 
 exports.loginUser = async (req, res) => {
@@ -52,11 +61,10 @@ exports.loginUser = async (req, res) => {
       const userDataToSend = { ...findUser.toObject() };
       delete userDataToSend.password;
       const token = jwt.sign(userDataToSend, config.jwt.secret, { expiresIn: '15d' });
-      console.log(token)
 
-     return res.status(200).json({success:true, message: "Login Successful 😊",  token, user: userDataToSend });
+      return res.status(200).json({ success: true, message: "Login Successful 😊", token, user: userDataToSend });
     } else {
-     return res.status(401).send({ error: "Authentication Error!!!" });
+      return res.status(401).send({ error: "Authentication Error!!!" });
     }
   } catch (err) {
     res.status(500).send({ error: "Internal Server Error", errorDetails: err });
@@ -102,7 +110,6 @@ exports.postUsers = async (req, res) => {
                 text: "Assalamualaikum " + name, // plain text body
                 html: htmlTemplate, // html body
               });
-              console.log("Message sent: %s", info.messageId);
               if (info.messageId) {
                 res.status(200).send({ success: true, message: "Signup was Successful" });
               }
@@ -130,7 +137,20 @@ exports.postUsers = async (req, res) => {
 };
 
 
-exports.putUsers = (req, res) => {
-  res.send(req.body)
-  console.log(req.body)
+exports.putUsers = async (req, res) => {
+  try {
+
+    const { id, body } = req.body
+    let result;
+    if (body?.password) {
+      const password = await bcrypt.hash(body?.password, parseInt(config.salt));
+      result = await User.findByIdAndUpdate(id, { ...body, password, $unset: { tempPassword: "" }}, { new: true, select: { password: 0, tempPassword: 0 } })
+    } else {
+      result = await User.findByIdAndUpdate(id, body, { new: true, select: { password: 0, tempPassword: 0 } })
+    }
+    res.send({ success: true, message: "user updated successfully", data: result })
+  } catch (error) {
+    res.status(500).send({ success: false, message: "user updated failed", error })
+  }
+
 };

@@ -75,7 +75,7 @@ const SignUp = () => {
                     <input type={hide ? 'password' : "text"} className='w-full input text-base font-semibold border-b-4' placeholder='Enter Password'
                       {...register('password', { required: true })}
                     />
-                    <span onClick={() => setHide(!hide)} className="text-2xl absolute top-1/2 -translate-y-1/2 right-2 text-primary">{hide ? <AiFillEye /> : <AiFillEyeInvisible />}</span>
+                    <span onClick={() => setHide(!hide)} className="text-2xl cursor-pointer absolute top-1/2 -translate-y-1/2 right-2 text-primary">{hide ? <AiFillEye /> : <AiFillEyeInvisible />}</span>
                   </div>
                   {/* </label> */}
                   {/* <label className='text-primary'>Confirm Password */}
@@ -83,7 +83,7 @@ const SignUp = () => {
                     <input type={hide ? 'password' : "text"} className='w-full input text-base font-semibold border-b-4' placeholder='Enter Confirm Password'
                       {...register('confirm_password', { required: true })}
                     /> 
-                    <span onClick={() => setHide(!hide)} className="text-2xl absolute top-1/2 -translate-y-1/2 right-2 text-primary">{hide ? <AiFillEye /> : <AiFillEyeInvisible />}</span>
+                    <span onClick={() => setHide(!hide)} className="text-2xl cursor-pointer absolute top-1/2 -translate-y-1/2 right-2 text-primary">{hide ? <AiFillEye /> : <AiFillEyeInvisible />}</span>
                   </div>
                   {/* </label> */}
                   <button className='text-base border-4 h-12 border-primary w-[200px] text-primary hover:bg-primary hover:text-white rounded-md  py-2 mt-4  font-extrabold' disabled={isLoading}> {isLoading ? <div className="h-12"><Spiner hieght={"30px"}/></div> : "Register"} </button>

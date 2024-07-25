@@ -10,6 +10,7 @@ const dbConnection = require('./src/db/dbConnection')
 const routes = require("./src/routes/routes");
 const limiter = require('./src/middlewares/rateLimit');
 const config = require("./src/config/configs");
+const handleValidationErrors = require("./src/middlewares/validation/handleValidationErrors");
 const app = express();
 const port = process.env.PORT || configs.env;
 
@@ -54,7 +55,11 @@ app.use('/api/v1/', routes)
 
 
 
+
+// validation error 
+app.use(handleValidationErrors);
 // Error handling middleware
+
 app.use((err, req, res, next) => {
   if (res.headersSent) {
     return next(err)

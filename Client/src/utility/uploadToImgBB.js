@@ -12,7 +12,6 @@ export const uploadImages = async (files, imageUrls = [], dispatch, setImageUrls
     });
 
     const data = await response.json();
-console.log("success:",data.data)
     if (data.success) {
       urls.push({ url: data.data?.url, deleteUrl: data.data?.delete_url });
     }
@@ -40,12 +39,8 @@ export const deleteImgBBImage = async (deleteUrl, imageUrls = [], dispatch, setI
   });
 
   if (response.ok) {
-    console.log('Image deleted successfully');
-   
     const filterResult = copyImageUrls.filter(image => image.deleteUrl !== deleteUrl)
-    console.log("🚀 ~ deleteImgBBImage ~ filterResult:", filterResult)
-  
-    if (dispatch) {
+      if (dispatch) {
       dispatch(setImageUrls(filterResult))
     }
     return filterResult

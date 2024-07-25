@@ -6,8 +6,8 @@ const checkLogin = require("../../middlewares/checkLogin");
 const router = express.Router();
 
 router.get(`/`, getUsers);
-router.post(`/register-user`, checkLogin , postUsers);
+router.post(`/register-user`, checkLogin, postUsers);
 router.post(`/login`, loginUser);
-router.put(`/user`, putUsers);
+router.put(`/update`, checkLogin, putUsers);
 
 module.exports = router;

@@ -28,7 +28,6 @@ exports.GoogleOauth = (req, res) => {
     ],
     // prompt: 'consent'
   });
-  console.log(authUrl)
   res.send(authUrl)
 };
 
@@ -57,6 +56,7 @@ exports.uploadVideoToYoutube = async (req, res) => {
   const name = req.body?.name;
   const description = req.body?.description;
   const tags = JSON.parse(req.body?.tags) || [];
+  const visibility = req.body?.visibility || 'Public';
 
   const video = req.file;
   const videoStream = new stream.PassThrough();
@@ -89,7 +89,7 @@ exports.uploadVideoToYoutube = async (req, res) => {
           defaultAudioLanguage: 'bn',
         },
         status: {
-          privacyStatus: 'public',
+          privacyStatus: visibility ,
           selfDeclaredMadeForKids: false,
         },
       },
@@ -99,7 +99,6 @@ exports.uploadVideoToYoutube = async (req, res) => {
     });
 
     const videoId = response.data.id;
-    console.log('Video uploaded:', videoId);
 
     const playlistResponse = await youtube.playlists.list({
       part: 'snippet',
@@ -117,7 +116,6 @@ exports.uploadVideoToYoutube = async (req, res) => {
     }
 
     const playlistId = bmclTestPlaylist.id;
-    console.log('Playlist ID:', playlistId);
 
     const addVideoToPlaylistResponse = await youtube.playlistItems.insert({
       part: 'snippet',
@@ -132,7 +130,6 @@ exports.uploadVideoToYoutube = async (req, res) => {
       },
     });
 
-    console.log('Video added to playlist:', addVideoToPlaylistResponse.data.id);
     res.send({ videoId });
   } catch (error) {
     console.error('Error uploading video:', error);

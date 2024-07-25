@@ -14,16 +14,6 @@ const authApi = baseApi
         providesTags: ["User"],
       }),
 
-      // loginUser: builder.mutation({
-      //   query: (body) => ({
-      //     url: "/users/login",
-      //     method: "POST",
-      //     body: body,
-      //   }),
-
-      //   invalidatesTags: ["User"],
-      // }),
-
       registerUser: builder.mutation({
         query: (body) => ({
           url: "/users/register-user",

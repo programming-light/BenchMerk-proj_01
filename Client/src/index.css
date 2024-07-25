@@ -134,6 +134,9 @@ header a {
     color: #eee;
     margin-right: 40px;
 }
+select {
+    background: transparent;
+}
 
 /* carousel */
 .carousel {

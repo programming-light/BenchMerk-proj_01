@@ -3,12 +3,44 @@ import { baseApi } from "../baseApi/baseApi"
 const addProjectApi = baseApi.enhanceEndpoints({ addTagTypes: ['AddProject', 'youtube'] }).injectEndpoints({
     endpoints: builder => ({
 
+        getAllProjects: builder.query({
+            query: () => "/projects",
+            providesTags: ["AddProject"],
+        }),
+
         postProject: builder.mutation({
-            query:(body)=>({
+            query: (body) => ({
                 url: 'projects/add-project',
                 method: 'POST',
                 body,
-            })
+            }),
+            invalidatesTags: ["AddProject"]
+        }),
+        deleteProject: builder.mutation({
+            query: (id) => ({
+                url: 'projects/' + id,
+                method: 'DELETE',
+            }),
+            invalidatesTags: ["AddProject"]
+        }),
+        getSingleProject: builder.mutation({
+            query: (id) => ({
+                url: 'projects/single_project/' + id,
+                method: 'GET',
+            }),
+            providesTags: ["AddProject"]
+        }),
+        getSingleProject: builder.query({
+            query: (id) => 'projects/single_project/' + id,
+            providesTags: ["AddProject"]
+        }),
+        updateProject: builder.mutation({
+            query: (body) => ({
+                url: 'projects/update_project',
+                method: 'PUT',
+                body
+            }),
+            invalidatesTags: ["AddProject"]
         }),
         // Youtube Api 
         // Youtube Oauth2.0
@@ -31,4 +63,4 @@ const addProjectApi = baseApi.enhanceEndpoints({ addTagTypes: ['AddProject', 'yo
         })
     })
 })
-export const { useGetYoutubeOauthMutation, usePostYoutubeVideoMutation, usePostProjectMutation } = addProjectApi
+export const { useGetYoutubeOauthMutation, usePostYoutubeVideoMutation, usePostProjectMutation, useGetAllProjectsQuery, useDeleteProjectMutation, useUpdateProjectMutation, useGetSingleProjectMutation, useGetSingleProjectQuery } = addProjectApi

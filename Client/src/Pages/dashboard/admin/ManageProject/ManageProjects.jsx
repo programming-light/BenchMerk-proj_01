@@ -15,16 +15,20 @@ const ManageProjects = () => {
     const [getYoutubeOauth, { isLoading, data: OauthData }] = useGetYoutubeOauthMutation()
     const tabsData = {
         tabs: [
-            {
-                name: 'Add Project',
-                icon: <BsFillHouseAddFill className="text-primary" size={22} />,
-                default: true
-            },
+
             {
                 name: 'Manage Projects',
+                value: 'tabManageProject',
                 icon: <FaLayerGroup size={22} />,
+                default: true,
                 name2: 3,
-
+                path: '/dashboard/manage-projects/tabManageProject'
+            },
+            {
+                name: 'Add Project',
+                value: 'tabAddProject',
+                icon: <BsFillHouseAddFill className="text-primary" size={22} />,
+                path: '/dashboard/manage-projects/tabAddProject'
             }
 
         ],
@@ -47,7 +51,7 @@ const ManageProjects = () => {
     const existAccessToken = localStorage.getItem('YtToken')
 
     React.useEffect(() => {
-        if (tabValue === 'Add Project' && !access_token && !existAccessToken && access_token !== 'false') {
+        if (tabValue === 'tabAddProject' && !access_token && !existAccessToken && access_token !== 'false') {
             handleOauth();
         }
         if (access_token && expiryDate && access_token !== 'false') {
@@ -56,7 +60,7 @@ const ManageProjects = () => {
             const freshURL = access_tokenRepURL.replace(expiryDate, 0)
             if (freshURL) window.location.href = freshURL
         }
-    }, [tabValue === 'Add Project', access_token])
+    }, [tabValue === 'tabAddProject', access_token])
 
     return (
         <div>
@@ -66,7 +70,7 @@ const ManageProjects = () => {
             {/* main contents */}
 
             {
-                tabValue == 'Manage Projects' ? <>
+                tabValue == 'tabManageProject' ? <>
                     {/* manage Projects */}
                     <EditProjects /> </> : <>
                     {/* // Add Project */}
