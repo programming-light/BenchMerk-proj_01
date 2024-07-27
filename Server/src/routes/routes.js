@@ -7,6 +7,7 @@ const blogRoute = require("./modules/blog.routes");
 const projRoute = require("./modules/project.routes");
 const userRoute = require("./modules/user.routes");
 const youtubeRoute = require("./modules/youtube/youtube.routes");
+const serviceRoute = require("./modules/service.routes");
 
 
 // routes endpoints
@@ -15,5 +16,6 @@ router.use(`/blogs`, blogRoute);
 router.use(`/users`, userRoute);
 router.use(`/clients`, clientsRoute);
 router.use('/project/youtube', youtubeRoute)
+router.use('/service', serviceRoute)
 
 module.exports = router;

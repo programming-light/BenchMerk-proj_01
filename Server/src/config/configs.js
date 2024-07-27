@@ -22,12 +22,14 @@ const config = {
 
   // youtube
   youtube: {
-    access_token: process.env.access_token,
     client_id: process.env.client_id,
     client_secret: process.env.client_secret,
-    refresh_token: process.env.refresh_token,
-    expiry_date_of_access_token:process.env.expiry_date_of_access_token
-  }
+  },
+  gmail:{
+    id: process.env.gmail,
+    pass: process.env.mailPassword
+  },
+  salt: process.env.encryptSalt
 }
 
 

@@ -37,7 +37,7 @@ const Carousel = () => {
   const [items, setItems] = useState(dynamicData);
   const [thumbnails, setThumbnails] = useState(dynamicData);
   const carouselRef = useRef(null);
-  const timeRunning = 2000;
+  const timeRunning = 1000;
   const timeAutoNext = 7000;
   const runTimeOutRef = useRef(null);
   const runNextAutoRef = useRef(null);
@@ -82,10 +82,10 @@ const Carousel = () => {
             <img src={item.img} alt={item.title} />
 
             <div className='bg-black h-full top-0 left-0 w-full bg-opacity-70 absolute'>
-              <div className="content w-full">
+              <div className="content w-full ">
                 <div className="author">Benchmark</div>
                 <div className="title">PROJECT</div>
-                <div className="topic min-w-72 md:min-w-[400px] lg:min-w-[500px]">{item.title}</div>
+                <div className="topic ">{item.title}</div>
                 <div className="des">{item.des}</div>
                 <div className="buttons">
                   <button><Link to={'/projects'}>SEE MORE</Link></button>

@@ -31,9 +31,14 @@ module.exports = {
           DEFAULT: "hsl(var(--secondary))",
           foreground: "hsl(var(--secondary-foreground))",
         },
+
         thardary: {
           DEFAULT: "hsl(var(--thardary))",
-          foreground: "hsl(var(--secondary-foreground))",
+          foreground: "hsl(var(--thardary))",
+        },
+        fourth: {
+          DEFAULT: "hsl(var(--fourth))",
+          foreground: "hsl(var(--fourth))",
         },
         destructive: {
           DEFAULT: "hsl(var(--destructive))",
@@ -75,6 +80,7 @@ module.exports = {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
       },
+     
     },
   },
   plugins: [require("tailwindcss-animate")],
