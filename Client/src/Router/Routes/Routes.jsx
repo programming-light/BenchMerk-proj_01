@@ -13,12 +13,14 @@ import Main from "../../layout/Main";
 import AboutUs from "../../Pages/aboutus/AboutUs";
 import Login from "../../Pages/Auth/Login";
 import SignUp from "../../Pages/Auth/SignUp";
-import ManageUsers from "../../Pages/dashboard/admin/ManageUsers";
+import ManageUsers from "../../Pages/dashboard/admin/ManageUsers/ManageUsers";
 import DashboardHome from "../../Pages/dashboard/admin/DashboardHome";
-import ManageServices from "../../Pages/dashboard/admin/ManageServices";
-import MangeClients from "../../Pages/dashboard/admin/MangeClients";
+import ManageServices from "../../Pages/dashboard/admin/ManageService/ManageServices";
+import MangeClients from "../../Pages/dashboard/admin/ManageClients/MangeClients";
 import DashboardLayout from "../../layout/DashboardLayout";
 import ManageProjects from "../../Pages/dashboard/admin/ManageProject/ManageProjects";
+import DashboardProtector from "@/Protector/DashboardProtector";
+import AddProject from "@/Pages/dashboard/admin/ManageProject/AddProject";
 
 
 const router = createBrowserRouter([
@@ -112,7 +114,7 @@ const router = createBrowserRouter([
                 path: "/",
                 element: <Home />
             },
-                    {
+            {
                 path: "/home",
                 element: <Home />
             },
@@ -152,32 +154,44 @@ const router = createBrowserRouter([
     },
     {
         path: "/dashboard",
-        element: <DashboardLayout />,
+        element: <DashboardProtector><DashboardLayout /></DashboardProtector>,
         errorElement: <ErrorPage />,
         children: [
             {
-                path: 'home', 
-                element: <DashboardHome />
+                path: 'home',
+                element: <DashboardProtector><DashboardHome /></DashboardProtector>
             },
             {
-                path: 'manage-projects', 
-                element: <ManageProjects />
+                path: 'manage-projects',
+                element: <DashboardProtector><ManageProjects /></DashboardProtector>
             },
             {
-                path: 'manage-projects/:access_id', 
-                element: <ManageProjects />
+                path: 'manage-projects/:access_id',
+                element: <DashboardProtector> <ManageProjects /></DashboardProtector>
             },
             {
-                path: 'manage-service', 
-                element: <ManageServices />
+                path: 'manage-projects/tabManageProject/update/:id',
+                element: <DashboardProtector> <AddProject /></DashboardProtector>
             },
             {
-                path: 'manage-client', 
-                element: <MangeClients />
+                path: 'manage-service',
+                element: <DashboardProtector><ManageServices /></DashboardProtector>
             },
             {
-                path: 'manage-users', 
-                element: <ManageUsers />
+                path: 'manage-service/:dynamic',
+                element: <DashboardProtector><ManageServices /></DashboardProtector>
+            },
+            {
+                path: 'manage-client',
+                element: <DashboardProtector> <MangeClients /></DashboardProtector>
+            },
+            {
+                path: 'manage-users/',
+                element: <DashboardProtector><ManageUsers /></DashboardProtector>
+            },
+            {
+                path: 'manage-users/:dynamic',
+                element: <DashboardProtector><ManageUsers /></DashboardProtector>
             },
             {
                 path: "register-user",
@@ -187,11 +201,11 @@ const router = createBrowserRouter([
     },
 
     {
-        path: "/admin",
+        path: "/login",
         element: <Login />
 
     },
-    
+
 ])
 
 export default router;

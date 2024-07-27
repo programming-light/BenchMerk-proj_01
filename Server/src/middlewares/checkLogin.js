@@ -1,15 +1,30 @@
-const checkLogin = (req, res, next) => {
-    const { Authorization } = req.headers
-try{
-    if (Authorization) {
-        const token = Authorization.split(" ")[1];
+const config = require("../config/configs");
+const jwt = require("jsonwebtoken");
+const checkLogin = async (req, res, next) => {
+    const { authorization } = req.headers
+    const headers = req.headers
 
-        decoded = jwt.verify(token, process.env.PRIVATE_CRYPTO_CODE);
-        req.email = decoded?.email
-        next()
-    } else {
-        next("Authentication Failure 🤔")
-    }}catch{
+    try {
+        if (authorization) {
+            const token = authorization.split(" ")[1];
+
+            const decoded = await jwt.verify(token, config.jwt.secret);
+            req.email = decoded?.email
+            next()
+        } else {
+            // next("Authentication Failure 🤔")
+            res.status(401).send({ success: false, error: "Authentication Failure 🤔"})
+        }
+    } catch (error){
+
+        if (error.name === 'TokenExpiredError') {
+            res.status(401).send({ success: false, error: "Token expired, please log in again." });
+        } else if (error.name === 'JsonWebTokenError') {
+            res.status(401).send({ success: false, error: "Invalid token, please log in again."});
+        } else {
+            res.status(401).send({ success: false, error: "Authentication Failure 🤔"});
+        }
+
         next("Authentication Failure 🤔")
     }
 }
