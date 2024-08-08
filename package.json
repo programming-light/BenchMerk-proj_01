@@ -2,6 +2,7 @@
   "scripts": {
     "build": "cd client && npm run build &&  cd .. && cd Server && vercel --prod && cd .. && git add . ",
     "devc": "cd Client && npm run dev",
-    "devs": "cd Server && npm run dev"
-    }
+    "devs": "cd Server && npm run dev",
+    "init": "echo `==============================` && echo `STEP 1: 🧭 Copying .env.example to .env.local in Client` && echo ============================== && cd Client && cp .env.example .env.local && echo '✅ Copying Successfully Done' && echo ============================== && echo 'STEP 2: 📩 Installing dependencies in Client' && echo ============================== && npm i -f && echo '✅ Downloaded Successfully' && cd .. && echo ============================== && echo 'STEP 3: ⌚ Copying .env.example to .env in Server' && echo ============================== && cd Server && cp .env.example .env && echo '✅ Done' && echo ============================== && echo 'STEP 4: 🧭 Installing dependencies in Server' && echo ============================== && npm i && echo '✅ Server Dependency installing successfully Done'"
+  }
 }

@@ -10,6 +10,7 @@ const checkLogin = async (req, res, next) => {
 
             const decoded = await jwt.verify(token, config.jwt.secret);
             req.email = decoded?.email
+            console.log("decoded: ",decoded)
             next()
         } else {
             // next("Authentication Failure 🤔")

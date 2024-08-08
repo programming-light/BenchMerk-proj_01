@@ -1,5 +1,10 @@
 {
     "cSpell.words": [
-        "Assalamualaikum"
-    ]
+        "Assalamualaikum",
+        "Devider"
+    ],
+    "editor.fontFamily": "",
+    "files.autoSave": "afterDelay",
+    "editor.fontLigatures": false,
+    "terminal.integrated.fontFamily": "JetBrainsMono Nerd Font"
 }

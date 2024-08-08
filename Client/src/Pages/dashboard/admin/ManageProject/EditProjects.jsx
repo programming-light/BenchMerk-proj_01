@@ -18,6 +18,7 @@ const EditProjects = () => {
     const navigate = useNavigate()
     const dispatch = useDispatch()
     const { isLoading, data } = useGetAllProjectsQuery()
+    console.log("🚀 ~ EditProjects ~ data:", data)
     const [deleteProject, { deleteLoading }] = useDeleteProjectMutation()
     const [updateProject, { updateLoading }] = useUpdateProjectMutation()
     const { allStatus, allProjectStatus, ytVisibility } = useSelector((state) => state.addProjectSlice);
@@ -35,8 +36,8 @@ const EditProjects = () => {
             })
         }
     }
-    const handleUpdateProject = async body => {
-        const { data } = await updateProject(body)
+    const handleUpdateProject = async (body) => {
+        const {data} = await updateProject(body)
         console.log("🚀 ~ handleUpdatedProject ~ result:", data)
         if (data?.success) {
             toast({

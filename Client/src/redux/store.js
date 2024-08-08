@@ -13,7 +13,8 @@ export const store = configureStore({
     tabSlice,
     dropBoxSlice,
     modalSlice,
-    addProjectSlice:addProjectSlice,
+    addProjectSlice,
+    // service: serviceSlice
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat(baseApi.middleware),

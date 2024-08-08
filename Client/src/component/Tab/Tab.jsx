@@ -6,6 +6,8 @@ import { useNavigate } from 'react-router-dom';
 const Tab = ({ data }) => {
     const dispatch = useDispatch()
     const navigate = useNavigate()
+    const location = window.location.pathname?.split('/')
+    const lastPath = location[location.length - 1]
     const { tabValue } = useSelector(state => state.tabSlice)
     const arr = data.tabs || []
 
@@ -16,15 +18,15 @@ const Tab = ({ data }) => {
 
 
     React.useEffect(() => {
-        const { name, value } = arr.find(value => value.default);
-        if (value) {
-            dispatch(setTabValue(value))
-        } else if (name) {
-            dispatch(setTabValue(name))
+        const { name, value } = arr.find(value => value.default)
+        if(!lastPath?.includes('tab')){
+            if (value ) {
+                dispatch(setTabValue(value))
+                navigate(value)
+            } else if (name) {
+                dispatch(setTabValue(name))
+            }
         }
-
-        const location = window.location.pathname?.split('/')
-        const lastPath = location[location.length - 1]
         if (lastPath?.includes('tab') && tabValue) dispatch(setTabValue(lastPath))
     }, [])
 

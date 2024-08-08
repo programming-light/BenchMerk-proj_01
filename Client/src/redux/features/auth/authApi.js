@@ -8,7 +8,9 @@ const authApi = baseApi
         query: () => "/users/getMe",
         providesTags: ["User"],
       }),
-
+      getAllUsers: builder.query({
+        query: () => '/users'
+}),
       getSingleUser: builder.query({
         query: (id) => `/users/user/${id}`,
         providesTags: ["User"],
@@ -56,4 +58,4 @@ const authApi = baseApi
     }),
   });
 
-export const { useRegisterUserMutation } = authApi;
+export const { useRegisterUserMutation, useGetAllUsersQuery } = authApi;

@@ -46,7 +46,6 @@ exports.loginUser = async (req, res) => {
     const findUser = await User.findOne({ email: data?.email }).select({
       __v: 0,
       _id: 0,
-      role: 0,
       passingYear: 0,
       tempPassword: 0 // Exclude tempPassword field from response
     });
@@ -64,7 +63,7 @@ exports.loginUser = async (req, res) => {
 
       return res.status(200).json({ success: true, message: "Login Successful 😊", token, user: userDataToSend });
     } else {
-      return res.status(401).send({ error: "Authentication Error!!!" });
+      return res.status(404).send({ error: "Authentication Error!!!" });
     }
   } catch (err) {
     res.status(500).send({ error: "Internal Server Error", errorDetails: err });
@@ -75,6 +74,7 @@ exports.loginUser = async (req, res) => {
 exports.postUsers = async (req, res) => {
   try {
     const data = req.body
+    console.log("🚀 ~ exports.postUsers= ~ data:", data)
     if (data?.email) {
       const name = data?.name
       const email = data?.email

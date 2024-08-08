@@ -22,7 +22,6 @@ import { FaYoutube } from "react-icons/fa";
 import { decryptDataFromStore, encryptDataAndStore } from "@/utility/encryptAnDycript";
 import { useForm } from "react-hook-form";
 import {
-    setUniqueID,
     setThumbnailPrev,
     setProjectVideoURL,
     setIsProjectVideo,
@@ -32,7 +31,6 @@ import {
     setIs3dModel,
     setP3dModel,
     setStatus,
-    setProjectStatus,
     setIsYtUploading,
     setYtUploadedId,
     setContributors,
@@ -54,7 +52,6 @@ const AddProject = ({ handleOauth }) => {
     const [updateProject, { updateLoading }] = useUpdateProjectMutation()
 
     const uData = exist?.data || {}
-    console.log("🚀 ~ AddProject ~ uData:", uData)
     const services = service?.data || []
     const { toast } = useToast()
     const dispatch = useDispatch()

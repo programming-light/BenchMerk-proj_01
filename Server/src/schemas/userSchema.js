@@ -15,6 +15,12 @@ const peopleSchema = mongoose.Schema({
     lowercase: true,
     match: [/.+\@.+\..+/, 'Please fill a valid email address']
   },
+  number: {
+    type: String || Number,
+    unique: true,
+    trim: true,
+    minlength: [10, "Number Must be at least 11 characters"]
+  },
   password: {
     type: String,
     required: [true, 'Password is required'],

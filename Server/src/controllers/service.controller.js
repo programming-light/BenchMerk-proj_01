@@ -49,3 +49,18 @@ exports.deleteService = async (req, res) => {
         res.status(500).send({ success: false, message: "service deletion failed", error })
     }
 }
+
+
+exports.getSingleService = async (req, res) => {
+    const { id } = req.params;
+  
+    try {
+      const service = await Service.findById(id);
+      if (!service) {
+        return res.status(404).json({ message: 'Service not found' });
+      }
+      res.status(200).json(service);
+    } catch (error) {
+      res.status(500).json({ message: 'Failed to retrieve service', error });
+    }
+  };

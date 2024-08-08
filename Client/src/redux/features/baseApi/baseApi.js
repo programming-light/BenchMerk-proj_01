@@ -53,6 +53,7 @@ export const baseApi = createApi({
       onCacheEntryAdded: async (arg, { dispatch, cacheDataLoaded, cacheEntryRemoved }) => {
         try {
           const { data } = await cacheDataLoaded;
+          console.log("🚀 ~ onCacheEntryAdded: ~ data:", data)
           dispatch(setCredentials(data));
         } catch (err){
           console.log("inside the cache entry added :" , err)

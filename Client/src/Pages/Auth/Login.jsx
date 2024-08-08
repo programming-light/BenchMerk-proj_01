@@ -12,10 +12,13 @@ import { encryptDataAndStore } from "@/utility/encryptAnDycript";
 import { useLoginMutation } from "@/redux/features/baseApi/baseApi";
 import { setCredentials } from "@/redux/features/auth/authSlice";
 import Spiner from "@/component/Loading/Spiner";
+import { useToast } from "@/components/ui/use-toast";
+import { Toaster } from "@/components/ui/toaster";
 
 const Login = () => {
     const navigate = useNavigate()
     const dispatch = useDispatch()
+    const { toast } = useToast()
     const [singInUser, { isLoading, isError, isSuccess, error, data }] = useLoginMutation()
     // const [singInUser , {isLoading, isError, isSuccess, error, data}]= useLoginUserMutation()
     const [hide, setHide] = React.useState(false)
@@ -25,16 +28,20 @@ const Login = () => {
     const onSubmit = async (data) => {
         console.log(data)
 
-        const result = await singInUser(data).unwrap();
-        if (result?.success) {
-            dispatch(setCredentials(result))
-            encryptDataAndStore('acToken', result?.token)
-            encryptDataAndStore('user', result?.user)
-            navigate('/dashboard');
-
+        const result = await singInUser(data)
+        console.log("🚀 ~ onSubmit ~ result:", result)
+        if (result?.data?.success) {
+            dispatch(setCredentials(result?.data))
+            encryptDataAndStore('acToken', result?.data?.token)
+            encryptDataAndStore('user', result?.data?.user)
+            navigate('/dashboard/home');
+        } else if (result?.error) {
+            return toast({
+                variant: "destructive",
+                title: result?.error?.data?.error,
+                description: "Please check your User info"
+            })
         }
-
-
     };
 
     return (
@@ -43,7 +50,7 @@ const Login = () => {
                 <Link to={"/"} className=' relative z-20'>
                     <img src={logo} className='h-20' />
                 </Link>
-
+                <Toaster />
                 <div className='h-full flex justify-center items-center relative z-20'>
                     <div className='w-[80%] -mt-20  border-2 bg-fourth/70 p-5  rounded-md border-muted   shadow-lg'>
                         <PageTitle title={"Welcome to Secret Portal"} subTitle={"Login with Valid Info"} />
@@ -71,7 +78,7 @@ const Login = () => {
                                         />
                                         <span onClick={() => setHide(!hide)} className="text-2xl absolute top-1/2 -translate-y-1/2 right-2 text-primary">{hide ? <AiFillEye /> : <AiFillEyeInvisible />}</span>
                                     </div>
-                                    <button className='text-base border-4 border-primary w-[200px] flex justify-center text-primary hover:bg-primary hover:text-white rounded-md  py-2 mt-4  font-extrabold'>{isLoading ? <div className="h-12"><Spiner hieght={"30px"} /></div>:"Login"}</button>
+                                    <button className='text-base border-4 border-primary w-[200px] flex justify-center text-primary hover:bg-primary hover:text-white rounded-md  py-2 mt-4  font-extrabold'>{isLoading ? <div className="h-12"><Spiner hieght={"30px"} /></div> : "Login"}</button>
                                 </form>
                             </div>
                         </div>

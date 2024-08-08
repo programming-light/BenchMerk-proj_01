@@ -36,12 +36,12 @@ const ManageUsers = () => {
         {/* main contents */}
 
         {
-            tabValue == 'tabManageUser' ? <>
-                {/* manage Projects */}
-                <EditUser />
-            </> : <>
+            tabValue === 'tabAddUser' ? <>
                 {/* // Add Project */}
                 <SignUp />
+            </> : <>
+                {/* manage Projects */}
+                <EditUser />
             </>
         }
 

@@ -5,7 +5,7 @@ const { registerValidate, registerValidationHandler } = require("../../middlewar
 const checkLogin = require("../../middlewares/checkLogin");
 const router = express.Router();
 
-router.get(`/`, getUsers);
+router.get(`/`, checkLogin, getUsers);
 router.post(`/register-user`, checkLogin, postUsers);
 router.post(`/login`, loginUser);
 router.put(`/update`, checkLogin, putUsers);

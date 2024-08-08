@@ -20,17 +20,24 @@ const SignUp = () => {
 
   const onSubmit = async (data) => {
     const result = await postUser(data)
+    console.log("🚀 ~ onSubmit ~ result:", result)
     if (result?.data?.success) {
       toast({
         title: result?.data?.message,
         description: "I have send a mail with the auth, kindly ask to check the address you provided."
       })
       reset()
-    }else{
-      console.log("false",result?.error?.data?.error)
+    }else if(typeof (result?.error) === String){
+      console.log("false",result?.error)
       toast({
         variant: "destructive",
-        title: result?.error?.data?.error,
+        title: result?.error,
+        description: "Something went wrong",
+      })
+    }else{
+      toast({
+        variant: "destructive",
+        title: result?.error?.data?.error || result?.error?.message ,
         description: "Please try with another email or forget password",
       })
     }
