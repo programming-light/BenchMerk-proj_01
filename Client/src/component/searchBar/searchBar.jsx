@@ -1,0 +1,58 @@
+import React, { useState, useEffect } from 'react';
+
+const SearchBar = ({ data, setData, placeholder, searchTypes = ['email'] }) => {
+    const [originalData, setOriginalData] = useState(data);
+    const [selectedSearchType, setSelectedSearchType] = useState(searchTypes[0]);
+    const [searchValue, setSearchValue] = useState('');
+
+    useEffect(() => {
+        // Reset data when `data` prop changes
+        setOriginalData(data);
+    }, [data]);
+
+    const handleDataFilter = (e) => {
+        const value = e.target.value.toLowerCase();
+        setSearchValue(value);
+
+        if (value === "") {
+            setData(originalData); // Reset to original data if the search input is empty
+            return;
+        }
+
+        let filteredData = originalData;
+
+        // Apply filtering based on selected search type
+        filteredData = filteredData.filter(d =>
+            d?.[selectedSearchType]?.toString().toLowerCase().includes(value)
+        );
+
+        setData(filteredData);
+    };
+
+    return (
+        <div className='w-full text-center relative flex justify-center'>
+            <div className='md:w-[500px] flex relative'>
+                <input
+                    value={searchValue}
+                    onChange={handleDataFilter}
+                    type="text"
+                    title={`Just Type ${placeholder ? placeholder : ''}`}
+                    className='py-2 px-4 border-2 rounded-full w-full'
+                    placeholder={`Search By ${placeholder ? placeholder : ''} ...`}
+                />
+                <select
+                    value={selectedSearchType}
+                    onChange={(e) => setSelectedSearchType(e.target.value)}
+                    className="py-[7px] font-semibold capitalize px-4 border-2 rounded-full  absolute right-0"
+                >
+                    {searchTypes.map((type) => <option className='bg-white text-sm' key={type} value={type}>
+                        {type}
+                    </option>
+                    )}
+                </select>
+            </div>
+        </div>
+    );
+};
+
+export default SearchBar;

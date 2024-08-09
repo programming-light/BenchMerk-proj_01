@@ -1,8 +1,39 @@
 {
   "name": "client",
+  "description": "Client-Side  application for BenchMerk LTD.",
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "repository": {
+    "directory": "/Client",
+    "url": "https://github.com/Programming-light-71/BenchMerk-proj_01/",
+    "type": "git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Sayed Atiqur Rahman",
+    "email": "s.atiqurrahman2003@gmail.com",
+    "url": "https://atiqurrahman-portfolio.web.app/"
+  },
+  "contributors": [
+    {
+      "name": "Sayed Atiqur Rahman",
+      "email": "s.atiqurrahman2003@gmail.com",
+      "url": "https://atiqurrahman-portfolio.web.app/"
+    },
+    {
+      "name": "Bayzid Islam",
+      "email": "ssmd.bayzid@gmail.com",
+      "url": "https://github.com/ssmdbayzid"
+    }
+  ],
+  "keywords": [
+    "Client",
+    "reactJs",
+    "nodejs",
+    "benchmerk",
+    "javaScript"
+  ],
   "scripts": {
     "dev": "vite --host",
     "build": "vite build",

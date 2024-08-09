@@ -31,6 +31,7 @@ exports.getUsers = async (req, res) => {
     const users = await User.find().select({
       __v: 0,
       passingYear: 0,
+      password:0,
       tempPassword: 0
     })
     res.status(200).send({ success: true, message: "All Users List is here...", data: users });

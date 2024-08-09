@@ -1,4 +1,4 @@
-import { FaAddressCard } from "react-icons/fa"; 
+import { FaAddressCard } from "react-icons/fa";
 import { AiOutlineClose } from "react-icons/ai";
 import React from 'react';
 import logo from '/BMCLlogo.svg'
@@ -10,7 +10,8 @@ import { Toaster } from "@/components/ui/toaster";
 import useLogout from "@/utility/Hooks/useLogout";
 
 const DashboardLayout = () => {
-   const { user } = useSelector((state) => state.authSlice);
+   const { user, avatar } = useSelector((state) => state.authSlice);
+   console.log("🚀 ~ DashboardLayout ~ user:", user)
    const dispatch = useDispatch()
    const navigate = useNavigate()
    const { handleLogout } = useLogout()
@@ -57,7 +58,7 @@ const DashboardLayout = () => {
       </li>
       <li>
          <NavLink to={'./manage-client'} className={navLinkStyle}>
-           <FaAddressCard className="text-xl text-secondary-foreground group-hover:text-secondary"/>
+            <FaAddressCard className="text-xl text-secondary-foreground group-hover:text-secondary" />
             <span className="flex-1 ms-3 whitespace-nowrap">Client Info</span>
             <span className="inline-flex items-center justify-center w-3 h-3 p-3 ms-3 text-sm font-medium text-blue-800 bg-blue-100 rounded-full dark:bg-blue-900 dark:text-blue-300">3</span>
          </NavLink>
@@ -128,7 +129,8 @@ const DashboardLayout = () => {
                         <div>
                            <button onClick={() => setShowProfile(!showProfile)} type="button" className="flex text-sm bg-gray-800 rounded-full focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600" aria-expanded="false" data-dropdown-toggle="dropdown-user">
                               <span className="sr-only">Open user menu</span>
-                              <img className="w-8 h-8 rounded-full" src={user?.avatar} alt="user photo" />
+   
+                              <img className="w-8 h-8 rounded-full" src={avatar || 'https://i.ibb.co/c8n7mZL/1623060744486.jpg'} alt="user photo" />
                            </button>
                         </div>
                         <div className={`z-50  my-4 text-base list-none bg-white divide-y divide-gray-100 rounded shadow dark:bg-gray-700 dark:divide-gray-600 ${showProfile ? 'absolute top-8 right-2' : 'hidden'}`} id="dropdown-user">

@@ -134,6 +134,7 @@ header a {
     color: #eee;
     margin-right: 40px;
 }
+
 select {
     background: transparent;
 }
@@ -241,7 +242,7 @@ select {
 }
 
 .thumbnail .item .content {
-    text-shadow: 0px 4px 13px rgba(0, 0, 0, 0.61), 0px 4px 13px rgba(0, 0, 0, 0.61),0px 4px 13px rgba(0, 0, 0, 0.61);
+    text-shadow: 0px 4px 13px rgba(0, 0, 0, 0.61), 0px 4px 13px rgba(0, 0, 0, 0.61), 0px 4px 13px rgba(0, 0, 0, 0.61);
     color: #fff;
     position: absolute;
     bottom: 10px;
@@ -511,12 +512,16 @@ body {
 }
 
 .btn-primary {
-    @apply rounded-md bg-thardary text-fourth hover:bg-primary border-2  border-thardary text-nowrap font-semibold pl-5 p-2 text-center hover:border-2 transition-all duration-200 text-sm
+    @apply rounded-md bg-thardary text-fourth hover:bg-primary border-2 border-thardary text-nowrap font-semibold pl-5 p-2 text-center hover:border-2 transition-all duration-200 text-sm
 }
 
 .iconButton {
     @apply flex border-2 px-3 py-1 rounded items-center gap-1 text-base font-semibold
 }
+
+/* .tHeadline p {
+    flex-basis: auto;
+} */
 
 .aos {
     overflow-x: hidden;

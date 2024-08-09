@@ -37,20 +37,12 @@ const peopleSchema = mongoose.Schema({
   role: {
     type: String,
     enum: {
-      values: ['admin', 'user'],
+      values: ['admin', 'moderator'],
       message: 'Role must be either "admin" or "user"'
     },
-    default: 'user'
+    default: 'moderator'
   },
-  number: {
-    type: Number,
-    validate: {
-      validator: function(v) {
-        return /\d{10}/.test(v);
-      },
-      message: props => `${props.value} is not a valid 10-digit number!`
-    }
-  },
+  number: String,
   biography: {
     type: String,
     maxlength: [500, 'Biography must be at most 500 characters long']

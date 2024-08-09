@@ -26,10 +26,8 @@ const Login = () => {
     const { register, handleSubmit, reset } = useForm();
 
     const onSubmit = async (data) => {
-        console.log(data)
-
         const result = await singInUser(data)
-        console.log("🚀 ~ onSubmit ~ result:", result)
+  
         if (result?.data?.success) {
             dispatch(setCredentials(result?.data))
             encryptDataAndStore('acToken', result?.data?.token)

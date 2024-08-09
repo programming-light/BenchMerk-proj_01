@@ -1,4 +1,27 @@
 {
+  "name": "benchmark",
+  "version": "1.0.0",
+  "description": "Main project repository containing both client and server applications",
+  "license": "MIT",
+  "author": {
+    "name": "Sayed Atiqur Rahman",
+    "email": "s.atiqurrahman2003@gmail.com",
+    "url": "https://atiqurrahman-portfolio.web.app/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Programming-light-71/BenchMerk-proj_01/"
+  },
+  "keywords": [
+    "benchmerk",
+    "server",
+    "express",
+    "nodejs",
+    "api",
+    "Client",
+    "ReactJs",
+    "javaScript"
+  ],
   "scripts": {
     "build": "cd client && npm run build &&  cd .. && cd Server && vercel --prod && cd .. && git add . ",
     "devc": "cd Client && npm run dev",

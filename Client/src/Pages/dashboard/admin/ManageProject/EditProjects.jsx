@@ -38,7 +38,6 @@ const EditProjects = () => {
     }
     const handleUpdateProject = async (body) => {
         const {data} = await updateProject(body)
-        console.log("🚀 ~ handleUpdatedProject ~ result:", data)
         if (data?.success) {
             toast({
                 title: "Project Updated Successfully",

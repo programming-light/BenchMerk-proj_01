@@ -5,7 +5,7 @@ const initialState = {
   msg: '',
   user: '',
   token: '',
-  avatar: 'https://i.ibb.co/5xJKVLp/image.png',
+  avatar: 'https://i.ibb.co/GR2MfXf/vecteezy-hand-drawnman-avatar-profile-icon-for-social-networks.jpg',
   loading: true
 };
 
@@ -16,7 +16,7 @@ const authSlice = createSlice({
     setCredentials: (state, action) => {
       state.user = action.payload.user
       state.token = action.payload.token
-      state.avatar = action.payload?.avatar || 'https://i.ibb.co/5xJKVLp/image.png'
+      state.avatar = action.payload?.user?.avatar || 'https://i.ibb.co/GR2MfXf/vecteezy-hand-drawnman-avatar-profile-icon-for-social-networks.jpg'
     },
     logOut: (state) => {
       state.user = null
