@@ -53,6 +53,7 @@ const AddProject = ({ handleOauth }) => {
 
     const uData = exist?.data || {}
     const services = service?.data || []
+    console.log("🚀 ~ AddProject ~ services:", services)
     const { toast } = useToast()
     const dispatch = useDispatch()
     const navigate = useNavigate();

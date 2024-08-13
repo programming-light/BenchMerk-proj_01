@@ -1,8 +1,9 @@
+import { HiClipboardCopy } from "react-icons/hi";
 import { RiShieldUserFill } from "react-icons/ri";
 import { RiShieldUserLine } from "react-icons/ri";
 import { MdAdminPanelSettings } from "react-icons/md";
 import Loading from '@/component/Loading/Loading';
-import { useGetAllUsersQuery } from '@/redux/features/auth/authApi';
+import { useGetAllUsersQuery, useUpdateUserMutation } from '@/redux/features/auth/authApi';
 import React, { useState } from 'react';
 import { MdDeleteForever } from 'react-icons/md';
 import { RxUpdate } from 'react-icons/rx';
@@ -18,20 +19,10 @@ const EditUser = () => {
   const navigate = useNavigate()
   const dispatch = useDispatch()
   const { data: allUsers = [], isLoading } = useGetAllUsersQuery()
-  console.log("🚀 ~ EditUser ~ allUsers:", allUsers)
+  const [updateUser, { isLoading: updateLoading }] = useUpdateUserMutation()
   const [users, setUsers] = useState(allUsers?.data || [])
-  console.log("🚀 ~ EditUser ~ users:", users)
+
   const statusOptions = ["active", "deactive"]
-  // {
-  //         _id: '6690c9d1b7ba1980a899a97d',
-  //         name: 'Sayed Atiqur Rahman',
-  //         email: 'atik@gmail.com',
-  //         status: 'active',
-  //         role: 'user',
-  //         avatar: '',
-  //         createdAt: '2024-07-12T06:14:41.489Z',
-  //         updatedAt: '2024-07-12T06:14:41.489Z'
-  //       },
 
 
   const handleDetailsButton = (id) => {
@@ -64,12 +55,21 @@ const EditUser = () => {
     window.location.href = url
   }
 
+
+  const handleUpdateUser = async (id, body) => {
+    if (id, body) {
+      const result = await updateUser({ id, body }).unwrap()
+      if (result?.success) toast({ title: 'User role updated successfully' })
+
+    }
+  }
+
   React.useEffect(() => {
     setUsers(allUsers?.data)
   }, [allUsers])
 
 
-  if (isLoading) {
+  if (isLoading && updateLoading) {
     return <Loading />
   }
 
@@ -90,8 +90,8 @@ const EditUser = () => {
           <h2>Name</h2>
         </div>
 
-        <p title="Click to Copy All Emails" className="cursor-pointer" onClick={() => handleCopyAllItem('email')}>Email</p>
-        <p title="Click to Copy All Numbers" className="cursor-pointer" onClick={() => handleCopyAllItem('number')}>Number</p>
+        <p title="Click to Copy All Emails" className="cursor-pointer flex gap-1 items-center" onClick={() => handleCopyAllItem('email')}><HiClipboardCopy size={16} /> Email</p>
+        <p title="Click to Copy All Numbers" className="cursor-pointer flex gap-1 items-center" onClick={() => handleCopyAllItem('number')}><HiClipboardCopy size={16} /> Number</p>
         <p>Membership Date</p>
         <p>Status</p>
         <p>Role</p>
@@ -114,14 +114,14 @@ const EditUser = () => {
           <p onClick={() => handleCopy(number)} onContextMenu={() => handleContextMenu(`tel:${number}`)}>{number && number}</p>
           <p>{new Date(createdAt).toLocaleString()}</p>
 
-          <select defaultValue={status} className='outline-none capitalize' onChange={(e) => handleUpdateService(_id, { status: e.target.value })}>
+          <select defaultValue={status} className='outline-none capitalize' onChange={(e) => handleUpdateUser(_id, { status: e.target.value })}>
             {statusOptions.map((statusOption) => (
-              <option key={statusOption} value={statusOption}>{statusOption}</option>
+              <option key={statusOption} defaultValue={status} value={statusOption}>{statusOption}</option>
             ))}
           </select>
           <div className='rounded-md flex overflow-hidden'>
-            <button className={`bg-fourth px-2 py-1 border-r-2 border-muted flex gap-1 items-center ${role === "admin" && 'bg-primary text-fourth'}`}><RiShieldUserFill /> Admin</button>
-            <button className={`bg-fourth px-2 py-1 rounded-r-md flex gap-1 items-center ${role === "moderator" && 'bg-primary text-fourth'}`}><RiShieldUserLine /> Moderator</button>
+            <button onClick={() => handleUpdateUser(_id, { role: 'admin' })} className={`bg-fourth px-2 py-1 border-r-2 border-muted flex gap-1 items-center ${role === "admin" && 'bg-primary text-fourth'}`}><RiShieldUserFill /> Admin</button>
+            <button onClick={() => handleUpdateUser(_id, { role: 'moderator' })} className={`bg-fourth px-2 py-1 rounded-r-md flex gap-1 items-center ${role === "moderator" && 'bg-primary text-fourth'}`}><RiShieldUserLine /> Moderator</button>
           </div>
           <div className='flex gap-5 col-span-1 items-center justify-evenly w-full text-right mr-auto'>
             <button onClick={() => handleDetailsButton(_id)} className="text-2xl" title="Details"><TbListDetails /></button>

@@ -31,7 +31,7 @@ exports.getUsers = async (req, res) => {
     const users = await User.find().select({
       __v: 0,
       passingYear: 0,
-      password:0,
+      password: 0,
       tempPassword: 0
     })
     res.status(200).send({ success: true, message: "All Users List is here...", data: users });
@@ -142,10 +142,11 @@ exports.putUsers = async (req, res) => {
   try {
 
     const { id, body } = req.body
+    console.log(req.body)
     let result;
     if (body?.password) {
       const password = await bcrypt.hash(body?.password, parseInt(config.salt));
-      result = await User.findByIdAndUpdate(id, { ...body, password, $unset: { tempPassword: "" }}, { new: true, select: { password: 0, tempPassword: 0 } })
+      result = await User.findByIdAndUpdate(id, { ...body, password, $unset: { tempPassword: "" } }, { new: true, select: { password: 0, tempPassword: 0 } })
     } else {
       result = await User.findByIdAndUpdate(id, body, { new: true, select: { password: 0, tempPassword: 0 } })
     }

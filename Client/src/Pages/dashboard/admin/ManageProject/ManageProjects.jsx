@@ -70,11 +70,12 @@ const ManageProjects = () => {
             {/* main contents */}
 
             {
-                tabValue == 'tabManageProject' ? <>
-                    {/* manage Projects */}
-                    <EditProjects /> </> : <>
+                tabValue == 'tabAddProject' ? <>
                     {/* // Add Project */}
                     <AddProject handleOauth={handleOauth} />
+                </> : <>
+                    {/* manage Projects */}
+                    <EditProjects />
                 </>
             }
 

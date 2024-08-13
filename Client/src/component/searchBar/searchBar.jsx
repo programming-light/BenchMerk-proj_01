@@ -31,7 +31,7 @@ const SearchBar = ({ data, setData, placeholder, searchTypes = ['email'] }) => {
 
     return (
         <div className='w-full text-center relative flex justify-center'>
-            <div className='md:w-[500px] flex relative'>
+            <div className='w-[300px] md:w-[500px] flex relative'>
                 <input
                     value={searchValue}
                     onChange={handleDataFilter}
@@ -43,7 +43,7 @@ const SearchBar = ({ data, setData, placeholder, searchTypes = ['email'] }) => {
                 <select
                     value={selectedSearchType}
                     onChange={(e) => setSelectedSearchType(e.target.value)}
-                    className="py-[7px] font-semibold capitalize px-4 border-2 rounded-full  absolute right-0"
+                    className="py-[7px] font-semibold capitalize px-4 border-2 bg-fourth rounded-full  absolute right-0"
                 >
                     {searchTypes.map((type) => <option className='bg-white text-sm' key={type} value={type}>
                         {type}

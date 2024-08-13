@@ -9,8 +9,9 @@ const authApi = baseApi
         providesTags: ["User"],
       }),
       getAllUsers: builder.query({
-        query: () => '/users'
-}),
+        query: () => '/users',
+        providesTags: ["User"],
+      }),
       getSingleUser: builder.query({
         query: (id) => `/users/user/${id}`,
         providesTags: ["User"],
@@ -47,10 +48,10 @@ const authApi = baseApi
       }),
 
       updateUser: builder.mutation({
-        query: ({ id, body }) => ({
-          url: `/users/user/${id}`,
+        query: (body) => ({
+          url: `/users/update`,
           method: "PUT",
-          body: body,
+          body,
         }),
 
         invalidatesTags: ["User"],
@@ -58,4 +59,4 @@ const authApi = baseApi
     }),
   });
 
-export const { useRegisterUserMutation, useGetAllUsersQuery } = authApi;
+export const { useRegisterUserMutation, useGetAllUsersQuery, useUpdateUserMutation } = authApi;

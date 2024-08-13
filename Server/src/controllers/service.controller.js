@@ -3,9 +3,6 @@ const { parseObjectStringValueToInt } = require("../utils/parseObjectStringValue
 
 exports.getServices = async (req, res) => {
     const { _id } = req?.query
-    console.log("🚀 ~ exports.getServices= ~ req?.query:", req?.query)
-
-    // const selector = parseObjectStringValueToInt(query)
 
     const result = await Service.find()?.select(_id && {
         _id: 1,

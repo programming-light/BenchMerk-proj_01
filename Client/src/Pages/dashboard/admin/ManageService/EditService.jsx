@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from '@/components/ui/use-toast';
 import { openModal } from '@/redux/features/tabsAndModal/modalSlice';
@@ -9,18 +9,22 @@ import { RxUpdate } from "react-icons/rx";
 import { TbListDetails } from "react-icons/tb";
 import { useDeleteServiceMutation, useGetAllServicesQuery, useUpdateServiceMutation } from '@/redux/features/service/serviceApi';
 import { useDispatch } from 'react-redux';
+import SearchBar from '@/component/searchBar/searchBar';
+import Loading from '@/component/Loading/Loading';
 
 // Assuming status options are predefined
-const statusOptions = ['Active', 'Inactive'];
+const statusOptions = ['Publish', 'Pending'];
 
 const EditService = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { isLoading, data } = useGetAllServicesQuery();
+  console.log("🚀 ~ EditService ~ data:", data)
   const [deleteService] = useDeleteServiceMutation();
   const [updateService] = useUpdateServiceMutation();
 
-  const services = data?.data;
+  const [services, setServices] = useState(data?.data || []);
+  console.log("🚀 ~ EditService ~ services:", services)
 
   const handleDeleteService = async (id) => {
     try {
@@ -43,10 +47,28 @@ const EditService = () => {
   const handleDetailsButton = (id) => {
     dispatch(openModal('ServiceDetailsModal'));
   };
+  React.useEffect(() => {
+    if (services?.length < 1) {
+      console.log("object", data?.data)
+      setServices(data?.data)
+    }
+  }, [data])
+
+
+
+  if (isLoading) {
+    return <Loading />
+  }
 
   return (
     <>
       <CustomModal id='ServiceDetailsModal' content={<p>Details Modal Coming Soon</p>} />
+      <SearchBar
+        data={data?.data || []}
+        setData={setServices}
+        searchTypes={['title']}
+        placeholder="Service Name"
+      />
       <div className='grid grid-cols-5 w-full font-medium text-base items-center p-3 bg-primary mt-2 rounded-lg text-white'>
         <div className='flex gap-2 ml-10 col-span-2'>
           <h2>Service Name</h2>

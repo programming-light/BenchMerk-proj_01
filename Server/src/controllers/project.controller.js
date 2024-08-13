@@ -2,6 +2,33 @@
 const Project = require("../schemas/projectSchema");
 const Service = require("../schemas/serviceSchema");
 
+exports.getClients = async (req, res) => {
+  try {
+    const clients = await Project.find().select({
+      client: 1,
+      _id: 1,
+      project_name: 1,
+      createdAt:1
+    });
+
+    if (!clients || clients.length === 0) {
+      return res.status(404).send({ success: false, message: "No projects found" });
+    }
+
+    // Map over each client and spread the client object properties, excluding the original client object
+    const updatedClients = clients.map(client => {
+      const { client: clientData, ...rest } = client.toObject();
+      return { ...rest, ...clientData };
+    });
+
+    res.status(200).send({ success: true, message: "Gathered all Data", data: updatedClients });
+  } catch (error) {
+    console.error(error);
+    res.status(500).send({ success: false, message: "An error occurred when getting projects", error });
+  }
+};
+
+
 exports.getProjects = async (req, res) => {
   try {
     const projects = await Project.find();

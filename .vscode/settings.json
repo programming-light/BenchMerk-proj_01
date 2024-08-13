@@ -10,6 +10,6 @@
     ],
     "editor.fontFamily": "",
     "files.autoSave": "afterDelay",
-    "editor.fontLigatures": false,
+    "editor.fontLigatures": true,
     "terminal.integrated.fontFamily": "JetBrainsMono Nerd Font"
 }

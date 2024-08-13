@@ -35,12 +35,12 @@ const ManageServices = () => {
             {/* main contents */}
 
             {
-                tabValue == 'tabManageService' ? <>
+                tabValue == 'tabAddService' ? <>
                     {/* manage Projects */}
-                    <EditService />
+                    <AddService />
                 </> : <>
                     {/* // Add Project */}
-                    <AddService />
+                    <EditService />
                 </>
             }
 
