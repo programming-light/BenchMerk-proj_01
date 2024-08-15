@@ -22,7 +22,7 @@ const EditUser = () => {
   const [updateUser, { isLoading: updateLoading }] = useUpdateUserMutation()
   const [users, setUsers] = useState(allUsers?.data || [])
 
-  const statusOptions = ["active", "deactive"]
+  const statusOptions = ["active", "inactive"]
 
 
   const handleDetailsButton = (id) => {
@@ -59,8 +59,9 @@ const EditUser = () => {
   const handleUpdateUser = async (id, body) => {
     if (id, body) {
       const result = await updateUser({ id, body }).unwrap()
-      if (result?.success) toast({ title: 'User role updated successfully' })
-
+      const field = Object.keys(body)[0];
+      const value = body[field];
+      if (result?.success) toast({ title: <p>User <span className="text-primary">{field}</span> updated to <span className="text-primary">{value}</span> successfully</p> });
     }
   }
 

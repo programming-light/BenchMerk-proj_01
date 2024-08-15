@@ -11,14 +11,15 @@ import { useDeleteServiceMutation, useGetAllServicesQuery, useUpdateServiceMutat
 import { useDispatch } from 'react-redux';
 import SearchBar from '@/component/searchBar/searchBar';
 import Loading from '@/component/Loading/Loading';
+import { ConvertToImgLink } from '@/utility/ConvertToLink';
 
 // Assuming status options are predefined
-const statusOptions = ['Publish', 'Pending'];
+const statusOptions = ['publish', 'pending'];
 
 const EditService = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const { isLoading, data } = useGetAllServicesQuery();
+  const { isLoading, data, refetch } = useGetAllServicesQuery();
   console.log("🚀 ~ EditService ~ data:", data)
   const [deleteService] = useDeleteServiceMutation();
   const [updateService] = useUpdateServiceMutation();
@@ -29,15 +30,17 @@ const EditService = () => {
   const handleDeleteService = async (id) => {
     try {
       await deleteService(id).unwrap();
+      refetch()
       toast({ title: "Service Deleted Successfully" });
     } catch (error) {
       toast({ title: "Failed to Delete Service", description: error.message });
     }
   };
 
-  const handleUpdateService = async (id, updates) => {
+  const handleUpdateService = async (id, body) => {
+
     try {
-      await updateService({ id, updatedService: updates }).unwrap();
+      await updateService({ id, body }).unwrap();
       toast({ title: "Service Updated Successfully" });
     } catch (error) {
       toast({ title: "Failed to Update Service", description: error.message });
@@ -48,7 +51,7 @@ const EditService = () => {
     dispatch(openModal('ServiceDetailsModal'));
   };
   React.useEffect(() => {
-    if (services?.length < 1) {
+    if (data?.data?.length > 0 && services?.length < 1) {
       console.log("object", data?.data)
       setServices(data?.data)
     }
@@ -78,15 +81,16 @@ const EditService = () => {
           <p>Action</p>
         </div>
       </div>
-      {services?.map(({ title, img, description, _id, status }) => (
+      {services?.map(({ title, thumbnail, description, _id, status }) => (
         <div className='grid grid-cols-5 w-full font-medium text-base items-center justify-between p-3 bg-muted mt-2 rounded-lg' key={_id}>
           <div className='flex gap-2 items-center col-span-2'>
-            <img src={img} className='h-10 w-10 rounded-full border-primary border-2 shadow-md' alt={title} />
+            {console.log(ConvertToImgLink(thumbnail))}
+            <img src={ConvertToImgLink(thumbnail)} className='h-10 w-10 rounded-full border-primary border-2 shadow-md' alt={title} />
             <h2 className='font-medium text-base'>{title}</h2>
           </div>
-          <select defaultValue={status} className='outline-none' onChange={(e) => handleUpdateService(_id, { status: e.target.value })}>
+          <select defaultValue={status} className='outline-none capitalize' onChange={(e) => handleUpdateService(_id, { status: e.target.value })}>
             {statusOptions.map((statusOption) => (
-              <option key={statusOption} value={statusOption}>{statusOption}</option>
+              <option key={statusOption} defaultChecked={status} defaultValue={status} value={statusOption}>{statusOption}</option>
             ))}
           </select>
           <div className='flex gap-5 col-span-2 items-center justify-evenly w-full text-right mr-auto'>

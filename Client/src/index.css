@@ -530,7 +530,41 @@ body {
 
 
 
+/* border animation */
+@keyframes border-gradient {
+    0% {
+        background-position: 0% 0%;
+    }
 
+    25% {
+        background-position: 100% 0%;
+    }
+
+    50% {
+        background-position: 100% 100%;
+    }
+
+    75% {
+        background-position: 0% 100%;
+    }
+
+    100% {
+        background-position: 0% 0%;
+    }
+}
+
+.animate-border-gradient {
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background-image: linear-gradient(white, white),
+        linear-gradient(90deg, #4ade80, #34d399, #fa0000, #4ade80, #b9fcc9, #b5e605, rgba(252, 255, 49, 0.856));
+    background-origin: border-box;
+    background-clip: content-box, border-box;
+    background-size: 400% 400%;
+    animation: border-gradient 8s linear infinite;
+    outline: 1px solid #4ade80;
+    /* Thin double border effect */
+}
 
 /* dashboard */
 

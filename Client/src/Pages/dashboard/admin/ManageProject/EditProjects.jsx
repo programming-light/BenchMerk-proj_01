@@ -13,6 +13,9 @@ import CustomModal from "@/component/modal/CustomModal";
 import AddProject from "./AddProject";
 import { openModal } from "@/redux/features/tabsAndModal/modalSlice";
 import { useNavigate } from "react-router-dom";
+import SearchBar from "@/component/searchBar/searchBar";
+import Loading from "@/component/Loading/Loading";
+import { ConvertToImgLink } from "@/utility/ConvertToLink";
 
 const EditProjects = () => {
     const navigate = useNavigate()
@@ -22,11 +25,11 @@ const EditProjects = () => {
     const [deleteProject, { deleteLoading }] = useDeleteProjectMutation()
     const [updateProject, { updateLoading }] = useUpdateProjectMutation()
     const { allStatus, allProjectStatus, ytVisibility } = useSelector((state) => state.addProjectSlice);
-    const dataArr = data?.data
+    const [dataArr, setDataArr] = React.useState(data?.data || [])
     // console.log("🚀 ~ EditProjects ~ dataArr:", dataArr)
     const [pId, setPId] = React.useState()
 
-    
+
     const handleDeleteProject = async id => {
         const { data } = await deleteProject(id)
         console.log("🚀 ~ handleDeleteProject ~ result:", data)
@@ -37,7 +40,7 @@ const EditProjects = () => {
         }
     }
     const handleUpdateProject = async (body) => {
-        const {data} = await updateProject(body)
+        const { data } = await updateProject(body)
         if (data?.success) {
             toast({
                 title: "Project Updated Successfully",
@@ -49,9 +52,28 @@ const EditProjects = () => {
         setPId(id)
         dispatch(openModal('ProjectDetailsModal'))
     }
+
+
+    React.useEffect(() => {
+        if (data?.data?.length > 0 && dataArr?.length < 1) {
+            setDataArr(data?.data)
+        }
+    }, [data])
+
+    if (isLoading) {
+        return <Loading />
+    }
+
+
     return (
         <>
             <CustomModal id={'ProjectDetailsModal'} content={<p>Details Modal Coming Soon</p>} />
+            <SearchBar
+                data={data?.data || []}
+                setData={setDataArr}
+                searchTypes={[{ label: 'name', value: 'project_name' }, { label: 'Sub Sector', value: 'sub_sector' }, { label: 'Client Name', value: 'client?.name' }, { label: 'Client Number', value: 'client?.number' }, { label: 'Project Status', value: 'settings?.project_status' }, { label: 'status', value: 'settings?.status' },]}
+                placeholder="Service Name"
+            />
             <div className='grid grid-cols-10  w-full font-medium text-base items-center  p-3 bg-primary  mt-2 rounded-lg text-white'>
                 <div className='flex gap-2 ml-10 col-span-2'>
                     <h2>Name</h2>
@@ -72,7 +94,8 @@ const EditProjects = () => {
             </div>
             {dataArr?.map(({ project_name, service, settings, thumbnail, sub_sector, client, _id }) => <div className='grid grid-cols-10 w-full font-medium text-base items-center justify-between p-3 bg-muted  mt-2 rounded-lg' key={_id}>
                 <div className='flex gap-2 items-center col-span-2'>
-                    <img src={thumbnail} className='h-10 w-10 rounded-full border-primary border-2 shadow-md' />
+                    {console.log(ConvertToImgLink(thumbnail))}
+                    <img src={ConvertToImgLink(thumbnail)} className='h-10 w-10 rounded-full border-primary border-2 shadow-md' />
                     <h2 className='font-medium text-base'>{project_name}</h2>
                 </div>
                 <p >{service?.title?.length > 15 ? service?.title?.slice(0, 15) + '...' : service?.title}</p>

@@ -8,9 +8,11 @@ const projRoute = require("./modules/project.routes");
 const userRoute = require("./modules/user.routes");
 const youtubeRoute = require("./modules/youtube/youtube.routes");
 const serviceRoute = require("./modules/service.routes");
+const { getDashboardData } = require("../controllers/dashboard.controller");
 
 
 // routes endpoints
+router.use(`/dashboard`, getDashboardData);
 router.use(`/projects`, projRoute);
 router.use(`/blogs`, blogRoute);
 router.use(`/users`, userRoute);

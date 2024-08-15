@@ -11,7 +11,6 @@ import useLogout from "@/utility/Hooks/useLogout";
 
 const DashboardLayout = () => {
    const { user, avatar } = useSelector((state) => state.authSlice);
-   console.log("🚀 ~ DashboardLayout ~ user:", user)
    const dispatch = useDispatch()
    const navigate = useNavigate()
    const { handleLogout } = useLogout()
@@ -78,12 +77,13 @@ const DashboardLayout = () => {
    // route auto redirect to home 
    const route = (window.location?.pathname)?.split('/')
    const lastPathIndex = route.length - 1
+   console.log("🚀 ~ DashboardLayout ~ lastPathIndex:", route[lastPathIndex])
 
    React.useEffect(() => {
       if (window.location.hash.includes('#access_token')) {
          dispatch(setDropboxStatus(true))
       }
-      if (route[lastPathIndex] === '') navigate('./home')
+      if (route[lastPathIndex] === '' || route[lastPathIndex] === 'dashboard') navigate('./home')
    }, [])
 
 
@@ -129,7 +129,7 @@ const DashboardLayout = () => {
                         <div>
                            <button onClick={() => setShowProfile(!showProfile)} type="button" className="flex text-sm bg-gray-800 rounded-full focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600" aria-expanded="false" data-dropdown-toggle="dropdown-user">
                               <span className="sr-only">Open user menu</span>
-   
+
                               <img className="w-8 h-8 rounded-full" src={avatar || 'https://i.ibb.co/c8n7mZL/1623060744486.jpg'} alt="user photo" />
                            </button>
                         </div>

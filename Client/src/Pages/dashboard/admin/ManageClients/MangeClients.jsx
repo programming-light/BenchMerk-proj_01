@@ -13,12 +13,13 @@ import SearchBar from "@/component/searchBar/searchBar";
 import { toast } from "@/components/ui/use-toast";
 import { useGetAllClientsQuery } from "@/redux/features/addProject/addProjectApi";
 
+const statusOptions = ["active", "deactive"]
 const MangeClients = () => {
     const navigate = useNavigate()
     const dispatch = useDispatch()
     const { data: allClients = [], isLoading } = useGetAllClientsQuery()
     const [users, setUsers] = useState(allClients?.data || [])
-    const statusOptions = ["active", "deactive"]
+    console.log("🚀 ~ MangeClients ~ users:", users)
     // {
     //         _id: '6690c9d1b7ba1980a899a97d',
     //         name: 'Sayed Atiqur Rahman',
@@ -80,7 +81,7 @@ const MangeClients = () => {
             <SearchBar
                 data={allClients?.data || []}
                 setData={setUsers}
-                searchTypes={['number', 'name', 'title', 'project_name']}
+                searchTypes={['number', 'name', 'title', { label: 'project Name', value: 'project_name' }]}
                 placeholder="Name, Designation, Number or Project Name"
             />
 

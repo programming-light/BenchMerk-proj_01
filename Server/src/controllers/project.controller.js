@@ -10,6 +10,7 @@ exports.getClients = async (req, res) => {
       project_name: 1,
       createdAt:1
     });
+    console.log("🚀 ~ clients ~ clients:", clients)
 
     if (!clients || clients.length === 0) {
       return res.status(404).send({ success: false, message: "No projects found" });

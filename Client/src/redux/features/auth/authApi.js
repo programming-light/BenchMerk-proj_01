@@ -24,7 +24,7 @@ const authApi = baseApi
           body: body,
         }),
 
-        invalidatesTags: ["User"],
+        invalidatesTags: ["User", 'dashboard'],
       }),
 
       forgetPassUser: builder.mutation({
@@ -54,7 +54,7 @@ const authApi = baseApi
           body,
         }),
 
-        invalidatesTags: ["User"],
+        invalidatesTags: ["User", 'dashboard'],
       }),
     }),
   });

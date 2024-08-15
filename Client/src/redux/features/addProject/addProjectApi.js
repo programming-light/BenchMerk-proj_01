@@ -18,14 +18,14 @@ const addProjectApi = baseApi.enhanceEndpoints({ addTagTypes: ['AddProject', 'yo
                 method: 'POST',
                 body,
             }),
-            invalidatesTags: ["AddProject"]
+            invalidatesTags: ["AddProject", 'dashboard']
         }),
         deleteProject: builder.mutation({
             query: (id) => ({
                 url: 'projects/' + id,
                 method: 'DELETE',
             }),
-            invalidatesTags: ["AddProject"]
+            invalidatesTags: ["AddProject", 'dashboard']
         }),
         getSingleProject: builder.mutation({
             query: (id) => ({
@@ -44,7 +44,7 @@ const addProjectApi = baseApi.enhanceEndpoints({ addTagTypes: ['AddProject', 'yo
                 method: 'PUT',
                 body
             }),
-            invalidatesTags: ["AddProject"]
+            invalidatesTags: ["AddProject", 'dashboard']
         }),
         // Youtube Api 
         // Youtube Oauth2.0

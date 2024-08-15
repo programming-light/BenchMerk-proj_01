@@ -9,6 +9,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import DropBoxUploadFileChooser from "@/component/DropBBox/DropBoxChooser";
 import { ImCloudUpload } from "react-icons/im";
 import { encryptDataAndStore } from "@/utility/encryptAnDycript";
+import { usePostServiceMutation } from "@/redux/features/service/serviceApi";
+import Loading from "@/component/Loading/Loading";
 
 const AddService = () => {
   const dispatch = useDispatch()
@@ -16,11 +18,12 @@ const AddService = () => {
   const [thumbnailPrev, setThumbnailPrev] = useState(null);
   const [service, setService] = useState({
     title: '',
-    img: '',
+    thumbnail: '',
     description: '',
     subServices: [],
     details: []
   });
+  const [postService, { isLoading }] = usePostServiceMutation()
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -60,7 +63,7 @@ const AddService = () => {
 
 
   const handleThumbnailPrev = (thumb) => {
-    console.log("🚀 ~ handleThumbnailPrev ~ thumb:", thumb)
+    setService({ ...service, thumbnail: thumb[0]?.url })
     encryptDataAndStore("thumb", thumb[0]?.url)
     dispatch(setThumbnailPrev(thumb[0]?.url))
 
@@ -72,10 +75,15 @@ const AddService = () => {
 
 
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     // Submit service data to the backend
-    console.log(service);
+    if (thumbnailPrev) {
+      const link = service?.thumbnail?.replace('https://dl.dropboxusercontent.com/scl/fi/', '')
+      const newService = { ...service, thumbnail: link }
+      const result = await postService(newService)
+      console.log(result)
+    }
   };
 
 
@@ -103,28 +111,29 @@ const AddService = () => {
         </div>
         <div className=" mx-auto p-4  w-full  ">
 
-        <div className="flex gap-2 mb-5">
-      <div className="w-full">
-        <label className=" block text-gray-700 font-semibold">Title</label>
-          <input
-            type="text"
-            name="title"
-            value={service.title}
-            onChange={handleChange}
-            placeholder='Service Title...'
-            title='Service Title...'
-            className="input"
-          />
-          </div>
-          <div className="mb-4  ">
-          <label className=" block text-gray-700 font-semibold">Status</label>
-            <select className="input outline-none pr-4 ">
-              <option>Publish</option>
-              <option>Pending</option>
+          <div className="flex gap-2 mb-5">
+            <div className="w-full">
+              <label className=" block text-gray-700 font-semibold">Title</label>
+              <input
+                type="text"
+                name="title"
+                value={service.title}
+                onChange={handleChange}
+                placeholder='Service Title...'
+                title='Service Title...'
+                className="input"
+                required
+              />
+            </div>
+            <div className="mb-4  ">
+              <label className=" block text-gray-700 font-semibold">Status</label>
+              <select className="input outline-none pr-4 " required>
+                <option>Publish</option>
+                <option>Pending</option>
 
-            </select>
+              </select>
+            </div>
           </div>
-        </div>
 
           <div className="mb-4">
             <label className="block text-gray-700 font-semibold">Description</label>
@@ -136,6 +145,7 @@ const AddService = () => {
               title='Description'
               className="textarea"
               rows={5}
+              required
             ></textarea>
           </div>
         </div>
@@ -161,6 +171,7 @@ const AddService = () => {
               placeholder={"Sub Service - " + (index + 1)}
               title={"Sub Service - " + (index + 1)}
               className="input"
+              required
             />
           ))}
           <button
@@ -187,6 +198,7 @@ const AddService = () => {
                 placeholder={"Detail Title - " + (index + 1)}
                 title={"Detail Title - " + (index + 1)}
                 className="input"
+                required
               />
               <label className="block text-gray-700 font-semibold mt-2">Detail Description</label>
               <textarea
@@ -195,6 +207,7 @@ const AddService = () => {
                 className="textarea"
                 placeholder={"Detail Description - " + (index + 1)}
                 title={"Detail Description - " + (index + 1)}
+                required
               ></textarea>
               <label className="block text-gray-700 font-semibold mt-2">Sub Items</label>
               {detail.subitems.map((subItem, subIndex) => (
@@ -210,6 +223,7 @@ const AddService = () => {
                   placeholder={"Sub Items - " + (subIndex + 1)}
                   title={"Sub Items - " + (subIndex + 1)}
                   className="input"
+                  required
                 />
               ))}
               <button
@@ -240,7 +254,7 @@ const AddService = () => {
           type="submit"
           className="px-4 py-2 bg-primary text-lg font-bold min-w-[250px] text-white rounded-lg mb-10"
         >
-          Submit
+          {isLoading ? <Loading /> : 'Submit'}
         </button>
       </div>
     </form>

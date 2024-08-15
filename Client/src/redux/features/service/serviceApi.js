@@ -4,7 +4,11 @@ const serviceApi = baseApi.enhanceEndpoints({ addTagTypes: ['Service'] }).inject
   endpoints: builder => ({
     // Fetch all services
     getAllServices: builder.query({
-      query: (query) => 'service',
+      query: () => 'service',
+      providesTags: ['Service']
+    }),
+    getAllServicesTitleId: builder.query({
+      query: () => 'service//title&id',
       providesTags: ['Service']
     }),
     // Fetch a single service by ID
@@ -15,22 +19,22 @@ const serviceApi = baseApi.enhanceEndpoints({ addTagTypes: ['Service'] }).inject
 
     // Create a new service
     postService: builder.mutation({
-      query: (newService) => ({
+      query: (body) => ({
         url: '/service',
         method: 'POST',
-        body: newService,
+        body,
       }),
-      invalidatesTags: ['Service'],
+      invalidatesTags: ['Service', 'dashboard'],
     }),
 
     // Update an existing service
     updateService: builder.mutation({
-      query: ({ id, updatedService }) => ({
-        url: `/service/${id}`,
+      query: (body) => ({
+        url: `/service`,
         method: 'PUT',
-        body: updatedService,
+        body,
       }),
-      invalidatesTags: ['Service'],
+      invalidatesTags: ['Service', 'dashboard'],
     }),
 
     // Delete a service by ID
@@ -39,7 +43,7 @@ const serviceApi = baseApi.enhanceEndpoints({ addTagTypes: ['Service'] }).inject
         url: `/service/${id}`,
         method: 'DELETE',
       }),
-      invalidatesTags: ['Service'],
+      invalidatesTags: ['Service', 'dashboard'],
     }),
   }),
 });
@@ -47,6 +51,7 @@ const serviceApi = baseApi.enhanceEndpoints({ addTagTypes: ['Service'] }).inject
 export const {
   useGetAllServicesQuery,
   useGetSingleServiceQuery,
+  useGetAllServicesTitleIdQuery,
   usePostServiceMutation,
   useUpdateServiceMutation,
   useDeleteServiceMutation

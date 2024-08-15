@@ -2,9 +2,11 @@ const Service = require("../schemas/serviceSchema")
 const { parseObjectStringValueToInt } = require("../utils/parseObjectStringValueToInt")
 
 exports.getServices = async (req, res) => {
-    const { _id } = req?.query
-
-    const result = await Service.find()?.select(_id && {
+    const result = await Service.find()
+    res.status(200).send({ success: true, message: 'All Service List is here...', data: result })
+}
+exports.getServicesTitleAndID = async (req, res) => {
+    const result = await Service.find()?.select({
         _id: 1,
         title: 1,
     })
@@ -27,7 +29,8 @@ exports.postService = async (req, res) => {
 exports.updateService = async (req, res) => {
     try {
         const { id, body } = req.body
-        let result = await User.findByIdAndUpdate(id, body, { new: true })
+        console.log("🚀 ~ exports.updateService= ~ id, body:", id, body)
+        let result = await Service.findByIdAndUpdate(id, body, { new: true })
         res.send({ success: true, message: "service updated successfully", data: result })
     } catch (error) {
         res.status(500).send({ success: false, message: "service updated failed", error })
@@ -50,14 +53,14 @@ exports.deleteService = async (req, res) => {
 
 exports.getSingleService = async (req, res) => {
     const { id } = req.params;
-  
+
     try {
-      const service = await Service.findById(id);
-      if (!service) {
-        return res.status(404).json({ message: 'Service not found' });
-      }
-      res.status(200).json(service);
+        const service = await Service.findById(id);
+        if (!service) {
+            return res.status(404).json({ message: 'Service not found' });
+        }
+        res.status(200).json(service);
     } catch (error) {
-      res.status(500).json({ message: 'Failed to retrieve service', error });
+        res.status(500).json({ message: 'Failed to retrieve service', error });
     }
-  };
+};

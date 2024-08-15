@@ -1,10 +1,6 @@
 import { BiArrowBack } from "react-icons/bi";
-import { TiDelete } from "react-icons/ti";
 import { AiFillPlusCircle } from "react-icons/ai";
 import { FaUserPlus } from "react-icons/fa";
-import { TiUserAdd } from "react-icons/ti";
-import { AiFillCloseSquare } from "react-icons/ai";
-import { AiFillSave } from "react-icons/ai";
 import { RiUploadCloud2Fill } from "react-icons/ri";
 import { AiFillSetting } from "react-icons/ai";
 import React, { useEffect, useRef, useState } from "react";
@@ -14,7 +10,7 @@ import { RiContactsBookUploadFill } from "react-icons/ri";
 import { ImCloudUpload } from "react-icons/im";
 import CSwitch from "@/component/Switch/CSwitch";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import DropBoxUploadFileChooser from "@/component/DropBBox/DropBoxChooser";
 import CustomModal from "@/component/modal/CustomModal";
 import { closeModal, openModal, resetModal } from "@/redux/features/tabsAndModal/modalSlice";
@@ -37,13 +33,12 @@ import {
     setContributorsAll
 } from "@/redux/features/addProject/addProjectSlice";
 import Spiner from "@/component/Loading/Spiner";
-import { useGetSingleProjectMutation, useGetSingleProjectQuery, usePostProjectMutation, useUpdateProjectMutation } from "@/redux/features/addProject/addProjectApi";
+import { useGetSingleProjectQuery, usePostProjectMutation, useUpdateProjectMutation } from "@/redux/features/addProject/addProjectApi";
 import { useToast } from "@/components/ui/use-toast";
 import users from "@/../public/members.json"
 // import services from "@/../public/services.json"
 import { useGetAllServicesQuery } from "@/redux/features/service/serviceApi";
-import Loading from "@/component/Loading/Loading";
-import { setTabValue } from "@/redux/features/tabsAndModal/tabSlice";
+import Loading from "@/component/Loading/Loading"
 const AddProject = ({ handleOauth }) => {
     const { id } = useParams()
     const { data: service = [], isLoading: serLoading } = useGetAllServicesQuery('?_id=1')
@@ -52,11 +47,11 @@ const AddProject = ({ handleOauth }) => {
     const [updateProject, { updateLoading }] = useUpdateProjectMutation()
 
     const uData = exist?.data || {}
+    console.log("🚀 ~ AddProject ~ uData:", uData)
     const services = service?.data || []
     console.log("🚀 ~ AddProject ~ services:", services)
     const { toast } = useToast()
     const dispatch = useDispatch()
-    const navigate = useNavigate();
     const { token } = useSelector((state) => state.authSlice)
     const [postProject, { isLoading }] = usePostProjectMutation()
 
@@ -300,8 +295,8 @@ const AddProject = ({ handleOauth }) => {
         if (id && uData?.service !== undefined) {
             setDefaultService(uData?.service)
             dispatch(setYtUploadedId(uData?.project_video))
-            console.log("🚀 ~ useEffect ~ uData?.service:", ytUploadedVideoId)
         }
+
         const videoId = decryptDataFromStore("videoId")
         if (videoId) dispatch(setYtUploadedId(videoId))
 
@@ -315,6 +310,7 @@ const AddProject = ({ handleOauth }) => {
         if (contributors) dispatch(setContributorsAll(contributors))
         const model3d = decryptDataFromStore("model3d")
         if (model3d) dispatch(setP3dModel(model3d))
+        if (uData?.thumbnail) dispatch(setThumbnailPrev(uData?.thumbnail))
     }, [])
     if (ePLoading && serLoading) <Loading />
     return (<>

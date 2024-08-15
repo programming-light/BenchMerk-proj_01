@@ -6,7 +6,6 @@ const SearchBar = ({ data, setData, placeholder, searchTypes = ['email'] }) => {
     const [searchValue, setSearchValue] = useState('');
 
     useEffect(() => {
-        // Reset data when `data` prop changes
         setOriginalData(data);
     }, [data]);
 
@@ -19,12 +18,13 @@ const SearchBar = ({ data, setData, placeholder, searchTypes = ['email'] }) => {
             return;
         }
 
-        let filteredData = originalData;
 
         // Apply filtering based on selected search type
-        filteredData = filteredData.filter(d =>
-            d?.[selectedSearchType]?.toString().toLowerCase().includes(value)
-        );
+        const filteredData = originalData.filter(d => {
+            const keys = selectedSearchType.split('?.');
+            const fieldValue = keys.reduce((obj, key) => obj?.[key], d)
+            return fieldValue?.toString().toLowerCase().includes(value);
+        });
 
         setData(filteredData);
     };
@@ -45,8 +45,8 @@ const SearchBar = ({ data, setData, placeholder, searchTypes = ['email'] }) => {
                     onChange={(e) => setSelectedSearchType(e.target.value)}
                     className="py-[7px] font-semibold capitalize px-4 border-2 bg-fourth rounded-full  absolute right-0"
                 >
-                    {searchTypes.map((type) => <option className='bg-white text-sm' key={type} value={type}>
-                        {type}
+                    {searchTypes.map((type) => <option className='bg-white text-sm' key={type?.value || type} value={type?.value || type}>
+                        {type?.label || type}
                     </option>
                     )}
                 </select>
