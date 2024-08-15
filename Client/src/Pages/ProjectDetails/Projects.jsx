@@ -11,8 +11,10 @@ import Loading from '@/component/Loading/Loading';
 const Projects = () => {
   const { data, isLoading } = useGetAllProjectsQuery()
   const { data: services, isLoading: serviceLoading } = useGetAllServicesTitleIdQuery()
+  console.log("🚀 ~ Projects ~ services:", services)
   const [projects, setProjects] = React.useState(data?.data || [])
   const [allServices, setAllServices] = React.useState(services?.data || [])
+  console.log("🚀 ~ Projects ~ allServices:", allServices)
 
 
 
@@ -30,7 +32,11 @@ const Projects = () => {
 
   React.useEffect(() => {
     if (data?.data?.length > 0) setProjects(data?.data)
-    if (services?.data?.length > 0) setAllServices(services?.data)
+    if (services?.data?.length > 0) {
+      console.log("🚀 ~ React.useEffect ~ services?.data:", services?.data)
+
+      setAllServices(services?.data)
+    }
     window.scrollTo(0, 0);
   }, [data, services])
 
