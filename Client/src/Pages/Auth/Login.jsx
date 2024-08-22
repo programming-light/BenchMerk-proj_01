@@ -14,6 +14,7 @@ import { setCredentials } from "@/redux/features/auth/authSlice";
 import Spiner from "@/component/Loading/Spiner";
 import { useToast } from "@/components/ui/use-toast";
 import { Toaster } from "@/components/ui/toaster";
+import LazyImage from "@/component/LazyLoader/LazyImage";
 
 const Login = () => {
     const navigate = useNavigate()
@@ -27,7 +28,7 @@ const Login = () => {
 
     const onSubmit = async (data) => {
         const result = await singInUser(data)
-  
+
         if (result?.data?.success) {
             dispatch(setCredentials(result?.data))
             encryptDataAndStore('acToken', result?.data?.token)
@@ -46,7 +47,7 @@ const Login = () => {
         <div className='lg:h-screen lg:overflow-hidden relative'>
             <div className='md:p-10 p-4 bg-fourth h-full w-full '>
                 <Link to={"/"} className=' relative z-20'>
-                    <img src={logo} className='h-20' />
+                    <LazyImage src={logo} className='h-20' />
                 </Link>
                 <Toaster />
                 <div className='h-full flex justify-center items-center relative z-20'>

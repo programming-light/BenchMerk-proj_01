@@ -39,7 +39,7 @@ const projectSchema = new Schema({
     required: true
   },
   project_video: { type: String, required: true },
-  three_d_image: [Object],
+  three_d_image: {},
   settings: {
     status: { type: String, required: true },
     project_status: { type: String, required: true },

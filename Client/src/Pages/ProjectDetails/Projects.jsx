@@ -8,6 +8,7 @@ import { useGetAllProjectsQuery } from '@/redux/features/addProject/addProjectAp
 import { ConvertToImgLink } from '@/utility/ConvertToLink';
 import { useGetAllServicesTitleIdQuery } from '@/redux/features/service/serviceApi';
 import Loading from '@/component/Loading/Loading';
+import LazyImage from '@/component/LazyLoader/LazyImage';
 const Projects = () => {
   const { data, isLoading } = useGetAllProjectsQuery()
   const { data: services, isLoading: serviceLoading } = useGetAllServicesTitleIdQuery()
@@ -62,8 +63,8 @@ const Projects = () => {
             <div key={project?._id} data-aos="fade-up" className="w-full h-48 mb-10 lg:mb-6 rounded-md shadow-lg p-1">
               <Link to={`/projects/${project?._id}`} className="block w-full h-full relative overflow-hidden group">
                 <div className='absolute top-0 overflow-hidden shadow-md rounded-md left-0 h-full w-full'>
-                  <img src={ConvertToImgLink(project?.thumbnail)} alt="" srcSet="" className=' h-full w-full object-cover duration-200 group-hover:scale-110 overflow-hidden transition' />
-                  <img alt="" srcSet="" className='h-full w-full object-cover group-hover:scale-110 transition duration-400' />
+                  <LazyImage src={ConvertToImgLink(project?.thumbnail)} alt="" srcSet="" className=' h-full w-full object-cover duration-200 group-hover:scale-110 overflow-hidden transition' />
+                  <LazyImage alt="" srcSet="" className='h-full w-full object-cover group-hover:scale-110 transition duration-400' />
                   <div className="hidden absolute top-0 left-0 h-full w-full group-hover:flex items-center justify-center bg-black/40 text-white text-xl"><FaLink /></div>
                 </div>
               </Link>

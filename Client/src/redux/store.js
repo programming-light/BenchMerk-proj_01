@@ -5,6 +5,7 @@ import modalSlice from './features/tabsAndModal/modalSlice'
 import { baseApi } from './features/baseApi/baseApi'
 import addProjectSlice from './features/addProject/addProjectSlice'
 import authSlice from './features/auth/authSlice'
+import attendanceSlice from './features/attendance/attendanceSlice'
 
 export const store = configureStore({
   reducer: {
@@ -14,6 +15,7 @@ export const store = configureStore({
     dropBoxSlice,
     modalSlice,
     addProjectSlice,
+    attendance: attendanceSlice,
     // service: serviceSlice
   },
   middleware: (getDefaultMiddleware) =>

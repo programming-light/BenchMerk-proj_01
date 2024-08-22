@@ -10,6 +10,7 @@ import HistoryBanner from "./HistoryBanner";
 import Members from "./Members";
 import { BsArrowRight } from "react-icons/bs";
 import CustomModal from "@/component/modal/CustomModal";
+import LazyImage from "@/component/LazyLoader/LazyImage";
 
 const AboutUs = () => {
 
@@ -53,7 +54,7 @@ const AboutUs = () => {
               <h1 className='text-secondary-foreground'>{title} </h1>
             </div>)}
 
-            <img src={logo} className='absolute bottom-0 -right-24 -rotate-90 h-28 opacity-10 ' />
+            <LazyImage src={logo} className='absolute bottom-0 -right-24 -rotate-90 h-28 opacity-10 ' />
           </div>
 
 
@@ -80,7 +81,7 @@ const AboutUs = () => {
 
 
 
- 
+
       <div className='myContainer'>
         {/* company projects short info */}
 
@@ -104,7 +105,7 @@ const AboutUs = () => {
             </ul>
           </div>
           <div data-aos="fade-left" className='w-full'>
-            <img className='min-w-80' src="https://i.ibb.co/zx9mMQL/image.png" />
+            <LazyImage className='min-w-80' src="https://i.ibb.co/zx9mMQL/image.png" />
           </div>
 
         </div>

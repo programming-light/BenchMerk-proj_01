@@ -113,6 +113,10 @@ body {
     @apply max-w-[1400px] w-[99%] md:w-[95%] mx-auto px-2 md:px-10
 }
 
+.myContainerNP {
+    @apply max-w-[1400px] w-[99%] md:w-[95%] mx-auto
+}
+
 /* hero carusel css start */
 
 a {
@@ -512,7 +516,7 @@ body {
 }
 
 .btn-primary {
-    @apply rounded-md bg-thardary text-fourth hover:bg-primary border-2 border-thardary text-nowrap font-semibold pl-5 p-2 text-center hover:border-2 transition-all duration-200 text-sm
+    @apply rounded-md bg-thardary text-fourth hover:bg-primary border-2 border-thardary text-nowrap font-semibold pl-5 p-2 text-center hover:border-2 transition-all duration-200 text-xs
 }
 
 .iconButton {
@@ -579,4 +583,39 @@ body {
 
 .textarea {
     @apply w-full px-3 py-2 border-2 border-muted-foreground text-black rounded-sm focus:outline-primary
+}
+
+
+/* lazy loader */
+
+.lazy-image-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
+.lazy-image-wrapper img {
+    transition: opacity 0.5s ease;
+}
+
+.lazy-image-wrapper.blurry::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #f0f0f0;
+    filter: blur(20px);
+    transition: filter 0.5s ease, opacity 0.5s ease;
+}
+
+.lazy-image-wrapper img {
+    filter: blur(20px);
+    opacity: 0;
+    transition: filter 0.5s ease, opacity 0.5s ease;
+}
+
+.lazy-image-wrapper img {
+    opacity: 1;
+    filter: blur(0);
 }

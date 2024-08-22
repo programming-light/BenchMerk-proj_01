@@ -19,15 +19,17 @@ const Tab = ({ data }) => {
 
     React.useEffect(() => {
         const { name, value } = arr.find(value => value.default)
-        if(!lastPath?.includes('tab')){
-            if (value ) {
+        if (!lastPath?.includes('tab')) {
+            if (value) {
                 dispatch(setTabValue(value))
                 navigate(value)
             } else if (name) {
                 dispatch(setTabValue(name))
             }
         }
-        if (lastPath?.includes('tab') && tabValue) dispatch(setTabValue(lastPath))
+        // if (lastPath?.includes('tab') && tabValue) dispatch(setTabValue(lastPath))
+        if (lastPath?.includes('tab')) dispatch(setTabValue(lastPath))
+
     }, [])
 
     return (

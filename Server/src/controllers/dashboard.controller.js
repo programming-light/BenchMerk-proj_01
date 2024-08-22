@@ -47,6 +47,7 @@ const getDashboardData = async (req, res) => {
         // Extract date range from request query
         const rangeType = req.query.range || 'all'; // Default to 'all' to show entire database
         const { startDate, endDate } = rangeType !== 'all' ? getDateRange(rangeType) : { startDate: null, endDate: null };
+        console.log("🚀 ~ getDashboardData ~ rangeType:", startDate)
 
         // Users Aggregation Pipeline
         const usersPipeline = [
@@ -92,10 +93,6 @@ const getDashboardData = async (req, res) => {
             {
                 $facet: {
                     totalCount: [{ $count: "total" }],
-                    recent: [
-                        { $sort: { createdAt: -1 } },
-                        { $limit: 5 }
-                    ]
                 }
             }
         ];
@@ -179,7 +176,19 @@ const getDashboardData = async (req, res) => {
                 $group: {
                     _id: "$contributors",
                     totalProjects: { $sum: 1 },
-                    lastCompletedDate: { $max: "$about_project.year_completed" }
+                    lastCompletedDate: { $max: "$about_project.year_completed" },
+                    lastCompletedProject: {
+                        $first: {
+                            $cond: {
+                                if: { $eq: ["$about_project.year_completed", { $max: "$about_project.year_completed" }] },
+                                then: {
+                                    id: "$_id",
+                                    name: "$project_name"
+                                },
+                                else: null
+                            }
+                        }
+                    }
                 }
             },
             { $sort: { totalProjects: -1, lastCompletedDate: -1 } },
@@ -207,12 +216,18 @@ const getDashboardData = async (req, res) => {
                     rank: 1,
                     name: "$contributorDetails.name",
                     image: "$contributorDetails.avatar",
-                    designation: "$contributorDetails.role",
+                    designation: "$contributorDetails.job",
                     totalProjects: 1,
-                    lastCompletedDate: 1
+                    lastCompletedDate: 1,
+                    lastCompletedProject: {
+                        id: "$lastCompletedProject.id",
+                        name: "$lastCompletedProject.name"
+                    }
                 }
             }
         ];
+
+
 
         const leaderboard = await Project.aggregate(leaderboardPipeline);
         const topContributor = leaderboard[0] || {};
@@ -225,10 +240,7 @@ const getDashboardData = async (req, res) => {
                 activeCount: usersData[0].statusCounts[0]?.activeCount || 0,
                 inactiveCount: usersData[0].statusCounts[0]?.inactiveCount || 0,
             },
-            services: {
-                count: servicesData[0].totalCount[0]?.total || 0,
-                recent: servicesData[0].recent,
-            },
+            services: { count: servicesData[0].totalCount[0]?.total || 0 },
             projects: {
                 count: projectsData[0].totalCount[0]?.total || 0,
                 recent: projectsData[0].recent,

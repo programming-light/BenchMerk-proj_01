@@ -8,7 +8,7 @@ exports.getClients = async (req, res) => {
       client: 1,
       _id: 1,
       project_name: 1,
-      createdAt:1
+      createdAt: 1
     });
     console.log("🚀 ~ clients ~ clients:", clients)
 
@@ -100,9 +100,10 @@ exports.getSingleProject = async (req, res) => {
   try {
     const { id } = req.params
     const result = await Project.findById(id)
+    console.log("🚀 ~ exports.getSingleProject= ~ result:", result)
 
-    const serviceId = result?.data?.service
-    const service = await Service.findById(serviceId).select({ _id: 1, title: 1 });
+    // const serviceId = result?.data?.service
+    // const service = await Service.findById(serviceId).select({ _id: 1, title: 1 });
 
 
 

@@ -8,7 +8,7 @@ const serviceApi = baseApi.enhanceEndpoints({ addTagTypes: ['Service'] }).inject
       providesTags: ['Service']
     }),
     getAllServicesTitleId: builder.query({
-      query: () => 'service//title&id',
+      query: () => '/service/title&id',
       providesTags: ['Service']
     }),
     // Fetch a single service by ID

@@ -15,16 +15,32 @@ const peopleSchema = mongoose.Schema({
     lowercase: true,
     match: [/.+\@.+\..+/, 'Please fill a valid email address']
   },
-  number: {
-    type: String || Number,
+  phone: {
+    type: String,
     unique: true,
     trim: true,
-    minlength: [10, "Number Must be at least 11 characters"]
+    minlength: [10, "Phone number must be at least 10 characters long"]
   },
-  password: {
+  job: {
     type: String,
-    required: [true, 'Password is required'],
-    minlength: [6, 'Password must be at least 6 characters long']
+    required: true,
+    trim: true,
+  },
+  biography: {
+    type: String,
+    maxlength: [500, 'Biography must be at most 500 characters long']
+  },
+  education: {
+    type: [String],
+  },
+  passingYear: {
+    type: Number,
+    min: [1900, 'Passing year cannot be before 1900'],
+    max: [new Date().getFullYear(), 'Passing year cannot be in the future']
+  },
+  avatar: {
+    type: String,
+    default: ""
   },
   status: {
     type: String,
@@ -41,20 +57,6 @@ const peopleSchema = mongoose.Schema({
       message: 'Role must be either "admin" or "user"'
     },
     default: 'moderator'
-  },
-  number: String,
-  biography: {
-    type: String,
-    maxlength: [500, 'Biography must be at most 500 characters long']
-  },
-  passingYear: {
-    type: Number,
-    min: [1900, 'Passing year cannot be before 1900'],
-    max: [new Date().getFullYear(), 'Passing year cannot be in the future']
-  },
-  avatar: {
-    type: String,
-    default: ""
   },
   tempPassword: {
     type: String,

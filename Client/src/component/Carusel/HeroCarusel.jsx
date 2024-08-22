@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router-dom'
+import LazyImage from '../LazyLoader/LazyImage';
 const dynamicData = [
   {
     img: "https://i.ibb.co/RgcmJMX/qHoZ5kzJ.jpg",
@@ -79,8 +80,7 @@ const Carousel = () => {
       <div className="list ">
         {items.map((item, index) => (
           <div className="item" key={index}>
-            <img src={item.img} alt={item.title} />
-
+            <LazyImage src={item.img} alt={item.title} />
             <div className='bg-black h-full top-0 left-0 w-full bg-opacity-70 absolute'>
               <div className="content w-full ">
                 <div className="author">Benchmark</div>
@@ -99,10 +99,10 @@ const Carousel = () => {
       <div className="thumbnail">
         {thumbnails.map((item, index) => (
           <div className="item" key={index}>
-            <img src={item.img} alt={item.title} />
+            <LazyImage src={item.img} alt={item.title} />
             <div class="content">
               <div class="title">
-              {item.title}
+                {item.title}
               </div>
             </div>
           </div>

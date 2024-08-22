@@ -1,3 +1,4 @@
+import { MdAssignmentAdd } from "react-icons/md";
 import { FaAddressCard } from "react-icons/fa";
 import { AiOutlineClose } from "react-icons/ai";
 import React from 'react';
@@ -8,6 +9,8 @@ import { setDropboxStatus } from "@/redux/features/dropbox/dropBoxSlice";
 import { Toaster } from "@/components/ui/toaster";
 
 import useLogout from "@/utility/Hooks/useLogout";
+import LazyImage from "@/component/LazyLoader/LazyImage";
+import { setTabValue } from "@/redux/features/tabsAndModal/tabSlice";
 
 const DashboardLayout = () => {
    const { user, avatar } = useSelector((state) => state.authSlice);
@@ -39,7 +42,7 @@ const DashboardLayout = () => {
          </NavLink>
       </li>
       <li>
-         <NavLink to={'./manage-projects'} className={navLinkStyle}>
+         <NavLink to={'./manage-projects/tabManageProject'} onClick={() => dispatch(setTabValue("tabManageProject"))} className={navLinkStyle}>
             <svg className="flex-shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 18 18">
                <path d="M6.143 0H1.857A1.857 1.857 0 0 0 0 1.857v4.286C0 7.169.831 8 1.857 8h4.286A1.857 1.857 0 0 0 8 6.143V1.857A1.857 1.857 0 0 0 6.143 0Zm10 0h-4.286A1.857 1.857 0 0 0 10 1.857v4.286C10 7.169 10.831 8 11.857 8h4.286A1.857 1.857 0 0 0 18 6.143V1.857A1.857 1.857 0 0 0 16.143 0Zm-10 10H1.857A1.857 1.857 0 0 0 0 11.857v4.286C0 17.169.831 18 1.857 18h4.286A1.857 1.857 0 0 0 8 16.143v-4.286A1.857 1.857 0 0 0 6.143 10Zm10 0h-4.286A1.857 1.857 0 0 0 10 11.857v4.286c0 1.026.831 1.857 1.857 1.857h4.286A1.857 1.857 0 0 0 18 16.143v-4.286A1.857 1.857 0 0 0 16.143 10Z" />
             </svg>
@@ -68,6 +71,11 @@ const DashboardLayout = () => {
                <path d="M14 2a3.963 3.963 0 0 0-1.4.267 6.439 6.439 0 0 1-1.331 6.638A4 4 0 1 0 14 2Zm1 9h-1.264A6.957 6.957 0 0 1 15 15v2a2.97 2.97 0 0 1-.184 1H19a1 1 0 0 0 1-1v-1a5.006 5.006 0 0 0-5-5ZM6.5 9a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM8 10H5a5.006 5.006 0 0 0-5 5v2a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-2a5.006 5.006 0 0 0-5-5Z" />
             </svg>
             <span className="flex-1 ms-3 whitespace-nowrap">Manage Users</span>
+         </NavLink>
+      </li>
+      <li>
+         <NavLink to={'./manage-attendance'} className={navLinkStyle}>
+            <MdAssignmentAdd className="text-2xl text-secondary-foreground group-hover:text-secondary" /><span className="flex-1 ms-3 whitespace-nowrap">Manage Attendance</span>
          </NavLink>
       </li>
    </ul>
@@ -120,7 +128,7 @@ const DashboardLayout = () => {
                            </svg>}
                      </button>
                      <a href="/dashboard/home" className="flex ms-2 md:me-24">
-                        <img src={logo} className="h-10 me-3" alt="BenchMark Logo Logo" />
+                        <LazyImage src={logo} className="h-10 me-3" alt="BenchMark Logo Logo" />
                         <span className="self-center text-xl font-semibold sm:text-2xl whitespace-nowrap text-primary ">Benchmark</span>
                      </a>
                   </div>
@@ -130,7 +138,7 @@ const DashboardLayout = () => {
                            <button onClick={() => setShowProfile(!showProfile)} type="button" className="flex text-sm bg-gray-800 rounded-full focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600" aria-expanded="false" data-dropdown-toggle="dropdown-user">
                               <span className="sr-only">Open user menu</span>
 
-                              <img className="w-8 h-8 rounded-full" src={avatar || 'https://i.ibb.co/c8n7mZL/1623060744486.jpg'} alt="user photo" />
+                              <LazyImage className="w-8 h-8 rounded-full" src={avatar || 'https://i.ibb.co/c8n7mZL/1623060744486.jpg'} alt="user photo" />
                            </button>
                         </div>
                         <div className={`z-50  my-4 text-base list-none bg-white divide-y divide-gray-100 rounded shadow dark:bg-gray-700 dark:divide-gray-600 ${showProfile ? 'absolute top-8 right-2' : 'hidden'}`} id="dropdown-user">

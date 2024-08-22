@@ -12,7 +12,7 @@ const checkLogin = require("../../middlewares/checkLogin");
 const router = express.Router();
 
 router.get(`/`, getProjects);
-router.get(`/clients`,  getClients);
+router.get(`/clients`, checkLogin, getClients);
 router.post(`/add-project`, checkLogin, postProjects);
 router.put(`/update_project`, checkLogin, putProjects);
 // get single projects

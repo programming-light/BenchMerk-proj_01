@@ -8,9 +8,10 @@ import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 import style from './Works.module.css';
 import projects from "../../../public/projects.json"
-const Works = ({relatedProjects, title}) => {
+import LazyImage from '@/component/LazyLoader/LazyImage';
+const Works = ({ relatedProjects, title }) => {
   const sliderRef = useRef(null);
-const [slides, setSlides] = React.useState([])
+  const [slides, setSlides] = React.useState([])
   const handlePre = useCallback(() => {
     if (!sliderRef.current) return;
     sliderRef.current.swiper.slidePrev();
@@ -20,7 +21,7 @@ const [slides, setSlides] = React.useState([])
     if (!sliderRef.current) return;
     sliderRef.current.swiper.slideNext();
   }, []);
-const featuredProjects = projects?.filter(project=>project?.isFeatured)  || []
+  const featuredProjects = projects?.filter(project => project?.isFeatured) || []
 
   // const slides = [
   //   {
@@ -68,20 +69,20 @@ const featuredProjects = projects?.filter(project=>project?.isFeatured)  || []
   //     thumbnail: 'https://i.ibb.co/BPT1fyh/lZyek-Vg.jpg',
   //     project_name: 'D2',
   //   },
-  
+
   // ];
 
-  React.useEffect(()=>{
-if(relatedProjects?.length > 0){
-  setSlides(relatedProjects)
-}else if(featuredProjects?.length > 0 && !title){
-  setSlides(featuredProjects)
-}else{
-  setSlides(relatedProjects)
-}
-  },[])
+  React.useEffect(() => {
+    if (relatedProjects?.length > 0) {
+      setSlides(relatedProjects)
+    } else if (featuredProjects?.length > 0 && !title) {
+      setSlides(featuredProjects)
+    } else {
+      setSlides(relatedProjects)
+    }
+  }, [])
   return (
-  <div className='max-w-[1170px] bg-green-700/10 py-20 mx-auto px-2 md:px-10 rounded-md overflow-hidden aos'>
+    <div className='max-w-[1170px] bg-green-700/10 py-20 mx-auto px-2 md:px-10 rounded-md overflow-hidden aos'>
       <div className='flex justify-between mb-10 items-center md:px-10 aos'>
         <p data-aos="zoom-in-right" className='text-primary md:text-2xl text-lg font-semibold'> {title ? title : "FEATURED WORK"}</p>
 
@@ -94,52 +95,52 @@ if(relatedProjects?.length > 0){
           </button>
         </div>
       </div>
-     <div data-aos="fade-left">
-     <Swiper
-        ref={sliderRef}
-        slidesPerView={1}
-        spaceBetween={30}
-        loop={true}
-        pagination={{
-          clickable: true,
-        }}
-        speed={800}
-        autoplay={{
-          delay: 2000,
-          disableOnInteraction: false,
-        }}
-        modules={[Autoplay, Navigation]}
-        className={style.swiper}
-        breakpoints={{
-          440: {
-            slidesPerView: 1,
-            spaceBetween: 0,
-          },
-          568: {
-            slidesPerView: 2,
-            spaceBetween: 20,
-          },
-          1024: {
-            slidesPerView: 4,
-            spaceBetween: 30,
-          },
-        }}
-      >
-        {slides.map((slide, index) => (
-          <SwiperSlide key={index}  >
-            <Link to={`../projects/${slide?._id}`} className='block rounded-md shadow-md p-1 bg-fourth card w-full lg:w-[250px] h-[250px] relative overflow-hidden group transition duration-300'>
-              <div className='absolute top-0 left-0 h-full w-full'>
-                <img src={slide.thumbnail} alt='' srcSet='' className='h-full w-full object-cover group-hover:scale-110 transition duration-300' />
-                <div className='absolute top-0 left-0 h-full w-full flex items-center justify-center bg-secondary/40 text-fourth text-xl'>
-                  <h4 className="w-[90%] mx-auto text-center">{slide.project_name}</h4>
+      <div data-aos="fade-left">
+        <Swiper
+          ref={sliderRef}
+          slidesPerView={1}
+          spaceBetween={30}
+          loop={true}
+          pagination={{
+            clickable: true,
+          }}
+          speed={800}
+          autoplay={{
+            delay: 2000,
+            disableOnInteraction: false,
+          }}
+          modules={[Autoplay, Navigation]}
+          className={style.swiper}
+          breakpoints={{
+            440: {
+              slidesPerView: 1,
+              spaceBetween: 0,
+            },
+            568: {
+              slidesPerView: 2,
+              spaceBetween: 20,
+            },
+            1024: {
+              slidesPerView: 4,
+              spaceBetween: 30,
+            },
+          }}
+        >
+          {slides.map((slide, index) => (
+            <SwiperSlide key={index}  >
+              <Link to={`../projects/${slide?._id}`} className='block rounded-md shadow-md p-1 bg-fourth card w-full lg:w-[250px] h-[250px] relative overflow-hidden group transition duration-300'>
+                <div className='absolute top-0 left-0 h-full w-full'>
+                  <LazyImage src={slide.thumbnail} alt='' srcSet='' className='h-full w-full object-cover group-hover:scale-110 transition duration-300' />
+                  <div className='absolute top-0 left-0 h-full w-full flex items-center justify-center bg-secondary/40 text-fourth text-xl'>
+                    <h4 className="w-[90%] mx-auto text-center">{slide.project_name}</h4>
+                  </div>
                 </div>
-              </div>
-            </Link>
-          </SwiperSlide>
-        ))}
-      </Swiper>
-        <p>{slides?.length <1 && `There is no ${title ? title : "FEATURED WORK"} Data !!!`}</p>
-     </div>
+              </Link>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+        <p>{slides?.length < 1 && `There is no ${title ? title : "FEATURED WORK"} Data !!!`}</p>
+      </div>
     </div>
   );
 };

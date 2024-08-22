@@ -11,6 +11,7 @@ import { ImCloudUpload } from "react-icons/im";
 import { encryptDataAndStore } from "@/utility/encryptAnDycript";
 import { usePostServiceMutation } from "@/redux/features/service/serviceApi";
 import Loading from "@/component/Loading/Loading";
+import LazyImage from "@/component/LazyLoader/LazyImage";
 
 const AddService = () => {
   const dispatch = useDispatch()
@@ -98,7 +99,7 @@ const AddService = () => {
           {/* thumbnail */}
 
           <DropBoxUploadFileChooser extensions={[".jpg", ".jpeg", ".png", ".webp"]} setFiles={() => { }} callBackFunc={handleThumbnailPrev} btnText={<div className="bg-muted overflow-hidden relative mb-5 cursor-pointer font-bold  h-56 shadow-sm rounded-md flex items-center flex-col justify-center ">
-            {thumbnailPrev && <img src={thumbnailPrev} className={' w-full h-full absolute z-50 top-0 left-0'} />}
+            {thumbnailPrev && <LazyImage src={thumbnailPrev} className={' w-full h-full absolute z-50 top-0 left-0'} />}
             <ImCloudUpload className="text-primary" size={35} />
             <h2>Thumbnail</h2>
           </div>} />
@@ -127,7 +128,7 @@ const AddService = () => {
             </div>
             <div className="mb-4  ">
               <label className=" block text-gray-700 font-semibold">Status</label>
-              <select className="input outline-none pr-4 " required>
+              <select className="input outline-none pr-4  " required>
                 <option>Publish</option>
                 <option>Pending</option>
 

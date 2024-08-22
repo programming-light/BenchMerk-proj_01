@@ -53,8 +53,8 @@ exports.uploadVideoToYoutube = async (req, res) => {
     return res.status(400).send('No file uploaded.');
   }
 
-  const name = req.body?.name;
-  const description = req.body?.description;
+  const name = req.body?.name || 'Benchmark Project';
+  const description = req.body?.description || 'This is a description of Benchmark Project.';
   const tags = JSON.parse(req.body?.tags) || [];
   const visibility = req.body?.visibility || 'Public';
 
@@ -81,15 +81,15 @@ exports.uploadVideoToYoutube = async (req, res) => {
       part: 'snippet,status',
       requestBody: {
         snippet: {
-          title: name || 'Benchmark Project',
-          description: description || 'This is a description of Benchmark Project.',
+          title: name,
+          description: description,
           tags: ['bmcl', 'project', ...tags],
           categoryId: '28',
           defaultLanguage: 'en',
           defaultAudioLanguage: 'bn',
         },
         status: {
-          privacyStatus: visibility ,
+          privacyStatus: visibility,
           selfDeclaredMadeForKids: false,
         },
       },
@@ -134,7 +134,7 @@ exports.uploadVideoToYoutube = async (req, res) => {
   } catch (error) {
     console.error('Error uploading video:', error);
     // res.status(500).send('Error uploading video');
-    res.send({refAuth: config.server_url + '/project/youtube/auth-url', message:'Error uploading video'});
+    res.send({ refAuth: config.server_url + '/project/youtube/auth-url', message: 'Error uploading video' });
   }
 };
 

@@ -22,6 +22,8 @@ import ManageProjects from "../../Pages/dashboard/admin/ManageProject/ManageProj
 import DashboardProtector from "@/Protector/DashboardProtector";
 import AddProject from "@/Pages/dashboard/admin/ManageProject/AddProject";
 import AddService from "@/Pages/dashboard/admin/ManageService/AddService";
+import ManageAttendance from "@/Pages/dashboard/admin/ManageAttendance/ManageAttendance";
+import MonthlyPresents from "@/Pages/dashboard/admin/ManageAttendance/MonthlyPresents";
 
 
 const router = createBrowserRouter([
@@ -117,6 +119,14 @@ const router = createBrowserRouter([
             {
                 path: 'manage-users/:dynamic',
                 element: <DashboardProtector><ManageUsers /></DashboardProtector>
+            },
+            {
+                path: 'manage-attendance',
+                element: <DashboardProtector><ManageAttendance /></DashboardProtector>
+            },
+            {
+                path: 'manage-attendance/monthly',
+                element: <DashboardProtector><MonthlyPresents /></DashboardProtector>
             },
             {
                 path: "register-user",

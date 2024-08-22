@@ -12,6 +12,7 @@ import { useDispatch } from 'react-redux';
 import SearchBar from '@/component/searchBar/searchBar';
 import Loading from '@/component/Loading/Loading';
 import { ConvertToImgLink } from '@/utility/ConvertToLink';
+import LazyImage from '@/component/LazyLoader/LazyImage';
 
 // Assuming status options are predefined
 const statusOptions = ['publish', 'pending'];
@@ -82,10 +83,10 @@ const EditService = () => {
         </div>
       </div>
       {services?.map(({ title, thumbnail, description, _id, status }) => (
-        <div className='grid grid-cols-5 w-full font-medium text-base items-center justify-between p-3 bg-muted mt-2 rounded-lg' key={_id}>
+        <div className='grid grid-cols-5 w-full font-medium text-base items-center justify-between p-1 bg-muted mt-2 rounded-lg' key={_id}>
           <div className='flex gap-2 items-center col-span-2'>
             {console.log(ConvertToImgLink(thumbnail))}
-            <img src={ConvertToImgLink(thumbnail)} className='h-10 w-10 rounded-full border-primary border-2 shadow-md' alt={title} />
+            <LazyImage src={ConvertToImgLink(thumbnail)} className='h-10 w-10 rounded-sm border-primary border-2 shadow-md' alt={title} />
             <h2 className='font-medium text-base'>{title}</h2>
           </div>
           <select defaultValue={status} className='outline-none capitalize' onChange={(e) => handleUpdateService(_id, { status: e.target.value })}>

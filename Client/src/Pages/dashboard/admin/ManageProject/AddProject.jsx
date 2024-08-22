@@ -35,27 +35,27 @@ import {
 import Spiner from "@/component/Loading/Spiner";
 import { useGetSingleProjectQuery, usePostProjectMutation, useUpdateProjectMutation } from "@/redux/features/addProject/addProjectApi";
 import { useToast } from "@/components/ui/use-toast";
-import users from "@/../public/members.json"
-// import services from "@/../public/services.json"
 import { useGetAllServicesQuery } from "@/redux/features/service/serviceApi";
 import Loading from "@/component/Loading/Loading"
-const AddProject = ({ handleOauth }) => {
+import { useGetAllUsersQuery } from "@/redux/features/auth/authApi";
+import LazyImage from "@/component/LazyLoader/LazyImage";
+import useYoutubeOauth from "@/utility/YoutubeOuth";
+const AddProject = ({ }) => {
     const { id } = useParams()
     const { data: service = [], isLoading: serLoading } = useGetAllServicesQuery('?_id=1')
+    const { data: user = [] } = useGetAllUsersQuery()
+
     // const [setIdToGetExistProject, { data: exist, isLoading:ePLoading }] = useGetSingleProjectMutation(id)
     const { data: exist, isLoading: ePLoading } = useGetSingleProjectQuery(id)
     const [updateProject, { updateLoading }] = useUpdateProjectMutation()
-
+    const { handleOauth } = useYoutubeOauth()
     const uData = exist?.data || {}
-    console.log("🚀 ~ AddProject ~ uData:", uData)
     const services = service?.data || []
-    console.log("🚀 ~ AddProject ~ services:", services)
     const { toast } = useToast()
     const dispatch = useDispatch()
     const { token } = useSelector((state) => state.authSlice)
     const [postProject, { isLoading }] = usePostProjectMutation()
 
-    // const prompt = unstable_usePrompt();
 
     const {
         thumbnailPrev,
@@ -82,11 +82,10 @@ const AddProject = ({ handleOauth }) => {
     const [defaultService, setDefaultService] = useState("select");
     const [uploadedPVideo, setUploadedPVideo] = useState(null);
     const [imageFile, setImageFile] = useState([]);
-    const members = users?.map((u) => ({ _id: u?._id, name: u?.name, profilePicture: u?.profilePicture }))
+    const members = user?.data?.map((u) => ({ _id: u?._id, name: u?.name, profilePicture: u?.avatar ? u?.avatar : 'https://i.ibb.co/GR2MfXf/vecteezy-hand-drawnman-avatar-profile-icon-for-social-networks.jpg' }))
     // refs
     const thumbnailRef = useRef(null);
     const videoUploadRef = useRef(null);
-    const sliderImageRef = useRef(null);
 
     // dropdowns data
 
@@ -189,6 +188,7 @@ const AddProject = ({ handleOauth }) => {
                     dispatch(resetModal());
                     // Handle further actions based on the response if  
                 } catch (error) {
+                    handleOauth()
                     console.error('Error uploading video:', error);
                     dispatch(setIsYtUploading(false))
                     // Handle error scenarios, e.g., show error message to user
@@ -312,6 +312,29 @@ const AddProject = ({ handleOauth }) => {
         if (model3d) dispatch(setP3dModel(model3d))
         if (uData?.thumbnail) dispatch(setThumbnailPrev(uData?.thumbnail))
     }, [])
+
+
+
+
+
+    const expiryDate = window.location.search?.split('&')[0]?.replace('?expiry_date_of_access_token=', '')
+    const access_token = window.location.search?.split('&')[1]?.replace('access_token=', '')
+    const existAccessToken = localStorage.getItem('YtToken')
+    const selectedPath = location.href?.includes("tabAddProject") || location.href?.includes("tabManageProject/update")
+
+    React.useEffect(() => {
+        if (selectedPath && !access_token && !existAccessToken && access_token !== 'false') handleOauth()
+
+        if (access_token && expiryDate && access_token !== 'false') {
+            console.log("object")
+            encryptDataAndStore('YtToken', JSON.stringify({ access_token, expiryDate }))
+            const access_tokenRepURL = window.location.href.replace(access_token, "false")
+            const freshURL = access_tokenRepURL.replace(expiryDate, 0)
+            if (freshURL) window.location.href = freshURL
+        }
+    }, [selectedPath, access_token])
+
+
     if (ePLoading && serLoading) <Loading />
     return (<>
         <form onSubmit={handleSubmit(onSubmit)} >
@@ -324,7 +347,7 @@ const AddProject = ({ handleOauth }) => {
                     {/* thumbnail */}
 
                     <DropBoxUploadFileChooser extensions={[".jpg", ".jpeg", ".png", ".webp"]} setFiles={setThumbnail} callBackFunc={handleThumbnailPrev} btnText={<div className="bg-muted overflow-hidden relative mb-5 cursor-pointer font-bold  h-52 shadow-sm rounded-md flex items-center flex-col justify-center ">
-                        {thumbnailPrev && <img src={thumbnailPrev} className={' w-full h-full absolute z-50 top-0 left-0'} />}
+                        {thumbnailPrev && <LazyImage src={thumbnailPrev} className={' w-full h-full absolute z-50 top-0 left-0'} />}
                         <ImCloudUpload className="text-primary" size={35} />
                         <h2>Thumbnail</h2>
                     </div>} />
@@ -371,7 +394,7 @@ const AddProject = ({ handleOauth }) => {
 
                         {imagePreview?.map(({ url }) => <div key={url} className="h-28 w-40 rounded-md relative bg-white  flex items-center justify-center shadow-sm ">
                             <RxCross2 onClick={() => handleDeleteImagePreview(url)} className="text-thardary absolute font-black cursor-pointer -top-1 -right-1 bg-white rounded-full p-1 border-thardary border" size={25} />
-                            <img src={url} className="h-full w-full rounded-md" />
+                            <LazyImage src={url} className="h-full w-full rounded-md" />
                         </div>)}
                     </div>
 
@@ -425,8 +448,8 @@ const AddProject = ({ handleOauth }) => {
                         <div className="flex items-center justify-between gap-3">
                             <label htmlFor="isFeatured">3D Model</label>
                             {is3dModel && <DropBoxUploadFileChooser btnText={'3dModel'} files={p3dModel} callBackFunc={(e) => {
-                                dispatch(setP3dModel(e))
-                                encryptDataAndStore("model3d", e)
+                                dispatch(setP3dModel(...e))
+                                encryptDataAndStore("model3d", ...e)
                             }} setFiles={setP3dModel} />}
 
                             <CSwitch
@@ -557,7 +580,7 @@ const AddProject = ({ handleOauth }) => {
             <fieldset className="space-y-4 border-t-2 p-4  mt-5 text-primary">
                 <legend className=" text-center px-4 text-base font-semibold  border-2 rounded-full">Contributors</legend>
                 <div className="flex gap-4 flex-wrap items-center text-base font-semibold">
-                    {contributors?.length > 0 ? contributors?.map(cont => <div key={cont?.name} className="border-2 border-primary rounded-full overflow-hidden cursor-pointer" title={cont?.name}> <img onClick={() => {
+                    {contributors?.length > 0 ? contributors?.map(cont => <div key={cont?.name} className="border-2 border-primary rounded-full overflow-hidden cursor-pointer" title={cont?.name}> <LazyImage callBackFunc={() => {
                         const result = contributors?.filter(u => u?._id !== cont?._id)
                         if (result) {
                             dispatch(setContributorsAll(result))
@@ -576,7 +599,7 @@ const AddProject = ({ handleOauth }) => {
                                     }} className="btn-primary"> Select All</button>
                             </div>
                             {members?.map(({ _id, name, profilePicture }) => <div key={_id} className="bg-muted rounded-md p-2 mb-2 flex gap-3 items-center">
-                                <img src={profilePicture} className="h-16 w-16 rounded-full" />
+                                <LazyImage src={profilePicture} className="h-16 w-16 rounded-full border" />
                                 <p className="text-sm font-medium">{name}</p>
                                 <AiFillPlusCircle onClick={() => {
                                     dispatch(setContributors({ _id, name, profilePicture }))
