@@ -47,8 +47,7 @@ const getDashboardData = async (req, res) => {
         // Extract date range from request query
         const rangeType = req.query.range || 'all'; // Default to 'all' to show entire database
         const { startDate, endDate } = rangeType !== 'all' ? getDateRange(rangeType) : { startDate: null, endDate: null };
-        console.log("🚀 ~ getDashboardData ~ rangeType:", startDate)
-
+     
         // Users Aggregation Pipeline
         const usersPipeline = [
             {
