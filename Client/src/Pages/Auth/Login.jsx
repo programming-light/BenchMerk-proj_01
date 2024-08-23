@@ -9,12 +9,12 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux'
 // import { useLoginUserMutation } from "@/redux/features/auth/authApi";
 import { encryptDataAndStore } from "@/utility/encryptAnDycript";
-import { useLoginMutation } from "@/redux/features/baseApi/baseApi";
 import { setCredentials } from "@/redux/features/auth/authSlice";
 import Spiner from "@/component/Loading/Spiner";
 import { useToast } from "@/components/ui/use-toast";
 import { Toaster } from "@/components/ui/toaster";
 import LazyImage from "@/component/LazyLoader/LazyImage";
+import { useLoginMutation } from "@/redux/features/auth/authApi";
 
 const Login = () => {
     const navigate = useNavigate()

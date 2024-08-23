@@ -6,3 +6,10 @@ exports.useLimiter = rateLimit({
     message: "Too many request !!!  Try Later."
 
 })
+exports.DashboardUseLimiter = rateLimit({
+    windowMs: 1 * 60 * 1000,
+    limit: 80,
+
+    message: "Too many request !!!  Try Later."
+
+})

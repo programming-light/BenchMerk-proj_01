@@ -20,7 +20,11 @@ import { Link, useNavigate } from "react-router-dom";
 import ReuseableChart from "@/component/Chart/ReuseableChart";
 
 const DashboardHome = () => {
-   const { isLoading, data } = useGetDashboardDataQuery('', { pollingInterval: 1000 * 60 * 1 })
+   const { isLoading, data } = useGetDashboardDataQuery('', { pollingInterval: 1000 * 3 })
+   // const [isLoading, setIsLoading] = React.useState(true)
+   // const [data, setData] = React.useState({})
+   // const [error, setError] = React.useState(null);
+
    const navigate = useNavigate()
    console.log("🚀 ~ DashboardHome ~ data:", data)
 
@@ -32,6 +36,7 @@ const DashboardHome = () => {
          data: [data?.projects?.completedCount, data?.projects?.underConstructionCount, data?.projects?.upcomingCount, data?.projects?.publishedCount, data?.projects?.pendingCount]
       }]
    };
+
 
 
 

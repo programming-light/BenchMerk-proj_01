@@ -11,10 +11,11 @@ const serviceRoute = require("./modules/service.routes");
 const attendanceRouter = require("./modules/attendance.router");
 
 const { getDashboardData } = require("../controllers/dashboard.controller");
+const { DashboardUseLimiter } = require("../middlewares/rateLimit");
 
 
 // routes endpoints
-router.use(`/dashboard`, getDashboardData);
+router.use(`/dashboard`, DashboardUseLimiter, getDashboardData);
 router.use(`/projects`, projRoute);
 router.use(`/users`, userRoute);
 router.use(`/clients`, clientsRoute);

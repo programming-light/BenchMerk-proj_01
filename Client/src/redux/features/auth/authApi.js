@@ -4,6 +4,15 @@ const authApi = baseApi
   .enhanceEndpoints({ addTagTypes: ["User"] })
   .injectEndpoints({
     endpoints: (builder) => ({
+      login: builder.mutation({
+        query: (credentials) => ({
+          url: '/users/login',
+          method: 'POST',
+          body: credentials,
+        }),
+        providesTags: ['User'],
+
+      }),
       getUserByToken: builder.query({
         query: () => "/users/getMe",
         providesTags: ["User"],
@@ -59,4 +68,4 @@ const authApi = baseApi
     }),
   });
 
-export const { useRegisterUserMutation, useGetAllUsersQuery, useUpdateUserMutation } = authApi;
+export const { useRegisterUserMutation, useGetAllUsersQuery, useUpdateUserMutation, useLoginMutation } = authApi;

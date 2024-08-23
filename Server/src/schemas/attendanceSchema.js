@@ -29,7 +29,7 @@ const attendeeSchema = new mongoose.Schema({
         }
     ]
 }, { timestamps: true }); // Timestamps automatically add createdAt and updatedAt
-
+    
 // Create and export the model
 const Attendee = mongoose.model('Attendance', attendeeSchema);
 module.exports = Attendee;

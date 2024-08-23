@@ -16,7 +16,7 @@ const baseQuery = fetchBaseQuery({
     // const token = getToken();
     if (token) {
       headers.set('Authorization', `Bearer ${token}`);
-    }else{
+    } else {
       headers.set('Content-Type', 'application/json');
     }
     return headers;
@@ -28,8 +28,8 @@ const baseQuery = fetchBaseQuery({
 const baseQueryWithReOauth = async (args, api, extraOptions) => {
   let result = await baseQuery(args, api, extraOptions);
   if (result.error && result.error.status === 401) {
-   const {handleLogout} = useLogout()
-   handleLogout()
+    const { handleLogout } = useLogout()
+    handleLogout()
   }
   return result;
 };
@@ -39,30 +39,7 @@ export const baseApi = createApi({
   reducerPath: 'api',
   baseQuery: baseQueryWithReOauth,
   endpoints: (builder) => ({
-
-    login: builder.mutation({
-      query: (credentials) => ({
-        url: '/users/login',
-        method: 'POST',
-        body: credentials,
-      }),
-      providesTags: ['User'],
-      transformResponse: (response) => {
-        return response;
-      },
-      onCacheEntryAdded: async (arg, { dispatch, cacheDataLoaded, cacheEntryRemoved }) => {
-        try {
-          const { data } = await cacheDataLoaded;
-          console.log("🚀 ~ onCacheEntryAdded: ~ data:", data)
-          dispatch(setCredentials(data));
-        } catch (err){
-          console.log("inside the cache entry added :" , err)
-          // handle error if needed
-        }
-        await cacheEntryRemoved;
-      },
-    }),
   }),
 });
 
-export const { useLoginMutation} = baseApi;
+export const { } = baseApi;

@@ -1,4 +1,6 @@
 const mongoose = require('mongoose');
+const bcrypt = require('bcrypt');
+const config = require('../config/configs');
 
 const peopleSchema = mongoose.Schema({
   name: {
@@ -58,11 +60,30 @@ const peopleSchema = mongoose.Schema({
     },
     default: 'moderator'
   },
+  password: {
+    type: String,
+    required: true,
+    minlength: [6, 'Temporary password must be at least 6 characters long']
+  },
   tempPassword: {
     type: String,
     minlength: [6, 'Temporary password must be at least 6 characters long']
   }
 }, { timestamps: true });
+
+peopleSchema.pre('save', async function (next) {
+  if (this.isModified('password') || this.isNew()) {
+    try {
+      const salt = await bcrypt.genSalt(config?.salt)
+      this.password = await bcrypt.hash(this.password.trim(), salt)
+      next()
+    } catch (error) {
+      next(error)
+    }
+  } else {
+    next()
+  }
+})
 
 const User = mongoose.model('User', peopleSchema);
 module.exports = User;
