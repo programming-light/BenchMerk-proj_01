@@ -1,75 +1,60 @@
-const express = require("express");
-const mongoose = require("mongoose");
-const cors = require("cors");
+const express = require('express');
+const mongoose = require('mongoose');
+const cors = require('cors');
 require('dotenv').config();
 
-// external imports
 const configs = require('./src/config/configs');
-const jsonFile = require("./src/db/users.json");
-const dbConnection = require('./src/db/dbConnection')
-const routes = require("./src/routes/routes");
+const jsonFile = require('./src/db/users.json');
+const dbConnection = require('./src/db/dbConnection');
+const routes = require('./src/routes/routes');
 const limiter = require('./src/middlewares/rateLimit');
-const config = require("./src/config/configs");
-const handleValidationErrors = require("./src/middlewares/validation/handleValidationErrors");
+const handleValidationErrors = require('./src/middlewares/validation/handleValidationErrors');
 const app = express();
-const port = process.env.PORT || configs.env;
-
-
+const port = process.env.PORT || configs.env || 3000;
 
 // CORS Configuration
 const corsOptions = {
-  origin: [config.client_url, 'http://localhost:5173', 'https://bconsbd.com'],
+  origin: ['https://bconsbd.com', 'http://localhost:5173', configs.client_url],
   credentials: true,
   methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
-  allowedHeaders: 'Origin,X-Requested-With,Content-Type,Accept,Authorization'
+  allowedHeaders: 'Origin,X-Requested-With,Content-Type,Accept,Authorization',
 };
 
 app.use(cors(corsOptions));
 
-// Preflight request handling
-app.options('*', cors(corsOptions));
-
-app.use(express.json())
+// Apply middleware before routes
+app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// rate limit
-app.use(limiter.useLimiter)
+// Rate limit
+app.use(limiter.useLimiter);
 
+// DB Connection
+dbConnection();
 
-
-// db Connection
-dbConnection()
-
-
-// routes
-app.get("/", (req, res) => {
-  res.json({ message: "benchMark Server is running" });
+// Routes
+app.get('/', (req, res) => {
+  res.json({ message: 'benchMark Server is running' });
 });
-app.get("/users", (req, res) => {
-  res.status(200).json(jsonFile)
-})
+app.get('/users', (req, res) => {
+  res.status(200).json(jsonFile);
+});
+app.use('/api/v1/', routes);
 
-
-app.use('/api/v1/', routes)
-
-
-
-
-
-// validation error 
+// Validation error handling
 app.use(handleValidationErrors);
-// Error handling middleware
 
+// Error handling middleware
 app.use((err, req, res, next) => {
   if (res.headersSent) {
-    return next(err)
+    return next(err);
   } else {
     console.error(err);
-    res.status(500).json({ error: err });
+    res.status(500).json({ error: err.message });
   }
 });
 
 // Start server
 app.listen(port, () => {
-  console.log("BenchMark Server is listening on port:", port);
+  console.log('BenchMark Server is listening on port:', port);
 });

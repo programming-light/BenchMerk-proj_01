@@ -4,11 +4,23 @@ const authApi = baseApi
   .enhanceEndpoints({ addTagTypes: ["User"] })
   .injectEndpoints({
     endpoints: (builder) => ({
+      login: builder.mutation({
+        query: (credentials) => ({
+          url: '/users/login',
+          method: 'POST',
+          body: credentials,
+        }),
+        providesTags: ['User'],
+
+      }),
       getUserByToken: builder.query({
         query: () => "/users/getMe",
         providesTags: ["User"],
       }),
-
+      getAllUsers: builder.query({
+        query: () => '/users',
+        providesTags: ["User"],
+      }),
       getSingleUser: builder.query({
         query: (id) => `/users/user/${id}`,
         providesTags: ["User"],
@@ -21,7 +33,7 @@ const authApi = baseApi
           body: body,
         }),
 
-        invalidatesTags: ["User"],
+        invalidatesTags: ["User", 'dashboard'],
       }),
 
       forgetPassUser: builder.mutation({
@@ -45,15 +57,22 @@ const authApi = baseApi
       }),
 
       updateUser: builder.mutation({
-        query: ({ id, body }) => ({
-          url: `/users/user/${id}`,
+        query: (body) => ({
+          url: `/users/update`,
           method: "PUT",
-          body: body,
+          body,
         }),
+        invalidatesTags: ["User", 'dashboard'],
+      }),
 
+      deleteUser: builder.mutation({
+        query: (id) => ({
+          url: `/users/${id}`,
+          method: "DELETE",
+        }),
         invalidatesTags: ["User"],
       }),
     }),
   });
 
-export const { useRegisterUserMutation } = authApi;
+export const { useRegisterUserMutation, useGetAllUsersQuery, useUpdateUserMutation, useLoginMutation, useDeleteUserMutation } = authApi;

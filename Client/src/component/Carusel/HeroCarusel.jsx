@@ -1,5 +1,8 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router-dom'
+import LazyImage from '../LazyLoader/LazyImage';
+import { useGetCarouselsQuery } from '@/redux/features/addProject/addProjectApi';
+import { ConvertToImgLink } from '@/utility/ConvertToLink';
 const dynamicData = [
   {
     img: "https://i.ibb.co/RgcmJMX/qHoZ5kzJ.jpg",
@@ -34,10 +37,12 @@ const dynamicData = [
 ];
 
 const Carousel = () => {
+  const { data } = useGetCarouselsQuery()
+  console.log("🚀 ~ Carousel ~ data:", data)
   const [items, setItems] = useState(dynamicData);
   const [thumbnails, setThumbnails] = useState(dynamicData);
   const carouselRef = useRef(null);
-  const timeRunning = 1000;
+  const timeRunning = 600;
   const timeAutoNext = 7000;
   const runTimeOutRef = useRef(null);
   const runNextAutoRef = useRef(null);
@@ -74,19 +79,24 @@ const Carousel = () => {
       clearTimeout(runTimeOutRef.current);
     };
   }, []);
+  useEffect(() => {
+    if (Array.isArray(data?.data)) {
+      setItems([...data?.data, ...dynamicData])
+      setThumbnails([...data?.data, ...dynamicData])
+    }
+  }, [data]);
   return (
     <div className="carousel " ref={carouselRef}>
       <div className="list ">
         {items.map((item, index) => (
           <div className="item" key={index}>
-            <img src={item.img} alt={item.title} />
-
+            <img src={ConvertToImgLink(item?.img)} alt={item?.title} />
             <div className='bg-black h-full top-0 left-0 w-full bg-opacity-70 absolute'>
               <div className="content w-full ">
                 <div className="author">Benchmark</div>
                 <div className="title">PROJECT</div>
-                <div className="topic ">{item.title}</div>
-                <div className="des">{item.des}</div>
+                <div className="topic ">{item?.title}</div>
+                <div className="des">{item?.des}</div>
                 <div className="buttons">
                   <button><Link to={'/projects'}>SEE MORE</Link></button>
                 </div>
@@ -99,10 +109,10 @@ const Carousel = () => {
       <div className="thumbnail">
         {thumbnails.map((item, index) => (
           <div className="item" key={index}>
-            <img src={item.img} alt={item.title} />
-            <div class="content">
-              <div class="title">
-              {item.title}
+            <img src={ConvertToImgLink(item?.img)} alt={item?.title} />
+            <div className="content">
+              <div className="title">
+                {item?.title}
               </div>
             </div>
           </div>

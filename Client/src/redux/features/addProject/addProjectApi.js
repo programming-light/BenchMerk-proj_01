@@ -7,21 +7,32 @@ const addProjectApi = baseApi.enhanceEndpoints({ addTagTypes: ['AddProject', 'yo
             query: () => "/projects",
             providesTags: ["AddProject"],
         }),
-
+        getAllRelatedProjects: builder.query({
+            query: (id) => "/projects/related/" + id,
+            providesTags: ["AddProject"],
+        }),
+        getAllClients: builder.query({
+            query: () => "/projects/clients",
+            providesTags: ["AddProject"],
+        }),
+        getCarousels: builder.query({
+            query: () => 'projects/carousels',
+            invalidatesTags: ['AddProject']
+        }),
         postProject: builder.mutation({
             query: (body) => ({
                 url: 'projects/add-project',
                 method: 'POST',
                 body,
             }),
-            invalidatesTags: ["AddProject"]
+            invalidatesTags: ["AddProject", 'dashboard']
         }),
         deleteProject: builder.mutation({
             query: (id) => ({
                 url: 'projects/' + id,
                 method: 'DELETE',
             }),
-            invalidatesTags: ["AddProject"]
+            invalidatesTags: ["AddProject", 'dashboard']
         }),
         getSingleProject: builder.mutation({
             query: (id) => ({
@@ -40,7 +51,7 @@ const addProjectApi = baseApi.enhanceEndpoints({ addTagTypes: ['AddProject', 'yo
                 method: 'PUT',
                 body
             }),
-            invalidatesTags: ["AddProject"]
+            invalidatesTags: ["AddProject", 'dashboard']
         }),
         // Youtube Api 
         // Youtube Oauth2.0
@@ -63,4 +74,4 @@ const addProjectApi = baseApi.enhanceEndpoints({ addTagTypes: ['AddProject', 'yo
         })
     })
 })
-export const { useGetYoutubeOauthMutation, usePostYoutubeVideoMutation, usePostProjectMutation, useGetAllProjectsQuery, useDeleteProjectMutation, useUpdateProjectMutation, useGetSingleProjectMutation, useGetSingleProjectQuery } = addProjectApi
+export const { useGetYoutubeOauthMutation, useGetCarouselsQuery, useGetAllRelatedProjectsQuery, usePostYoutubeVideoMutation, usePostProjectMutation, useGetAllProjectsQuery, useGetAllClientsQuery, useDeleteProjectMutation, useUpdateProjectMutation, useGetSingleProjectMutation, useGetSingleProjectQuery } = addProjectApi

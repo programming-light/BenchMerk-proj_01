@@ -12,7 +12,6 @@ import { useNavigate } from "react-router-dom";
 const ManageProjects = () => {
     const navigate = useNavigate()
     const { tabValue } = useSelector(state => state.tabSlice)
-    const [getYoutubeOauth, { isLoading, data: OauthData }] = useGetYoutubeOauthMutation()
     const tabsData = {
         tabs: [
 
@@ -33,34 +32,17 @@ const ManageProjects = () => {
 
         ],
     }
-
-    const handleOauth = async () => {
-        const data = await getYoutubeOauth()
-        console.log("🚀 ~ handleOauth ~ data:", data)
-
-        try {
-            if (data?.error?.data) window.location.href = data?.error?.data;
-        } catch (error) {
-            console.error('Error initiating OAuth flow:', error);
-        }
-    };
-
-
     const expiryDate = window.location.search?.split('&')[0]?.replace('?expiry_date_of_access_token=', '')
     const access_token = window.location.search?.split('&')[1]?.replace('access_token=', '')
-    const existAccessToken = localStorage.getItem('YtToken')
-
     React.useEffect(() => {
-        if (tabValue === 'tabAddProject' && !access_token && !existAccessToken && access_token !== 'false') {
-            handleOauth();
-        }
+
         if (access_token && expiryDate && access_token !== 'false') {
             encryptDataAndStore('YtToken', JSON.stringify({ access_token, expiryDate }))
             const access_tokenRepURL = window.location.href.replace(access_token, "false")
             const freshURL = access_tokenRepURL.replace(expiryDate, 0)
             if (freshURL) window.location.href = freshURL
         }
-    }, [tabValue === 'tabAddProject', access_token])
+    }, [access_token])
 
     return (
         <div>
@@ -70,11 +52,12 @@ const ManageProjects = () => {
             {/* main contents */}
 
             {
-                tabValue == 'tabManageProject' ? <>
-                    {/* manage Projects */}
-                    <EditProjects /> </> : <>
+                tabValue == 'tabAddProject' ? <>
                     {/* // Add Project */}
-                    <AddProject handleOauth={handleOauth} />
+                    <AddProject />
+                </> : <>
+                    {/* manage Projects */}
+                    <EditProjects />
                 </>
             }
 

@@ -34,7 +34,6 @@ const UploadVideo = () => {
       }
   
       const data = await response.json();
-      console.log('Video uploaded successfully:', data);
     } catch (error) {
       console.error('Error uploading video:', error);
     }

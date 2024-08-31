@@ -1,7 +1,6 @@
-
-
 [
   {
+    "id": "1",
     "title": "Environmental Impact Assessment",
     "img": "https://i.ibb.co/sCk2kyf/cevredanismanligi-1.jpg",
     "description": "Our Environmental Impact Assessment services ensure that your projects comply with all environmental regulations and standards, minimizing negative impacts on the environment.",
@@ -39,6 +38,7 @@
     ]
   },
   {
+    "id": "2",
     "title": "Architectural Design",
     "img": "https://i.ibb.co/x7dnLhP/house-design-example.png",
     "description": "Our Architectural Design services focus on creating innovative and functional designs that meet the needs of our clients and the communities they serve.",
@@ -76,6 +76,7 @@
     ]
   },
   {
+    "id": "3",
     "title": "Interior Design",
     "img": "https://i.ibb.co/G7D3L1p/rumson-new-jersey-interior-design-kati-curtis-design-3-768x512.jpg",
     "description": "Our Interior Design services transform spaces into aesthetically pleasing and functional environments tailored to the client's vision and needs.",
@@ -113,6 +114,7 @@
     ]
   },
   {
+    "id": "4",
     "title": "Structural Design",
     "img": "https://i.ibb.co/vHJGL6t/rt4ss-NPjq-Yjim-HEOkuvly-WYZYNis-PO-hk-ZUq-Llhr8c-WUKo-Jlnwl-IJd0zu-Pd7-Na-Uhar6fp-XHSDLnfvqj-FBq-Ex.png",
     "description": "Our Structural Design services ensure that buildings and structures are safe, durable, and capable of withstanding various loads and forces.",
@@ -150,6 +152,7 @@
     ]
   },
   {
+    "id": "5",
     "title": "Construction Management",
     "img": "https://i.ibb.co/4gjSGc3/two-men-in-orange-hard-hats-pointing-at-bridge.jpg",
     "description": "Our Construction Management services oversee the entire construction process, ensuring projects are completed on time, within budget, and to the highest quality standards.",
