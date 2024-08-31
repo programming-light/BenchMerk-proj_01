@@ -62,6 +62,7 @@ cd Client
 ```
 
 
+```perl
 Script	Description
 npm run init	Initialize the project, install dependencies, and set up environment files.
 npm run devc	Start the development server for the client application.
@@ -69,6 +70,7 @@ npm run devs	Start the development server for the server application.
 npm run build  to build the server and and client togather from the root dir
 
 
+```
 
 
 
