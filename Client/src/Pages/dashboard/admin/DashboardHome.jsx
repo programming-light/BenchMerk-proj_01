@@ -1,3 +1,5 @@
+import { MdOutlineCoPresent } from "react-icons/md";
+import { MdCoPresent } from "react-icons/md";
 import { MdOutlinePendingActions } from "react-icons/md";
 import { RiBaseStationLine } from "react-icons/ri";
 import { GiBookPile } from "react-icons/gi";
@@ -18,16 +20,15 @@ import Table from "@/component/table/Table";
 import { ConvertToImgLink } from "@/utility/ConvertToLink";
 import { Link, useNavigate } from "react-router-dom";
 import ReuseableChart from "@/component/Chart/ReuseableChart";
+import CountUp from "react-countup";
 
 const DashboardHome = () => {
-   const { isLoading, data } = useGetDashboardDataQuery('', { pollingInterval: 1000 * 3 })
+   const { isLoading, data } = useGetDashboardDataQuery('', { pollingInterval: 1000 * 5 })
    // const [isLoading, setIsLoading] = React.useState(true)
    // const [data, setData] = React.useState({})
    // const [error, setError] = React.useState(null);
 
    const navigate = useNavigate()
-   console.log("🚀 ~ DashboardHome ~ data:", data)
-
 
    const chartData = {
       labels: ['Completed', 'Running', 'Upcoming ', 'Published', 'Pending'],
@@ -36,7 +37,27 @@ const DashboardHome = () => {
          data: [data?.projects?.completedCount, data?.projects?.underConstructionCount, data?.projects?.upcomingCount, data?.projects?.publishedCount, data?.projects?.pendingCount]
       }]
    };
-
+   const attenDanceData = {
+      labels: ['Todays Absents', 'Todays Presents', 'Month avg presents', 'Month avg Absents '],
+      datasets: [{
+         label: 'Attendance Chart',
+         data: [data?.absentAttendees, data?.totalAttendees, data?.monthAvgPresents, data?.monthAvgAbsents]
+      }]
+   };
+   const stats = [
+      { icon: FaUsers, label: 'Total Users', value: data?.totalUsers, bgColor: 'bg-green-100/50' },
+      { icon: FaUserCheck, label: 'Total Active Users', value: data?.users?.activeCount, bgColor: 'bg-green-100/50' },
+      { icon: FaUserTimes, label: 'Total DeActive Users', value: data?.users?.inactiveCount, bgColor: 'bg-green-100/50' },
+      { icon: IoIosConstruct, label: 'Total Services', value: data?.totalServices, bgColor: 'bg-blue-100/50' },
+      { icon: TbBuildingSkyscraper, label: 'Total Projects + Clients', value: data?.totalProjects, bgColor: 'bg-cyan-100/50' },
+      { icon: TiHeartFullOutline, label: 'Total Completed Projects', value: data?.projects?.completedCount, bgColor: 'bg-cyan-100/50' },
+      { icon: MdIncompleteCircle, label: 'Total Running Project', value: data?.projects?.underConstructionCount, bgColor: 'bg-cyan-100/50' },
+      { icon: GiBookPile, label: 'Total Upcoming Projects', value: data?.projects?.upcomingCount, bgColor: 'bg-cyan-100/50' },
+      { icon: RiBaseStationLine, label: 'Total Published Projects', value: data?.projects?.publishedCount, bgColor: 'bg-cyan-100/50' },
+      { icon: MdOutlinePendingActions, label: 'Total Pending Projects', value: data?.projects?.pendingCount, bgColor: 'bg-cyan-100/50' },
+      { icon: MdCoPresent, label: 'Todays Presents', value: data?.totalAttendees, bgColor: 'bg-amber-100/50' },
+      { icon: MdOutlineCoPresent, label: 'Todays Absents', value: data?.absentAttendees, bgColor: 'bg-amber-100/50' },
+   ];
 
 
 
@@ -45,135 +66,45 @@ const DashboardHome = () => {
    }
    return (
       <div>
-         <div className="grid grid-cols-4 gap-4 mb-4">
-            <div className="flex items-center justify-between p-4 h-24 rounded bg-green-100/50 dark:bg-gray-800">
-               <p className="text-2xl text-gray-400 dark:text-gray-500">
-                  <p>        <FaUsers className="text-primary" size={30} />
-                     Total Users</p>
-               </p>
-               <b className="text-thardary  text-5xl">{data?.users?.count}</b>
-            </div>
-            <div className="flex items-center justify-between p-4 h-24 rounded bg-green-100/50 dark:bg-gray-800">
-               <p className="text-2xl text-gray-400 dark:text-gray-500">
-                  <p>       <FaUserCheck className="text-primary" size={30} />
-                     Total Active Users</p>
-               </p>
-               <b className="text-thardary  text-5xl">{data?.users?.activeCount}</b>
-            </div>
-            <div className="flex items-center justify-between p-4 h-24 rounded bg-green-100/50 dark:bg-gray-800">
-               <p className="text-2xl text-gray-400 dark:text-gray-500">
-                  <p>     <FaUserTimes className="text-primary" size={30} />
-                     Total DeActive Users</p>
-               </p>
-               <b className="text-thardary  text-5xl">{data?.users?.inactiveCount}</b>
-            </div>
-            <div className="flex items-center justify-between p-4 h-24 rounded bg-yellow-100/50 dark:bg-gray-800">
-               <p className="text-2xl text-gray-400 dark:text-gray-500">
-                  <p>        <FaHouseUser className="text-primary" size={30} />
-                     Total Clients</p>
-               </p>
-               <b className="text-thardary  text-5xl">{data?.projects?.count}</b>
-            </div>
-            <div className="flex items-center justify-between p-4 h-24 rounded bg-blue-100/50 dark:bg-gray-800">
-               <p className="text-2xl text-gray-400 dark:text-gray-500">
-                  <p>        <IoIosConstruct className="text-primary" size={30} />
-                     Total Services</p>
-               </p>
-               <b className="text-thardary  text-5xl">{data?.services?.count}</b>
-            </div>
+         {/* cards */}
 
-
-            <div className="flex items-center justify-between p-4 h-24 rounded bg-cyan-100/50 dark:bg-gray-800">
-               <p className="text-2xl text-gray-400 dark:text-gray-500">
-                  <p>        <TbBuildingSkyscraper className="text-primary" size={30} />
-                     Total Projects</p>
-               </p>
-               <b className="text-thardary  text-5xl">{data?.projects?.count}</b>
-            </div>
-
-            <div className="flex items-center justify-between p-4 h-24 rounded bg-cyan-100/50 dark:bg-gray-800">
-               <p className="text-2xl text-gray-400 dark:text-gray-500">
-                  <p>    <TiHeartFullOutline className="text-primary" size={30} />
-                     Total Completed Projects</p>
-               </p>
-               <b className="text-thardary  text-5xl">{data?.projects?.completedCount}</b>
-            </div>
-            <div className="flex items-center justify-between p-4 h-24 rounded bg-cyan-100/50 dark:bg-gray-800">
-               <p className="text-2xl text-gray-400 dark:text-gray-500">
-                  <p>        <MdIncompleteCircle className="text-primary" size={30} />
-                     Total Running Project</p>
-               </p>
-               <b className="text-thardary  text-5xl">{data?.projects?.underConstructionCount}</b>
-            </div>
-            <div className="flex items-center justify-between p-4 h-24 rounded bg-cyan-100/50 dark:bg-gray-800">
-               <p className="text-2xl text-gray-400 dark:text-gray-500">
-                  <p> <GiBookPile className="text-primary" size={30} />
-                     Total Upcoming Projects</p>
-               </p>
-               <b className="text-thardary  text-5xl">{data?.projects?.upcomingCount}</b>
-            </div>
-            <div className="flex items-center justify-between p-4 h-24 rounded bg-cyan-100/50 dark:bg-gray-800">
-               <p className="text-2xl text-gray-400 dark:text-gray-500">
-                  <p>        <RiBaseStationLine className="text-primary" size={30} />
-                     Total Published Projects</p>
-               </p>
-               <b className="text-thardary  text-5xl">{data?.projects?.publishedCount}</b>
-            </div>
-            <div className="flex items-center justify-between p-4 h-24 rounded bg-cyan-100/50 dark:bg-gray-800">
-               <p className="text-2xl text-gray-400 dark:text-gray-500">
-                  <p> <MdOutlinePendingActions className="text-primary" size={30} />
-                     Total Pending Projects</p>
-               </p>
-               <b className="text-thardary  text-5xl">{data?.projects?.pendingCount}</b>
-            </div>
+         <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-4 mb-4">
+            {stats.map(({ icon: Icon, label, value, bgColor }, index) => (
+               <div key={index} className={`flex items-center justify-between p-4 h-24 rounded ${bgColor ? bgColor : ''} dark:bg-gray-800`}>
+                  <div className="text-2xl text-gray-400 dark:text-gray-500  items-center">
+                     <Icon className="text-primary" size={30} />
+                     <span className={label?.length > 20 ? "text-base" : ''}>{label}</span>
+                  </div>
+                  <CountUp
+                     start={0}
+                     end={value}
+                     duration={1.6}
+                     delay={1}
+                     className="text-nowrap text-thardary text-5xl font-bold"
+                  />
+               </div>
+            ))}
          </div>
-
 
 
          {/* 2ND ROW */}
 
-         <DeviderText outSideBorder={'mt-20 mb-5'} textStyle={"-top-[15px]"} />
+         <DeviderText outSideBorder={'mt-20 mb-5'} text={"Info Board"} textStyle={"-top-[15px]"} />
          <div className="flex gap-4 flex-wrap lg:flex-nowrap">
 
-            {/* Recent Projects  Start*/}
-            <div className="w-full dark:bg-gray-800 border-2 rounded-md pb-1 relative overflow-x-auto">
-               <div className="min-w-[800px] bg-primary"> {/* Ensure this has a minimum width greater than the container's width */}
-                  <p className="text-center font-semibold text-base cursor-pointer" onClick={() => navigate('../manage-projects/tabManageProject')} title="Click Here to see all Projects">
-                     <span className="bg-white px-2 py-1 rounded-b-lg max-w-[200px]">RECENT PROJECTS</span>
-                  </p>
-               </div>
-               <div className="grid grid-cols-5 min-w-[800px] font-medium justify-between text-base items-center p-3 bg-primary text-white">
-                  <p className="col-span-2">Name</p>
-                  <p>Date</p>
-                  <p>Project Status</p>
-                  <p>Status</p>
-               </div>
-               {data?.projects?.recent?.map(({ project_name, settings, thumbnail, _id, createdAt }) => (
-                  <div className='grid grid-cols-5 min-w-[800px] font-medium text-base items-center justify-between px-2 bg-muted mt-1' key={_id}>
-                     <div className='flex gap-2 items-center col-span-2'>
-                        <LazyImage src={ConvertToImgLink(thumbnail)} className='h-10 w-10 rounded-md border-primary border-2 shadow-md' />
-                        <h2 className='font-medium text-base'>{project_name}</h2>
-                     </div>
-                     <p>{new Date(createdAt).toLocaleDateString()}</p>
-                     <p>{settings?.project_status}</p>
-                     <p>{settings?.status}</p>
-                  </div>
-               ))}
-               {data?.projects?.recent?.length > 0 ? '' : "There is no Data Found !!!"}
-            </div>
 
 
-            {/* Recent Projects  End*/}
+            {/* CHart  projects*/}
+            <div className="min-w-[300px]  w-full"> <ReuseableChart type="bar" data={chartData} /></div>
+
+            {/* chart end */}
 
 
-            {/* CHart */}
 
-            <div > <ReuseableChart type="bar" data={chartData} /></div>
-            {/* chart */}
             {/* top Contributor Start */}
             <div
                title="Top Contributor"
-               className="bg-gray-100/50  relative rounded-sm  flex flex-col gap-3  min-w-64  w-72 animate-border-gradient"
+               className="bg-gray-100/50  relative rounded-sm  flex flex-col gap-3  min-w-64  w-full md:w-72 animate-border-gradient"
             >
                <p className="text-gray-800 absolute top-12 -left-12  uppercase rotate-90 opacity-20 font-bold">
                   Top Contributor
@@ -213,16 +144,74 @@ const DashboardHome = () => {
             </div>
             {/* top Contributor End */}
 
-
+            {/* attendance Chart */}
+            <div className="min-w-[300px] max-w-[400px] w-full">  <ReuseableChart type="doughnut" data={attenDanceData} /></div>
          </div>
-         <div className="grid grid-cols-2 gap-4 mb-4">
-            <div className="flex items-center justify-center rounded bg-gray-50 h-28 dark:bg-gray-800">
-               <p className="text-2xl text-gray-400 dark:text-gray-500">
-                  <svg className="w-3.5 h-3.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 18">
-                     <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 1v16M1 9h16" />
-                  </svg>
-               </p>
+
+         <DeviderText outSideBorder={'mt-20 mb-5'} text={"RECENT"} textStyle={"-top-[15px]"} />
+
+         <div className="grid lg:grid-cols-2 gap-4  mb-4">
+
+
+            {/* Recent Projects  Start*/}
+            <div className="w-full dark:bg-gray-800 border-2 rounded-md pb-1 relative overflow-x-auto">
+               <div className="min-w-[600px] bg-primary"> {/* Ensure this has a minimum width greater than the container's width */}
+                  <p className="md:text-center  font-semibold text-base cursor-pointer" onClick={() => navigate('../manage-projects/tabManageProject')} title="Click Here to see all Projects">
+                     <span className="bg-white px-2 py-1 rounded-b-lg max-w-[200px]">RECENT PROJECTS</span>
+                  </p>
+               </div>
+               <div className="grid grid-cols-5 min-w-[600px] font-medium justify-between text-base items-center p-3 bg-primary text-white">
+                  <p className="col-span-2">Name</p>
+                  <p>Date</p>
+                  <p>Project Status</p>
+                  <p>Status</p>
+               </div>
+               {data?.recentProjects?.map(({ project_name, settings, thumbnail, _id, createdAt }) => (
+                  <div className='grid grid-cols-5 min-w-[600px] font-medium text-base items-center justify-between px-2 bg-muted mt-1' key={_id}>
+                     <div className='flex gap-2 items-center col-span-2'>
+                        <LazyImage src={ConvertToImgLink(thumbnail)} className='h-10 w-10 rounded-md border-primary border-2 shadow-md' />
+                        <h2 className='font-medium text-base'>{project_name}</h2>
+                     </div>
+                     <p>{new Date(createdAt).toLocaleDateString()}</p>
+                     <p>{settings?.project_status}</p>
+                     <p>{settings?.status}</p>
+                  </div>
+               ))}
+               {data?.recentProjects?.length > 0 ? '' : "There is no Data Found !!!"}
             </div>
+            {/* Recent Projects  End*/}
+
+
+            {/* Recent Projects  Start*/}
+            <div className="w-full dark:bg-gray-800 border-2 rounded-md pb-1 relative overflow-x-auto">
+               <div className="min-w-[600px] bg-primary"> {/* Ensure this has a minimum width greater than the container's width */}
+                  <p className="md:text-center  font-semibold text-base cursor-pointer" onClick={() => navigate('../manage-attendance')} title="Click Here to see all Attendees Today">
+                     <span className="bg-white px-2 py-1 rounded-b-lg max-w-[200px]">Earliest 5 Attendees Today</span>
+                  </p>
+               </div>
+               <div className="grid grid-cols-5 min-w-[600px] font-medium justify-between text-base items-center p-3 bg-primary text-white">
+                  <p className="col-span-2">Name</p>
+                  <p>Job</p>
+                  <p>Entry Time</p>
+                  <p>Status</p>
+               </div>
+               {data?.top5FirstEntry?.map(({ name, job, avatar, entry_time }, idx) => (
+                  <div className='grid grid-cols-5 min-w-[600px] font-medium text-base items-center justify-between px-2 bg-muted mt-1' key={idx}>
+                     <div className='flex gap-2 items-center col-span-2'>
+                        <LazyImage src={ConvertToImgLink(avatar || 'https://i.ibb.co/GR2MfXf/vecteezy-hand-drawnman-avatar-profile-icon-for-social-networks.jpg')} className='h-10 w-10 rounded-md border-primary border-2 shadow-md' />
+                        <h2 className='font-medium text-base'>{name}</h2>
+                     </div>
+                     <p title={job || 'Employee'} className={job?.length > 15 ? "text-xs" : ''}>{job}</p>
+                     <p>{entry_time}</p>
+                     <p>{entry_time && 'Present'}</p>
+                  </div>
+               ))}
+               {data?.top5FirstEntry?.length > 0 ? '' : "There is no Data Found !!!"}
+            </div>
+            {/* Recent Projects  End*/}
+
+
+
             <div className="flex items-center justify-center rounded bg-gray-50 h-28 dark:bg-gray-800">
                <p className="text-2xl text-gray-400 dark:text-gray-500">
                   <svg className="w-3.5 h-3.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 18">

@@ -11,14 +11,28 @@ const WhatWeOffer = () => {
         {/* ------ Side Tab ------ */}
         <div data-aos="fade-right" data-aos-delay="50"
           data-aos-anchor-placement="center-bottom" className="w-full font-semibold md:px-0 px-5 md:w-1/3 relative z-50 bg-fourth">
-          <ul className='border md:border-l-0  flex md:block flex-wrap '>
-            <li onClick={() => setTab("construction")} className={`${tab === "construction" && "border-x-[8px] md:border-r-0 border-x-thardary text-red-600 border-t bg-muted font-bold"} cursor-pointer hover:text-thardary border-b py-5 md:text-right px-16 text-center w-full`}>Construction  </li>
-            <li onClick={() => setTab("renovations")} className={`${tab === "renovations" && "border-x-[8px] md:border-r-0 border-x-thardary text-red-600 bg-muted font-bold"} cursor-pointer hover:text-thardary border-b py-5 md:text-right px-16 text-center w-full`}>Renovations</li>
-            <li onClick={() => setTab("consulting")} className={`${tab === "consulting" && "border-x-[8px] md:border-r-0 border-x-thardary text-red-600 bg-muted font-bold"} cursor-pointer hover:text-thardary border-b py-5 md:text-right px-16 text-center w-full`}>Consulting</li>
-            <li onClick={() => setTab("architectural")} className={`${tab === "architectural" && "border-x-[8px] md:border-r-0 border-x-thardary text-red-600 bg-muted font-bold"} cursor-pointer hover:text-thardary border-b py-5 md:text-right px-16 text-center w-full`}>Architectural</li>
-            <li onClick={() => setTab("planning")} className={`${tab === "planning" && "border-x-[8px] md:border-r-0 border-x-thardary text-red-600 bg-muted font-bold"} cursor-pointer hover:text-thardary border-b py-5 md:text-right text-center px-16 w-full`}>Planning</li>
-
-
+          <ul className=" flex  gap-2 md:flex-col  justify-center flex-wrap md:block">
+            {[
+              { label: "Construction", value: "construction" },
+              { label: "Renovations", value: "renovations" },
+              { label: "Consulting", value: "consulting" },
+              { label: "Architectural", value: "architectural" },
+              { label: "Planning", value: "planning" },
+            ].map((item) => {
+              const isActive = tab === item.value;
+              return (
+                <li
+                  key={item.value}
+                  onClick={() => setTab(item.value)}
+                  className={`cursor-pointer md:py-5 border-2 rounded-full md:border-s-0 md:rounded-s-none md:rounded-sm   border-b text-center w-full max-w-[120px] md:max-w-full py-1 px-3 md:px-16 md:text-right ${isActive
+                    ? "border-x-[8px]  border-x-thardary text-red-600 bg-muted font-bold"
+                    : "hover:text-thardary"
+                    }`}
+                >
+                  {item.label}
+                </li>
+              );
+            })}
           </ul>
         </div>
         {/* -------- Tab Content ------- */}

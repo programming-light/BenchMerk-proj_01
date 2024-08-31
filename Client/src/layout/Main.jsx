@@ -10,7 +10,6 @@ import { useDispatch } from 'react-redux';
 import { openModal } from '@/redux/features/tabsAndModal/modalSlice';
 import { decryptDataFromStore } from '@/utility/encryptAnDycript';
 import { setCredentials, setLoading } from '@/redux/features/auth/authSlice';
-
 const Main = () => {
   const dispatch = useDispatch()
   AOS.init({
@@ -49,10 +48,10 @@ const Main = () => {
 
   }, [])
   return (
-    <div className='aos'>
+    <div className='aos textSelect'>
       <Header />
       <div className="min-h-[calc(100vh-80px)] aos" >
-       
+
         <div className='absolute'> <CustomModal id="developmentModal" title='This Site is Under Development' description={'If you encounter any inconvenience, please accept our apologies!'} />
         </div>
         <Outlet />

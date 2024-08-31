@@ -2,6 +2,7 @@ const mongoose = require('mongoose');
 const User = require("../schemas/userSchema");
 const Service = require("../schemas/serviceSchema");
 const Project = require("../schemas/projectSchema");
+const Attendee = require('../schemas/attendanceSchema');
 
 // Function to calculate date ranges
 const getDateRange = (rangeType) => {
@@ -47,7 +48,7 @@ const getDashboardData = async (req, res) => {
         // Extract date range from request query
         const rangeType = req.query.range || 'all'; // Default to 'all' to show entire database
         const { startDate, endDate } = rangeType !== 'all' ? getDateRange(rangeType) : { startDate: null, endDate: null };
-     
+
         // Users Aggregation Pipeline
         const usersPipeline = [
             {
@@ -56,11 +57,6 @@ const getDashboardData = async (req, res) => {
             {
                 $facet: {
                     totalCount: [{ $count: "total" }],
-                    recent: [
-                        { $sort: { createdAt: -1 } },
-                        { $limit: 5 },
-                        { $project: { password: 0, tempPassword: 0 } } // Exclude sensitive fields
-                    ],
                     statusCounts: [
                         {
                             $group: {
@@ -153,7 +149,7 @@ const getDashboardData = async (req, res) => {
         const projectsData = await Project.aggregate(projectsPipeline);
 
         // Leaderboard Pipeline
-        const leaderboardPipeline = [
+        const contributorPipeline = [
             {
                 $match: {
                     ...(startDate && endDate ? { createdAt: { $gte: startDate, $lte: endDate } } : {})
@@ -223,42 +219,116 @@ const getDashboardData = async (req, res) => {
                         name: "$lastCompletedProject.name"
                     }
                 }
+            },
+            { $limit: 1 }
+        ];
+
+        const contributor = await Project.aggregate(contributorPipeline);
+        const topContributor = contributor[0] || {};
+
+        // Attendees Aggregation Pipeline
+        const attendeesPipeline = [
+            {
+                $facet: {
+                    // Today's presents and absents count
+                    today: [
+                        {
+                            $match: {
+                                date: new Date().toISOString().split('T')[0] // Today's date in 'YYYY-MM-DD' format
+                            }
+                        },
+                        {
+                            $group: {
+                                _id: null,
+                                presents: { $sum: { $size: "$presents" } },
+                                absents: { $sum: { $size: "$absents" } }
+                            }
+                        }
+                    ],
+                    // This month's presents and absents count
+                    thisMonth: [
+                        {
+                            $match: {
+                                date: {
+                                    $gte: new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString().split('T')[0],
+                                    $lte: new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0).toISOString().split('T')[0]
+                                }
+                            }
+                        },
+                        {
+                            $group: {
+                                _id: null,
+                                totalPresents: { $sum: { $size: "$presents" } },
+                                totalAbsents: { $sum: { $size: "$absents" } },
+                                count: { $sum: 1 } // Count of total days in the month
+                            }
+                        },
+                        {
+                            $project: {
+                                averagePresents: { $divide: ["$totalPresents", "$count"] },
+                                averageAbsents: { $divide: ["$totalAbsents", "$count"] }
+                            }
+                        }
+                    ],
+                    // Top 5 earliest entries for today
+                    top5FirstEntry: [
+                        {
+                            $match: {
+                                date: new Date().toISOString().split('T')[0] // Today's date in 'YYYY-MM-DD' format
+                            }
+                        },
+                        { $unwind: "$presents" },
+                        { $sort: { "presents.entry_time": -1 } },
+                        { $limit: 5 },
+                        {
+                            $lookup: {
+                                from: "users",
+                                localField: "presents.user_id",
+                                foreignField: "_id",
+                                as: "userDetails"
+                            }
+                        },
+                        { $unwind: "$userDetails" },
+                        {
+                            $project: {
+                                user_id: "$presents.user_id",
+                                entry_time: "$presents.entry_time",
+                                name: "$userDetails.name",
+                                avatar: "$userDetails.avatar",
+                                job: "$userDetails.job"
+                            }
+                        }
+                    ]
+                }
             }
         ];
 
+        const attendeesData = await Attendee.aggregate(attendeesPipeline);
 
+        const todayAttendance = attendeesData[0].today[0] || {};
+        const thisMonthAttendance = attendeesData[0].thisMonth[0] || {};
 
-        const leaderboard = await Project.aggregate(leaderboardPipeline);
-        const topContributor = leaderboard[0] || {};
-
-        // Aggregate the final dashboard data
         const dashboardData = {
-            users: {
-                count: usersData[0].totalCount[0]?.total || 0,
-                recent: usersData[0].recent,
-                activeCount: usersData[0].statusCounts[0]?.activeCount || 0,
-                inactiveCount: usersData[0].statusCounts[0]?.inactiveCount || 0,
-            },
-            services: { count: servicesData[0].totalCount[0]?.total || 0 },
-            projects: {
-                count: projectsData[0].totalCount[0]?.total || 0,
-                recent: projectsData[0].recent,
-                completedCount: projectsData[0].statusCounts[0]?.completedCount || 0,
-                underConstructionCount: projectsData[0].statusCounts[0]?.underConstructionCount || 0,
-                upcomingCount: projectsData[0].statusCounts[0]?.upcomingCount || 0,
-                pendingCount: projectsData[0].statusCounts[0]?.pendingCount || 0,
-                publishedCount: projectsData[0].statusCounts[0]?.publishedCount || 0,
-            },
-            topContributor: topContributor,
-            leaderboard: leaderboard // Include the entire leaderboard
+            totalUsers: usersData[0].totalCount[0]?.total || 0,
+            totalServices: servicesData[0].totalCount[0]?.total || 0,
+            totalProjects: projectsData[0].totalCount[0]?.total || 0,
+            totalAttendees: todayAttendance.presents || 0,
+            absentAttendees: todayAttendance.absents || 0,
+            monthAvgPresents: thisMonthAttendance.averagePresents || 0,
+            monthAvgAbsents: thisMonthAttendance.averageAbsents || 0,
+            users: usersData[0].statusCounts[0] || {},
+            projects: projectsData[0].statusCounts[0] || {},
+            recentUsers: usersData[0].recent,
+            recentProjects: projectsData[0].recent,
+            topContributor,
+            top5FirstEntry: attendeesData[0].top5FirstEntry || [] // Added top 5 earliest entries
         };
 
-        res.status(200).json(dashboardData);
+        res.json(dashboardData);
     } catch (error) {
-        res.status(500).json({ error: 'Failed to fetch dashboard data', details: error.message });
+        console.error("Error fetching dashboard data:", error);
+        res.status(500).json({ error: 'Internal server error' });
     }
 };
 
-module.exports = {
-    getDashboardData,
-};
+module.exports = { getDashboardData };

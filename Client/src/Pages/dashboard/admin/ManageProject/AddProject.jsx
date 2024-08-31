@@ -1,3 +1,4 @@
+
 import { BiArrowBack } from "react-icons/bi";
 import { AiFillPlusCircle } from "react-icons/ai";
 import { FaUserPlus } from "react-icons/fa";
@@ -40,16 +41,19 @@ import Loading from "@/component/Loading/Loading"
 import { useGetAllUsersQuery } from "@/redux/features/auth/authApi";
 import LazyImage from "@/component/LazyLoader/LazyImage";
 import useYoutubeOauth from "@/utility/YoutubeOuth";
+import { ConvertToImgLink } from "@/utility/ConvertToLink";
 const AddProject = ({ }) => {
     const { id } = useParams()
     const { data: service = [], isLoading: serLoading } = useGetAllServicesQuery('?_id=1')
     const { data: user = [] } = useGetAllUsersQuery()
 
     // const [setIdToGetExistProject, { data: exist, isLoading:ePLoading }] = useGetSingleProjectMutation(id)
-    const { data: exist, isLoading: ePLoading } = useGetSingleProjectQuery(id)
+    const { data: exist, isLoading: ePLoading } = useGetSingleProjectQuery(id, { skip: !id })
+    console.log("🚀 ~ AddProject ~ exist:", exist)
     const [updateProject, { updateLoading }] = useUpdateProjectMutation()
     const { handleOauth } = useYoutubeOauth()
-    const uData = exist?.data || {}
+    const [uData, setUData] = useState(exist?.data || {})
+    console.log("🚀 ~ AddProject ~ uData:", uData)
     const services = service?.data || []
     const { toast } = useToast()
     const dispatch = useDispatch()
@@ -111,7 +115,6 @@ const AddProject = ({ }) => {
     // }
 
     const handleThumbnailPrev = (thumb) => {
-        console.log("🚀 ~ handleThumbnailPrev ~ thumb:", thumb)
         encryptDataAndStore("thumb", thumb[0]?.url)
         dispatch(setThumbnailPrev(thumb[0]?.url))
 
@@ -135,7 +138,9 @@ const AddProject = ({ }) => {
 
     const handleTriggerUploadVideo = async () => {
         dispatch(setIsYtUploading(true))
-        const ytToken = decryptDataFromStore('YtToken');
+        const acToken = decryptDataFromStore('YtToken');
+        const ytToken = JSON.parse(acToken)
+        console.log("🚀 ~ handleTriggerUploadVideo ~ ytToken:", ytToken)
         const tagsArr = tags?.split(',')
 
         if (!projectName) {
@@ -151,6 +156,7 @@ const AddProject = ({ }) => {
                 formData.append('video', uploadedPVideo);
                 formData.append('name', projectName);
                 formData.append('description', shortDes);
+                formData.append('token', ytToken?.access_token);
                 if (tagsArr[0]) {
                     formData.append('tags', JSON.stringify(tags?.split(',')));
                 }
@@ -166,10 +172,13 @@ const AddProject = ({ }) => {
                         headers: {
                             'Authorization': `Bearer ${token}`
                         },
-                        credentials: 'include'
+                        credentials: 'include',
                     });
 
                     if (!response.ok) {
+                        console.error('HTTP Error:', response.status, response.statusText);
+                        const errorBody = await response.text();
+                        console.error('Error Body:', errorBody);
                         throw new Error('Failed to upload video');
                     }
 
@@ -270,6 +279,18 @@ const AddProject = ({ }) => {
                 title: result?.data?.message,
                 description: `You May ${id ? "Update" : "Submit"} another Project`
             })
+
+            encryptDataAndStore('sImgP', [])
+            dispatch(setImagePreview([]))
+            encryptDataAndStore("thumb", '')
+            dispatch(setThumbnailPrev(''))
+            encryptDataAndStore('videoId', '')
+            dispatch(setYtUploadedId(''))
+            dispatch(setProjectVideoURL(''))
+            setUploadedPVideo('')
+            decryptDataFromStore("")
+            dispatch(setContributorsAll([]))
+            encryptDataAndStore("contributors", [])
         }
     };
 
@@ -296,7 +317,6 @@ const AddProject = ({ }) => {
             setDefaultService(uData?.service)
             dispatch(setYtUploadedId(uData?.project_video))
         }
-
         const videoId = decryptDataFromStore("videoId")
         if (videoId) dispatch(setYtUploadedId(videoId))
 
@@ -310,8 +330,18 @@ const AddProject = ({ }) => {
         if (contributors) dispatch(setContributorsAll(contributors))
         const model3d = decryptDataFromStore("model3d")
         if (model3d) dispatch(setP3dModel(model3d))
-        if (uData?.thumbnail) dispatch(setThumbnailPrev(uData?.thumbnail))
     }, [])
+    useEffect(() => {
+        if (exist?.data) setUData(exist?.data || {})
+        if (id && uData?.service !== undefined) {
+            setDefaultService(uData?.service)
+            dispatch(setYtUploadedId(uData?.project_video))
+        }
+        if (uData?.project_video) dispatch(setYtUploadedId(uData?.project_video))
+        if (uData?.contributors) dispatch(setContributorsAll(uData?.contributors))
+        if (uData?.thumbnail) dispatch(setThumbnailPrev(uData?.thumbnail))
+        if (uData?.project_images) dispatch(setImagePreview(uData?.project_images))
+    }, [exist, uData])
 
 
 
@@ -326,7 +356,6 @@ const AddProject = ({ }) => {
         if (selectedPath && !access_token && !existAccessToken && access_token !== 'false') handleOauth()
 
         if (access_token && expiryDate && access_token !== 'false') {
-            console.log("object")
             encryptDataAndStore('YtToken', JSON.stringify({ access_token, expiryDate }))
             const access_tokenRepURL = window.location.href.replace(access_token, "false")
             const freshURL = access_tokenRepURL.replace(expiryDate, 0)
@@ -347,9 +376,12 @@ const AddProject = ({ }) => {
                     {/* thumbnail */}
 
                     <DropBoxUploadFileChooser extensions={[".jpg", ".jpeg", ".png", ".webp"]} setFiles={setThumbnail} callBackFunc={handleThumbnailPrev} btnText={<div className="bg-muted overflow-hidden relative mb-5 cursor-pointer font-bold  h-52 shadow-sm rounded-md flex items-center flex-col justify-center ">
-                        {thumbnailPrev && <LazyImage src={thumbnailPrev} className={' w-full h-full absolute z-50 top-0 left-0'} />}
+                        {thumbnailPrev && <><img src={ConvertToImgLink(thumbnailPrev)} className={' w-full h-full absolute z-20  top-0 left-0'} />
+                            <RxUpdate className="text-thardary z-50 absolute bg-white rounded-full p-1 top-2 left-2" size={20} />
+                        </>}
                         <ImCloudUpload className="text-primary" size={35} />
                         <h2>Thumbnail</h2>
+
                     </div>} />
 
 
@@ -368,7 +400,7 @@ const AddProject = ({ }) => {
 
                     {/*Project Slider Images*/}
                     <h2 className="flex gap-2  items-center text-center text-lg font-semibold"> <RiContactsBookUploadFill className="text-primary" size={25} /> Upload Slider Images</h2>
-                    <div className={`grid grid-cols-3 shadow-sm gap-3 bg-muted justify-start p-3 items-center   min-h-52 rounded-md ${isDragging && 'border-2 border-dashed'}`}>
+                    <div className={`flex flex-wrap  shadow-sm gap-3 bg-muted justify-start p-3 items-center   min-h-52 rounded-md ${isDragging && 'border-2 border-dashed'}`}>
                         <DropBoxUploadFileChooser extensions={[".jpg", ".jpeg", ".png", ".webp"]} setFiles={setImageFile} isMultiple={true} callBackFunc={handleImagePreview} btnText={<div className="h-28 w-40 bg-white border-2 cursor-pointer border-dashed flex flex-col items-center justify-center shadow-sm rounded">
                             <RiImageAddFill className="text-primary" size={25} />
                             <p>Click here..</p>
@@ -392,9 +424,10 @@ const AddProject = ({ }) => {
                             multiple
                         /> */}
 
-                        {imagePreview?.map(({ url }) => <div key={url} className="h-28 w-40 rounded-md relative bg-white  flex items-center justify-center shadow-sm ">
-                            <RxCross2 onClick={() => handleDeleteImagePreview(url)} className="text-thardary absolute font-black cursor-pointer -top-1 -right-1 bg-white rounded-full p-1 border-thardary border" size={25} />
-                            <LazyImage src={url} className="h-full w-full rounded-md" />
+                        {imagePreview?.map((url, idx) => <div key={idx} className="h-28 w-40 flex-auto rounded-md relative bg-white  flex items-center justify-center shadow-sm "
+                        >
+                            <RxCross2 onClick={() => handleDeleteImagePreview(url?.url || url)} className="text-thardary absolute font-black cursor-pointer -top-1 -right-1 bg-white rounded-full p-1 border-thardary border" size={25} />
+                            <img src={ConvertToImgLink(url?.url || url)} style={{ aspectRatio: '16 / 9' }} className="h-full w-full rounded-md" />
                         </div>)}
                     </div>
 
@@ -520,10 +553,7 @@ const AddProject = ({ }) => {
 
                                                 </select>
                                             </div>
-                                            <div className="w-full relative">
-                                                <span className="absolute left-2 bottom-2 text-secondary-foreground">{shortDesLength}</span>
-                                                <textarea defaultValue={id ? uData?.description || shortDes : shortDes}   {...register('shortDes')} onChange={e => setShortDesLength(180 - e.target.value.length)} maxLength="180" title="Short Description" className="textarea" rows="3" placeholder="Type a short Description Here..." ></textarea>
-                                            </div>
+
 
                                         </div>
 

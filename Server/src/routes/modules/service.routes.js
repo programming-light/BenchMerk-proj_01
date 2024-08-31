@@ -5,7 +5,7 @@ const router = require("express").Router();
 
 router.get(`/`, getServices);
 router.get(`/title&id`, getServicesTitleAndID);
-router.get('/services/:id', checkLogin, getSingleService)
+router.get('/:id', getSingleService)
 router.post(`/`, checkLogin, postService);
 router.put(`/`, checkLogin, updateService);
 router.delete(`/:id`, checkLogin, deleteService);

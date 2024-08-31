@@ -3,7 +3,7 @@ import { Chart } from 'react-chartjs-2';
 import {
     BarController,
     BarElement,
-    CategoryScale, // Make sure this is registered
+    CategoryScale,
     LinearScale,
     Title,
     Tooltip,
@@ -12,13 +12,15 @@ import {
     Chart as chart,
     PointElement,
     LineController,
-    LineElement
+    LineElement,
+    PieController,
+    ArcElement
 } from 'chart.js';
 
 chart.register(
     BarController,
     BarElement,
-    CategoryScale, // Register the CategoryScale
+    CategoryScale,
     LinearScale,
     Title,
     Tooltip,
@@ -27,6 +29,8 @@ chart.register(
     PointElement,
     LineController,
     LineElement,
+    PieController,
+    ArcElement
 );
 
 const defaultColors = {
@@ -55,37 +59,53 @@ const ReuseableChart = ({
     backgroundColor = defaultColors.backgroundColor,
     borderColor = defaultColors.borderColor
 }) => {
-
+    // Prepare the datasets with unique colors
     const updatedData = {
         ...data,
         datasets: data.datasets.map((dataset, index) => ({
             ...dataset,
-            backgroundColor: dataset.backgroundColor || backgroundColor[index % backgroundColor.length],
-            borderColor: dataset.borderColor || borderColor[index % borderColor.length],
+            backgroundColor: dataset.backgroundColor || backgroundColor.slice(0, data.datasets[0].data.length),
+            borderColor: dataset.borderColor || borderColor.slice(0, data.datasets[0].data.length),
             borderWidth: dataset.borderWidth || 1,
         })),
     };
 
+    // Define default options
     const defaultOptions = {
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
             legend: {
                 display: true,
-                position: 'top',
+                position: type === 'pie' || type === 'doughnut' ? 'left' : 'top',
+                align: type === 'pie' || type === 'doughnut' ? 'center' : undefined,
+                labels: {
+                    color: 'rgba(0, 0, 0, 0.7)',
+                    usePointStyle: type === 'pie' || type === 'doughnut',
+                }
             },
             tooltip: {
                 enabled: true,
             },
         },
-        scales: {
-            x: {
-                type: 'category',
+        ...(type === 'line' || type === 'bar' ? {
+            scales: {
+                x: {
+                    type: 'category',
+                    grid: {
+                        display: true,
+                    },
+                },
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        display: true,
+                    },
+                },
             },
-            y: {
-                beginAtZero: true,
-            },
-        },
+        } : {
+            cutout: type === 'doughnut' ? '50%' : undefined,
+        }),
     };
 
     return <Chart type={type} data={updatedData} options={{ ...defaultOptions, ...options }} />;

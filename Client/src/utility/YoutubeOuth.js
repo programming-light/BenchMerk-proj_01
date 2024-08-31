@@ -8,8 +8,6 @@ const useYoutubeOauth = () => {
     const handleOauth = async () => {
         try {
             const data = await getYoutubeOauth();
-            console.log("🚀 ~ handleOauth ~ data:", data);
-
             if (data?.error?.data) {
                 window.location.href = data?.error?.data;
             }

@@ -42,17 +42,17 @@ const Services = () => {
 
       {/* ================== Virtual Treatment Content ================ */}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-16 aos">
+      <div className="grid grid-cols-1 px-2 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-16 aos">
         {servicesData && servicesData.map((service, index) =>
-          <div key={index} className="shadow-sm rounded-md p-4"
+          <div key={index} className="shadow-md mb-3  bg-fourth rounded-md p-4"
             data-aos="zoom-out-up"
           >
-            <div className='h-[230px]'>
-              <LazyImage src={service.image} alt="mx-auto" className="h-full w-full object-cover rounded-md" />
-            </div>
 
-            <h2 className="text-lg uppercase my-8 text-nowrap overflow-hidden text-ellipsis">{service.title}</h2>
-            <p>{service.description}</p>
+            <LazyImage src={service?.image} alt="mx-auto" className="h-[230px] w-full object-cover rounded-md" />
+
+
+            <h2 className="text-lg uppercase my-8 text-nowrap overflow-hidden text-ellipsis">{service?.title}</h2>
+            <p>{service?.description}</p>
 
             {/* ------ Linking ----- button ----- */}
 

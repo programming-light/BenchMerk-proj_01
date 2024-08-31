@@ -8,6 +8,7 @@ const path = require('path');
 // internal Imports
 const User = require('../schemas/userSchema');
 const config = require("../config/configs");
+const Project = require("../schemas/projectSchema");
 
 // nodemailer config
 const transporter = nodemailer.createTransport({
@@ -41,12 +42,12 @@ exports.getUsers = async (req, res) => {
   }
 };
 
+
+
 exports.loginUser = async (req, res) => {
   const { email, password } = req.body;
 
   try {
-    console.log("🚀 ~ exports.loginUser= ~ data:", email, password);
-
     // Find the user by email and ensure password is included in the result
     const findUser = await User.findOne({ email });
 
@@ -58,7 +59,6 @@ exports.loginUser = async (req, res) => {
 
     // Compare the provided password with the hashed password
     const validPassword = await bcrypt.compare(password, findUser.password);
-    console.log("🚀 ~ exports.loginUser= ~ validPassword:", validPassword);
 
     // If the password is invalid, return an authentication error
     if (!validPassword) {
@@ -71,7 +71,6 @@ exports.loginUser = async (req, res) => {
 
     // Generate a JWT token for the user
     const token = jwt.sign(userDataToSend, config.jwt.secret, { expiresIn: '15d' });
-    console.log("🚀 ~ exports.loginUser= ~ token:", token);
 
     // Send the successful response
     return res.status(200).json({ success: true, message: "Login Successful 😊", token, user: userDataToSend });
@@ -86,7 +85,6 @@ exports.loginUser = async (req, res) => {
 exports.postUsers = async (req, res) => {
   try {
     const { name, email, password, job } = req.body;
-    console.log("🚀 ~ exports.postUsers= ~ data:", req.body);
 
     if (email) {
       try {
@@ -104,7 +102,6 @@ exports.postUsers = async (req, res) => {
 
           // Save the new user to the database
           const result = await newUser.save();
-          console.log("🚀 ~ exports.postUsers= ~ result:", result);
 
           if (result) {
             // Replace placeholders in the email template with actual data
@@ -153,7 +150,6 @@ exports.putUsers = async (req, res) => {
   try {
 
     const { id, body } = req.body
-    console.log(req.body)
     let result;
     if (body?.password) {
       const password = await bcrypt.hash(body?.password, parseInt(config.salt));
@@ -167,3 +163,113 @@ exports.putUsers = async (req, res) => {
   }
 
 };
+
+
+exports.deleteUser = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    if (!id) {
+      return res.status(400).send({ success: false, message: "User ID is required" });
+    }
+
+    const result = await User.findByIdAndDelete(id);
+
+    if (!result) {
+      return res.status(200).send({ success: false, message: "User not found" });
+    }
+
+    res.send({ success: true, message: "User deleted successfully", data: result });
+  } catch (error) {
+    res.status(500).send({ success: false, message: "User deletion failed", error });
+  }
+};
+
+
+
+
+
+
+
+
+
+
+
+
+// get LeaderBoard Data
+exports.getLeaderBoard = async (req, res) => {
+  const leaderboardPipeline = [
+    {
+      $match: {
+        ...(startDate && endDate ? { createdAt: { $gte: startDate, $lte: endDate } } : {})
+      }
+    },
+    {
+      $addFields: {
+        contributors: {
+          $map: {
+            input: "$contributors",
+            as: "contributor",
+            in: { $toObjectId: "$$contributor" }
+          }
+        }
+      }
+    },
+    { $unwind: "$contributors" },
+    {
+      $group: {
+        _id: "$contributors",
+        totalProjects: { $sum: 1 },
+        lastCompletedDate: { $max: "$about_project.year_completed" },
+        lastCompletedProject: {
+          $first: {
+            $cond: {
+              if: { $eq: ["$about_project.year_completed", { $max: "$about_project.year_completed" }] },
+              then: {
+                id: "$_id",
+                name: "$project_name"
+              },
+              else: null
+            }
+          }
+        }
+      }
+    },
+    { $sort: { totalProjects: -1, lastCompletedDate: -1 } },
+    {
+      $lookup: {
+        from: "users",
+        localField: "_id",
+        foreignField: "_id",
+        as: "contributorDetails"
+      }
+    },
+    { $unwind: "$contributorDetails" },
+    {
+      $setWindowFields: {
+        partitionBy: null,
+        sortBy: { totalProjects: -1 },
+        output: {
+          rank: { $rank: {} }
+        }
+      }
+    },
+    {
+      $project: {
+        _id: 0,
+        rank: 1,
+        name: "$contributorDetails.name",
+        image: "$contributorDetails.avatar",
+        designation: "$contributorDetails.job",
+        totalProjects: 1,
+        lastCompletedDate: 1,
+        lastCompletedProject: {
+          id: "$lastCompletedProject.id",
+          name: "$lastCompletedProject.name"
+        }
+      }
+    }
+  ];
+
+  const leaderboard = await Project.aggregate(leaderboardPipeline);
+}

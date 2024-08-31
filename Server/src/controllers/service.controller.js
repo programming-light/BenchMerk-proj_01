@@ -2,7 +2,7 @@ const Service = require("../schemas/serviceSchema")
 const { parseObjectStringValueToInt } = require("../utils/parseObjectStringValueToInt")
 
 exports.getServices = async (req, res) => {
-    const result = await Service.find()
+    const result = await Service.find().sort({ _id: -1 })
     res.status(200).send({ success: true, message: 'All Service List is here...', data: result })
 }
 exports.getServicesTitleAndID = async (req, res) => {
@@ -29,7 +29,6 @@ exports.postService = async (req, res) => {
 exports.updateService = async (req, res) => {
     try {
         const { id, body } = req.body
-        console.log("🚀 ~ exports.updateService= ~ id, body:", id, body)
         let result = await Service.findByIdAndUpdate(id, body, { new: true })
         res.send({ success: true, message: "service updated successfully", data: result })
     } catch (error) {

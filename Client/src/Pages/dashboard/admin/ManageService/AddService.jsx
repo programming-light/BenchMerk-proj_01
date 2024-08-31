@@ -83,7 +83,6 @@ const AddService = () => {
       const link = service?.thumbnail?.replace('https://dl.dropboxusercontent.com/scl/fi/', '')
       const newService = { ...service, thumbnail: link }
       const result = await postService(newService)
-      console.log(result)
     }
   };
 
@@ -92,9 +91,9 @@ const AddService = () => {
 
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white p-8 rounded-lg shadow-md">
+    <form onSubmit={handleSubmit} className="bg-white myContainer rounded-lg shadow-md">
 
-      <div className="xl:flex gap-1 p-2 ">
+      <div className="xl:flex gap-1  ">
         <div className="w-full xl:w-[60%]  mt-5">
           {/* thumbnail */}
 
@@ -110,9 +109,8 @@ const AddService = () => {
 
 
         </div>
-        <div className=" mx-auto p-4  w-full  ">
-
-          <div className="flex gap-2 mb-5">
+        <div className=" mx-auto xl:p-4  w-full ">
+          <div className="flex gap-2 w-full mb-5">
             <div className="w-full">
               <label className=" block text-gray-700 font-semibold">Title</label>
               <input
@@ -126,7 +124,8 @@ const AddService = () => {
                 required
               />
             </div>
-            <div className="mb-4  ">
+
+            <div className="mb-4 w-full ">
               <label className=" block text-gray-700 font-semibold">Status</label>
               <select className="input outline-none pr-4  " required>
                 <option>Publish</option>
@@ -136,7 +135,7 @@ const AddService = () => {
             </div>
           </div>
 
-          <div className="mb-4">
+          <div className="mb-4 w-full">
             <label className="block text-gray-700 font-semibold">Description</label>
             <textarea
               name="description"
@@ -144,10 +143,10 @@ const AddService = () => {
               onChange={handleChange}
               placeholder='Description'
               title='Description'
-              className="textarea"
+              className="textarea w-full"
               rows={5}
               required
-            ></textarea>
+            />
           </div>
         </div>
       </div>

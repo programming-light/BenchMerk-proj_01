@@ -27,7 +27,14 @@ const ManageAttendance = () => {
     const [postAttendance] = usePostAttendeeMutation()
     const [updateAttendance] = useUpdateAttendeeMutation()
     const [deleteAttendance] = useDeleteAttendeeMutation()
-    const members = user?.data?.map((u) => ({ _id: u?._id, name: u?.name, avatar: u?.avatar ? u?.avatar : 'https://i.ibb.co/GR2MfXf/vecteezy-hand-drawnman-avatar-profile-icon-for-social-networks.jpg' }))
+    const members = user?.data
+        ?.filter((u) => u?.job)
+        ?.map((u) => ({
+            _id: u?._id,
+            name: u?.name,
+            avatar: u?.avatar || 'https://i.ibb.co/GR2MfXf/vecteezy-hand-drawnman-avatar-profile-icon-for-social-networks.jpg',
+        }));
+
     const { attended, checkedAttended } = useSelector((state) => state.attendance);
     const [allAttendees, setAllAttendees] = useState(tAttendees?.presents || [])
     const [presentsType, setPresentsType] = useState('presents')
@@ -112,20 +119,14 @@ const ManageAttendance = () => {
     };
 
     const handleBlur = async (text, dbTime, id) => {
-        console.log("🚀 ~ handleBlur ~ text, id:", text, id)
         setIsEditing(false);
         if (text.toLowerCase().trim() !== dbTime.toLowerCase().trim()) {
-            const obj = {
-                id, text, ...(date && { cDate: date })
-            }
-            console.log("🚀 ~ handleBlur ~ obj:", obj)
             const result = await updateAttendance({
                 id, text, ...(date && { cDate: date })
             }).unwrap()
             if (result?.success || !result?.success) {
                 handleToast(result?.success, result?.message)
             }
-            console.log("🚀 ~ handleBlur ~ result:", result)
 
         }
 
@@ -150,7 +151,7 @@ const ManageAttendance = () => {
                 >
                     Attendance Monthly
                 </Link>
-                <CustomModal title={<p className="mr-7">Add Attendee</p>} id={"attendanceModal"} triggerText={<button type="button" className=" text-xs iconButton text-primary p-3 rounded-md bg-muted"><FaUserPlus />  Add Attendee</button>}
+                <CustomModal title={<p className="mr-7">Add Attendee</p>} id={"attendanceModal"} triggerText={<><span className=" text-xs iconButton text-primary p-3 rounded-md bg-muted"><FaUserPlus />  Add Attendee</span></>}
                     content={<div className="max-h-[500px] overflow-y-auto compScroll rounded-md">
                         <div className="flex justify-between mb-2 w-full">
                             {checkedAttended?.length > 0 && (
@@ -158,7 +159,6 @@ const ManageAttendance = () => {
                                     type="button"
                                     onClick={() => {
                                         const update = checkedAttended?.filter((checked) => !attended?.some((attend) => attend?._id === checked?._id));
-                                        console.log("🚀 ~ ManageAttendance ~ update:", [...attended, ...update])
                                         dispatch(setAttendanceAll([...attended, ...update]));
                                         handlePostAttendance([...attended, ...update])
                                     }}
@@ -167,7 +167,7 @@ const ManageAttendance = () => {
                                     Add Checked
                                 </button>
                             )}
-                            <button
+                            {members?.length > 0 ? <button
                                 type="button"
                                 onClick={() => {
                                     dispatch(setAttendanceAll(members));
@@ -176,7 +176,7 @@ const ManageAttendance = () => {
                                 className="btn-primary ml-auto"
                             >
                                 Select All
-                            </button>
+                            </button> : 'No Members list found'}
                         </div>
 
                         {members?.map(({ _id, name, avatar }) => <div key={_id} className="bg-muted rounded-md p-2 mb-2 flex gap-3 items-center">
@@ -224,7 +224,7 @@ const ManageAttendance = () => {
             <SearchBar data={all || []} placeholder={['Name', ' job']} setData={setAllAttendees} searchTypes={['name', 'job']} />
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-2 mt-10">
-                {allAttendees?.map((ta, idx) => <div key={idx} className={`bg-gray-100/50  relative rounded-sm  flex flex-col gap-3   min-w-52    w-full border-2 ${!ta?.presents && 'border-thardary'}`} >
+                {allAttendees?.map((ta, idx) => <div key={idx} className={`bg-gray-100/50  relative rounded-sm  flex flex-col gap-3   min-w-52    w-full border-2 ${!ta?.presents ? 'border-thardary' : ''}`} >
                     <div className="absolute right-1 top-1 cursor-pointer text-base z-10">
                         {ta?.presents ? <MdDelete onClick={() => handleDelete(date || today, ta?._id)} className="text-red-500" /> :
                             <AiFillPlusCircle onClick={() => handlePostAttendance([{ _id: ta?._id }])} className="text-primary" />
@@ -245,7 +245,7 @@ const ManageAttendance = () => {
 
                     <div className="space-y-1 mb-2">
                         <p className="flex justify-between bg-white  px-2 border-y   gap-2">
-                            <b>Designation:</b> <span className={ta?.job?.length > 20 && 'text-[10px]'}>{ta?.job?.length > 20 ? ta?.job?.slice(0, 20) + '...' : ta?.job || "Employer"}</span>
+                            <b>Designation:</b> <span className={ta?.job ? ta?.job?.length > 20 && 'text-[10px]' : ''}>{ta?.job?.length > 20 ? ta?.job?.slice(0, 20) + '...' : ta?.job || "Employer"}</span>
                         </p>
                         <div className="px-2">
                             {ta?.presents ? (
@@ -256,7 +256,8 @@ const ManageAttendance = () => {
                                         onDoubleClick={() => handleDoubleClick(ta?._id)}
                                         onBlur={(e) => handleBlur(e.target.textContent, ta?.entry_time, ta?._id)}
                                         suppressContentEditableWarning={true}
-                                        className={isEditing === ta?._id ? 'border border-thardary focus:outline-thardary px-2 rounded ' : ''}
+                                        title={isEditing !== ta?._id && "Double Click to update entry time"}
+                                        className={isEditing === ta?._id ? 'border border-thardary focus:outline-thardary px-2 rounded ' : ' cursor-pointer'}
                                     >
                                         {ta?.entry_time}
                                     </span>

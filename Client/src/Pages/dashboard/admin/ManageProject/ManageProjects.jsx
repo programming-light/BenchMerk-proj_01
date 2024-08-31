@@ -37,7 +37,6 @@ const ManageProjects = () => {
     React.useEffect(() => {
 
         if (access_token && expiryDate && access_token !== 'false') {
-            console.log("object")
             encryptDataAndStore('YtToken', JSON.stringify({ access_token, expiryDate }))
             const access_tokenRepURL = window.location.href.replace(access_token, "false")
             const freshURL = access_tokenRepURL.replace(expiryDate, 0)

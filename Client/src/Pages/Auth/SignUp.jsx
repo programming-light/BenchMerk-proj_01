@@ -17,7 +17,6 @@ const SignUp = () => {
 
   const onSubmit = async (data) => {
     const result = await postUser(data)
-    console.log("🚀 ~ onSubmit ~ result:", result)
     if (result?.data?.success) {
       toast({
         title: result?.data?.message,
@@ -25,7 +24,6 @@ const SignUp = () => {
       })
       reset()
     } else if (typeof (result?.error) === String) {
-      console.log("false", result?.error)
       toast({
         variant: "destructive",
         title: result?.error,
@@ -45,20 +43,20 @@ const SignUp = () => {
 
   return (
     <div className='h-full lg:overflow-hidden relative'>
-      <div className='md:p-10 p-4 bg-fourth h-full w-full '>
+      <div className='md:p-10  bg-fourth h-full w-full '>
 
 
         <div className='h-full flex justify-center items-center relative z-20'>
-          <div className='w-[80%]   border-2 bg-fourth/70 p-5  rounded-md border-muted   shadow-lg'>
-            <PageTitle title={"Welcome to Secret Portal"} subTitle={"Login with Valid Info"} />
+          <div className='myContainer  border-2 bg-fourth/70 p-5  rounded-md border-muted   shadow-lg'>
+            <PageTitle t subTitle={"Enter Employee Info"} />
 
-            <div className='flex justify-between gap-5 items-center'>
+            <div className='flex flex-col lg:flex-row  justify-between gap-5 items-center'>
               <div className='w-full'>
                 <Player
                   autoplay
                   loop
                   src={"https://lottie.host/2e4084c8-a9bc-4906-a61d-080c15ddb533/xWQbz5beYA.json"}
-                  className='h-[500px]'
+                  className='md:h-[500px]'
                 />
 
               </div>

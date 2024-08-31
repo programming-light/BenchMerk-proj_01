@@ -4,7 +4,7 @@ const User = require("../schemas/userSchema");
 
 // gate routes
 exports.getAttendees = async (req, res) => {
-    const { cDate } = req.query
+    const { cDate } = req.query;
     const date = cDate ? moment(cDate).format('YYYY-MM-DD') : moment().format('YYYY-MM-DD');
 
     try {
@@ -12,27 +12,31 @@ exports.getAttendees = async (req, res) => {
         const attendance = await Attendee.findOne({ date })
             .populate({
                 path: 'presents.user_id',
-                select: '-password -tempPassword' // Exclude these fields from user data
+                match: { job: { $exists: true } },
+                select: '-password -tempPassword'
             })
             .populate({
                 path: 'absents',
-                select: '-password -tempPassword' // Exclude these fields from user data
+                match: { job: { $exists: true } },
+                select: '-password -tempPassword'
             });
+        console.log("🚀 ~ exports.getAttendees= ~ attendance:", attendance)
 
         if (!attendance) {
             return res.status(200).json({ success: false, message: "No Attendance Sheet found for " + date, presents: [], absents: [] });
         }
 
-        // Format the presents and absents data
-        const presents = attendance.presents.map(entry => ({
-            ...entry.user_id.toObject(),
-            entry_time: entry.entry_time,
-            presents: true
-        }));
+        const presents = attendance.presents
+            .map(entry => ({
+                ...entry.user_id.toObject(),
+                entry_time: entry.entry_time,
+                presents: true
+            }))
+            .sort((a, b) => new Date(b.entry_time) - new Date(a.entry_time));
 
         const absents = attendance.absents;
 
-        res.status(200).json({ success: true, message: 'Found Attendance new Data...', presents, absents });
+        res.status(200).json({ success: true, message: 'Found Attendance Data...', presents, absents });
     } catch (error) {
         console.error(error);
         res.status(500).json({ error: "Internal server error" });
@@ -40,51 +44,53 @@ exports.getAttendees = async (req, res) => {
 };
 
 
-
 exports.getAllUsersMonthlyAttendees = async (req, res) => {
     const { date } = req.query;
-    console.log("🚀 ~ exports.getAllUsersMonthlyAttendees= ~ date:", date)
-
-
-    // Get the start and end dates for the month
     const startDate = moment(date).startOf('month').format('YYYY-MM-DD');
     const endDate = moment(date).endOf('month').format('YYYY-MM-DD');
 
-    console.log("🚀 ~ exports.getMonthlyAttendees= ~ startDate, endDate:", startDate, endDate);
-
     try {
-        // Find attendance records within the date range
         const attendanceRecords = await Attendee.find({
-            date: {
-                $gte: startDate,
-                $lte: endDate
-            }
+            date: { $gte: startDate, $lte: endDate }
         })
             .populate({
                 path: 'presents.user_id',
-                select: '-password -tempPassword' // Exclude these fields from user data
+                match: { job: { $exists: true } },
+                select: '-password -tempPassword'
             })
             .populate({
                 path: 'absents',
-                select: '-password -tempPassword' // Exclude these fields from user data
+                match: { job: { $exists: true } },
+                select: '-password -tempPassword'
             });
+        console.log("🚀 ~ exports.getAllUsersMonthlyAttendees= ~ attendanceRecords:", attendanceRecords)
 
         if (!attendanceRecords.length) {
             return res.status(200).json({ success: false, message: `No Attendance Sheets found for ${moment(date).format('MMMM')}-${date.slice(0, 4)}`, data: [] });
         }
 
-        // Process the records to include the presents and absents data
         const data = attendanceRecords.map(attendance => ({
             date: attendance.date,
-            presents: attendance.presents.map(entry => ({
-                ...entry.user_id.toObject(),
-                entry_time: entry.entry_time,
-                presents: true
-            })),
-            absents: attendance.absents
+            presents: attendance?.presents?.map(entry => {
+                // Check if user_id exists before trying to convert it to an object
+                if (entry?.user_id) {
+                    return {
+                        ...entry.user_id.toObject(),
+                        entry_time: entry?.entry_time || '',
+                        presents: true
+                    };
+                }
+                return null;
+            }).filter(entry => entry !== null)
+                .sort((a, b) => new Date(b.entry_time) - new Date(a.entry_time)),
+            absents: attendance?.absents
         }));
 
+
+        data.sort((a, b) => new Date(b.date) - new Date(a.date));
+
         res.status(200).json({ success: true, message: 'Found Attendance Data for the month', data });
+
     } catch (error) {
         console.error(error);
         res.status(500).json({ error: "Internal server error" });
@@ -92,33 +98,29 @@ exports.getAllUsersMonthlyAttendees = async (req, res) => {
 };
 
 
+
+
 exports.getSingleUserMonthlyAttendance = async (req, res) => {
     const { date, id } = req.query;
-
-    // Get the start and end dates for the month
     const startDate = moment(date).startOf('month').format('YYYY-MM-DD');
     const endDate = moment(date).endOf('month').format('YYYY-MM-DD');
 
-    console.log("🚀 ~ exports.getUserMonthlyAttendance= ~ startDate, endDate:", startDate, endDate);
-
     try {
-        // Find attendance records within the date range that include the specified user
         const attendanceRecords = await Attendee.find({
-            date: {
-                $gte: startDate,
-                $lte: endDate
-            },
+            date: { $gte: startDate, $lte: endDate },
             'presents.user_id': id
-        }).populate({
-            path: 'presents.user_id',
-            select: '-password -tempPassword' // Exclude these fields from user data
-        }).sort(-1);
+        })
+            .populate({
+                path: 'presents.user_id',
+                match: { job: { $exists: true } },
+                select: '-password -tempPassword'
+            })
+            .sort(-1);
 
         if (!attendanceRecords.length) {
-            return res.status(200).json({ success: false, message: `No Attendance Records found for ${targetMonth}/${targetYear}`, records: [] });
+            return res.status(200).json({ success: false, message: `No Attendance Records found for ${moment(date).format('MMMM')}-${date.slice(0, 4)}`, records: [] });
         }
 
-        // Process the records to include only the specified user's presents data
         const records = attendanceRecords.map(attendance => {
             const userAttendance = attendance.presents.find(entry => entry.user_id._id.toString() === id);
 
@@ -134,6 +136,7 @@ exports.getSingleUserMonthlyAttendance = async (req, res) => {
         res.status(500).json({ error: "Internal server error" });
     }
 };
+
 
 
 
@@ -176,8 +179,10 @@ exports.createAttendee = async (req, res) => {
             // If no document exists for today, create a new one
 
             // Calculate absents by excluding presents from all users
-            const absents = allUsers.map(user => user._id).filter(userId => !body.includes(userId.toString()));
-            console.log("🚀 ~ exports.createAttendee= ~ absents:", absents)
+            const absents = allUsers
+                .filter(user => user?.job)
+                .map(user => user._id.toString())
+                .filter(userId => !body.includes(userId));
 
             attendee = new Attendee({
                 date: dateToday,
@@ -198,9 +203,7 @@ exports.createAttendee = async (req, res) => {
 // update
 exports.updateAttendance = async (req, res) => {
     const { id, text, cDate } = req.body;
-    console.log("🚀 ~ exports.updateAttendance= ~ id, text, cDate :", id, text, cDate)
     const date = cDate ? moment(cDate).format('YYYY-MM-DD') : moment().format('YYYY-MM-DD');
-    console.log("🚀 ~ exports.updateAttendance= ~ date:", date)
     try {
         // Update the specific entry_time for the given presents._id
         const attendee = await Attendee.findOneAndUpdate(
@@ -208,7 +211,6 @@ exports.updateAttendance = async (req, res) => {
             { $set: { 'presents.$.entry_time': text } },
             { new: true } // Return the updated document
         );
-        console.log("🚀 ~ exports.updateAttendance= ~ attendee:", attendee)
 
         if (!attendee) {
             return res.status(200).json({ success: false, message: 'something went wrong ! please try again later...' });
@@ -224,8 +226,6 @@ exports.updateAttendance = async (req, res) => {
 // delete 
 exports.deleteAttendee = async (req, res) => {
     let { date, user_id } = req.query;
-    console.log("🚀 ~ exports.deleteAttendee ~ date, user_id:", date, user_id)
-
     const dateToday = date ? moment(date).format('YYYY-MM-DD') : moment().format('YYYY-MM-DD');
     let message;
     let success = true

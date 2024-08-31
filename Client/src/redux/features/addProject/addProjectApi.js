@@ -7,11 +7,18 @@ const addProjectApi = baseApi.enhanceEndpoints({ addTagTypes: ['AddProject', 'yo
             query: () => "/projects",
             providesTags: ["AddProject"],
         }),
+        getAllRelatedProjects: builder.query({
+            query: (id) => "/projects/related/" + id,
+            providesTags: ["AddProject"],
+        }),
         getAllClients: builder.query({
             query: () => "/projects/clients",
             providesTags: ["AddProject"],
         }),
-
+        getCarousels: builder.query({
+            query: () => 'projects/carousels',
+            invalidatesTags: ['AddProject']
+        }),
         postProject: builder.mutation({
             query: (body) => ({
                 url: 'projects/add-project',
@@ -67,4 +74,4 @@ const addProjectApi = baseApi.enhanceEndpoints({ addTagTypes: ['AddProject', 'yo
         })
     })
 })
-export const { useGetYoutubeOauthMutation, usePostYoutubeVideoMutation, usePostProjectMutation, useGetAllProjectsQuery, useGetAllClientsQuery, useDeleteProjectMutation, useUpdateProjectMutation, useGetSingleProjectMutation, useGetSingleProjectQuery } = addProjectApi
+export const { useGetYoutubeOauthMutation, useGetCarouselsQuery, useGetAllRelatedProjectsQuery, usePostYoutubeVideoMutation, usePostProjectMutation, useGetAllProjectsQuery, useGetAllClientsQuery, useDeleteProjectMutation, useUpdateProjectMutation, useGetSingleProjectMutation, useGetSingleProjectQuery } = addProjectApi

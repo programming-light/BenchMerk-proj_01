@@ -62,10 +62,17 @@ const authApi = baseApi
           method: "PUT",
           body,
         }),
-
         invalidatesTags: ["User", 'dashboard'],
+      }),
+
+      deleteUser: builder.mutation({
+        query: (id) => ({
+          url: `/users/${id}`,
+          method: "DELETE",
+        }),
+        invalidatesTags: ["User"],
       }),
     }),
   });
 
-export const { useRegisterUserMutation, useGetAllUsersQuery, useUpdateUserMutation, useLoginMutation } = authApi;
+export const { useRegisterUserMutation, useGetAllUsersQuery, useUpdateUserMutation, useLoginMutation, useDeleteUserMutation } = authApi;

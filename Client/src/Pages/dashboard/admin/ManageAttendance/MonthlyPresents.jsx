@@ -14,11 +14,11 @@ import LazyImage from '@/component/LazyLoader/LazyImage';
 import { AiFillPlusCircle } from "react-icons/ai";
 
 const MonthlyPresents = () => {
-    const dispatch = useDispatch()
     const { handleCopy } = useHandleCopy()
     const today = new Date().toISOString().split('T')[0]
     const [date, setDate] = useState(undefined);
     const { data: tAttendees = [], isLoading, refetch } = useGetAllUserMonthlyAttendanceQuery(date || '');
+    console.log("🚀 ~ MonthlyPresents ~ tAttendees:", tAttendees)
     const [postAttendance] = usePostAttendeeMutation()
     const [updateAttendance] = useUpdateAttendeeMutation()
     const [deleteAttendance] = useDeleteAttendeeMutation()
@@ -63,20 +63,14 @@ const MonthlyPresents = () => {
     };
 
     const handleBlur = async (text, dbTime, id, date) => {
-        console.log("🚀 ~ handleBlur ~ text, id:", text, id, date)
         setIsEditing(false);
         if (text.toLowerCase().trim() !== dbTime.toLowerCase().trim()) {
-            const obj = {
-                id, text, ...(date && { cDate: date })
-            }
-            console.log("🚀 ~ handleBlur ~ obj:", obj)
             const result = await updateAttendance({
                 id, text, ...(date && { cDate: date })
             }).unwrap()
             if (result?.success || !result?.success) {
                 handleToast(result?.success, result?.message)
             }
-            console.log("🚀 ~ handleBlur ~ result:", result)
 
         }
 
@@ -94,7 +88,7 @@ const MonthlyPresents = () => {
     return (
         <div>
 
-            <div className='flex gap-4 justify-end mb-3'>
+            <div className='flex flex-wrap gap-2 md:gap-4 justify-end mb-3'>
                 <Link to={'./../'}
                     className="text-xs iconButton text-primary p-3 rounded-md bg-muted"
                 >
@@ -105,7 +99,7 @@ const MonthlyPresents = () => {
                     // onChange={handleData}
                     type="month"
                     onChange={(e) => setDate(e.target.value)}
-                    className="text-xs iconButton text-primary p-3 rounded-md bg-muted"
+                    className="text-xs iconButton text-primary p-3 rounded-md bg-muted "
                     defaultValue={today.slice(0, 7)}
                     max={today.slice(0, 7)}
                     min="2024-01"
@@ -124,18 +118,19 @@ const MonthlyPresents = () => {
             <SearchBar data={all || []} placeholder={['Name', ' job']} setData={setAllAttendees} searchTypes={['name', 'job']} />
 
             <div className="w-full dark:bg-gray-800  mt-2 rounded-md pb-1 relative overflow-x-auto">
-                <div className="grid grid-cols-6 mb-6 min-w-[800px] font-medium justify-between rounded-md text-base items-center p-3 bg-primary text-white">
+                <div className="grid grid-cols-6 mb-6 gap-3 min-w-[900px] font-medium justify-between rounded-md text-base items-center p-3 bg-primary text-white">
                     <p className="col-span-2">Name</p>
                     <p>Designation</p>
                     <p>{presentsTypes === 'presents' ? 'Entry Time' : 'Number'}</p>
                     <p>Status</p>
                     <p className="ml-auto pr-2">Action</p>
                 </div>
+
                 {allAttendees?.map(({ date, presents, absents }, idx) => (
                     <React.Fragment key={idx} >
                         <DeviderText text={date} outSideBorder={"mt-9 text-primary"} />
                         {(presentsTypes === 'presents' ? presents : absents).map(({ _id, avatar, name, job, presents, number, entry_time }, index) => (
-                            <div className={`grid grid-cols-6  min-w-[800px] font-medium text-base items-center justify-between px-2  mt-1 rounded-sm ${presents ? 'bg-green-50' : 'bg-red-50'}`} key={index}>
+                            <div className={`grid grid-cols-6  gap-3 min-w-[900px] font-medium text-base items-center justify-between px-2  mt-1 rounded-sm ${presents ? 'bg-green-50' : 'bg-red-50'}`} key={index}>
                                 <div className="flex gap-2 items-center col-span-2">
                                     <LazyImage
                                         src={avatar || 'https://i.ibb.co/c8n7mZL/1623060744486.jpg'}
@@ -144,7 +139,7 @@ const MonthlyPresents = () => {
                                     <h2 className="font-medium text-base">{name}</h2>
                                 </div>
 
-                                <p>{job}</p>
+                                <p className={job?.length > 15 ? 'text-xs' : ''}>{job}</p>
                                 <p>{entry_time ?
 
                                     <span className="flex gap-2 justify-between ">
@@ -154,6 +149,7 @@ const MonthlyPresents = () => {
                                             onDoubleClick={() => handleDoubleClick(_id, date)}
                                             onBlur={(e) => handleBlur(e.target.textContent, entry_time, _id, date)}
                                             suppressContentEditableWarning={true}
+                                            title={(isEditing?.id !== _id && isEditing?.date !== date) && "Double Click to update entry time"}
                                             className={(isEditing.id === _id && isEditing?.date === date) ? 'border border-thardary focus:outline-thardary px-2 rounded ' : ''}
                                         >
                                             {entry_time}
@@ -165,6 +161,8 @@ const MonthlyPresents = () => {
                                 {presents ? <MdDelete onClick={() => handleDelete(date, _id)} className="ml-auto pr-2 text-2xl text-red-600 cursor-pointer" /> : <AiFillPlusCircle onClick={() => handlePostAttendance([{ _id }], date)} className="text-primary ml-auto pr-2 text-2xl cursor-pointer" />}
                             </div>
                         ))}
+
+                        {(presentsTypes === 'presents' ? presents : absents).length === 0 && 'No data found in ' + date}
                     </React.Fragment>
                 ))}
 

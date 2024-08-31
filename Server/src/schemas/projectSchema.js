@@ -38,7 +38,7 @@ const projectSchema = new Schema({
     type: String,
     required: true
   },
-  project_video: { type: String, required: true },
+  project_video: { type: String },
   three_d_image: {},
   settings: {
     status: { type: String, required: true },

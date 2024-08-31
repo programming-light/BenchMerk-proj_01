@@ -18,6 +18,7 @@ export const store = configureStore({
     attendance: attendanceSlice,
     // service: serviceSlice
   },
+  devTools: false,
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat(baseApi.middleware),
 })

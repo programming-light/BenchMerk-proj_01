@@ -33,9 +33,9 @@ const Tab = ({ data }) => {
     }, [])
 
     return (
-        <div className={`flex gap-5 items-center border-b-2 transition-colors duration-300 border-muted pb-3  flex-wrap ${data?.rowStyle}`}>
-            {arr?.map((tab, idx) => <button key={idx} onClick={() => handleTabAction(tab)} className={`flex justify-between items-center rounded-md text-center px-10 py-3 gap-5 bg-muted ${tabValue === (tab?.value ? tab?.value : tab?.name) ? 'bg-slate-200/80 border-2 border-primary' : ''} ${data?.tabStyle}`}>
-                <span className='flex gap-3 items-center'>  <span className='text-thardary'>{tab?.icon && tab?.icon}</span> <span className='text-lg font-semibold'>{tab?.name}</span></span>
+        <div className={`flex gap-2 lg:gap-5 items-center border-b-2 transition-colors duration-300 border-muted pb-3  flex-wrap ${data?.rowStyle}`}>
+            {arr?.map((tab, idx) => <button key={idx} onClick={() => handleTabAction(tab)} className={`flex justify-between items-center rounded-md text-center px-5 py-2 lg:py-3 gap-5 bg-muted ${tabValue === (tab?.value ? tab?.value : tab?.name) ? 'bg-slate-200/80 border-2 border-primary' : ''} ${data?.tabStyle}`}>
+                <span className='flex gap-3 items-center'>  <span className='text-thardary'>{tab?.icon && tab?.icon}</span> <span className='text-sm font-semibold'>{tab?.name}</span></span>
                 {tab?.name2 && <span className='bg-slate-300 px-4 rounded-xl font-bold'>{tab?.name2}</span>}</button>)}
 
         </div>

@@ -1,20 +1,20 @@
 import { baseApi } from "../baseApi/baseApi";
 
-const serviceApi = baseApi.enhanceEndpoints({ addTagTypes: ['Service'] }).injectEndpoints({
+const serviceApi = baseApi.enhanceEndpoints({ addTagTypes: ['service'] }).injectEndpoints({
   endpoints: builder => ({
     // Fetch all services
     getAllServices: builder.query({
       query: () => 'service',
-      providesTags: ['Service']
+      providesTags: ['service']
     }),
     getAllServicesTitleId: builder.query({
       query: () => '/service/title&id',
-      providesTags: ['Service']
+      providesTags: ['service']
     }),
     // Fetch a single service by ID
     getSingleService: builder.query({
       query: (id) => `/service/${id}`,
-      providesTags: ['Service'],
+      providesTags: ['service'],
     }),
 
     // Create a new service
@@ -24,7 +24,7 @@ const serviceApi = baseApi.enhanceEndpoints({ addTagTypes: ['Service'] }).inject
         method: 'POST',
         body,
       }),
-      invalidatesTags: ['Service', 'dashboard'],
+      invalidatesTags: ['service'],
     }),
 
     // Update an existing service
@@ -34,7 +34,7 @@ const serviceApi = baseApi.enhanceEndpoints({ addTagTypes: ['Service'] }).inject
         method: 'PUT',
         body,
       }),
-      invalidatesTags: ['Service', 'dashboard'],
+      invalidatesTags: ['service'],
     }),
 
     // Delete a service by ID
@@ -43,7 +43,7 @@ const serviceApi = baseApi.enhanceEndpoints({ addTagTypes: ['Service'] }).inject
         url: `/service/${id}`,
         method: 'DELETE',
       }),
-      invalidatesTags: ['Service', 'dashboard'],
+      invalidatesTags: ['service'],
     }),
   }),
 });

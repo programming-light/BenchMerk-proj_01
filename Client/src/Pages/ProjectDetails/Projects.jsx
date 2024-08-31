@@ -12,16 +12,12 @@ import LazyImage from '@/component/LazyLoader/LazyImage';
 const Projects = () => {
   const { data, isLoading } = useGetAllProjectsQuery()
   const { data: services, isLoading: serviceLoading } = useGetAllServicesTitleIdQuery()
-  console.log("🚀 ~ Projects ~ services:", services)
   const [projects, setProjects] = React.useState(data?.data || [])
   const [allServices, setAllServices] = React.useState(services?.data || [])
-  console.log("🚀 ~ Projects ~ allServices:", allServices)
 
 
 
   const handleTab = (activeData) => {
-
-    console.log("🚀 ~ handleTab ~ activeData:", activeData)
 
     const filteredData = data?.data?.filter(data => data?.service?._id === activeData)
 
@@ -34,8 +30,6 @@ const Projects = () => {
   React.useEffect(() => {
     if (data?.data?.length > 0) setProjects(data?.data)
     if (services?.data?.length > 0) {
-      console.log("🚀 ~ React.useEffect ~ services?.data:", services?.data)
-
       setAllServices(services?.data)
     }
     window.scrollTo(0, 0);
@@ -45,13 +39,13 @@ const Projects = () => {
 
   return (
     <>
-      <ParallaxImageBanner height={"h-[500px]"} overlyImg={"https://i.ibb.co/ZB7JYML/stock-building-white.png"} OverlyImgStyle={"rotate-0 opacity-20 hidden md:block"} bgImage={"https://i.ibb.co/KWLBDH4/projects.jpg"} subTitle={"Embark on a Journey Through Our Vast Array of Projects: From Groundbreaking Innovations to Successful Implementations, Our Portfolio Represents the Depth of Our Expertise and Creativity. Click Here to Explore and Uncover the Stories Behind Our Successes."} title={"PROJECTS SHOWCASE"} />
+      <ParallaxImageBanner height={"h-[500px]"} overlyImg={"https://i.ibb.co/ZB7JYML/stock-building-white.png"} OverlyImgStyle={"rotate-0 opacity-20 hidden md:block"} bgImage={"https://i.ibb.co/GMrc8BJ/projects.jpg"} subTitle={"Embark on a Journey Through Our Vast Array of Projects: From Groundbreaking Innovations to Successful Implementations, Our Portfolio Represents the Depth of Our Expertise and Creativity. Click Here to Explore and Uncover the Stories Behind Our Successes."} title={"PROJECTS SHOWCASE"} />
 
       <div className='w-full max-w-[1170px] mx-auto lg:px-0 px-8'>
 
-        <div className='flex justify-end mt-10 aos'>
+        <div className='flex justify-center md:justify-end mt-10 aos'>
 
-          <select data-aos="fade-left" onChange={(e) => handleTab(e.target.value)} className='rounded-full  border-primary overflow-hidden space-y-2 text-primary border-2 px-5 py-2 font-medium duration-200 focus:border-thardary'>
+          <select data-aos="fade-left" onChange={(e) => handleTab(e.target.value)} className='rounded-full   border-primary overflow-hidden space-y-2 text-primary border-2 px-5 py-2 font-medium duration-200 focus:border-thardary'>
             <option defaultChecked>All</option>
             {allServices?.map(({ title, _id }) => <option key={_id} value={_id} className={` text-secondary border-b`}>{title}</option>)}
           </select>
@@ -63,8 +57,7 @@ const Projects = () => {
             <div key={project?._id} data-aos="fade-up" className="w-full h-48 mb-10 lg:mb-6 rounded-md shadow-lg p-1">
               <Link to={`/projects/${project?._id}`} className="block w-full h-full relative overflow-hidden group">
                 <div className='absolute top-0 overflow-hidden shadow-md rounded-md left-0 h-full w-full'>
-                  <LazyImage src={ConvertToImgLink(project?.thumbnail)} alt="" srcSet="" className=' h-full w-full object-cover duration-200 group-hover:scale-110 overflow-hidden transition' />
-                  <LazyImage alt="" srcSet="" className='h-full w-full object-cover group-hover:scale-110 transition duration-400' />
+                  <LazyImage src={ConvertToImgLink(project?.thumbnail)} alt="" srcSet="" className=' h-48 w-full object-cover duration-200 group-hover:scale-110 overflow-hidden transition' />
                   <div className="hidden absolute top-0 left-0 h-full w-full group-hover:flex items-center justify-center bg-black/40 text-white text-xl"><FaLink /></div>
                 </div>
               </Link>

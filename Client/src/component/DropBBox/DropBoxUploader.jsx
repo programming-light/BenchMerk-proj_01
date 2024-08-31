@@ -11,13 +11,10 @@ const DropboxUploader = () => {
   const [message, setMessage] = useState('');
 
   const handleFileChange = (event) => {
-    console.log("🚀 ~ handleFileChange ~ event:", event)
     setFile(event.target.files[0]);
   };
 
   const handleUpload = async () => {
-    
-      console.log("🚀 ~ handleUpload ~ file:", file)
     if (!file) {
       setMessage('Please select a file first.');
       return;
@@ -31,7 +28,6 @@ const DropboxUploader = () => {
         path: `/${file.name}`,
         contents: file,
       });
-      console.log(response)
       setMessage(`File uploaded successfully: ${response.result.name}`);
     } catch (error) {
       setMessage(`Error uploading file: ${error.message}`);

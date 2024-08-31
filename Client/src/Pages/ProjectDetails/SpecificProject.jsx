@@ -37,7 +37,6 @@ const SpecificProject = () => {
     if (!exist && project?.project_images?.length > 0) {
       const arr = [...project?.project_images, project?.thumbnail]
       setProject({ ...project, project_images: arr })
-      console.log("object")
     }
     if (data?.success) {
       setProject(data?.data)
@@ -149,17 +148,23 @@ const SpecificProject = () => {
           </ul>
         </div>
         <div data-aos="fade-left" className="md:w-2/5 h-full w-full">
-          {project?.project_video ?
-
+          {project?.project_video ? (
             <iframe
-              className='h-full w-full min-h-[300px] min-w-[480px] object-cover'
-              src={project?.project_video} title="Singapore Marina Bay Sands" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> :
+              className="h-full w-full min-h-[300px] min-w-[480px] object-cover rounded-sm"
+            src={`https://www.youtube.com/embed/${project?.project_video}?modestbranding=1&rel=0&showinfo=0&controls=1`}
+              title="Project Video"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            ></iframe>
+          ) : (
             <LazyImage
               src="https://demo.bravisthemes.com/graviton/wp-content/uploads/2023/12/pro-single4.webp"
               className="h-full w-full object-cover"
               alt=""
             />
-          }
+          )}
+
 
         </div>
         <hr />

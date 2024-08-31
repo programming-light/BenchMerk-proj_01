@@ -1,6 +1,7 @@
 
 const Project = require("../schemas/projectSchema");
 const Service = require("../schemas/serviceSchema");
+const User = require("../schemas/userSchema");
 
 exports.getClients = async (req, res) => {
   try {
@@ -9,8 +10,7 @@ exports.getClients = async (req, res) => {
       _id: 1,
       project_name: 1,
       createdAt: 1
-    });
-    console.log("🚀 ~ clients ~ clients:", clients)
+    }).sort({ _id: -1 });
 
     if (!clients || clients.length === 0) {
       return res.status(404).send({ success: false, message: "No projects found" });
@@ -29,10 +29,54 @@ exports.getClients = async (req, res) => {
   }
 };
 
+// getCarousel
+exports.getCarousels = async (req, res) => {
+  try {
+    const carousels = await Project.find({ 'settings.isHeroSlider': true }).select({
+      project_name: 1,
+      thumbnail: 1,
+      short_description: 1
+    }).sort({ _id: -1 });
+
+    if (!carousels || carousels.length === 0) {
+      return res.status(404).send({ success: false, message: "No Carousels  found" });
+    }
+
+    const updatedCarousels = carousels.map(slide => {
+      const { project_name: title, thumbnail: img, short_description: des } = slide.toObject();
+      return { title, img, des };
+    });
+
+    res.status(200).send({ success: true, message: "Gathered all Data", data: updatedCarousels });
+  } catch (error) {
+    console.error(error);
+    res.status(500).send({ success: false, message: "An error occurred when getting projects", error });
+  }
+};
+
+
+exports.getRelatedProjects = async (req, res) => {
+  const { service } = req.params
+  console.log("🚀 ~ exports.getRelatedProjects= ~ service:", service)
+  try {
+    const projects = await Project.find({ service }).select({ _id: 1, thumbnail: 1, project_name: 1 }).sort({ _id: -1 });
+    console.log("🚀 ~ exports.getRelatedProjects= ~ projects:", projects)
+
+    if (!projects || !projects._id) {
+      return res.status(404).send({ success: false, message: "No Related projects found" });
+    }
+
+    res.status(200).send({ success: true, message: "Gathered all Data", data: projects });
+  } catch (error) {
+    console.error(error);
+    res.status(500).send({ success: false, message: "An error occurred when getting projects", error });
+  }
+};
+
 
 exports.getProjects = async (req, res) => {
   try {
-    const projects = await Project.find();
+    const projects = await Project.find().sort({ _id: -1 });
 
     if (!projects || projects.length === 0) {
       return res.status(404).send({ success: false, message: "No projects found" });
@@ -41,7 +85,6 @@ exports.getProjects = async (req, res) => {
     const updatedProjects = await Promise.all(
       projects.map(async (project) => {
         const serviceId = project?.service;
-
         if (!serviceId) {
           return project.toObject();
         }
@@ -93,32 +136,44 @@ exports.putProjects = async (req, res) => {
   }
 };
 
-
-
 // single project
 exports.getSingleProject = async (req, res) => {
   try {
-    const { id } = req.params
-    const result = await Project.findById(id)
-    console.log("🚀 ~ exports.getSingleProject= ~ result:", result)
+    const { id } = req.params;
 
-    // const serviceId = result?.data?.service
-    // const service = await Service.findById(serviceId).select({ _id: 1, title: 1 });
+    // Fetch the project by ID
+    let result = await Project.findById(id);
 
-
-
-    // return { ...project.toObject(), service };
-
-    if (result === null || !result) {
-      res.status(404).send({ success: false, data: {}, message: `item dose not Exist` });
-    } else {
-      res.send({ success: true, data: result, message: "Data Founded Successfully" });
+    if (!result) {
+      return res.status(404).send({ success: false, data: {}, message: `Item does not exist` });
     }
+
+    // Convert result to a plain JavaScript object
+    result = result.toObject();
+
+    // Fetch contributors' details
+    const contributors = await User.find(
+      { _id: { $in: result.contributors } },
+      '_id name avatar'
+    );
+    d
+    // Convert 'avatar' to 'profilePicture'
+    const contributorsWithProfilePicture = contributors.map(user => ({
+      _id: user._id,
+      name: user.name,
+      profilePicture: user.avatar, // Rename 'avatar' to 'profilePicture'
+    }));
+
+    // Replace the contributors' array with the detailed objects
+    result.contributors = contributorsWithProfilePicture;
+
+    // Send the response
+    res.status(200).send({ success: true, data: result, message: "Data found successfully" });
   } catch (err) {
-    res.status(501).send({ error: "server error", errorDetails: err, });
+    console.error(err);
+    res.status(501).send({ error: "Server error", errorDetails: err });
   }
 };
-
 
 // delete project
 exports.deleteProject = async (req, res) => {

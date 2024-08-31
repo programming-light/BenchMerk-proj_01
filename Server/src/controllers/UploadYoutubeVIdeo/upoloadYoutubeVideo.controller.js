@@ -22,9 +22,9 @@ exports.GoogleOauth = (req, res) => {
   const authUrl = oauth2Client.generateAuthUrl({
     access_type: 'offline',
     scope: [
-      'https://www.googleapis.com/auth/youtube.upload', // Scope for uploading videos
-      'https://www.googleapis.com/auth/youtube.force-ssl', // Scope for managing playlists
-      'https://www.googleapis.com/auth/youtube' // help to 
+      'https://www.googleapis.com/auth/youtube.upload',
+      'https://www.googleapis.com/auth/youtube.force-ssl',
+      'https://www.googleapis.com/auth/youtube'
     ],
     // prompt: 'consent'
   });
@@ -39,7 +39,7 @@ exports.Oauth2Callback = async (req, res) => {
     oauth2Client.setCredentials(tokens);
 
 
-    res.redirect(config.client_url + `/dashboard/manage-projects?expiry_date_of_access_token=${tokens.expiry_date}&access_token=${tokens.access_token}`);
+    res.redirect(config.client_url + `/dashboard/manage-projects/tabAddProject?expiry_date_of_access_token=${tokens.expiry_date}&access_token=${tokens.access_token}`);
   } catch (error) {
     console.error('Error during OAuth callback:', error);
     res.status(500).send('Authentication failed');
@@ -53,28 +53,38 @@ exports.uploadVideoToYoutube = async (req, res) => {
     return res.status(400).send('No file uploaded.');
   }
 
-  const name = req.body?.name || 'Benchmark Project';
-  const description = req.body?.description || 'This is a description of Benchmark Project.';
-  const tags = JSON.parse(req.body?.tags) || [];
+  const name = req.body?.name || '';
+  const tags = req.body?.tags ? JSON.parse(req.body?.tags) : [];
   const visibility = req.body?.visibility || 'Public';
-
+  const accessToken = req.body?.token;
   const video = req.file;
   const videoStream = new stream.PassThrough();
   videoStream.end(video.buffer);
-
-  if (oauth2Client.isTokenExpiring()) {
-    try {
-      const { credentials } = await oauth2Client.refreshAccessToken();
-      oauth2Client.setCredentials(credentials);
-    } catch (error) {
-      return res.redirect(config.server_url + '/project/youtube/auth-url');
-    }
-  }
 
   const youtube = google.youtube({
     version: 'v3',
     auth: oauth2Client,
   });
+
+  console.log("🚀 ~ exports.uploadVideoToYoutube= ~ accessToken:", accessToken)
+  console.log("🚀 ~ exports.uploadVideoToYoutube= ~ accessToken:", video)
+  if (accessToken) {
+    // Use provided access token
+    oauth2Client.setCredentials({ access_token: accessToken });
+  } else {
+    // Check if the access token is expired and refresh if necessary
+    if (oauth2Client.isTokenExpiring()) {
+      try {
+        const { credentials } = await oauth2Client.refreshAccessToken();
+        oauth2Client.setCredentials(credentials);
+      } catch (error) {
+        console.error('Error refreshing access token:', error);
+        return res.redirect(config.server_url + '/project/youtube/auth-url');
+      }
+    }
+  }
+
+
 
   try {
     const response = await youtube.videos.insert({
@@ -82,8 +92,7 @@ exports.uploadVideoToYoutube = async (req, res) => {
       requestBody: {
         snippet: {
           title: name,
-          description: description,
-          tags: ['bmcl', 'project', ...tags],
+          tags: tags,
           categoryId: '28',
           defaultLanguage: 'en',
           defaultAudioLanguage: 'bn',
@@ -100,36 +109,35 @@ exports.uploadVideoToYoutube = async (req, res) => {
 
     const videoId = response.data.id;
 
-    const playlistResponse = await youtube.playlists.list({
-      part: 'snippet',
-      mine: true,
-      maxResults: 5,
-    });
+    // const playlistResponse = await youtube.playlists.list({
+    //   part: 'snippet',
+    //   mine: true,
+    //   maxResults: 5,
+    // });
 
-    const bmclTestPlaylist = playlistResponse.data.items.find(
-      playlist => playlist.snippet.title === 'BMCL TEST'
-    );
+    // const bmclTestPlaylist = playlistResponse.data.items.find(
+    //   playlist => playlist.snippet.title === 'BMCL TEST'
+    // );
 
-    if (!bmclTestPlaylist) {
-      console.error('Playlist "BMCL TEST" not found.');
-      return res.status(404).send('Playlist "BMCL TEST" not found.');
-    }
+    // if (!bmclTestPlaylist) {
+    //   console.error('Playlist "BMCL TEST" not found.');
+    //   return res.status(404).send('Playlist "BMCL TEST" not found.');
+    // }
 
-    const playlistId = bmclTestPlaylist.id;
+    // const playlistId = bmclTestPlaylist.id;
 
-    const addVideoToPlaylistResponse = await youtube.playlistItems.insert({
-      part: 'snippet',
-      requestBody: {
-        snippet: {
-          playlistId: playlistId,
-          resourceId: {
-            kind: 'youtube#video',
-            videoId: videoId,
-          },
-        },
-      },
-    });
-
+    // await youtube.playlistItems.insert({
+    //   part: 'snippet',
+    //   requestBody: {
+    //     snippet: {
+    //       playlistId: playlistId,
+    //       resourceId: {
+    //         kind: 'youtube#video',
+    //         videoId: videoId,
+    //       },
+    //     },
+    //   },
+    // });
     res.send({ videoId });
   } catch (error) {
     console.error('Error uploading video:', error);

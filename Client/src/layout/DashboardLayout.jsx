@@ -85,8 +85,7 @@ const DashboardLayout = () => {
    // route auto redirect to home 
    const route = (window.location?.pathname)?.split('/')
    const lastPathIndex = route.length - 1
-   console.log("🚀 ~ DashboardLayout ~ lastPathIndex:", route[lastPathIndex])
-
+   
    React.useEffect(() => {
       if (window.location.hash.includes('#access_token')) {
          dispatch(setDropboxStatus(true))
@@ -128,7 +127,7 @@ const DashboardLayout = () => {
                            </svg>}
                      </button>
                      <a href="/dashboard/home" className="flex ms-2 md:me-24">
-                        <LazyImage src={logo} className="h-10 me-3" alt="BenchMark Logo Logo" />
+                        <LazyImage src={logo} className="h-10 me-3 bg-transparent" alt="BenchMark Logo Logo" />
                         <span className="self-center text-xl font-semibold sm:text-2xl whitespace-nowrap text-primary ">Benchmark</span>
                      </a>
                   </div>
@@ -158,7 +157,7 @@ const DashboardLayout = () => {
                                  <Link to={'./'} className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white" role="menuitem">Settings</Link>
                               </li>
                               <li>
-                                 <Link to={'./'} className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white" role="menuitem">Earnings</Link>
+                                 <Link to={'/'} className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white" role="menuitem">Home Page</Link>
                               </li>
                               <li onClick={() => handleLogout()}>
                                  <Link className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white" role="menuitem">Sign out</Link>

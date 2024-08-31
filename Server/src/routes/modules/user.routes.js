@@ -1,6 +1,6 @@
 const express = require("express");
 
-const { getUsers, postUsers, putUsers, loginUser } = require("../../controllers/user.controllers");
+const { getUsers, postUsers, putUsers, loginUser, deleteUser } = require("../../controllers/user.controllers");
 const { registerValidate, registerValidationHandler } = require("../../middlewares/Users/registationValidation");
 const checkLogin = require("../../middlewares/checkLogin");
 const router = express.Router();
@@ -9,5 +9,6 @@ router.get(`/`, checkLogin, getUsers);
 router.post(`/register-user`, checkLogin, postUsers);
 router.post(`/login`, loginUser);
 router.put(`/update`, checkLogin, putUsers);
+router.delete(`/:id`, checkLogin, deleteUser);
 
 module.exports = router;

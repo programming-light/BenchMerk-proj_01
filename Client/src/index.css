@@ -109,6 +109,10 @@ body {
     font-size: 12px;
 }
 
+.textSelect {
+    user-select: none;
+}
+
 .myContainer {
     @apply max-w-[1400px] w-[99%] md:w-[95%] mx-auto px-2 md:px-10
 }
