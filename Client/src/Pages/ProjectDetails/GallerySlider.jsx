@@ -6,51 +6,53 @@ import style from './GallerySlider.module.css'
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
+import { ConvertToImgLink } from '@/utility/ConvertToLink';
+import LazyImage from '@/component/LazyLoader/LazyImage';
 
-const GallerySlider = ({images}) => {
+const GallerySlider = ({ images, outsideStyle, insideStyle }) => {
     const sliderRef = useRef(null);
 
-    const handlePre = useCallback(()=>{
-        if(!sliderRef.current) return;
+    const handlePre = useCallback(() => {
+        if (!sliderRef.current) return;
         sliderRef.current.swiper.slidePrev()
     }, []);
 
-    const hendleNext = useCallback(()=>{
-        if(!sliderRef.current) return;   
-        sliderRef.current.swiper.slideNext()     
-    },[])
-console.log(images)
-  return (
-    <div className='myContainer  my-10'>
-        <Swiper
-        ref={sliderRef}
-        slidesPerView={1}
-        spaceBetween={30}
-        loop={true}
-        pagination={{
-            clickable: true,
-        }}
-        speed={1200}
-        autoplay={{
-            delay:2000, 
-            disableOnInteraction: false,
-        }}
-        modules={[Autoplay, Navigation]}
-        className={style.swiper}        
-        >    
-        {images && images.map(img=>
-        <SwiperSlide key={img} className=' '>
-            <div className="h-[70vh]">
+    const hendleNext = useCallback(() => {
+        if (!sliderRef.current) return;
+        sliderRef.current.swiper.slideNext()
+    }, [])
+    return (
+        <div className={`myContainer rounded-md overflow-hidden my-10 `}>
+            <Swiper
+                ref={sliderRef}
+                slidesPerView={1}
+                spaceBetween={30}
+                loop={true}
+                pagination={{
+                    clickable: true,
 
-            
-            <img src={img} alt="" className='h-full w-full object-cover' />
-            </div>
-        </SwiperSlide>
-        )} 
-        
-        </Swiper>
-    </div>
-  )
+                }}
+                speed={1200}
+                autoplay={{
+                    delay: 2000,
+                    disableOnInteraction: false,
+                }}
+                modules={[Autoplay, Navigation]}
+                className={outsideStyle}
+            >
+                {images && images.map(img =>
+                    <SwiperSlide key={img}>
+                        <div className="h-[70vh]">
+
+
+                            <LazyImage src={ConvertToImgLink(img)} alt="" className={`h-full w-full object-cover ${insideStyle}`} />
+                        </div>
+                    </SwiperSlide>
+                )}
+
+            </Swiper>
+        </div>
+    )
 }
 
 export default GallerySlider

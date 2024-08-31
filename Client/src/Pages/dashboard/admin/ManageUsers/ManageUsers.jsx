@@ -9,6 +9,7 @@ import SignUp from "@/Pages/Auth/SignUp";
 
 const ManageUsers = () => {
     const { tabValue } = useSelector(state => state.tabSlice)
+
     const tabsData = {
         tabs: [
             {
@@ -36,12 +37,12 @@ const ManageUsers = () => {
         {/* main contents */}
 
         {
-            tabValue == 'tabManageUser' ? <>
-                {/* manage Projects */}
-                <EditUser />
-            </> : <>
+            tabValue === 'tabAddUser' ? <>
                 {/* // Add Project */}
                 <SignUp />
+            </> : <>
+                {/* manage Projects */}
+                <EditUser />
             </>
         }
 

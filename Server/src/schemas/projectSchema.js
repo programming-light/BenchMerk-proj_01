@@ -12,7 +12,7 @@ const projectSchema = new Schema({
   about_project: {
     city: { type: String, required: true },
     region: { type: String, required: true },
-    fullAddress: {type: String, required: true},
+    fullAddress: { type: String, required: true },
     budget: { type: String, required: true },
     size: { type: String, required: true },
     year_completed: { type: Number, required: true },
@@ -27,7 +27,7 @@ const projectSchema = new Schema({
   client: {
     name: { type: String, required: true },
     title: { type: String, required: true },
-    number: { type: Number, required: true },
+    number: { type: String, required: true },
     feedback: { type: String, required: true }
   },
   project_images: {
@@ -38,8 +38,8 @@ const projectSchema = new Schema({
     type: String,
     required: true
   },
-  project_video: { type: String, required: true },
-  three_d_image: [Object],
+  project_video: { type: String },
+  three_d_image: {},
   settings: {
     status: { type: String, required: true },
     project_status: { type: String, required: true },
@@ -47,7 +47,7 @@ const projectSchema = new Schema({
     is3dModel: { type: Boolean, required: true },
     isHeroSlider: { type: Boolean, required: true }
   }
-});
+}, { timestamps: true });
 
 const Project = mongoose.model('Project', projectSchema);
 

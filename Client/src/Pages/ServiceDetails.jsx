@@ -1,5 +1,6 @@
 
 
+import LazyImage from '@/component/LazyLoader/LazyImage';
 import React from 'react'
 import { LiaHandPointRight } from "react-icons/lia";
 
@@ -56,27 +57,27 @@ const ServiceDetails = () => {
       <div className="container mt-24">
 
         {/* ================== Virtual Treatment Content ================ */}
-       {servicesData && servicesData.map((service, index)=>
-        <div key={index} className="flex flex-col lg:flex-row justify-between mb-10 gap-16 lg:gap-20 ">
+        {servicesData && servicesData.map((service, index) =>
+          <div key={index} className="flex flex-col lg:flex-row justify-between mb-10 gap-16 lg:gap-20 ">
             <div className="w-full lg:w-1/2 xl:w-[670px]">
-                <h2 className="text-4xl font-bold">{service.name}</h2>
-                <ul className="mt-12 ">
-                   {service.descriptions.map((item, index)=> 
-                   <li className='flex gap-2 py-1 '><p><LiaHandPointRight className='h-6 w-6 mr-2' /></p>  <p>{item}</p></li>
-                   )}                   
-                </ul>
-                <button className="button w-full py-2.5 mt-10 rounded-md bg-gradient-to-tr from-red-400 to-green-200 ">Explore</button>
+              <h2 className="text-4xl font-bold">{service.name}</h2>
+              <ul className="mt-12 ">
+                {service.descriptions.map((item, index) =>
+                  <li className='flex gap-2 py-1 '><p><LiaHandPointRight className='h-6 w-6 mr-2' /></p>  <p>{item}</p></li>
+                )}
+              </ul>
+              <button className="button w-full py-2.5 mt-10 rounded-md bg-gradient-to-tr from-red-400 to-green-200 ">Explore</button>
             </div>
 
 
-        {/* ================== Virtual Treatment Image ================ */}
-        
-        <div className="relative  z-10 flex justify-end  w-3/4 lg:w-1/2 xl:w-[770px] ">
-            <img src={service.image} alt="mx-auto" className="ml-auto" />
-           
-        </div>
+            {/* ================== Virtual Treatment Image ================ */}
 
-        </div>)}
+            <div className="relative  z-10 flex justify-end  w-3/4 lg:w-1/2 xl:w-[770px] ">
+              <LazyImage src={service.image} alt="mx-auto" className="ml-auto" />
+
+            </div>
+
+          </div>)}
       </div>
     </section>
   )

@@ -12,6 +12,7 @@ import 'swiper/css/pagination';
 import { Autoplay, Pagination, Navigation } from 'swiper/modules';
 import logo from '../../assets/BMCLlogo.svg'
 import { useSelector } from 'react-redux';
+import LazyImage from '../LazyLoader/LazyImage';
 const Header = () => {
   const { user } = useSelector((state) => state.authSlice);
   const [open, setOpen] = useState(false)
@@ -41,7 +42,7 @@ const Header = () => {
       <div className="relative container max-w-[1170px] mx-auto">
         <div className="flex justify-between items-center  px-2">
           <div className="relative  bg-white px-2 py-2 rounded-b-full">
-            <img src={logo} alt="" className='h-12 w-18' />
+            <LazyImage src={logo} alt="" className='h-12 bg-transparent w-18' />
           </div>
 
           <ul className={`${scroll ? "text-black" : `${!ar ? "text-white" : "text-black"}`} hidden md:flex items-center md:gap-10`}>
@@ -64,10 +65,10 @@ const Header = () => {
             <NavLink onClick={() => setAr(true)} to={"/contact"} className={({ isActive }) => isActive ? "block  font-semibold text-red-600 hover:text-indigo-400" : "block  font-semibold hover:text-indigo-400"}>
               Contact
             </NavLink >
-          { user?.name &&  
-            <NavLink  to={"/dashboard/home"} className={ "block  font-semibold text-fourth hover:text-muted border-2 border-primary hover:border-thardary px-4 py-2 rounded-full bg-primary "}>
-              Dashboard
-            </NavLink >}
+            {user?.name &&
+              <NavLink to={"/dashboard/home"} className={"block  font-semibold text-fourth hover:text-muted border-2 border-primary hover:border-thardary px-4 py-2 rounded-full bg-primary "}>
+                Dashboard
+              </NavLink >}
           </ul>
           {!open ? <button
             onClick={() => setOpen(!open)}

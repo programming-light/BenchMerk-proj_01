@@ -9,14 +9,15 @@ const detailsSchema = new Schema({
 
 const serviceSchema = new Schema({
   title: { type: String, required: true },
-  img: { type: String, required: true },
+  thumbnail: { type: String, required: true },
   description: { type: String, required: true },
   subServices: { type: [String], required: true },
+  status: { type: String, default: 'publish' },
   details: {
     type: [detailsSchema],
     required: true
   }
-});
+}, { timestamps: true });
 
 const Service = mongoose.model('services', serviceSchema);
 

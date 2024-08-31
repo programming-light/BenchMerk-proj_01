@@ -1,4 +1,6 @@
 const mongoose = require('mongoose');
+const bcrypt = require('bcrypt');
+const config = require('../config/configs');
 
 const peopleSchema = mongoose.Schema({
   name: {
@@ -15,10 +17,33 @@ const peopleSchema = mongoose.Schema({
     lowercase: true,
     match: [/.+\@.+\..+/, 'Please fill a valid email address']
   },
-  password: {
+  phone: {
     type: String,
-    required: [true, 'Password is required'],
-    minlength: [6, 'Password must be at least 6 characters long']
+    unique: true,
+    trim: true,
+    sparse: true,
+    minlength: [10, "Phone number must be at least 10 characters long"]
+  },
+  job: {
+    type: String,
+    required: true,
+    trim: true,
+  },
+  biography: {
+    type: String,
+    maxlength: [500, 'Biography must be at most 500 characters long']
+  },
+  education: {
+    type: [String],
+  },
+  passingYear: {
+    type: Number,
+    min: [1900, 'Passing year cannot be before 1900'],
+    max: [new Date().getFullYear(), 'Passing year cannot be in the future']
+  },
+  avatar: {
+    type: String,
+    default: ""
   },
   status: {
     type: String,
@@ -31,38 +56,35 @@ const peopleSchema = mongoose.Schema({
   role: {
     type: String,
     enum: {
-      values: ['admin', 'user'],
+      values: ['admin', 'moderator'],
       message: 'Role must be either "admin" or "user"'
     },
-    default: 'user'
+    default: 'moderator'
   },
-  number: {
-    type: Number,
-    validate: {
-      validator: function(v) {
-        return /\d{10}/.test(v);
-      },
-      message: props => `${props.value} is not a valid 10-digit number!`
-    }
-  },
-  biography: {
+  password: {
     type: String,
-    maxlength: [500, 'Biography must be at most 500 characters long']
-  },
-  passingYear: {
-    type: Number,
-    min: [1900, 'Passing year cannot be before 1900'],
-    max: [new Date().getFullYear(), 'Passing year cannot be in the future']
-  },
-  avatar: {
-    type: String,
-    default: ""
+    required: true,
+    minlength: [6, 'Temporary password must be at least 6 characters long']
   },
   tempPassword: {
     type: String,
     minlength: [6, 'Temporary password must be at least 6 characters long']
   }
 }, { timestamps: true });
+
+peopleSchema.pre('save', async function (next) {
+  if (this.isModified('password') || this.isNew()) {
+    try {
+      const salt = await bcrypt.genSalt(config?.salt)
+      this.password = await bcrypt.hash(this.password.trim(), salt)
+      next()
+    } catch (error) {
+      next(error)
+    }
+  } else {
+    next()
+  }
+})
 
 const User = mongoose.model('User', peopleSchema);
 module.exports = User;

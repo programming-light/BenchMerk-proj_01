@@ -5,6 +5,7 @@ import PageTitle from '../../component/PageTitle/PageTitle';
 import ModalViewer from "../../utility/Modal/Modal";
 import logo from '../../assets/BMCLlogo.svg'
 import Hr from "../../component/HR/Hr";
+import LazyImage from "@/component/LazyLoader/LazyImage";
 const Members = () => {
     const [showModal, setShowModal] = React.useState(false)
     const [member, setMember] = React.useState({})
@@ -18,8 +19,7 @@ const Members = () => {
                     members?.map((member, idx) => idx === 0 ? "" : <div data-aos="fade-right" data-aos-delay="300" data-aos-duration="500" key={idx} className='shadow-md rounded-md group'>
                         <div className='w-full h-96 overflow-hidden relative'>
 
-                            <img className=' w-full rounded-md ' src={member?.profilePicture} />
-                            {/* <img className=' w-full absolute -bottom-96  group-hover:-bottom-60 duration-200 left-0 shadow-md invert-0' src={logo}/> */}
+                            <LazyImage className=' w-full rounded-md ' src={member?.profilePicture} />
                             <div className=" absolute -bottom-96  group-hover:-bottom-52 shadow-md duration-200 left-0">
 
                                 <div className="relative">
@@ -48,27 +48,27 @@ const Members = () => {
                         <h2 className='text-3xl font-bold'>{member?.name}</h2>
 
                         <div className="px-4 py-2 bg-muted border-l-2 mt-4 border-primary">
-                            <a href={`tel:${member?.contact?.phone}`}>{member?.contact?.phone }</a> 
-                            <a className="block" href={`mailto:${member?.contact?.email}`}>{member?.contact?.email }</a>
+                            <a href={`tel:${member?.contact?.phone}`}>{member?.contact?.phone}</a>
+                            <a className="block" href={`mailto:${member?.contact?.email}`}>{member?.contact?.email}</a>
                         </div>
-<Hr/>
+                        <Hr />
 
-                       <div className="hidden md:block">
-                       <h2 className='text-2xl font-bold'>Biography</h2>
-                        <p className="text-secondary-foreground mt-2 text-justify" dangerouslySetInnerHTML={{ __html: member?.biography?.replace(/\n/g, "<br/>") }}></p>
+                        <div className="hidden md:block">
+                            <h2 className='text-2xl font-bold'>Biography</h2>
+                            <p className="text-secondary-foreground mt-2 text-justify" dangerouslySetInnerHTML={{ __html: member?.biography?.replace(/\n/g, "<br/>") }}></p>
 
-                        <h2 className='text-2xl mt-5 font-bold'>Education</h2>
-                        <ul className="text-secondary-foreground list-disc space-y-2 pl-6 mt-2">
-                            {member?.education?.map((inst,idx)=>  <li key={idx}>{inst}</li>)}
-                           
-                        </ul>
-                       </div>
+                            <h2 className='text-2xl mt-5 font-bold'>Education</h2>
+                            <ul className="text-secondary-foreground list-disc space-y-2 pl-6 mt-2">
+                                {member?.education?.map((inst, idx) => <li key={idx}>{inst}</li>)}
 
-                        
+                            </ul>
+                        </div>
+
+
                     </div>
                     <div className="w-full flex items-center justify-center relative">
                         <div className=" rounded-md shadow-lg p-1 bg-fourth overflow-hidden  z-10 relative  ">
-                        <img src={member?.profilePicture} className="rounded-md shadow-md w-fit h-80"/>
+                            <LazyImage src={member?.profilePicture} className="rounded-md shadow-md w-fit h-80" />
                         </div>
                         <div className="lg:min-h-full min-h-40  min-w-full lg:min-w-40 bg-muted ml-auto rounded-md absolute -bottom-4 lg:top-0 right-0 z-0"></div>
                     </div>

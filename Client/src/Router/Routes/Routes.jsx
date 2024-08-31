@@ -21,90 +21,12 @@ import DashboardLayout from "../../layout/DashboardLayout";
 import ManageProjects from "../../Pages/dashboard/admin/ManageProject/ManageProjects";
 import DashboardProtector from "@/Protector/DashboardProtector";
 import AddProject from "@/Pages/dashboard/admin/ManageProject/AddProject";
+import AddService from "@/Pages/dashboard/admin/ManageService/AddService";
+import ManageAttendance from "@/Pages/dashboard/admin/ManageAttendance/ManageAttendance";
+import MonthlyPresents from "@/Pages/dashboard/admin/ManageAttendance/MonthlyPresents";
 
 
 const router = createBrowserRouter([
-    // {
-    //     path: "/",
-    //     element: <Main />,
-    //     errorElement: <ErrorPage />,
-    //     children: [
-    //         {
-    //             path: "/loading",
-    //             element: <Loading />
-    //         },
-    //         {
-    //             path: "/",
-    //             element: <Home />
-    //         },
-    //         {
-    //             path: "/home",
-    //             element: <Home />
-    //         },
-    //         {
-    //             path: "/contact",
-    //             element: <ContactUs />
-    //         },
-    //         {
-    //             path: "/blog/:name",
-    //             element: <BlogProject />
-    //         },
-    //         {
-    //             path: "/projects",
-    //             element: <Projects />
-    //         },
-    //         {
-    //             path: "/services",
-    //             element: <Services />
-    //         },
-    //         {
-    //             path: "/serviceDetails/:id",
-    //             element: <ServiceDetail />
-    //         },
-    //         {
-    //             path: "/projects/:id",
-    //             element: <SpecificProject />
-    //         },
-    //         {
-    //             path: "/serviceDetails",
-    //             element: <ServiceDetails />
-    //         },
-    //         {
-    //             path: "/aboutus",
-    //             element: <AboutUs />
-    //         }
-    //     ]
-    // },
-
-    // {
-    //     path: "/dashboard",
-    //     errorElement: <ErrorPage />,
-    //     element: <DashboardLayout />,
-    //     children: [
-    //         {
-    //             path: '/home',
-    //             element: <DashboardHome />
-    //         },
-    //         {
-    //             path: "/manage-projects",
-    //             element: <ManageProjects />
-    //         },
-    //         {
-    //             path: "/manage-service",
-    //             element: <ManageServices />
-    //         },
-    //         {
-    //             path: "/manage-client",
-    //             element: <MangeClients />
-    //         },
-    //         {
-    //             path: "/manage-users",
-    //             element: <ManageUsers />
-    //         }
-    //     ]
-    // },
-
-
     {
         path: "/",
         element: <Main />,
@@ -155,6 +77,7 @@ const router = createBrowserRouter([
     {
         path: "/dashboard",
         element: <DashboardProtector><DashboardLayout /></DashboardProtector>,
+        // element: <DashboardLayout />,
         errorElement: <ErrorPage />,
         children: [
             {
@@ -163,15 +86,15 @@ const router = createBrowserRouter([
             },
             {
                 path: 'manage-projects',
-                element: <DashboardProtector><ManageProjects /></DashboardProtector>
+                element: <DashboardProtector> <ManageProjects /> </DashboardProtector>
             },
             {
                 path: 'manage-projects/:access_id',
-                element: <DashboardProtector> <ManageProjects /></DashboardProtector>
+                element: <DashboardProtector> <ManageProjects /> </DashboardProtector>
             },
             {
                 path: 'manage-projects/tabManageProject/update/:id',
-                element: <DashboardProtector> <AddProject /></DashboardProtector>
+                element: <DashboardProtector> <AddProject /> </DashboardProtector>
             },
             {
                 path: 'manage-service',
@@ -180,6 +103,10 @@ const router = createBrowserRouter([
             {
                 path: 'manage-service/:dynamic',
                 element: <DashboardProtector><ManageServices /></DashboardProtector>
+            },
+            {
+                path: 'manage-service/tabManageService/update/:id',
+                element: <DashboardProtector> <AddService /> </DashboardProtector>
             },
             {
                 path: 'manage-client',
@@ -194,16 +121,22 @@ const router = createBrowserRouter([
                 element: <DashboardProtector><ManageUsers /></DashboardProtector>
             },
             {
+                path: 'manage-attendance',
+                element: <DashboardProtector><ManageAttendance /></DashboardProtector>
+            },
+            {
+                path: 'manage-attendance/monthly',
+                element: <DashboardProtector><MonthlyPresents /></DashboardProtector>
+            },
+            {
                 path: "register-user",
                 element: <SignUp />
             },
         ]
     },
-
     {
         path: "/login",
         element: <Login />
-
     },
 
 ])

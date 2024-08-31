@@ -13,16 +13,16 @@ const checkLogin = async (req, res, next) => {
             next()
         } else {
             // next("Authentication Failure 🤔")
-            res.status(401).send({ success: false, error: "Authentication Failure 🤔"})
+            res.status(401).send({ success: false, error: "Authentication Failure 🤔" })
         }
-    } catch (error){
+    } catch (error) {
 
         if (error.name === 'TokenExpiredError') {
             res.status(401).send({ success: false, error: "Token expired, please log in again." });
         } else if (error.name === 'JsonWebTokenError') {
-            res.status(401).send({ success: false, error: "Invalid token, please log in again."});
+            res.status(401).send({ success: false, error: "Invalid token, please log in again." });
         } else {
-            res.status(401).send({ success: false, error: "Authentication Failure 🤔"});
+            res.status(401).send({ success: false, error: "Authentication Failure 🤔" });
         }
 
         next("Authentication Failure 🤔")

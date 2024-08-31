@@ -1,7 +1,6 @@
 
  [
   {
-    "_id": "1",
     "project_name": "Cascades Casino Delta",
     "service": {
       "service_id": "1",
@@ -65,7 +64,6 @@
     "three_d_image": "3d_image.jpg"
   },
   {
-    "_id": "2",
     "project_name": "Marina Bay Tower",
     "subtitle": "Elevating Urban Living",
     "description": "Discover a new standard of luxury living at Marina Bay Tower. Nestled in the heart of the bustling city, this iconic tower offers unparalleled views and exquisite amenities, providing residents with an urban oasis.",
@@ -136,7 +134,6 @@
     "three_d_image": "https://i.ibb.co/BtqvKMH/image.png"
   },
   {
-    "_id": "3",
     "project_name": "Sunset Ridge Apartments",
     "subtitle": "Modern Urban Living Redefined",
     "description": "Sunset Ridge Apartments offers a blend of contemporary design and comfort in the heart of the city. With spacious layouts and top-notch amenities, it's the perfect place to call home.",
@@ -205,7 +202,6 @@
     "project_video": "https://www.youtube.com/embed/H2RyOkgJHx4",
     "three_d_image": "https://i.ibb.co/BtqvKMH/image.png"  },
   {
-    "_id": "4",
     "project_name": "Oceanview Resort",
     "subtitle": "Luxury Retreat by the Sea",
     "description": "Escape to paradise at Oceanview Resort, where luxury meets coastal charm. Nestled along the pristine coastline, this exclusive retreat offers unparalleled views and world-class amenities.",
@@ -272,7 +268,6 @@
     "project_video": "https://www.youtube.com/embed/H2RyOkgJHx4",
     "three_d_image": "https://i.ibb.co/BtqvKMH/image.png"  },
   {
-    "_id": "5",
     "project_name": "Skyline Corporate Center",
     "subtitle": "Where Business Meets Innovation",
     "description": "Skyline Corporate Center offers a dynamic workspace in the heart of the city. With state-of-the-art facilities and flexible office spaces, it's the ideal location for businesses to thrive.",
@@ -339,7 +334,6 @@
     "project_video": "https://www.youtube.com/embed/H2RyOkgJHx4",
     "three_d_image": "https://i.ibb.co/BtqvKMH/image.png"  },
   {
-    "_id": "6",
     "project_name": "Central Park Plaza",
     "subtitle": "Urban Oasis in the Heart of the City",
     "description": "Central Park Plaza offers a vibrant mix of retail, dining, and entertainment in a prime location. With lush green spaces and modern architecture, it's the perfect destination for city dwellers and visitors alike.",
@@ -407,7 +401,6 @@
     "project_video": "https://www.youtube.com/embed/H2RyOkgJHx4",
     "three_d_image": "https://i.ibb.co/BtqvKMH/image.png"  },
   {
-    "_id": "7",
     "project_name": "MetroTech Innovation Center",
     "subtitle": "Catalyst for Technological Advancement",
     "description": "MetroTech Innovation Center is a hub for technology and innovation, providing cutting-edge facilities and resources for startups and established companies alike. With state-of-the-art labs and collaborative workspaces, it fosters creativity and entrepreneurship.",
@@ -475,7 +468,6 @@
     "project_video": "https://www.youtube.com/embed/H2RyOkgJHx4",
     "three_d_image": "https://i.ibb.co/BtqvKMH/image.png"  },
   {
-    "_id": "8",
     "project_name": "Riverview Residential Complex",
     "subtitle": "Redefining Urban Living",
     "description": "Riverview Residential Complex offers modern living spaces with stunning views of the river and city skyline. With luxurious amenities and convenient access to downtown, it's the perfect blend of comfort and convenience.",
@@ -542,7 +534,6 @@
     "project_video": "https://www.youtube.com/embed/H2RyOkgJHx4",
     "three_d_image": "https://i.ibb.co/BtqvKMH/image.png"  },
   {
-    "_id": "9",
     "project_name": "Harborfront Convention Center",
     "subtitle": "Where Events Come to Life",
     "description": "Harborfront Convention Center is a premier venue for conferences, trade shows, and special events. With versatile spaces and state-of-the-art facilities, it provides the perfect backdrop for unforgettable gatherings.",
