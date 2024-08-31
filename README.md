@@ -126,50 +126,47 @@ Copy code
 cd BenchMerk-proj_01
 Initialize the project and install dependencies:
 
-bash
-Copy code
-npm run init
-This script will:
 
-Copy environment variable files for both client and server.
-Install all necessary dependencies for both client and server.
-Usage
-Client Development Server
-To start the development server for the client application:
+## Scripts
 
-bash
-Copy code
+### Initialize the Project
+
+  ```bash
+  npm run init
+```
+
+### Start the Client Development Server
+  ```bash
 npm run devc
-Server Development Server
-To start the development server for the server application:
+```
 
-bash
-Copy code
+### Start the Server Development Server
+  ```bash
 npm run devs
-Production Build and Deployment
-To build the client application and deploy the server to production:
+```
 
-bash
-Copy code
+### Build and Deploy
+  ```bash
 npm run build
-Scripts
-Script	Description
-npm run init	Initialize the project, install dependencies, and set up environment files.
-npm run devc	Start the development server for the client application.
-npm run devs	Start the development server for the server application.
-npm run build	Build the client application and deploy the server to production.
-Contributing
-Contributions are welcome! Please follow these steps:
+```
 
-Fork the repository.
-Create a new branch: git checkout -b feature-branch-name.
-Make your changes and commit them: git commit -m 'Add new feature'.
-Push to the branch: git push origin feature-branch-name.
-Open a pull request.
-License
-This project is licensed under the MIT License. See the LICENSE file for details.
+### redirect to server
+  ```bash
+cd Server
+```
+
+### redirect to client
+  ```bash
+cd Client
+```
+
+
+
 
 Author
+Programming Light
+
+CEO
 Sayed Atiqur Rahman
 
 Email: s.atiqurrahman2003@gmail.com
