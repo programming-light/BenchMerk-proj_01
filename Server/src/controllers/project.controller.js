@@ -57,12 +57,10 @@ exports.getCarousels = async (req, res) => {
 
 exports.getRelatedProjects = async (req, res) => {
   const { service } = req.params
-  console.log("🚀 ~ exports.getRelatedProjects= ~ service:", service)
   try {
     const projects = await Project.find({ service }).select({ _id: 1, thumbnail: 1, project_name: 1 }).sort({ _id: -1 });
-    console.log("🚀 ~ exports.getRelatedProjects= ~ projects:", projects)
 
-    if (!projects || !projects._id) {
+    if (!Array.isArray(projects)) {
       return res.status(404).send({ success: false, message: "No Related projects found" });
     }
 
@@ -140,7 +138,7 @@ exports.putProjects = async (req, res) => {
 exports.getSingleProject = async (req, res) => {
   try {
     const { id } = req.params;
-
+ 
     // Fetch the project by ID
     let result = await Project.findById(id);
 
@@ -156,7 +154,6 @@ exports.getSingleProject = async (req, res) => {
       { _id: { $in: result.contributors } },
       '_id name avatar'
     );
-    d
     // Convert 'avatar' to 'profilePicture'
     const contributorsWithProfilePicture = contributors.map(user => ({
       _id: user._id,

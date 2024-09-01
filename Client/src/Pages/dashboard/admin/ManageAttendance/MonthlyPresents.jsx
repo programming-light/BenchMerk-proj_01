@@ -18,7 +18,6 @@ const MonthlyPresents = () => {
     const today = new Date().toISOString().split('T')[0]
     const [date, setDate] = useState(undefined);
     const { data: tAttendees = [], isLoading, refetch } = useGetAllUserMonthlyAttendanceQuery(date || '');
-    console.log("🚀 ~ MonthlyPresents ~ tAttendees:", tAttendees)
     const [postAttendance] = usePostAttendeeMutation()
     const [updateAttendance] = useUpdateAttendeeMutation()
     const [deleteAttendance] = useDeleteAttendeeMutation()

@@ -10,10 +10,10 @@ import style from './Works.module.css';
 import LazyImage from '@/component/LazyLoader/LazyImage';
 import { useGetAllProjectsQuery } from '@/redux/features/addProject/addProjectApi';
 import Loading from '@/component/Loading/Loading';
+import { ConvertToImgLink } from '@/utility/ConvertToLink';
 
 const Works = ({ relatedProjects, title }) => {
-  const { data, isLoading } = useGetAllProjectsQuery();
-  console.log("🚀 ~ Works ~ data:", data)
+  const { data, isLoading } = useGetAllProjectsQuery('', { skip: Array.isArray(relatedProjects) });
   const [slides, setSlides] = React.useState([]);
   const sliderRef = useRef(null);
 
@@ -90,7 +90,7 @@ const Works = ({ relatedProjects, title }) => {
             <SwiperSlide key={index}>
               <Link to={`../projects/${slide?._id}`} className='block rounded-md shadow-md p-1 bg-fourth card w-full lg:w-[250px] h-[250px] relative overflow-hidden group transition duration-300'>
                 <div className='absolute top-0 left-0  w-full'>
-                  <LazyImage src={slide.thumbnail} alt='' className=' h-[250px] inset-0 w-full object-cover group-hover:scale-110 transition duration-300' />
+                  <LazyImage src={ConvertToImgLink(slide.thumbnail)} alt='' className=' h-[250px] inset-0 w-full object-cover group-hover:scale-110 transition duration-300' />
                   <div className='absolute top-0 left-0 h-full w-full flex items-center justify-center bg-secondary/40 text-fourth text-xl'>
                     <h4 className="w-[90%] mx-auto text-center">{slide.project_name}</h4>
                   </div>
