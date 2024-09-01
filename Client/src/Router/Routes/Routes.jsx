@@ -2,7 +2,6 @@ import { createBrowserRouter } from "react-router-dom";
 
 import { Home, ServiceDetails } from "../../Pages";
 import Projects from "../../Pages/ProjectDetails/Projects";
-import BlogProject from "../../Pages/ProjectDetails/BlogProject";
 import SpecificProject from "../../Pages/ProjectDetails/SpecificProject";
 import Services from "../../Pages/Services/Services";
 import ServiceDetail from "../../Pages/Services/ServiceDetail";
@@ -43,10 +42,6 @@ const router = createBrowserRouter([
             {
                 path: "/contact",
                 element: <ContactUs />
-            },
-            {
-                path: "/blog/:name",
-                element: <BlogProject />
             },
             {
                 path: "/projects",

@@ -59,9 +59,7 @@ const Header = () => {
             <NavLink onClick={() => setAr(true)} to={"/aboutus"} className={({ isActive }) => isActive ? "block  font-semibold text-red-600 hover:text-indigo-400" : "block  font-semibold hover:text-indigo-400"}>
               About Us
             </NavLink >
-            <NavLink onClick={() => setAr(true)} to={"/blog/name"} className={({ isActive }) => isActive ? "block  font-semibold text-red-600 hover:text-indigo-400" : "block  font-semibold hover:text-indigo-400"}>
-              Blog
-            </NavLink >
+
             <NavLink onClick={() => setAr(true)} to={"/contact"} className={({ isActive }) => isActive ? "block  font-semibold text-red-600 hover:text-indigo-400" : "block  font-semibold hover:text-indigo-400"}>
               Contact
             </NavLink >

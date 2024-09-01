@@ -1,25 +1,10 @@
 import path from 'path';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
-import Obfuscator from 'rollup-plugin-javascript-obfuscator';
 
 export default defineConfig({
   plugins: [
-    react(),
-    {
-      ...Obfuscator({
-        compact: true,
-        controlFlowFlattening: true,
-        controlFlowFlatteningThreshold: 0.75,
-        deadCodeInjection: true,
-        deadCodeInjectionThreshold: 0.4,
-        disableConsoleOutput: true,
-        mangle: true,
-        stringArray: true,
-        stringArrayEncoding: ['base64'],
-        stringArrayThreshold: 0.75
-      }, [])
-    }
+    react()
   ],
   resolve: {
     alias: {

@@ -15,7 +15,7 @@ const LazyImage = ({ src, alt, className, callBackFunc }) => {
             },
             {
                 rootMargin: '0px 0px 200px 0px',
-                threshold: 0.1
+                threshold: 0.1,
             }
         );
 
@@ -30,17 +30,36 @@ const LazyImage = ({ src, alt, className, callBackFunc }) => {
         };
     }, []);
 
+    // Determine if the file is an SVG
+    const isSvg = src.endsWith('.svg');
+
     return (
-        <div className={`lazy-image-wrapper  overflow-hidden ${!isLoaded ? 'blurry' : ''}`} ref={imageRef}>
+        <div className={`lazy-image-wrapper overflow-hidden ${!isLoaded ? 'blurry' : ''}`} ref={imageRef}>
             {isIntersecting && (
-                <img
-                    src={src}
-                    alt={alt}
-                    className={`bg-gray-200 ${className}`}
-                    onLoad={() => setLoaded(true)}
-                    style={{ opacity: isLoaded ? 1 : 0 }}
-                    onClick={callBackFunc}
-                />
+                isSvg ? (
+                    <img
+                        src={src}
+                        alt={alt}
+                        className={`bg-gray-200 ${className}`}
+                        loading='lazy'
+                        onLoad={() => setLoaded(true)}
+                        style={{ opacity: isLoaded ? 1 : 0, transition: 'opacity 0.5s ease-in-out' }}
+                        onClick={callBackFunc}
+                    />
+                ) : (
+                    <picture>
+                        <source srcSet={`${src}.webp`} type="image/webp" />
+                        <img
+                            src={src}
+                            alt={alt}
+                            loading='lazy'
+                            className={`bg-gray-200 ${className}`}
+                            onLoad={() => setLoaded(true)}
+                            style={{ opacity: isLoaded ? 1 : 0, transition: 'opacity 0.5s ease-in-out' }}
+                            onClick={callBackFunc}
+                        />
+                    </picture>
+                )
             )}
         </div>
     );

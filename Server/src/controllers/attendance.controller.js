@@ -54,12 +54,12 @@ exports.getAllUsersMonthlyAttendees = async (req, res) => {
         })
             .populate({
                 path: 'presents.user_id',
-                match: { job: { $exists: true } },
+                match: { job: { $exists: true }, status: 'active' },
                 select: '-password -tempPassword'
             })
             .populate({
                 path: 'absents',
-                match: { job: { $exists: true } },
+                match: { job: { $exists: true }, status: 'active' },
                 select: '-password -tempPassword'
             });
 
@@ -110,7 +110,7 @@ exports.getSingleUserMonthlyAttendance = async (req, res) => {
         })
             .populate({
                 path: 'presents.user_id',
-                match: { job: { $exists: true } },
+                match: { job: { $exists: true }, status: 'active' },
                 select: '-password -tempPassword'
             })
             .sort(-1);
@@ -150,7 +150,7 @@ exports.createAttendee = async (req, res) => {
 
     try {
         // Fetch all users from the database
-        const allUsers = await User.find({}, '_id'); // Only fetch the user IDs
+        const allUsers = await User.find({ status: 'active' }, '_id'); // Only fetch the user IDs
 
         // Find the existing attendee document for today
         let attendee = await Attendee.findOne({ date: dateToday });
@@ -178,7 +178,7 @@ exports.createAttendee = async (req, res) => {
 
             // Calculate absents by excluding presents from all users
             const absents = allUsers
-                .filter(user => user?.job)
+                .filter(user => user?.job && user?.status === 'active')
                 .map(user => user._id.toString())
                 .filter(userId => !body.includes(userId));
 

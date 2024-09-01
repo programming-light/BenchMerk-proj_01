@@ -1,4 +1,5 @@
 import LazyImage from '@/component/LazyLoader/LazyImage';
+import { ConvertToImgLink } from '@/utility/ConvertToLink';
 import React from 'react'
 import { LiaHandPointRight } from "react-icons/lia";
 import { MdKeyboardDoubleArrowRight } from "react-icons/md";
@@ -7,7 +8,7 @@ const servicesData = [
   {
     name: "Architectural",
     title: "Architectural Excellence Redefined",
-    image: "https://www.teamshane.com/wp-content/uploads/2021/08/home-design-hamilton-and-GTA-1024x884.jpg",
+    image: "https://i.imgur.com/ca19FKr.jpeg",
     description:
       "Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Maecenas faucibus mollis interdum. Aenean lacinia bibendum nulla sed consectetur.",
     link: "architectural",
@@ -15,21 +16,16 @@ const servicesData = [
   {
     name: "Interior Design",
     title: "Architectural Excellence Redefined",
-    image: "https://jumanji.livspace-cdn.com/magazine/wp-content/uploads/sites/3/2020/07/28034652/Contemporary-Interior-Design-Not-Style.jpg",
+    image: "https://i.imgur.com/ttU0V8U.jpeg",
     description:
       "Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Maecenas faucibus mollis interdum. Aenean lacinia bibendum nulla sed consectetur.",
     link: "interior-design",
   },
-  // {
-  //   name: "Interior Design",
-  //   image: "https://jumanji.livspace-cdn.com/magazine/wp-content/uploads/sites/3/2020/07/28034652/Contemporary-Interior-Design-Not-Style.jpg",
-  //   title: "Transforming Spaces: Inspired Interior Design Solutions.",
-  //   link: "/interior-design",
-  // },
+
   {
     name: "Structural Design",
     title: "Building Your Vision Strong.",
-    image: "https://jacobengineers.in/wp-content/uploads/structural-engineering-900px.jpg",
+    image: "https://i.imgur.com/CF32wGb.jpeg",
     description:
       "Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Maecenas faucibus mollis interdum. Aenean lacinia bibendum nulla sed consectetur.",
     link: "structural-design"
@@ -48,7 +44,7 @@ const Services = () => {
             data-aos="zoom-out-up"
           >
 
-            <LazyImage src={service?.image} alt="mx-auto" className="h-[230px] w-full object-cover rounded-md" />
+            <LazyImage src={ConvertToImgLink(service?.image)} alt="mx-auto" className="h-[230px] w-full object-cover rounded-md" />
 
 
             <h2 className="text-lg uppercase my-8 text-nowrap overflow-hidden text-ellipsis">{service?.title}</h2>
