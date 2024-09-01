@@ -13,6 +13,7 @@ import DeviderText from "@/component/Devider/DeviderText";
 const SpecificProject = () => {
   const { id } = useParams()
   const { data, isLoading } = useGetSingleProjectQuery(id)
+  console.log("🚀 ~ SpecificProject ~ data:", data)
   const [project, setProject] = React.useState(data?.data || {})
   const [modelLoading, setIsLoading] = React.useState(true);
   const [msg, setMsg] = React.useState(<><h1 className="text-2xl text-primary font-bold mb-6">3d Model Viewer</h1> <p>Powered By</p> <h2 className="text-thardary font-semibold">Programming Light</h2></>)
@@ -130,7 +131,7 @@ const SpecificProject = () => {
 
           <ul className="my-10">
 
-            {project?.about_project?.amenities?.map(text => <li className="mb-2">
+            {project?.about_project?.amenities?.map(text => <li className="mb-2" key={text}>
               <span className="inline-block w-2 h-2 bg-primary rounded-t-full rounded-s-full -rotate-45" />{text}</li>)}
 
             {/* <li className="mb-2">
@@ -151,7 +152,7 @@ const SpecificProject = () => {
           {project?.project_video ? (
             <iframe
               className="h-full w-full min-h-[300px] min-w-[480px] object-cover rounded-sm"
-            src={`https://www.youtube.com/embed/${project?.project_video}?modestbranding=1&rel=0&showinfo=0&controls=1`}
+              src={`https://www.youtube.com/embed/${project?.project_video}?modestbranding=1&rel=0&showinfo=0&controls=1`}
               title="Project Video"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerPolicy="strict-origin-when-cross-origin"
@@ -183,7 +184,7 @@ const SpecificProject = () => {
 
       {project?.three_d_image?.url && <>
         <div className='relative  myContainerNP w-full border-2 rounded-md  bg-gray-200 h-[600px]'>
-          <DeviderText text={'3D MODEL VIEWER'} outSideBorder={'absolute '} />
+          <DeviderText text={'3D MODEL VIEWER'} outSideBorder={'absolute  w-full z-50'} />
           <div className="overflow-hidden w-full h-full w-full ">
             {modelLoading && (
               <div className="absolute inset-0 flex-col flex items-center justify-center">
@@ -242,11 +243,13 @@ const SpecificProject = () => {
             <p className="text-[#666]">{project?.client?.title}</p>
           </div>
         </div>
+
+
+
+
+        <DeviderText text={'Contributors'} outSideBorder={"w-full"} />
+
       </div>
-
-
-
-
 
     </div >
   )
