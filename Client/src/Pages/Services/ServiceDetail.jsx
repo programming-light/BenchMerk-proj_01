@@ -13,12 +13,12 @@ import { useGetAllRelatedProjectsQuery } from '@/redux/features/addProject/addPr
 const ServiceDetail = () => {
   const { id } = useParams()
   const { data, isLoading } = useGetSingleServiceQuery(id, { skip: !id })
-  const { relatedData, relatedIsLoading } = useGetAllRelatedProjectsQuery(id, { skip: !id })
+  const { data: relatedData, relatedIsLoading } = useGetAllRelatedProjectsQuery(id, { skip: !id })
 
   const [serviceData, setServiceData] = React.useState(data?.data || {})
   const [relatedProjects, setRelatedProjects] = React.useState(relatedData?.data || [])
   console.log("🚀 ~ ServiceDetail ~ relatedData:", relatedData)
-  console.log("🚀 ~ ServiceDetail ~ serviceData:", serviceData)
+  console.log("🚀 ~serviceData:", serviceData)
   // const serviceData = service.find(service => service._id === id)
   // const relatedProjects = projects.filter(projects => projects?.service?.service_id === id) || []
 
@@ -71,7 +71,7 @@ const ServiceDetail = () => {
       <PageTitle title={"Associated Endeavors: Expanding Horizons"} subTitle={"Related Projects"} />
       <div className='myContainer'>
         <Hr />
-        <Works relatedProjects={relatedProjects} title={"Related Projects"} />
+        <Works relatedProjects={relatedProjects} title={Array.isArray(relatedData) && "Related Projects"} />
         <Hr />
       </div>
 

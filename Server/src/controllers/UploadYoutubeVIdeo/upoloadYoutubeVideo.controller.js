@@ -66,8 +66,6 @@ exports.uploadVideoToYoutube = async (req, res) => {
     auth: oauth2Client,
   });
 
-  console.log("🚀 ~ exports.uploadVideoToYoutube= ~ accessToken:", accessToken)
-  console.log("🚀 ~ exports.uploadVideoToYoutube= ~ accessToken:", video)
   if (accessToken) {
     // Use provided access token
     oauth2Client.setCredentials({ access_token: accessToken });

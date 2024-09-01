@@ -20,7 +20,6 @@ exports.getAttendees = async (req, res) => {
                 match: { job: { $exists: true } },
                 select: '-password -tempPassword'
             });
-        console.log("🚀 ~ exports.getAttendees= ~ attendance:", attendance)
 
         if (!attendance) {
             return res.status(200).json({ success: false, message: "No Attendance Sheet found for " + date, presents: [], absents: [] });
@@ -63,7 +62,6 @@ exports.getAllUsersMonthlyAttendees = async (req, res) => {
                 match: { job: { $exists: true } },
                 select: '-password -tempPassword'
             });
-        console.log("🚀 ~ exports.getAllUsersMonthlyAttendees= ~ attendanceRecords:", attendanceRecords)
 
         if (!attendanceRecords.length) {
             return res.status(200).json({ success: false, message: `No Attendance Sheets found for ${moment(date).format('MMMM')}-${date.slice(0, 4)}`, data: [] });

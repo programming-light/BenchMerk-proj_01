@@ -23,7 +23,6 @@ const EditUser = () => {
 
   // Fetch all users from the API
   const { data: allUsers = [], isLoading } = useGetAllUsersQuery();
-  console.log("🚀 ~ EditUser ~ allUsers:", allUsers)
   const [updateUser, { isLoading: updateLoading }] = useUpdateUserMutation();
   const [deleteUser, { isLoading: deleteLoading }] = useDeleteUserMutation();
 
