@@ -37,7 +37,7 @@ const SignUp = () => {
       })
     }
     if (isError) {
-      console.log("🚀 ~ onSubmit ~ isError:", error)
+      console.error("🚀 ~ onSubmit ~ isError:", error)
     }
   };
 

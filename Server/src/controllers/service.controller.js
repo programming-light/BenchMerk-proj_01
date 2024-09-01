@@ -58,7 +58,7 @@ exports.getSingleService = async (req, res) => {
         if (!service) {
             return res.status(404).json({ message: 'Service not found' });
         }
-        res.status(200).json(service);
+        res.status(200).send({ success: true, message: 'Get service successfully', data: service })
     } catch (error) {
         res.status(500).json({ message: 'Failed to retrieve service', error });
     }

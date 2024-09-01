@@ -49,11 +49,9 @@ const AddProject = ({ }) => {
 
     // const [setIdToGetExistProject, { data: exist, isLoading:ePLoading }] = useGetSingleProjectMutation(id)
     const { data: exist, isLoading: ePLoading } = useGetSingleProjectQuery(id, { skip: !id })
-    console.log("🚀 ~ AddProject ~ exist:", exist)
     const [updateProject, { updateLoading }] = useUpdateProjectMutation()
     const { handleOauth } = useYoutubeOauth()
     const [uData, setUData] = useState(exist?.data || {})
-    console.log("🚀 ~ AddProject ~ uData:", uData)
     const services = service?.data || []
     const { toast } = useToast()
     const dispatch = useDispatch()
@@ -140,7 +138,6 @@ const AddProject = ({ }) => {
         dispatch(setIsYtUploading(true))
         const acToken = decryptDataFromStore('YtToken');
         const ytToken = JSON.parse(acToken)
-        console.log("🚀 ~ handleTriggerUploadVideo ~ ytToken:", ytToken)
         const tagsArr = tags?.split(',')
 
         if (!projectName) {

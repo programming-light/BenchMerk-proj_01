@@ -38,7 +38,6 @@ const dynamicData = [
 
 const Carousel = () => {
   const { data } = useGetCarouselsQuery()
-  console.log("🚀 ~ Carousel ~ data:", data)
   const [items, setItems] = useState(dynamicData);
   const [thumbnails, setThumbnails] = useState(dynamicData);
   const carouselRef = useRef(null);
