@@ -1,3 +1,4 @@
+import { ImSpinner9 } from "react-icons/im";
 
 import { BiArrowBack } from "react-icons/bi";
 import { AiFillPlusCircle } from "react-icons/ai";
@@ -31,7 +32,8 @@ import {
     setIsYtUploading,
     setYtUploadedId,
     setContributors,
-    setContributorsAll
+    setContributorsAll,
+    setIsDragging
 } from "@/redux/features/addProject/addProjectSlice";
 import Spiner from "@/component/Loading/Spiner";
 import { useGetSingleProjectQuery, usePostProjectMutation, useUpdateProjectMutation } from "@/redux/features/addProject/addProjectApi";
@@ -42,6 +44,10 @@ import { useGetAllUsersQuery } from "@/redux/features/auth/authApi";
 import LazyImage from "@/component/LazyLoader/LazyImage";
 import useYoutubeOauth from "@/utility/YoutubeOuth";
 import { ConvertToImgLink } from "@/utility/ConvertToLink";
+import { Player } from "@lottiefiles/react-lottie-player";
+import { uploadImagesToImgBB } from "@/utility/ImgBBUploader";
+import Uploading from "@/component/Uploading/Uploading";
+
 const AddProject = ({ }) => {
     const { id } = useParams()
     const { data: service = [], isLoading: serLoading } = useGetAllServicesQuery('?_id=1')
@@ -57,7 +63,8 @@ const AddProject = ({ }) => {
     const dispatch = useDispatch()
     const { token } = useSelector((state) => state.authSlice)
     const [postProject, { isLoading }] = usePostProjectMutation()
-
+    const [thumbLoading, setThumbLoading] = useState(false)
+    const [sliderImgLoading, setSliderImgLoading] = useState(false)
 
     const {
         thumbnailPrev,
@@ -87,6 +94,7 @@ const AddProject = ({ }) => {
     const members = user?.data?.map((u) => ({ _id: u?._id, name: u?.name, profilePicture: u?.avatar ? u?.avatar : 'https://i.ibb.co/GR2MfXf/vecteezy-hand-drawnman-avatar-profile-icon-for-social-networks.jpg' }))
     // refs
     const thumbnailRef = useRef(null);
+    const sliderImageRef = useRef(null);
     const videoUploadRef = useRef(null);
 
     // dropdowns data
@@ -100,23 +108,76 @@ const AddProject = ({ }) => {
 
 
     // thumbnail
-    const handleThumbnail = (e) => {
-        if (thumbnailRef.current) thumbnailRef.current.click()
-    }
-    // const handleThumbnailChange = (e) => {
-    //     const thumbFile = e.target.files[0]
-    //     if (thumbFile) {
-    //         const url = URL.createObjectURL(thumbFile)
-    //         dispatch(setThumbnailPrev(url))
-    //         setThumbnail(thumbFile)
-    //     }
-    // }
 
-    const handleThumbnailPrev = (thumb) => {
-        encryptDataAndStore("thumb", thumb[0]?.url)
-        dispatch(setThumbnailPrev(thumb[0]?.url))
-
+    const handleThumbnailChange = async (e) => {
+        const thumbFile = e.target.files
+        setThumbLoading(true)
+        if (thumbFile) {
+            const url = await uploadImagesToImgBB(thumbFile)
+            decryptDataFromStore('sImgP')
+            dispatch(setImagePreview(url))
+            // setThumbnail(thumbFile)
+        }
+        setThumbLoading(false)
     }
+
+    // slider image operations start
+    const handleSliderImageChange = async (e) => {
+        setSliderImgLoading(true)
+        const sliderImages = e.target.files
+
+        if (sliderImages) {
+            const urls = await uploadImagesToImgBB(sliderImages)
+
+            console.log("🚀 ~ handleThumbnailChange ~ url:", urls)
+            const allImages = [...imagePreview, ...urls]
+            encryptDataAndStore('sImgP', allImages)
+            dispatch(setImagePreview(allImages))
+        }
+
+        setSliderImgLoading(false)
+    }
+
+
+    const handleDrop = (event) => {
+        event.preventDefault(); // Prevent default behavior
+        dispatch(setIsDragging(false));
+        const files = Array.from(event.dataTransfer.files); // Get all dropped files
+
+        // Filter out only image files
+        const imageFiles = files.filter((file) => file.type.startsWith('image/'));
+
+        if (imageFiles.length > 0) {
+            const fileFormate = { target: { files: imageFiles } };
+            handleSliderImageChange(fileFormate);
+        } else {
+            toast({ variant: 'destructive', title: "There is no Images" })
+        }
+    };
+
+
+
+
+    // const handleImagePreview = async (files) => {
+    //     const allImages = [...imagePreview, ...files]
+    //     encryptDataAndStore('sImgP', allImages)
+    //     dispatch(setImagePreview(allImages))
+    // };
+
+
+    // slider image operations end
+
+    const handleDeleteImagePreview = (url) => {
+        const result = imagePreview?.filter(img => img?.url !== (url?.url || url))
+        encryptDataAndStore('sImgP', result)
+        dispatch(setImagePreview(result))
+        if (url?.delete) window.open(url?.delete, '_blank')
+    };
+
+
+
+
+
     // video Upload
     const handleUploadVideo = (e) => {
         if (videoUploadRef.current) videoUploadRef.current.click()
@@ -205,21 +266,6 @@ const AddProject = ({ }) => {
     };
 
 
-    const handleImagePreview = async (files) => {
-        const allImages = [...imagePreview, ...files]
-        encryptDataAndStore('sImgP', allImages)
-        dispatch(setImagePreview(allImages))
-
-    };
-    const handleDeleteImagePreview = (url) => {
-        const result = imagePreview?.filter(img => img?.url !== url)
-        encryptDataAndStore('sImgP', result)
-        dispatch(setImagePreview(result))
-
-    };
-
-
-
     const onSubmit = async (data) => {
         const cont = contributors?.map(u => ({ _id: u?._id }))
 
@@ -250,8 +296,10 @@ const AddProject = ({ }) => {
                 number: data?.clientNumber,
                 feedback: data?.customerFeedback
             },
-            project_images: imagePreview?.map(p => p?.url?.replace('https://dl.dropboxusercontent.com/scl/fi/', '')),
-            thumbnail: thumbnailPrev?.replace('https://dl.dropboxusercontent.com/scl/fi/', ''),
+            // project_images: imagePreview?.map(p => p?.url?.replace('https://dl.dropboxusercontent.com/scl/fi/', '')),
+            project_images: imagePreview?.map(p => p?.url),
+            // thumbnail: thumbnailPrev?.replace('https://dl.dropboxusercontent.com/scl/fi/', ''),
+            thumbnail: thumbnailPrev,
             project_video: ytUploadedVideoId,
             three_d_image: p3dModel,
             settings: {
@@ -371,7 +419,7 @@ const AddProject = ({ }) => {
             <div className="xl:flex gap-1 p-2 ">
                 <div className="w-full xl:w-[60%]  mt-5">
                     {/* thumbnail */}
-
+                    {/* 
                     <DropBoxUploadFileChooser extensions={[".jpg", ".jpeg", ".png", ".webp"]} setFiles={setThumbnail} callBackFunc={handleThumbnailPrev} btnText={<div className="bg-muted overflow-hidden relative mb-5 cursor-pointer font-bold  h-52 shadow-sm rounded-md flex items-center flex-col justify-center ">
                         {thumbnailPrev && <><img src={ConvertToImgLink(thumbnailPrev)} className={' w-full h-full absolute z-20  top-0 left-0'} />
                             <RxUpdate className="text-thardary z-50 absolute bg-white rounded-full p-1 top-2 left-2" size={20} />
@@ -379,7 +427,7 @@ const AddProject = ({ }) => {
                         <ImCloudUpload className="text-primary" size={35} />
                         <h2>Thumbnail</h2>
 
-                    </div>} />
+                    </div>} /> */}
 
 
                     {/* <div onClick={handleThumbnail} className="bg-muted overflow-hidden relative mb-5 cursor-pointer font-bold  h-52 shadow-sm rounded-md flex items-center flex-col justify-center ">
@@ -395,36 +443,81 @@ const AddProject = ({ }) => {
                         />
                     </div> */}
 
+
+
+                    <div
+                        onClick={() => thumbLoading
+                            ? toast({ variant: "destructive", title: "One Image is Uploading..." })
+                            : thumbnailRef.current.click()}
+                        className={`bg-muted overflow-hidden relative mb-5 cursor-pointer font-bold h-52 shadow-sm rounded-md flex items-center flex-col justify-center `}
+                    >
+                        {thumbnailPrev && (
+                            <>
+                                <img
+                                    src={ConvertToImgLink(thumbnailPrev)}
+                                    loading="lazy"
+                                    onLoad={() => setThumbLoading(false)}  // Set thumbLoading to false after the image is loaded
+                                    onError={() => setThumbLoading(false)} // Handle any image load error
+                                    style={{ opacity: thumbLoading ? 0 : 1 }}
+                                    className={'w-full h-full absolute z-20 top-0 left-0'}
+                                />
+                                <RxUpdate className="text-thardary z-50 absolute bg-white rounded-full p-1 top-2 left-2" size={20} />
+                            </>
+                        )}
+
+                        {thumbLoading ? (
+                            <Uploading isText={true} />
+                        ) : <>
+                            <ImCloudUpload className="text-primary" size={35} />
+                            {!thumbLoading && <h2>Thumbnail</h2>}
+                        </>}
+
+                    </div>
+                    <input
+                        ref={thumbnailRef}
+                        type="file"
+                        style={{ display: 'none' }}
+                        accept="image/*"
+                        onChange={handleThumbnailChange}
+                    />
+
+
                     {/*Project Slider Images*/}
                     <h2 className="flex gap-2  items-center text-center text-lg font-semibold"> <RiContactsBookUploadFill className="text-primary" size={25} /> Upload Slider Images</h2>
-                    <div className={`flex flex-wrap  shadow-sm gap-3 bg-muted justify-start p-3 items-center   min-h-52 rounded-md ${isDragging && 'border-2 border-dashed'}`}>
-                        <DropBoxUploadFileChooser extensions={[".jpg", ".jpeg", ".png", ".webp"]} setFiles={setImageFile} isMultiple={true} callBackFunc={handleImagePreview} btnText={<div className="h-28 w-40 bg-white border-2 cursor-pointer border-dashed flex flex-col items-center justify-center shadow-sm rounded">
+                    <div onDragEnter={() => dispatch(setIsDragging(true))} onDragOver={e => e.preventDefault()} onDragLeave={(e) => {
+                        !e.currentTarget.contains(e.relatedTarget) && dispatch(setIsDragging(false));
+                    }} onDragEnd={() => dispatch(setIsDragging(false))} onDrop={handleDrop} className={`flex flex-wrap  shadow-sm gap-3 bg-muted justify-start p-3 items-center   min-h-52 rounded-md ${isDragging && 'border-2 border-dashed'}`}>
+                        {/* <DropBoxUploadFileChooser extensions={[".jpg", ".jpeg", ".png", ".webp"]} setFiles={setImageFile} isMultiple={true} callBackFunc={handleImagePreview} btnText={<div className="h-28 w-40 bg-white border-2 cursor-pointer border-dashed flex flex-col items-center justify-center shadow-sm rounded">
                             <RiImageAddFill className="text-primary" size={25} />
                             <p>Click here..</p>
                         </div>
-                        } />
+                        } /> */}
 
 
 
-                        {/* <div onClick={handleSliderImage} className="h-28 w-40 bg-white border-2 cursor-pointer border-dashed flex flex-col items-center justify-center shadow-sm rounded">
-                            <RiImageAddFill className="text-primary" size={25} />
-                            {isDragging ? <p>Drop Files Here</p> : <p>Drag Here or Click</p>}
-                        </div> */}
+                        {sliderImgLoading ? <div className={`h-28 w-40 bg-white border-2 cursor-pointer border-dashed  shadow-sm rounded `}><Uploading internalStyle={{ height: "100px" }} /></div> :
+                            <div onClick={() => sliderImageRef.current.click()} className={`h-28 w-40 bg-white border-2 cursor-pointer border-dashed flex flex-col items-center justify-center shadow-sm rounded ${isDragging && 'border-2 border-thardary'}`}>
+                                <RiImageAddFill className="text-primary" size={25} />
+                                {isDragging ? <p>Drop Files Here</p> : <p>Drag Here or Click</p>}
+                            </div>}
 
 
-                        {/* <input
+                        <input
                             ref={sliderImageRef}
                             type="file"
                             style={{ display: 'none' }}
                             accept="image/*"
-                            onChange={handleFileChange}
+                            onChange={handleSliderImageChange}
                             multiple
-                        /> */}
+                        />
 
                         {imagePreview?.map((url, idx) => <div key={idx} className="h-28 w-40 flex-auto rounded-md relative bg-white  flex items-center justify-center shadow-sm "
                         >
-                            <RxCross2 onClick={() => handleDeleteImagePreview(url?.url || url)} className="text-thardary absolute font-black cursor-pointer -top-1 -right-1 bg-white rounded-full p-1 border-thardary border" size={25} />
-                            <img src={ConvertToImgLink(url?.url || url)} style={{ aspectRatio: '16 / 9' }} className="h-full w-full rounded-md" />
+                            <RxCross2 onClick={() => handleDeleteImagePreview(url)} className="text-thardary absolute font-black cursor-pointer -top-1 -right-1 bg-white rounded-full p-1 border-thardary border" size={25} />
+                            <img loading="lazy"
+                                onLoad={() => setSliderImgLoading(false)}
+                                onError={() => setSliderImgLoading(false)}
+                                src={ConvertToImgLink(url?.url || url)} style={{ aspectRatio: '16 / 9', opacity: sliderImgLoading ? 0 : 1 }} className="h-full w-full rounded-md" />
                         </div>)}
                     </div>
 
@@ -645,7 +738,7 @@ const AddProject = ({ }) => {
             <div className="text-center">
                 <button className="px-4 py-2 bg-primary text-lg font-bold min-w-[250px] text-white rounded-lg mb-10" type="submit" disabled={isLoading}> {isLoading ? <div className="h-12"><Spiner hieght={"30px"} /></div> : "Submit"}</button>
             </div>
-        </form>
+        </form >
 
 
     </>

@@ -7,7 +7,6 @@ import Services from "../../Pages/Services/Services";
 import ServiceDetail from "../../Pages/Services/ServiceDetail";
 import ContactUs from "../../Pages/ContactUs/ContactUs";
 import ErrorPage from "../../Pages/ErrorPage/ErrorPage";
-import Loading from "../../component/Loading/Loading";
 import Main from "../../layout/Main";
 import AboutUs from "../../Pages/aboutus/AboutUs";
 import Login from "../../Pages/Auth/Login";
@@ -23,6 +22,8 @@ import AddProject from "@/Pages/dashboard/admin/ManageProject/AddProject";
 import AddService from "@/Pages/dashboard/admin/ManageService/AddService";
 import ManageAttendance from "@/Pages/dashboard/admin/ManageAttendance/ManageAttendance";
 import MonthlyPresents from "@/Pages/dashboard/admin/ManageAttendance/MonthlyPresents";
+import LegalPolicy from "@/Pages/PrivacyPolicy/LegalPolicy";
+
 
 
 const router = createBrowserRouter([
@@ -66,6 +67,10 @@ const router = createBrowserRouter([
             {
                 path: "/aboutus",
                 element: <AboutUs />
+            },
+            {
+                path: "/privacy-policy",
+                element: <LegalPolicy />
             }
         ]
     },

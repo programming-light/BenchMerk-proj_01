@@ -1,6 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
+const helmet = require("helmet");
 require('dotenv').config();
 
 const configs = require('./src/config/configs');
@@ -28,6 +29,40 @@ app.use(express.urlencoded({ extended: true }));
 
 // Rate limit
 app.use(limiter.useLimiter);
+
+// X - Content - Type - Options: Prevent MIME type sniffing.
+app.use(helmet.noSniff());
+// X - Frame - Options: Protect against clickjacking.
+app.use(helmet.frameguard({ action: 'deny' }));
+// Strict - Transport - Security: Enforce HTTPS.
+app.use(
+  helmet.hsts({
+    maxAge: 31536000,
+    includeSubDomains: true,
+    preload: true
+  })
+);
+
+app.use(
+  helmet.frameguard({
+    action: 'deny' // or 'sameorigin' to allow framing only from the same origin
+  })
+);
+
+// CSP using helmet
+app.use(
+  helmet.contentSecurityPolicy({
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'"],
+      objectSrc: ["'none'"],
+      upgradeInsecureRequests: [],
+      styleSrc: ["'self'", "'unsafe-inline'"],
+      imgSrc: ["'self'", "data:"],
+    },
+  })
+);
+
 
 // DB Connection
 dbConnection();

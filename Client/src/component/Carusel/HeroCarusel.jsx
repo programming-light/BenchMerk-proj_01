@@ -89,7 +89,7 @@ const Carousel = () => {
       <div className="list ">
         {items.map((item, index) => (
           <div className="item" key={index}>
-            <img src={ConvertToImgLink(item?.img)} loading='lazy' alt={item?.title} />
+            <img src={ConvertToImgLink(item?.img)} alt={item?.title} />
             <div className='bg-black h-full top-0 left-0 w-full bg-opacity-70 absolute'>
               <div className="content w-full ">
                 <div className="author">Benchmark</div>
@@ -108,7 +108,7 @@ const Carousel = () => {
       <div className="thumbnail">
         {thumbnails.map((item, index) => (
           <div className="item" key={index}>
-            <img loading="lazy" src={ConvertToImgLink(item?.img)} alt={item?.title} />
+            <img src={ConvertToImgLink(item?.img)} alt={item?.title} />
             <div className="content">
               <div className="title">
                 {item?.title}

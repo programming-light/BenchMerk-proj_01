@@ -1,0 +1,21 @@
+{
+  "remotePath": "./WWW",
+  "host": "bconsbd.com",
+  "username": "bcons593",
+  "password": "EX3n:gQC",
+  "port": 2121,
+  "secure": true,
+  "protocol": "ftp",
+  "uploadOnSave": false,
+  "passive": false,
+  "debug": false,
+  "privateKeyPath": null,
+  "passphrase": null,
+  "agent": null,
+  "allow": [],
+  "ignore": ["\\.vscode", "\\.git", "\\.DS_Store", "\\node_modules"],
+  "generatedFiles": {
+    "extensionsToInclude": [""],
+    "path": "../client/dist"
+  }
+}
