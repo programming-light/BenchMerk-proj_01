@@ -16,7 +16,7 @@ const checkLogin = require("../middlewares/checkLogin");
 
 
 // routes endpoints
-router.get(`/dashboard`, DashboardUseLimiter, getDashboardData);
+router.get(`/dashboard`, DashboardUseLimiter, checkLogin, getDashboardData);
 router.use(`/projects`, projRoute);
 router.use(`/users`, userRoute);
 router.use(`/clients`, clientsRoute);

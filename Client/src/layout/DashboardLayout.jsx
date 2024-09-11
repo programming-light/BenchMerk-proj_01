@@ -1,3 +1,5 @@
+import { MdLeaderboard } from "react-icons/md";
+import { FaUserClock } from "react-icons/fa";
 import { MdAssignmentAdd } from "react-icons/md";
 import { FaAddressCard } from "react-icons/fa";
 import { AiOutlineClose } from "react-icons/ai";
@@ -74,8 +76,20 @@ const DashboardLayout = () => {
          </NavLink>
       </li>
       <li>
+         <NavLink to={'./self-attendance'} className={navLinkStyle}>
+            <FaUserClock className="text-2xl text-secondary-foreground group-hover:text-secondary" /><span className="flex-1 ms-3 whitespace-nowrap">Self Attendance</span>
+         </NavLink>
+      </li>
+      <li>
          <NavLink to={'./manage-attendance'} className={navLinkStyle}>
             <MdAssignmentAdd className="text-2xl text-secondary-foreground group-hover:text-secondary" /><span className="flex-1 ms-3 whitespace-nowrap">Manage Attendance</span>
+         </NavLink>
+      </li>
+
+
+      <li>
+         <NavLink to={'./leader-board'} className={navLinkStyle}>
+            <MdLeaderboard className="text-2xl text-secondary-foreground group-hover:text-secondary" /><span className="flex-1 ms-3 whitespace-nowrap">Leader Board</span>
          </NavLink>
       </li>
    </ul>
@@ -85,7 +99,7 @@ const DashboardLayout = () => {
    // route auto redirect to home 
    const route = (window.location?.pathname)?.split('/')
    const lastPathIndex = route.length - 1
-   
+
    React.useEffect(() => {
       if (window.location.hash.includes('#access_token')) {
          dispatch(setDropboxStatus(true))
@@ -154,10 +168,10 @@ const DashboardLayout = () => {
                                  <Link to={'./home'} className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white" role="menuitem">Dashboard</Link>
                               </li>
                               <li>
-                                 <Link to={'./'} className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white" role="menuitem">Settings</Link>
+                                 <Link to={'./profile'} className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white" role="menuitem">Profile</Link>
                               </li>
                               <li>
-                                 <Link to={'/'} className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white" role="menuitem">Home Page</Link>
+                                 <Link to={'/'} className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white" role="menuitem">Home</Link>
                               </li>
                               <li onClick={() => handleLogout()}>
                                  <Link className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white" role="menuitem">Sign out</Link>

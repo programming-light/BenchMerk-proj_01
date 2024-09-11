@@ -39,10 +39,16 @@ const LegalPolicy = () => {
                     <p>We collect personal data for a better user experience, including when you register on our site, place an order, or engage in other activities.</p>
                     <p className="mt-2">Data we collect includes:</p>
                     <ul className="list-disc ml-5 mt-2">
-                        <li>Name, email address, and contact details</li>
+                        <li>Company staff's name, email address, and contact details</li>
                         <li>Browser type and device information</li>
-                        <li>Usage data from our website</li>
+                        <li>Usage data from website activity for all users</li>
                     </ul>
+                    <p className="mt-4">
+                        Please note that we do not collect name, email addresses, or contact details from general users of the website.
+                        However, we may track website activity, such as how the website is used, for the purpose of improving our services
+                        and ensuring website security.
+                    </p>
+
                 </section>
 
                 {/* Cookies Section */}
@@ -101,7 +107,7 @@ const LegalPolicy = () => {
                 {/* Footer Section */}
                 <footer className="mt-8 text-center bg-gray-200 py-4 rounded-lg shadow-md">
                     <p className="text-gray-600">© 2024 BENCHMARK CONSULTANTS. All rights reserved.</p>
-                    <p className="text-gray-500 mt-2">This website was developed by <a href="https://www.programminglight.com" className="text-primary hover:underline">Programming Light</a>.</p>
+                    <p className="text-gray-500 mt-2">This website was developed by <a href="https://www.linkedin.com/company/programming-light" className="text-primary hover:underline">Programming Light</a>.</p>
                 </footer>
             </div>
         </div>

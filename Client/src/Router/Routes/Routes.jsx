@@ -23,6 +23,10 @@ import AddService from "@/Pages/dashboard/admin/ManageService/AddService";
 import ManageAttendance from "@/Pages/dashboard/admin/ManageAttendance/ManageAttendance";
 import MonthlyPresents from "@/Pages/dashboard/admin/ManageAttendance/MonthlyPresents";
 import LegalPolicy from "@/Pages/PrivacyPolicy/LegalPolicy";
+import ResetPasswordPage from "@/Pages/Auth/ResetPassword";
+import DProfile from "@/Pages/dashboard/shared/DProfile";
+import SelfAttendance from "@/Pages/dashboard/shared/SelfAttendance/SelfAttendance";
+import Leaderboard from "@/Pages/dashboard/shared/Leaderboard";
 
 
 
@@ -81,8 +85,16 @@ const router = createBrowserRouter([
         errorElement: <ErrorPage />,
         children: [
             {
+                path: '',
+                element: <DashboardProtector><DashboardHome /></DashboardProtector>
+            },
+            {
                 path: 'home',
                 element: <DashboardProtector><DashboardHome /></DashboardProtector>
+            },
+            {
+                path: 'profile',
+                element: <DashboardProtector><DProfile /></DashboardProtector>
             },
             {
                 path: 'manage-projects',
@@ -121,12 +133,20 @@ const router = createBrowserRouter([
                 element: <DashboardProtector><ManageUsers /></DashboardProtector>
             },
             {
+                path: 'self-attendance',
+                element: <DashboardProtector><SelfAttendance /></DashboardProtector>
+            },
+            {
                 path: 'manage-attendance',
                 element: <DashboardProtector><ManageAttendance /></DashboardProtector>
             },
             {
                 path: 'manage-attendance/monthly',
                 element: <DashboardProtector><MonthlyPresents /></DashboardProtector>
+            },
+            {
+                path: 'leader-board',
+                element: <DashboardProtector><Leaderboard /></DashboardProtector>
             },
             {
                 path: "register-user",
@@ -137,6 +157,14 @@ const router = createBrowserRouter([
     {
         path: "/login",
         element: <Login />
+    },
+    {
+        path: "/reset-password/:token",
+        element: <ResetPasswordPage />
+    },
+    {
+        path: "/reset-password",
+        element: <ResetPasswordPage />
     },
 
 ])

@@ -114,8 +114,8 @@ const AddProject = ({ }) => {
         setThumbLoading(true)
         if (thumbFile) {
             const url = await uploadImagesToImgBB(thumbFile)
-            decryptDataFromStore('sImgP')
-            dispatch(setImagePreview(url))
+            decryptDataFromStore('thumb')
+            dispatch(setThumbnailPrev(url))
             // setThumbnail(thumbFile)
         }
         setThumbLoading(false)

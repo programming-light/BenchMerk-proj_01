@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 
-const LazyImage = ({ src, alt, className, callBackFunc }) => {
+const LazyImage = ({ src, alt, className, callBackFunc, style }) => {
     const [isIntersecting, setIntersecting] = useState(false);
     const [isLoaded, setLoaded] = useState(false);
     const imageRef = useRef(null);
@@ -38,7 +38,7 @@ const LazyImage = ({ src, alt, className, callBackFunc }) => {
                     alt={alt}
                     className={`bg-gray-200 ${className}`}
                     onLoad={() => setLoaded(true)}
-                    style={{ opacity: isLoaded ? 1 : 0 }}
+                    style={{ opacity: isLoaded ? 1 : 0, ...style }}
                     onClick={callBackFunc}
                 />
             )}

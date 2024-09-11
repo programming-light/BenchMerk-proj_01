@@ -5,7 +5,6 @@ import PageTitle from '../../component/PageTitle/PageTitle';
 import LazyImage from '@/component/LazyLoader/LazyImage';
 const ContactUsForm = () => {
 
-    const navigate = useNavigate()
     const { register, handleSubmit, reset } = useForm();
 
     const onSubmit = ({ message, phone, email, name }) => {
@@ -32,7 +31,7 @@ const ContactUsForm = () => {
 
                         <input
                             placeholder='Enter Your Name'
-                            className='w-full  rounded-md outline-none border-none focus:ring-0 focus:outline-none bg-muted'
+                            className='w-full input shadow-md  rounded-md outline-none border-none focus:ring-0 focus:outline-none bg-muted'
                             type="text"
                             id="name"
                             {...register('name', { required: true })}
@@ -43,7 +42,7 @@ const ContactUsForm = () => {
                         <div>
 
                             <input
-                                className='w-full rounded-md outline-none border-none focus:ring-0 focus:outline-none bg-muted'
+                                className='w-full  input shadow-md  rounded-md outline-none border-none focus:ring-0 focus:outline-none bg-muted'
                                 type="email"
                                 placeholder='Enter Your Email...'
                                 id="email"
@@ -53,7 +52,7 @@ const ContactUsForm = () => {
                         <div>
 
                             <input
-                                className='w-full rounded-md outline-none border-none focus:ring-0 focus:outline-none bg-muted'
+                                className='w-full  input shadow-md  rounded-md outline-none border-none focus:ring-0 focus:outline-none bg-muted'
                                 type="number"
                                 id="phone"
                                 placeholder='Enter phone number...'
@@ -63,7 +62,7 @@ const ContactUsForm = () => {
 
                             <textarea
                                 placeholder='Leave Your Message'
-                                className='w-full p-3 h-28 rounded-md outline-none border-none focus:ring-0 focus:outline-none bg-muted '
+                                className='w-full  textarea shadow-md  p-3 h-28 rounded-md outline-none border-none focus:ring-0 focus:outline-none bg-muted '
                                 type="text"
                                 id="message"
                                 {...register('message', { required: true })}
@@ -76,7 +75,7 @@ const ContactUsForm = () => {
 
 
                 </div>
-                <LazyImage src='https://i.ibb.co/1stWX4f/scatch.png' className='h-full w-full z-0 absolute' height={100} width={100} />
+                <img loading='lazy' src='https://i.ibb.co/1stWX4f/scatch.png' className='h-full w-full z-0 absolute top-0 left-0' height={100} width={100} />
 
             </form>
         </>
