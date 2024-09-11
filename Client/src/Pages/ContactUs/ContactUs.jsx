@@ -28,7 +28,7 @@ const ContactUs = () => {
       type: "Contact Details",
       icon: <FiSmartphone />,
       details: [
-        <a href="tel:+8801913737730">+8801913737730</a>,
+        <a href="tel:8801913737730">+8801913737730</a>,
         <a href="mailto:info@bconsbd.com">info@bconsbd.com</a>
       ]
     },
@@ -83,9 +83,9 @@ const ContactUs = () => {
         {/*  social Icon */}
 
         <div data-aos="fade-down" ata-aos-anchor-placement="bottom-center" className="flex gap-4 justify-center items-center py-2 my-6 border-y  text-2xl text-thardary ">
-          <Link to="https://www.facebook.com/bmclbd/"><FaFacebook /></Link>
-          <Link to="https://www.linkedin.com/company/benchmark-consultants-bd/"><FiLinkedin /></Link>
-          <Link to="https://www.youtube.com/bmclbd"><FaYoutube /></Link>
+          <a href="https://www.facebook.com/bmclbd/" target="_blank"><FaFacebook /></a>
+          <a href="https://www.linkedin.com/company/benchmark-consultants-bd/" target="_blank"><FiLinkedin /></a>
+          <a href="https://www.youtube.com/@bconsbd" target="_blank"><FaYoutube /></a>
 
         </div>
 

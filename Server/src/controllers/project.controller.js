@@ -138,7 +138,7 @@ exports.putProjects = async (req, res) => {
 exports.getSingleProject = async (req, res) => {
   try {
     const { id } = req.params;
- 
+
     // Fetch the project by ID
     let result = await Project.findById(id);
 
@@ -152,13 +152,12 @@ exports.getSingleProject = async (req, res) => {
     // Fetch contributors' details
     const contributors = await User.find(
       { _id: { $in: result.contributors } },
-      '_id name avatar'
+      '-password -tempPassword -__v'
     );
     // Convert 'avatar' to 'profilePicture'
     const contributorsWithProfilePicture = contributors.map(user => ({
-      _id: user._id,
-      name: user.name,
-      profilePicture: user.avatar, // Rename 'avatar' to 'profilePicture'
+      profilePicture: user.avatar,
+      ...user.toObject()
     }));
 
     // Replace the contributors' array with the detailed objects

@@ -2,13 +2,11 @@ import { createBrowserRouter } from "react-router-dom";
 
 import { Home, ServiceDetails } from "../../Pages";
 import Projects from "../../Pages/ProjectDetails/Projects";
-import BlogProject from "../../Pages/ProjectDetails/BlogProject";
 import SpecificProject from "../../Pages/ProjectDetails/SpecificProject";
 import Services from "../../Pages/Services/Services";
 import ServiceDetail from "../../Pages/Services/ServiceDetail";
 import ContactUs from "../../Pages/ContactUs/ContactUs";
 import ErrorPage from "../../Pages/ErrorPage/ErrorPage";
-import Loading from "../../component/Loading/Loading";
 import Main from "../../layout/Main";
 import AboutUs from "../../Pages/aboutus/AboutUs";
 import Login from "../../Pages/Auth/Login";
@@ -24,6 +22,12 @@ import AddProject from "@/Pages/dashboard/admin/ManageProject/AddProject";
 import AddService from "@/Pages/dashboard/admin/ManageService/AddService";
 import ManageAttendance from "@/Pages/dashboard/admin/ManageAttendance/ManageAttendance";
 import MonthlyPresents from "@/Pages/dashboard/admin/ManageAttendance/MonthlyPresents";
+import LegalPolicy from "@/Pages/PrivacyPolicy/LegalPolicy";
+import ResetPasswordPage from "@/Pages/Auth/ResetPassword";
+import DProfile from "@/Pages/dashboard/shared/DProfile";
+import SelfAttendance from "@/Pages/dashboard/shared/SelfAttendance/SelfAttendance";
+import Leaderboard from "@/Pages/dashboard/shared/Leaderboard";
+
 
 
 const router = createBrowserRouter([
@@ -43,10 +47,6 @@ const router = createBrowserRouter([
             {
                 path: "/contact",
                 element: <ContactUs />
-            },
-            {
-                path: "/blog/:name",
-                element: <BlogProject />
             },
             {
                 path: "/projects",
@@ -71,6 +71,10 @@ const router = createBrowserRouter([
             {
                 path: "/aboutus",
                 element: <AboutUs />
+            },
+            {
+                path: "/privacy-policy",
+                element: <LegalPolicy />
             }
         ]
     },
@@ -81,8 +85,16 @@ const router = createBrowserRouter([
         errorElement: <ErrorPage />,
         children: [
             {
+                path: '',
+                element: <DashboardProtector><DashboardHome /></DashboardProtector>
+            },
+            {
                 path: 'home',
                 element: <DashboardProtector><DashboardHome /></DashboardProtector>
+            },
+            {
+                path: 'profile',
+                element: <DashboardProtector><DProfile /></DashboardProtector>
             },
             {
                 path: 'manage-projects',
@@ -121,12 +133,20 @@ const router = createBrowserRouter([
                 element: <DashboardProtector><ManageUsers /></DashboardProtector>
             },
             {
+                path: 'self-attendance',
+                element: <DashboardProtector><SelfAttendance /></DashboardProtector>
+            },
+            {
                 path: 'manage-attendance',
                 element: <DashboardProtector><ManageAttendance /></DashboardProtector>
             },
             {
                 path: 'manage-attendance/monthly',
                 element: <DashboardProtector><MonthlyPresents /></DashboardProtector>
+            },
+            {
+                path: 'leader-board',
+                element: <DashboardProtector><Leaderboard /></DashboardProtector>
             },
             {
                 path: "register-user",
@@ -137,6 +157,14 @@ const router = createBrowserRouter([
     {
         path: "/login",
         element: <Login />
+    },
+    {
+        path: "/reset-password/:token",
+        element: <ResetPasswordPage />
+    },
+    {
+        path: "/reset-password",
+        element: <ResetPasswordPage />
     },
 
 ])

@@ -1,3 +1,4 @@
+import { GiEmptyHourglass } from "react-icons/gi";
 import { MdOutlineCoPresent } from "react-icons/md";
 import { MdCoPresent } from "react-icons/md";
 import { MdOutlinePendingActions } from "react-icons/md";
@@ -116,7 +117,7 @@ const DashboardHome = () => {
                      height={100}
                      width={100}
                      className="h-14 z-10 w-14 mt-2 relative  justify-items-center overflow-hidden rounded-full border-gray-300 border-2  bg-white "
-                     alt={name}
+                     alt={data?.topContributor?.name}
                   />
                   <div className="border-y-2 py-[2px] top-1/2 border-gray-300 -translate-y-1/2 w-full absolute"></div>
                </div>
@@ -145,7 +146,7 @@ const DashboardHome = () => {
             {/* top Contributor End */}
 
             {/* attendance Chart */}
-            <div className="min-w-[300px] max-w-[400px] w-full">  <ReuseableChart type="doughnut" data={attenDanceData} /></div>
+            {(data?.absentAttendees || data?.totalAttendees || data?.monthAvgPresents || data?.monthAvgAbsents) ? <div className="min-w-[300px] max-w-[400px] w-full">  <ReuseableChart type="doughnut" data={attenDanceData} /></div> : <div className="min-w-[300px] max-w-[400px] w-full border-2 rounded-md text-center flex items-center justify-center text-thardary gap-3 "> <GiEmptyHourglass className="animate-pulse" size={35} />  <h1>There is no attendance Sheet on this month</h1></div>}
          </div>
 
          <DeviderText outSideBorder={'mt-20 mb-5'} text={"RECENT"} textStyle={"-top-[15px]"} />

@@ -7,10 +7,10 @@ const HistoryBanner = () => {
     const date = new Date()
     return (
         <div className='myContainer flex flex-col justify-center lg:flex-row items-center aos  gap-8'>
-            <div data-aos="fade-right" className='w-full overflow-hidden group rounded-md min-h-[500px] flex items-center justify-center relative'>
-                <LazyImage src='https://i.ibb.co/hBk4Fyk/image.png' className='w-full group-hover:scale-110 absolute h-full duration-300' />
+            <div data-aos="fade-right" className='w-full overflow-hidden group min-h-[500px] flex rounded-md items-center justify-center relative'>
+                <LazyImage src='https://i.ibb.co/hBk4Fyk/image.png' className='w-full group-hover:scale-110 rounded-md transition-all h-full duration-300' />
 
-                <div className='bg-primary z-10 p-10  text-fourth text-center'>
+                <div className='bg-primary z-10 p-10 absolute  text-fourth text-center'>
                     <h1 className='text-5xl font-bold border-y border-fourth py-2 mb-4'>{date?.getFullYear() - 2008}</h1>
                     <p className=' font-medium text-center  tracking-wider'>YEAR OF <br />  EXPERIENCE</p>
                 </div>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Chart } from 'react-chartjs-2';
+import { Chart, Doughnut } from 'react-chartjs-2';
 import {
     BarController,
     BarElement,
@@ -14,7 +14,8 @@ import {
     LineController,
     LineElement,
     PieController,
-    ArcElement
+    ArcElement,
+    DoughnutController
 } from 'chart.js';
 
 chart.register(
@@ -30,7 +31,8 @@ chart.register(
     LineController,
     LineElement,
     PieController,
-    ArcElement
+    ArcElement,
+    DoughnutController
 );
 
 const defaultColors = {

@@ -31,6 +31,7 @@ const Footer = () => {
             <li>Our Projects</li>
             <li>About Us</li>
             <li>Contact</li>
+            <li><Link to="/privacy-policy">Privacy Policy</Link></li>
           </ul>
         </nav>
 
@@ -52,9 +53,9 @@ const Footer = () => {
           <div className=' p-4 '>
             <div className='relative mx-auto w-full '>
               {/* Subscribe Email */}
-              <input required className='pl-4 h-10 w-full  lg:w-80 text-[10px] md:text-base md:max-w-[400px] bg-transparent border-2 border-primary input rounded-full' type="email" placeholder='Enter Your Email' />
+              <input required className='pl-4 h-10 w-full  lg:w-80 text-[10px] md:text-base md:max-w-[400px] bg-transparent border-2 border-primary focus:outline-thardary rounded-full' type="email" placeholder='Enter Your Email' />
               {/* Subscribe button */}
-              <button className='absolute -top-4  right-0 drop-shadow-md transition-all duration-200 border-2 border-primary px-2 text-fourth sm:px-5 rounded-full text-lg font-bold py-1 mt-4 bg-primary hover:bg-primary/90 hover:text-fourth/70' type="submit">Subscribe</button>
+              <button className='absolute -top-4  right-0 drop-shadow-md transition-all duration-200 border-2 border-primary px-2 text-fourth sm:px-5 rounded-full text-lg font-bold py-1 mt-4 bg-primary  hover:bg-red-700 ' type="submit">Subscribe</button>
             </div>
           </div>
           <div className="flex flex-wrap gap-5 justify-center items-center text-muted mt-3">

@@ -49,7 +49,7 @@ exports.loginUser = async (req, res) => {
 
   try {
     // Find the user by email and ensure password is included in the result
-    const findUser = await User.findOne({ email });
+    const findUser = await User.findOne({ email }).select({ tempPassword: 0, resetPasswordToken: 0, resetPasswordExpires: 0, __v: 0 });
 
 
     // If the user is not found or password is missing, return an error
@@ -96,8 +96,8 @@ exports.postUsers = async (req, res) => {
             name,
             email,
             job,
-            password, // No need to hash manually; the pre-save middleware will handle it
-            tempPassword: password, // Store the plain text password if needed
+            password,
+            tempPassword: password,
           });
 
           // Save the new user to the database
@@ -146,6 +146,142 @@ exports.postUsers = async (req, res) => {
 
 
 
+// Generate reset token and save to the user schema
+exports.requestPasswordReset = async (req, res) => {
+  const { email } = req.body;
+  console.log("🚀 ~ exports.requestPasswordReset= ~ email:", email)
+
+  // Check if the user exists
+  const user = await User.findOne({ email });
+  if (!user) {
+    return res.status(404).json({ message: 'User with this email does not exist' });
+  }
+
+  // Generate a reset token
+  const resetToken = jwt.sign({ email }, config.jwt.secret, { expiresIn: '1h' });
+  const resetTokenExpiration = Date.now() + (3600000 * 1); // 1 hour expiration
+
+  // Update user with the reset token and expiration
+  user.resetPasswordToken = resetToken;
+  user.resetPasswordExpires = resetTokenExpiration;
+
+  await User.findByIdAndUpdate({ _id: user?._id }, user);
+
+  // Send email with reset link
+  const resetUrl = `${config.client_url}/reset-password/${resetToken}?expires=${resetTokenExpiration}`;
+  await sendResetEmail(user.email, user.name, resetUrl);
+
+  res.status(200).send({ success: true, message: 'Password reset link has been sent to your email.' });
+};
+
+// email template of reset password
+const sendResetEmail = async (email, name, resetLink) => {
+  const mailOptions = {
+    from: '"Benchmark" <info@bconsbd.com>',
+    to: email,
+    subject: 'Password Reset Request',
+    html: `
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <style>
+                body { font-family: Arial, sans-serif; }
+                img {
+                    display: block;
+                    margin: auto;
+                    width: 200px;
+                }
+                .container { 
+                    max-width: 600px; 
+                    margin: auto; 
+                    padding: 20px; 
+                    border: 1px solid #ddd; 
+                    border-radius: 10px; 
+                }
+                .header { 
+                    color: #333; 
+                    text-align: center; 
+                }
+                .message { 
+                    color: #333; 
+                    margin-top: 20px; 
+                }
+                .button { 
+                    display: inline-block; 
+                    padding: 10px 20px; 
+                    color: #fff !important; 
+                    background: #378a00;
+                    border-radius: 5px; 
+                    text-decoration: none; 
+                    text-align: center; 
+                    margin-top: 20px;
+                }
+                .footer { 
+                    margin-top: 20px; 
+                    text-align: center; 
+                    color: #666; 
+                    font-size: 12px; 
+                }
+            </style>
+        </head>
+        <body>
+            <div class="container">
+            <img src="https://i.ibb.co/PNgs74p/logo-2.jpg" class="bLogo" alt="Benchmark Logo" width="200px"/>
+
+                <h1 class="header">Reset Your Password</h1>
+                <p>Assalamualaikum ${name},</p>
+                <p>We received a request to reset your password for your account at Benchmark.</p>
+                <p class="message">Please click the link below to reset your password. This link will expire in <strong>1 hour</strong>.</p>
+                <p style="text-align: center;">
+                    <a href="${resetLink}" class="button">Reset Password</a>
+                </p>
+                <p>If you did not request a password reset, please ignore this email and your password will remain unchanged.</p>
+                <p>Thank you,<br/>Benchmark Team</p>
+            </div>
+
+            <div class="footer">
+                <p>&copy; 2024 Benchmark, All Rights Reserved.</p>
+            </div>
+        </body>
+        </html>
+        `,
+  };
+
+  await transporter.sendMail(mailOptions);
+};
+
+
+exports.resetPassword = async (req, res) => {
+  const { token } = req.params;
+  const { newPassword } = req.body;
+  console.log("🚀 ~ exports.resetPassword= ~ newPassword:", newPassword)
+
+  // Find user with matching reset token and ensure it hasn't expired
+  const user = await User.findOne({
+    resetPasswordToken: token,
+    resetPasswordExpires: { $gt: Date.now() }
+  });
+  console.log("🚀 ~ exports.resetPassword= ~ user:", user)
+
+  if (!user) {
+    return res.status(200).send({ success: false, message: 'Invalid or expired token' });
+  }
+  const salt = await bcrypt.genSalt(config?.salt);
+  const password = await bcrypt.hash(newPassword.trim(), salt);
+  const data = {
+    password, $unset: {
+      resetPasswordToken: '',
+      resetPasswordExpires: '',
+      tempPassword: ''
+    }
+  }
+  const result = await User.findByIdAndUpdate({ _id: user?._id }, data, { new: true });
+  res.status(200).json({ success: true, message: 'Password successfully updated' });
+};
+
+
+
+
 exports.putUsers = async (req, res) => {
   try {
 
@@ -157,6 +293,7 @@ exports.putUsers = async (req, res) => {
     } else {
       result = await User.findByIdAndUpdate(id, body, { new: true, select: { password: 0, tempPassword: 0 } })
     }
+    console.log(result)
     res.send({ success: true, message: "user updated successfully", data: result })
   } catch (error) {
     res.status(500).send({ success: false, message: "user updated failed", error })

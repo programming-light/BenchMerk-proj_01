@@ -24,6 +24,8 @@ const peopleSchema = mongoose.Schema({
     sparse: true,
     minlength: [10, "Phone number must be at least 10 characters long"]
   },
+  isShowPhone: { type: Boolean, default: false },
+  isShowEmail: { type: Boolean, default: false },
   job: {
     type: String,
     required: true,
@@ -34,12 +36,7 @@ const peopleSchema = mongoose.Schema({
     maxlength: [500, 'Biography must be at most 500 characters long']
   },
   education: {
-    type: [String],
-  },
-  passingYear: {
-    type: Number,
-    min: [1900, 'Passing year cannot be before 1900'],
-    max: [new Date().getFullYear(), 'Passing year cannot be in the future']
+    type: [{ name: String, passingYear: String }],
   },
   avatar: {
     type: String,
@@ -69,6 +66,14 @@ const peopleSchema = mongoose.Schema({
   tempPassword: {
     type: String,
     minlength: [6, 'Temporary password must be at least 6 characters long']
+  },
+  resetPasswordToken: {
+    type: String,
+    default: null,
+  },
+  resetPasswordExpires: {
+    type: Date,
+    default: null,
   }
 }, { timestamps: true });
 
@@ -85,6 +90,7 @@ peopleSchema.pre('save', async function (next) {
     next()
   }
 })
+
 
 const User = mongoose.model('User', peopleSchema);
 module.exports = User;

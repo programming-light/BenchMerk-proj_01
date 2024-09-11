@@ -38,22 +38,20 @@ const authApi = baseApi
 
       forgetPassUser: builder.mutation({
         query: (body) => ({
-          url: "/users/forgot-pass",
+          url: "/users/auth/request-reset-password",
           method: "POST",
-          body: body,
+          body,
         }),
 
         invalidatesTags: ["User"],
       }),
 
-      resetPasswordUser: builder.mutation({
-        query: (body) => ({
-          url: "/users/reset-pass",
-          method: "PUT",
-          body: body,
+      resetPassword: builder.mutation({
+        query: ({ token, newPassword }) => ({
+          url: `/users/auth/reset-password/${token}`,
+          method: 'POST',
+          body: { newPassword },
         }),
-
-        invalidatesTags: ["User"],
       }),
 
       updateUser: builder.mutation({
@@ -75,4 +73,4 @@ const authApi = baseApi
     }),
   });
 
-export const { useRegisterUserMutation, useGetAllUsersQuery, useUpdateUserMutation, useLoginMutation, useDeleteUserMutation } = authApi;
+export const { useRegisterUserMutation, useGetAllUsersQuery, useForgetPassUserMutation, useResetPasswordMutation, useUpdateUserMutation, useLoginMutation, useDeleteUserMutation } = authApi;
