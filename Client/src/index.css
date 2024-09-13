@@ -499,6 +499,67 @@ body::-webkit-scrollbar {
     display: none;
 }
 
+/* Custom scrollbar for WebKit browsers (Chrome, Safari) */
+.showCompScroll::-webkit-scrollbar {
+    width: 4px;
+    /* Narrower scrollbar width */
+    height: 4px;
+    /* Narrower scrollbar height */
+}
+
+/* Remove the scrollbar arrows */
+.showCompScroll::-webkit-scrollbar-button {
+    display: none;
+    /* Hide the arrow buttons */
+}
+
+/* Track of the scrollbar */
+.showCompScroll::-webkit-scrollbar-track {
+    background: #f4f4f4;
+    /* Light background for the track */
+    border-radius: 10px;
+    /* Rounded edges for the track */
+    border: 1px solid #ccc;
+    /* Optional border for the track */
+}
+
+/* Handle (thumb) of the scrollbar */
+.showCompScroll::-webkit-scrollbar-thumb {
+    background: linear-gradient(45deg, #02d637, #00c72b);
+    /* Gradient for the thumb */
+    border-radius: 10px;
+    /* Fully rounded edges for the thumb */
+    border: 2px solid #f4f4f4;
+    /* Optional border around the thumb */
+}
+
+/* Handle (thumb) when hovered */
+.showCompScroll::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(45deg, #b10000, #f30000);
+    /* Reverse gradient on hover */
+    border: 1px solid #ccc;
+    /* Change the border on hover */
+}
+
+/* Track piece when scrolling */
+.showCompScroll::-webkit-scrollbar-track-piece {
+    background: #e0e0e0;
+    border-radius: 10px;
+    /* Rounded edges during scroll */
+}
+
+/* Custom scrollbar for Firefox */
+.showCompScroll {
+    scrollbar-width: thin;
+    scrollbar-color: #00c72b #f4f4f4;
+    /* Color for thumb and track */
+}
+
+/* Active scrollbar (when dragging) */
+.showCompScroll::-webkit-scrollbar-thumb:active {
+    background: #e40000;
+}
+
 /* hide Scrollbar on firefox */
 
 html {

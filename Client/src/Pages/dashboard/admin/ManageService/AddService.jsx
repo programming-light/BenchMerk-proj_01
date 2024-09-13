@@ -98,9 +98,11 @@ const AddService = () => {
     e.preventDefault();
     // Submit service data to the backend
     if (thumbnailPrev) {
-      // const link = service?.thumbnail?.replace('https://dl.dropboxusercontent.com/scl/fi/', '')
-      // const newService = { ...service, thumbnail: link }
-      const result = await postService(service)
+      const link = service?.thumbnail?.url
+      console.log("🚀 ~ handleSubmit ~ link:", link)
+      const newService = { ...service, thumbnail: link }
+      const result = await postService(newService)
+      console.log("🚀 ~ handleSubmit ~ result:", result)
     }
   };
 

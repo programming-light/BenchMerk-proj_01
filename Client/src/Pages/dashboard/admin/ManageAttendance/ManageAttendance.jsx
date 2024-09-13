@@ -1,4 +1,5 @@
-import { AiTwotoneEdit } from "react-icons/ai";
+import { FaCalendarAlt } from "react-icons/fa";
+import { IoToday } from "react-icons/io5";
 import { MdDelete } from "react-icons/md";
 import { BsCheckLg } from "react-icons/bs";
 import LazyImage from '@/component/LazyLoader/LazyImage';
@@ -11,18 +12,25 @@ import { AiFillPlusCircle } from 'react-icons/ai';
 import { FaUserPlus } from 'react-icons/fa';
 import { useDispatch, useSelector } from 'react-redux';
 import SearchBar from "@/component/searchBar/searchBar";
-import { useDeleteAttendeeMutation, useGetAllAttendeeQuery, usePostAttendeeMutation, useUpdateAttendeeMutation } from "@/redux/features/attendance/attendanceApi";
+import { useCheckIsWeekendMutation, useDeleteAttendeeMutation, useGetAllAttendeeQuery, useGetIsWeekendQuery, usePostAttendeeMutation, useSetTodayWeekendMutation, useUpdateAttendeeMutation } from "@/redux/features/attendance/attendanceApi";
 import Loading from "@/component/Loading/Loading";
 import { toast } from "@/components/ui/use-toast";
 import useHandleCopy from "@/utility/handleCopy";
 import { Link } from "react-router-dom";
+import DeviderText from "@/component/Devider/DeviderText";
+import AttendanceBanner from "../../shared/SelfAttendance/AttendanceBanner";
+import { decryptDataFromStore } from "@/utility/encryptAnDycript";
 
 const ManageAttendance = () => {
     const dispatch = useDispatch()
     const { handleCopy } = useHandleCopy()
     const { data: user = [] } = useGetAllUsersQuery()
-
+    console.log("🚀 ~ ManageAttendance ~ data:", user)
+    const [setWeekendToday] = useSetTodayWeekendMutation()
+    const [checkWeekend] = useCheckIsWeekendMutation();
     const [date, setDate] = useState(undefined);
+    const { data: isWeekendChecking } = useGetIsWeekendQuery(date || '');
+    console.log("🚀 ~ ManageAttendance ~ isWeekendChecking:", isWeekendChecking)
     const { data: tAttendees = [], isLoading, refetch } = useGetAllAttendeeQuery(date || '');
     const [postAttendance] = usePostAttendeeMutation()
     const [updateAttendance] = useUpdateAttendeeMutation()
@@ -37,12 +45,12 @@ const ManageAttendance = () => {
 
     const { attended, checkedAttended } = useSelector((state) => state.attendance);
     const [allAttendees, setAllAttendees] = useState(tAttendees?.presents || [])
+    const [isWeekend, setIsWeekend] = useState(null)
     const [presentsType, setPresentsType] = useState('presents')
     const [all, setAll] = useState([])
     const today = new Date().toISOString().split('T')[0]
     const timeoutRef = React.useRef(null);
     const [isEditing, setIsEditing] = useState(false);
-    const [entryTime, setEntryTime] = useState('');
 
     const handleCheckBox = (e, data) => {
         const checked = e.target.checked
@@ -74,6 +82,9 @@ const ManageAttendance = () => {
                 break;
             case 'presents':
                 setAllAttendees(tAttendees?.presents);
+                break;
+            case 'requests':
+                setAllAttendees(tAttendees?.requests);
                 break;
             default:
                 setAllAttendees(tAttendees?.presents);
@@ -132,104 +143,153 @@ const ManageAttendance = () => {
 
     };
 
+    const handleSetWeekend = async () => {
+        // const checkLocalDb = decryptDataFromStore('weekend')
+
+        const result = await setWeekendToday((date || today) && { date: date || today, method: isWeekend ? 'delete' : 'add' }).unwrap()
+        if (result?.success) {
+            setIsWeekend(true)
+            toast({ title: result?.message })
+        } else toast({ variant: 'destructive', title: result?.message })
+        console.log("🚀 ~ handleSetWeekend ~ result:", result)
+
+    };
+
+
+
     useEffect(() => {
         if ((!tAttendees?.success || tAttendees?.success) && tAttendees?.message) if (Array.isArray(tAttendees?.presents)) handleToast(tAttendees?.success, tAttendees?.message)
         if (Array.isArray(tAttendees?.presents)) {
-            setAllAttendees(tAttendees?.presents)
-            setAll([...tAttendees?.presents, ...tAttendees?.absents])
+            setAllAttendees(tAttendees?.presents, ...tAttendees?.requests)
+            setAll([...tAttendees?.presents, ...tAttendees?.absents, ...tAttendees?.requests])
         }
     }, [tAttendees])
 
-    if (isLoading) return <Loading />
+    const handleCheckIsWeekend = async () => {
 
+        if (isWeekend === null || (isWeekend?.date && new Date(isWeekend?.date).toISOString().split('T')[0] !== date)) {
+
+            const result = await checkWeekend(date || today).unwrap()
+            console.log("🚀 ~ handleCheckIsWeekend ~ result:", result)
+
+            const checkIsWeekend = result?.data?.isWeekend
+            if (checkIsWeekend) {
+                setIsWeekend(result?.data)
+                if (new Date(result?.data?.date)?.toISOString().split('T')[0] === (date?.toISOString().split('T')[0] || today)) {
+                    toast({ className: 'bg-blue-500 text-white', title: result?.message })
+                }
+            } else {
+                if (result?.message?.include('marked as a weekend')) setIsWeekend(false)
+
+                toast({ variant: 'destructive', title: result?.message })
+            }
+        }
+    }
+    useEffect(() => {
+        if (isWeekend === null) {
+            handleCheckIsWeekend()
+        }
+    }, [date, today])
+
+    if (isLoading) return <Loading />
+    console.log(user)
     return (
         <div>
+            <AttendanceBanner user={user} todaysReport={{ name: user?.name }} isAdmin={true} />
+            <div className="overflow-x-auto showCompScroll my-3 px-4 pt-4 shadow-md lg:shadow-none rounded-md">
+                <div className='flex  flex-wrap   gap-4 justify-center lg:justify-end mb-3'>
 
-            <div className='flex gap-4 justify-end mb-3'>
-                <Link to={'monthly'}
-                    className="text-xs iconButton text-primary p-3 rounded-md bg-muted"
-                >
-                    Attendance Monthly
-                </Link>
-                <CustomModal title={<p className="mr-7">Add Attendee</p>} id={"attendanceModal"} triggerText={<><span className=" text-xs iconButton text-primary p-3 rounded-md bg-muted"><FaUserPlus />  Add Attendee</span></>}
-                    content={<div className="max-h-[500px] overflow-y-auto compScroll rounded-md">
-                        <div className="flex justify-between mb-2 w-full">
-                            {checkedAttended?.length > 0 && (
-                                <button
+                    <button onClick={handleSetWeekend}
+                        className="text-xs iconButton text-primary p-3 rounded-md bg-muted"
+                    >
+                        <IoToday />  {isWeekend ? 'Remove' : 'Set'} weekend
+                    </button>
+                    <Link to={'monthly'}
+                        className="text-xs iconButton text-primary p-3 rounded-md bg-muted"
+                    >
+                        <FaCalendarAlt />  Attendance Monthly
+                    </Link>
+                    <CustomModal title={<p className="mr-7">Add Attendee</p>} id={"attendanceModal"} triggerText={<><span className=" text-xs iconButton text-primary p-3 rounded-md bg-muted"><FaUserPlus />  Add Attendee</span></>}
+                        content={<div className="max-h-[500px] overflow-y-auto compScroll rounded-md">
+                            <div className="flex justify-between mb-2 w-full">
+                                {checkedAttended?.length > 0 && (
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            const update = checkedAttended?.filter((checked) => !attended?.some((attend) => attend?._id === checked?._id));
+                                            dispatch(setAttendanceAll([...attended, ...update]));
+                                            handlePostAttendance([...attended, ...update])
+                                        }}
+                                        className="btn-primary"
+                                    >
+                                        Add Checked
+                                    </button>
+                                )}
+                                {members?.length > 0 ? <button
                                     type="button"
                                     onClick={() => {
-                                        const update = checkedAttended?.filter((checked) => !attended?.some((attend) => attend?._id === checked?._id));
-                                        dispatch(setAttendanceAll([...attended, ...update]));
-                                        handlePostAttendance([...attended, ...update])
+                                        dispatch(setAttendanceAll(members));
+                                        handlePostAttendance(members)
                                     }}
-                                    className="btn-primary"
+                                    className="btn-primary ml-auto"
                                 >
-                                    Add Checked
-                                </button>
-                            )}
-                            {members?.length > 0 ? <button
-                                type="button"
-                                onClick={() => {
-                                    dispatch(setAttendanceAll(members));
-                                    handlePostAttendance(members)
-                                }}
-                                className="btn-primary ml-auto"
-                            >
-                                Select All
-                            </button> : 'No Members list found'}
-                        </div>
+                                    Select All
+                                </button> : 'No Members list found'}
+                            </div>
 
-                        {members?.map(({ _id, name, avatar }) => <div key={_id} className="bg-muted rounded-md p-2 mb-2 flex gap-3 items-center">
+                            {members?.map(({ _id, name, avatar }) => <div key={_id} className="bg-muted rounded-md p-2 mb-2 flex gap-3 items-center">
 
-                            <label className="flex items-center space-x-2 cursor-pointer">
+                                <label className="flex items-center space-x-2 cursor-pointer">
 
-                                <input type="checkbox" onChange={(e) => handleCheckBox(e, { _id, name, avatar })} className="hidden peer" />
-                                <span className="w-5 h-5 inline-block border-2 border-gray-300 rounded-md peer-checked:bg-primary peer-checked:border-primary flex items-center justify-center">
-                                    <BsCheckLg className="text-muted peer-checked:text-white transition-colors duration-200 ease-in-out" />
-                                </span>
-                            </label>
+                                    <input type="checkbox" onChange={(e) => handleCheckBox(e, { _id, name, avatar })} className="hidden peer" />
+                                    <span className="w-5 h-5 inline-block border-2 border-gray-300 rounded-md peer-checked:bg-primary peer-checked:border-primary flex items-center justify-center">
+                                        <BsCheckLg className="text-muted peer-checked:text-white transition-colors duration-200 ease-in-out" />
+                                    </span>
+                                </label>
 
 
 
-                            <LazyImage src={avatar} className="h-16 w-16 rounded-full border" />
-                            <p className="text-sm font-medium">{name}</p>
+                                <LazyImage src={avatar} className="h-16 w-16 rounded-full border" />
+                                <p className="text-sm font-medium">{name}</p>
 
-                            <AiFillPlusCircle onClick={() => handlePostAttendance([{ _id }])} className="text-xl cursor-pointer text-primary ml-auto" />
-                        </div>)}
-                    </div>}
-                />
+                                <AiFillPlusCircle onClick={() => handlePostAttendance([{ _id }])} className="text-xl cursor-pointer text-primary ml-auto" />
+                            </div>)}
+                        </div>}
+                    />
 
-                <input
-                    onChange={handleData}
-                    type="date"
-                    className="text-xs iconButton text-primary p-3 rounded-md bg-muted"
-                    defaultValue={today}
-                    max={today}
-                    min={"2024-01-01"}
-                />
+                    <input
+                        onChange={handleData}
+                        type="date"
+                        className="text-xs iconButton text-primary p-3 rounded-md bg-muted"
+                        defaultValue={today}
+                        max={today}
+                        min={"2024-01-01"}
+                    />
 
 
-                <select
-                    value={presentsType}
-                    onChange={handleUsersPresents}
-                    className="text-xs iconButton text-primary p-3 rounded-md bg-muted capitalize"
-                >
-                    <option value="presents">presents</option>
-                    <option value="absents">absents</option>
-                    <option value="all">all</option>
-                </select>
+                    <select
+                        value={presentsType}
+                        onChange={handleUsersPresents}
+                        className="text-xs iconButton text-primary p-3 rounded-md bg-muted capitalize"
+                    >
+                        <option value="presents">presents</option>
+                        <option value="absents">absents</option>
+                        <option value="requests">requests</option>
+                        <option value="all">all</option>
+                    </select>
 
+                </div>
             </div>
-
             <SearchBar data={all || []} placeholder={['Name', ' job']} setData={setAllAttendees} searchTypes={['name', 'job']} />
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-2 mt-10">
-                {allAttendees?.map((ta, idx) => <div key={idx} className={`bg-gray-100/50  relative rounded-sm  flex flex-col gap-3   min-w-52    w-full border-2 ${!ta?.presents ? 'border-thardary' : ''}`} >
+                {allAttendees?.map((ta, idx) => <div key={idx} className={`bg-gray-100/50  relative rounded-sm  flex flex-col gap-3   min-w-52    w-full border-2 ${ta?.request ? 'border-amber-500' : !ta?.presents ? 'border-thardary' : ''}`} >
                     <div className="absolute right-1 top-1 cursor-pointer text-base z-10">
                         {ta?.presents ? <MdDelete onClick={() => handleDelete(date || today, ta?._id)} className="text-red-500" /> :
                             <AiFillPlusCircle onClick={() => handlePostAttendance([{ _id: ta?._id }])} className="text-primary" />
                         }
                     </div>
+                    {ta?.request && <p className="-rotate-90 font-bold text-base text-amber-300 absolute  top-10 z-30 -left-7">REQUESTED</p>}
                     <div className="w-full flex justify-center relative">
                         <LazyImage
                             src={ta?.avatar || 'https://i.ibb.co/c8n7mZL/1623060744486.jpg'}
@@ -248,15 +308,15 @@ const ManageAttendance = () => {
                             <b>Designation:</b> <span className={ta?.job ? ta?.job?.length > 20 && 'text-[10px]' : ''}>{ta?.job?.length > 20 ? ta?.job?.slice(0, 20) + '...' : ta?.job || "Employer"}</span>
                         </p>
                         <div className="px-2">
-                            {ta?.presents ? (
+                            {(ta?.presents || ta?.request) ? (
                                 <span className="flex gap-2 justify-between ">
                                     <b>Entry Time:</b>
                                     <span
-                                        contentEditable={isEditing === ta?._id}
-                                        onDoubleClick={() => handleDoubleClick(ta?._id)}
-                                        onBlur={(e) => handleBlur(e.target.textContent, ta?.entry_time, ta?._id)}
-                                        suppressContentEditableWarning={true}
-                                        title={isEditing !== ta?._id && "Double Click to update entry time"}
+                                        contentEditable={isEditing === ta?._id && !ta?.request}
+                                        onDoubleClick={() => !ta?.request && handleDoubleClick(ta?._id)}
+                                        onBlur={(e) => !ta?.request && handleBlur(e.target.textContent, ta?.entry_time, ta?._id)}
+                                        suppressContentEditableWarning={!ta?.request && true}
+                                        title={(isEditing !== ta?._id && !ta?.request) && "Double Click to update entry time"}
                                         className={isEditing === ta?._id ? 'border border-thardary focus:outline-thardary px-2 rounded ' : ' cursor-pointer'}
                                     >
                                         {ta?.entry_time}
@@ -277,10 +337,57 @@ const ManageAttendance = () => {
 
                 </div>)}
 
+
+
+
+
                 {allAttendees?.length < 1 && <p>{tAttendees?.message}</p>}
-            </div>
+            </div >
+
+            {tAttendees?.requests?.length > 0 && <DeviderText text={"Recent Requests"} outSideBorder={"mt-10"} />}
+
+            {
+                (presentsType !== 'all' || presentsType !== 'requests') && tAttendees?.requests?.map((ta, idx) => <div key={idx} className={`bg-gray-100/50  max-w-80 relative rounded-sm  flex flex-col gap-3   min-w-52    w-full border-2 ${ta?.request ? 'border-amber-500' : !ta?.presents ? 'border-thardary' : ''}`} >
+                    <div className="absolute right-1 top-1 cursor-pointer text-base z-10">
+                        <AiFillPlusCircle onClick={() => handlePostAttendance([{ _id: ta?._id }])} className="text-primary" />
+                    </div>
+                    {ta?.request && <p className="-rotate-90 font-bold text-base text-amber-300 absolute  top-10 z-30 -left-7">REQUESTED</p>}
+                    <div className="w-full flex justify-center relative">
+                        <LazyImage
+                            src={ta?.avatar || 'https://i.ibb.co/c8n7mZL/1623060744486.jpg'}
+                            height={100}
+                            width={100}
+                            className="h-14 z-10 w-14 mt-2 relative  justify-items-center overflow-hidden rounded-full border-gray-300 border-2  bg-white "
+                            alt={ta?.name}
+                        />
+                        <div className="border-y-2 py-[2px] top-1/2 border-gray-300 -translate-y-1/2 w-full absolute"></div>
+                    </div>
+                    <h1 className="text-sm font-semibold text-center text-gray-700">{ta?.name}</h1>
 
 
+                    <div className="space-y-1 mb-2">
+                        <p className="flex justify-between bg-white  px-2 border-y   gap-2">
+                            <b>Designation:</b> <span className={ta?.job ? ta?.job?.length > 20 && 'text-[10px]' : ''}>{ta?.job?.length > 20 ? ta?.job?.slice(0, 20) + '...' : ta?.job || "Employer"}</span>
+                        </p>
+                        <div className="px-2">
+                            {(ta?.presents || ta?.request) ? (
+                                <span className="flex gap-2 justify-between ">
+                                    <b>Entry Time:</b>
+                                    <span>
+                                        {ta?.entry_time}
+                                    </span>
+                                </span>
+                            ) : (
+                                <a className="flex justify-between gap-2">
+                                    <b> Phone:</b> {ta?.number}
+                                </a>
+                            )}
+                        </div>
+
+                    </div>
+
+                </div>)
+            }
 
         </div >
     );

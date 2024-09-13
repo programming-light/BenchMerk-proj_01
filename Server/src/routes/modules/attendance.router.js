@@ -20,6 +20,6 @@ router.patch('/requests-attendance/:requestId', checkLogin, updateAttendanceReq)
 router.delete(`/delete`, checkLogin, deleteAttendee);
 router.delete('/attendance/delete', deleteSingleDateAttendanceSheet)//to delete a sheet
 router.delete('/delete-weekend', deleteSingleDateWeekend)//to delete a weekend
-router.delete('/attendance/delete-old', delete2YearsOldAttendance)//to delete 2 years old attendance
+router.delete('/delete-old', delete2YearsOldAttendance)//to delete 2 years old attendance
 
 module.exports = router;

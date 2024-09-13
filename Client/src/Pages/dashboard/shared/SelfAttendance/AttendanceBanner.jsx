@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { useCheckIsWeekendMutation, useRequestForAttendanceMutation } from "@/redux/features/attendance/attendanceApi";
 import { toast } from "@/components/ui/use-toast";
 import { decryptDataFromStore, encryptDataAndStore } from "@/utility/encryptAnDycript";
+import { useSelector } from "react-redux";
 
 // Sample Quranic verses for different scenarios
 const weekendVerses = [
@@ -60,7 +61,8 @@ const getRandomVerse = (verses, previousVerse) => {
     return randomVerse;
 };
 
-const AttendanceBanner = ({ todaysReport, user }) => {
+const AttendanceBanner = ({ todaysReport = {}, isAdmin }) => {
+    const { user } = useSelector((state) => state.authSlice);
     const [checkWeekend] = useCheckIsWeekendMutation();
     const [requestForAttendance] = useRequestForAttendanceMutation();
     const { present } = todaysReport;
@@ -86,7 +88,7 @@ const AttendanceBanner = ({ todaysReport, user }) => {
 
 
     const handleRequest = async () => {
-        if (user?._id && !isSameDate) {
+        if (user?._id && !isSameDate && !isAdmin) {
             const result = await requestForAttendance({ user_id: user?._id }).unwrap()
             if (result?.success) {
                 encryptDataAndStore('requestAt', result?.data)
@@ -119,14 +121,14 @@ const AttendanceBanner = ({ todaysReport, user }) => {
             if (req?.date) setIsSameDate(new Date(req?.date).toISOString().split('T')[0] === today.toISOString().split('T')[0])
             else localStorage.removeItem('requestAt')
 
-            if (weekend !== null && !isSameDate) getWeekend();
 
         }
-        if (day === 5) {
-            setWeekend(true);
-        } else {
-            setWeekend(false);
-        }
+        if (weekend === null) getWeekend();
+        // if (day === 5) {
+        //     setWeekend(true);
+        // } else {
+        //     setWeekend(false);
+        // }
 
     }, [todaysReport]);
 
@@ -143,7 +145,7 @@ const AttendanceBanner = ({ todaysReport, user }) => {
         >
             <div className="flex flex-col">
                 <h2 className={`text-lg font-bold ${weekend ? 'text-blue-800' : present ? 'text-green-800' : 'text-red-800'}`}>
-                    Hey {user?.name || "User"}, {weekend ? 'It’s the weekend!' : present ? 'You are present today!' : 'You are absent today!'}
+                    Hey {user?.name ? user?.name?.length > 15 ? user?.name?.slice(0, 15) + '....' : user?.name : "User"}, {weekend ? 'It’s the weekend!' : present ? 'You are present today!' : 'You are absent today!'}
                 </h2>
 
                 {weekend ? (

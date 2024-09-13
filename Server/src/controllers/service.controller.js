@@ -15,6 +15,7 @@ exports.getServicesTitleAndID = async (req, res) => {
 
 exports.postService = async (req, res) => {
     const body = req.body
+    console.log("🚀 ~ exports.postService= ~ body:", body)
     try {
         if (body) {
             const newService = new Service(body)

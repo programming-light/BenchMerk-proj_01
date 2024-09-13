@@ -38,16 +38,20 @@ const Login = () => {
         }
 
         if (result?.data?.success) {
-            if (isReset) {
-                toast({
-                    title: "Request Successful",
-                    description: result?.data?.message
-                })
+            if (result?.data?.user?.status === 'active') {
+                if (isReset) {
+                    toast({
+                        title: "Request Successful",
+                        description: result?.data?.message
+                    })
+                } else {
+                    dispatch(setCredentials(result?.data))
+                    encryptDataAndStore('acToken', result?.data?.token)
+                    encryptDataAndStore('user', result?.data?.user)
+                    navigate('/dashboard/home');
+                }
             } else {
-                dispatch(setCredentials(result?.data))
-                encryptDataAndStore('acToken', result?.data?.token)
-                encryptDataAndStore('user', result?.data?.user)
-                navigate('/dashboard/home');
+                toast({ title: 'You are not currently staff of Benchmark', variant: "destructive" })
             }
         } else if (result?.error) {
             return toast({
