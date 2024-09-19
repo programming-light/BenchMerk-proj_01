@@ -27,7 +27,6 @@ import ResetPasswordPage from "@/Pages/Auth/ResetPassword";
 import DProfile from "@/Pages/dashboard/shared/DProfile";
 import SelfAttendance from "@/Pages/dashboard/shared/SelfAttendance/SelfAttendance";
 import Leaderboard from "@/Pages/dashboard/shared/Leaderboard";
-import AdminRouteProtector from "@/Protector/AdminRouteProtector";
 
 
 
@@ -139,11 +138,11 @@ const router = createBrowserRouter([
             },
             {
                 path: 'manage-attendance',
-                element: <DashboardProtector><AdminRouteProtector> <ManageAttendance /></AdminRouteProtector></DashboardProtector>
+                element: <DashboardProtector><ManageAttendance /></DashboardProtector>
             },
             {
                 path: 'manage-attendance/monthly',
-                element: <DashboardProtector><AdminRouteProtector><MonthlyPresents /></AdminRouteProtector> </DashboardProtector >
+                element: <DashboardProtector><MonthlyPresents /></DashboardProtector>
             },
             {
                 path: 'leader-board',

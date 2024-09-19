@@ -1,6 +1,6 @@
 import { baseApi } from "../baseApi/baseApi";
 
-const attendanceApi = baseApi.enhanceEndpoints({ addTagTypes: ['attendance'] }).injectEndpoints({
+const attendanceApi = baseApi.enhanceEndpoints({ addTagTypes: ['attendance', 'weekend'] }).injectEndpoints({
     endpoints: builder => ({
         getAllAttendee: builder.query({
             query: (query) => query ? `attendance?cDate=${query}` : "attendance",
@@ -26,11 +26,11 @@ const attendanceApi = baseApi.enhanceEndpoints({ addTagTypes: ['attendance'] }).
                 url: `/attendance/is-weekend`,
                 body
             }),
-            providesTags: ['attendance']
+            providesTags: ['attendance', 'weekend']
         }),
         getIsWeekend: builder.query({
-            query: () => `/attendance/is-weekend`,
-            providesTags: ['attendance']
+            query: (date) => `/attendance/is-weekend${date ? '?date=' + date : ''}`,
+            providesTags: ['attendance', 'weekend']
         }),
         requestForAttendance: builder.mutation({
             query: (body) => ({
@@ -46,7 +46,7 @@ const attendanceApi = baseApi.enhanceEndpoints({ addTagTypes: ['attendance'] }).
                 method: 'POST',
                 body
             }),
-            invalidatesTags: ['attendance']
+            invalidatesTags: ['attendance', 'weekend']
         }),
         postAttendee: builder.mutation({
             query: (body) => ({

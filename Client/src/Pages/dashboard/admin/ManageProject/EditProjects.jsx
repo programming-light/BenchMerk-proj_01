@@ -15,6 +15,7 @@ import LazyImage from "@/component/LazyLoader/LazyImage";
 import useHandleCopy from "@/utility/handleCopy";
 import { ToastAction } from "@radix-ui/react-toast";
 import { toast } from "@/components/ui/use-toast";
+import ToastConfirmation from '@/component/confirmToast/ToastConfirm';
 
 const EditProjects = () => {
     const navigate = useNavigate();
@@ -27,45 +28,61 @@ const EditProjects = () => {
     const [dataArr, setDataArr] = React.useState(data?.data || []);
 
     const handleDeleteProject = async (id) => {
-        toast({
+        // toast({
+        //     title: "Are you sure?",
+        //     description: "Do you want to delete this user?",
+        //     action: <ToastAction
+        //         altText="Delete"
+        //         onClick={async () => {
+        //             try {
+        //                 // Optimistically update the UI by removing the project from the list
+
+        //                 const { data } = await deleteProject(id);
+        //                 setDataArr(prevDataArr => prevDataArr.filter(project => project._id !== id));
+
+        //                 if (data?.success) {
+        //                     toast({
+        //                         title: "Project Deleted Successfully",
+        //                     });
+        //                 } else {
+        //                     // If the deletion fails, refetch the data
+        //                     refetch();
+        //                     toast({
+        //                         title: "Failed to delete project.",
+        //                         description: "Please try again later.",
+        //                     });
+        //                 }
+        //             } catch (error) {
+        //                 console.error("Failed to delete project:", error);
+        //                 refetch();
+        //                 toast({
+        //                     title: "Failed to delete project.",
+        //                     description: "Please try again later.",
+        //                 });
+        //             }
+        //         }}
+        //         className="bg-thardary text-white px-3 py-1 rounded"
+        //     >
+        //         DELETE
+        //     </ToastAction>,
+        // });
+
+        ToastConfirmation({
             title: "Are you sure?",
-            description: "Do you want to delete this user?",
-            action: <ToastAction
-                altText="Delete"
-                onClick={async () => {
-                    try {
-                        // Optimistically update the UI by removing the project from the list
-                        
-                        const { data } = await deleteProject(id);
-                        setDataArr(prevDataArr => prevDataArr.filter(project => project._id !== id));
+            description: "Do you want to delete this project?",
+            confirmText: "DELETE",
+            onConfirm: async () => {
+                // Optimistically update the UI
+                const { data } = await deleteProject(id);
+                setDataArr(prevDataArr => prevDataArr.filter(project => project._id !== id));
 
-                        if (data?.success) {
-                            toast({
-                                title: "Project Deleted Successfully",
-                            });
-                        } else {
-                            // If the deletion fails, refetch the data
-                            refetch();
-                            toast({
-                                title: "Failed to delete project.",
-                                description: "Please try again later.",
-                            });
-                        }
-                    } catch (error) {
-                        console.error("Failed to delete project:", error);
-                        refetch();
-                        toast({
-                            title: "Failed to delete project.",
-                            description: "Please try again later.",
-                        });
-                    }
-                }}
-                className="bg-thardary text-white px-3 py-1 rounded"
-            >
-                DELETE
-            </ToastAction>,
+                if (!data?.success) {
+                    refetch();  // Refetch the data if deletion fails
+                }
+                return data
+            },
+
         });
-
 
     };
 

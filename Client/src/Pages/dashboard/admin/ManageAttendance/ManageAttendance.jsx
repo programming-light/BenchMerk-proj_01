@@ -20,16 +20,15 @@ import { Link } from "react-router-dom";
 import DeviderText from "@/component/Devider/DeviderText";
 import AttendanceBanner from "../../shared/SelfAttendance/AttendanceBanner";
 import { decryptDataFromStore } from "@/utility/encryptAnDycript";
+import ToastConfirmation from "@/component/confirmToast/ToastConfirm";
 
 const ManageAttendance = () => {
     const dispatch = useDispatch()
     const { handleCopy } = useHandleCopy()
     const { data: user = [] } = useGetAllUsersQuery()
-    console.log("🚀 ~ ManageAttendance ~ data:", user)
     const [setWeekendToday] = useSetTodayWeekendMutation()
-    const [checkWeekend] = useCheckIsWeekendMutation();
     const [date, setDate] = useState(undefined);
-    const { data: isWeekendChecking } = useGetIsWeekendQuery(date || '');
+    const { data: isWeekendChecking } = useGetIsWeekendQuery(date);
     console.log("🚀 ~ ManageAttendance ~ isWeekendChecking:", isWeekendChecking)
     const { data: tAttendees = [], isLoading, refetch } = useGetAllAttendeeQuery(date || '');
     const [postAttendance] = usePostAttendeeMutation()
@@ -45,7 +44,7 @@ const ManageAttendance = () => {
 
     const { attended, checkedAttended } = useSelector((state) => state.attendance);
     const [allAttendees, setAllAttendees] = useState(tAttendees?.presents || [])
-    const [isWeekend, setIsWeekend] = useState(null)
+    const [isWeekend, setIsWeekend] = useState(isWeekendChecking?.data?.isWeekend || null)
     const [presentsType, setPresentsType] = useState('presents')
     const [all, setAll] = useState([])
     const today = new Date().toISOString().split('T')[0]
@@ -145,13 +144,22 @@ const ManageAttendance = () => {
 
     const handleSetWeekend = async () => {
         // const checkLocalDb = decryptDataFromStore('weekend')
+        ToastConfirmation({
+            title: "Are you sure?",
+            description: isWeekend ? 'Remove this date from weekends? 🤔' : "Set this date as weekend? 🤔",
+            confirmText: isWeekend ? "DELETE" : 'SET WEEKEND',
+            onConfirm: async () => {
+                const result = await setWeekendToday((date || today) && { date: date || today, method: isWeekend ? 'delete' : 'add' }).unwrap()
+                if (result?.success) {
+                    setIsWeekend(result?.data?.isWeekend)
+                    toast({ title: result?.message })
+                } else toast({ variant: 'destructive', title: result?.message })
 
-        const result = await setWeekendToday((date || today) && { date: date || today, method: isWeekend ? 'delete' : 'add' }).unwrap()
-        if (result?.success) {
-            setIsWeekend(true)
-            toast({ title: result?.message })
-        } else toast({ variant: 'destructive', title: result?.message })
-        console.log("🚀 ~ handleSetWeekend ~ result:", result)
+                return result
+            },
+
+        });
+
 
     };
 
@@ -160,28 +168,24 @@ const ManageAttendance = () => {
     useEffect(() => {
         if ((!tAttendees?.success || tAttendees?.success) && tAttendees?.message) if (Array.isArray(tAttendees?.presents)) handleToast(tAttendees?.success, tAttendees?.message)
         if (Array.isArray(tAttendees?.presents)) {
-            setAllAttendees(tAttendees?.presents, ...tAttendees?.requests)
-            setAll([...tAttendees?.presents, ...tAttendees?.absents, ...tAttendees?.requests])
+            setAllAttendees(tAttendees?.presents, ...(tAttendees?.requests || []))
+            setAll([...tAttendees?.presents, ...tAttendees?.absents, ...(tAttendees?.requests || [])])
         }
     }, [tAttendees])
 
     const handleCheckIsWeekend = async () => {
 
         if (isWeekend === null || (isWeekend?.date && new Date(isWeekend?.date).toISOString().split('T')[0] !== date)) {
-
-            const result = await checkWeekend(date || today).unwrap()
-            console.log("🚀 ~ handleCheckIsWeekend ~ result:", result)
-
-            const checkIsWeekend = result?.data?.isWeekend
+            const checkIsWeekend = isWeekendChecking?.data?.isWeekend
             if (checkIsWeekend) {
-                setIsWeekend(result?.data)
+                setIsWeekend(isWeekendChecking?.data)
                 if (new Date(result?.data?.date)?.toISOString().split('T')[0] === (date?.toISOString().split('T')[0] || today)) {
-                    toast({ className: 'bg-blue-500 text-white', title: result?.message })
+                    toast({ className: 'bg-blue-500 text-white', title: isWeekendChecking?.message })
                 }
             } else {
-                if (result?.message?.include('marked as a weekend')) setIsWeekend(false)
+                if (isWeekendChecking?.message?.includes('not a weekend day')) setIsWeekend(false)
 
-                toast({ variant: 'destructive', title: result?.message })
+                toast({ variant: 'destructive', title: isWeekendChecking?.message })
             }
         }
     }
@@ -189,7 +193,7 @@ const ManageAttendance = () => {
         if (isWeekend === null) {
             handleCheckIsWeekend()
         }
-    }, [date, today])
+    }, [date, today, isWeekendChecking])
 
     if (isLoading) return <Loading />
     console.log(user)

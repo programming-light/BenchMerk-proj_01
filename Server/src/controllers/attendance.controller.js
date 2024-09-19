@@ -197,7 +197,7 @@ exports.getSingleUserMonthlyAttendance = async (req, res) => {
 // get isweekend date
 exports.getIsWeekend = async (req, res) => {
     // Get today's date in 'DD-MM-YY' format
-    const date = req.body
+    const { date } = req.query
     console.log("🚀 ~ exports.getIsWeekend= ~ date:", date)
     const today = date ? moment().utcOffset('+06:00').format('YYYY-MM-DD') : moment().utcOffset('+06:00').format('YYYY-MM-DD');
 
@@ -579,6 +579,9 @@ exports.setSingleDateWeekend = async (req, res) => {
         if (method !== "delete") {
             // Add the weekend day
             attendance.weekendDays.push(formattedDate);
+            attendance.presents = [];
+            attendance.absents = [];
+            
             await attendance.save();
             res.status(200).send({ success: true, message: `Weekend day set successfully. Weekend Day: ${formattedDate}`, data: { date: formattedDate, isWeekend: true } });
         }

@@ -5,31 +5,21 @@ import { useFetchSingleUserMonthlyAttendanceMutation, useGetSingleUserMonthlyAtt
 import React from 'react';
 import { useSelector } from 'react-redux';
 import AttendanceBanner from "./AttendanceBanner";
-import { toast } from "@/components/ui/use-toast";
 
 const SelfAttendance = () => {
     const { user } = useSelector((state) => state.authSlice);
     const date = new Date().toISOString()
     console.log("🚀 ~ SelfAttendance ~ date:", date)
     const [fetchData, { isLoading, data, error }] = useFetchSingleUserMonthlyAttendanceMutation();
+    const { data: attendanceData } = useGetSingleUserMonthlyAttendanceQuery({ date, id: user?._id });
+    console.log("🚀 ~ SelfAttendance ~ attendanceData:", attendanceData)
     const [attendance, setAttendance] = React.useState(data?.data || [])
     const [todaysPresent, setTodaysPresent] = React.useState({})
     const [isEditing, setIsEditing] = React.useState(false);
 
-    const fetchDataHelper = async () => {
-        const result = await fetchData({ date, id: user?._id }).unwrap()
-        console.log("🚀 ~ fetchDataHelper ~ result:", result)
-        if (result?.success) {
-            setAttendance(result?.data)
-        } else {
-            toast({ title: result?.message, variant: "destructive" })
-        }
-    }
     React.useEffect(() => {
-        if (date && user?._id) {
-            fetchDataHelper()
-        }
-    }, [user?._id]);
+        fetchData({ date, id: user?._id })
+    }, []);
 
     React.useEffect(() => {
         setAttendance(data?.data)
