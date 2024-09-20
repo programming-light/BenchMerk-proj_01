@@ -20,9 +20,11 @@ exports.postService = async (req, res) => {
         if (body) {
             const newService = new Service(body)
             const result = await newService.save()
+            console.log("🚀 ~ exports.postService= ~ result:", result)
             res.status(200).send({ success: true, message: 'Service Inserted Successfully', data: result })
         }
     } catch (error) {
+        console.log("error: ", error)
         res.status(500).send({ success: false, message: "Service Inserting Occurred", error })
     }
 

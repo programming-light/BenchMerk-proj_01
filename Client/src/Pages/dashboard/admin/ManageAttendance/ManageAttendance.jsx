@@ -1,3 +1,4 @@
+import { MdAutoDelete } from "react-icons/md";
 import { FaCalendarAlt } from "react-icons/fa";
 import { IoToday } from "react-icons/io5";
 import { MdDelete } from "react-icons/md";
@@ -12,14 +13,13 @@ import { AiFillPlusCircle } from 'react-icons/ai';
 import { FaUserPlus } from 'react-icons/fa';
 import { useDispatch, useSelector } from 'react-redux';
 import SearchBar from "@/component/searchBar/searchBar";
-import { useCheckIsWeekendMutation, useDeleteAttendeeMutation, useGetAllAttendeeQuery, useGetIsWeekendQuery, usePostAttendeeMutation, useSetTodayWeekendMutation, useUpdateAttendeeMutation } from "@/redux/features/attendance/attendanceApi";
+import { useCheckIsWeekendMutation, useDeleteAttendanceSheetMutation, useDeleteAttendeeMutation, useGetAllAttendeeQuery, useGetIsWeekendQuery, usePostAttendeeMutation, useSetTodayWeekendMutation, useUpdateAttendeeMutation } from "@/redux/features/attendance/attendanceApi";
 import Loading from "@/component/Loading/Loading";
 import { toast } from "@/components/ui/use-toast";
 import useHandleCopy from "@/utility/handleCopy";
 import { Link } from "react-router-dom";
 import DeviderText from "@/component/Devider/DeviderText";
 import AttendanceBanner from "../../shared/SelfAttendance/AttendanceBanner";
-import { decryptDataFromStore } from "@/utility/encryptAnDycript";
 import ToastConfirmation from "@/component/confirmToast/ToastConfirm";
 
 const ManageAttendance = () => {
@@ -32,6 +32,7 @@ const ManageAttendance = () => {
     console.log("🚀 ~ ManageAttendance ~ isWeekendChecking:", isWeekendChecking)
     const { data: tAttendees = [], isLoading, refetch } = useGetAllAttendeeQuery(date || '');
     const [postAttendance] = usePostAttendeeMutation()
+    const [deleteAttendanceSheet] = useDeleteAttendanceSheetMutation()
     const [updateAttendance] = useUpdateAttendeeMutation()
     const [deleteAttendance] = useDeleteAttendeeMutation()
     const members = user?.data
@@ -143,7 +144,6 @@ const ManageAttendance = () => {
     };
 
     const handleSetWeekend = async () => {
-        // const checkLocalDb = decryptDataFromStore('weekend')
         ToastConfirmation({
             title: "Are you sure?",
             description: isWeekend ? 'Remove this date from weekends? 🤔' : "Set this date as weekend? 🤔",
@@ -159,8 +159,23 @@ const ManageAttendance = () => {
             },
 
         });
+    };
+    const handleDeleteAttendanceSheet = async () => {
+        ToastConfirmation({
+            title: "Are you sure?",
+            description: 'Delete Attendance Sheet ? 🤔',
+            confirmText: "DELETE",
+            onConfirm: async () => {
+                const result = await deleteAttendanceSheet((date || today) && { date: date || today }).unwrap()
+                if (result?.success) {
+                    console.log(result)
+                    toast({ title: result?.message })
+                } else toast({ variant: 'destructive', title: result?.message })
 
+                return result
+            },
 
+        });
     };
 
 
@@ -199,21 +214,24 @@ const ManageAttendance = () => {
     console.log(user)
     return (
         <div>
-            <AttendanceBanner user={user} todaysReport={{ name: user?.name }} isAdmin={true} />
+            {(date === today || date === undefined) && <AttendanceBanner user={user} todaysReport={{ name: user?.name }} isAdmin={true} />}
             <div className="overflow-x-auto showCompScroll my-3 px-4 pt-4 shadow-md lg:shadow-none rounded-md">
                 <div className='flex  flex-wrap   gap-4 justify-center lg:justify-end mb-3'>
 
+                    <button title="Delete Attendance Sheet of Entire Day !!!" onClick={handleDeleteAttendanceSheet}
+                        className="text-xs iconButton text-thardary border-thardary p-3 rounded-md bg-muted shadow-md"
+                    ><MdAutoDelete /> Delete</button>
                     <button onClick={handleSetWeekend}
-                        className="text-xs iconButton text-primary p-3 rounded-md bg-muted"
+                        className="text-xs iconButton text-primary p-3 rounded-md bg-muted shadow-md"
                     >
                         <IoToday />  {isWeekend ? 'Remove' : 'Set'} weekend
                     </button>
                     <Link to={'monthly'}
-                        className="text-xs iconButton text-primary p-3 rounded-md bg-muted"
+                        className="text-xs shadow-md iconButton text-primary p-3 rounded-md bg-muted"
                     >
                         <FaCalendarAlt />  Attendance Monthly
                     </Link>
-                    <CustomModal title={<p className="mr-7">Add Attendee</p>} id={"attendanceModal"} triggerText={<><span className=" text-xs iconButton text-primary p-3 rounded-md bg-muted"><FaUserPlus />  Add Attendee</span></>}
+                    <CustomModal title={<p className="mr-7">Add Attendee</p>} id={"attendanceModal"} triggerText={<><span className=" text-xs iconButton text-primary p-3 rounded-md bg-muted shadow-md"><FaUserPlus />  Add Attendee</span></>}
                         content={<div className="max-h-[500px] overflow-y-auto compScroll rounded-md">
                             <div className="flex justify-between mb-2 w-full">
                                 {checkedAttended?.length > 0 && (
@@ -224,7 +242,7 @@ const ManageAttendance = () => {
                                             dispatch(setAttendanceAll([...attended, ...update]));
                                             handlePostAttendance([...attended, ...update])
                                         }}
-                                        className="btn-primary"
+                                        className="btn-primary shadow-md"
                                     >
                                         Add Checked
                                     </button>
@@ -264,7 +282,7 @@ const ManageAttendance = () => {
                     <input
                         onChange={handleData}
                         type="date"
-                        className="text-xs iconButton text-primary p-3 rounded-md bg-muted"
+                        className="text-xs iconButton text-primary p-3 rounded-md bg-muted shadow-md"
                         defaultValue={today}
                         max={today}
                         min={"2024-01-01"}
@@ -274,7 +292,7 @@ const ManageAttendance = () => {
                     <select
                         value={presentsType}
                         onChange={handleUsersPresents}
-                        className="text-xs iconButton text-primary p-3 rounded-md bg-muted capitalize"
+                        className="text-xs iconButton text-primary p-3 rounded-md bg-muted capitalize shadow-md"
                     >
                         <option value="presents">presents</option>
                         <option value="absents">absents</option>
@@ -345,7 +363,7 @@ const ManageAttendance = () => {
 
 
 
-                {allAttendees?.length < 1 && <p>{tAttendees?.message}</p>}
+                {allAttendees?.length < 1 && <p>{tAttendees?.message || 'No attendance Sheet || Deleted Attendance'}</p>}
             </div >
 
             {tAttendees?.requests?.length > 0 && <DeviderText text={"Recent Requests"} outSideBorder={"mt-10"} />}

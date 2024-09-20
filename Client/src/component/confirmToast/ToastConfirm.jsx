@@ -11,17 +11,24 @@ const ToastConfirmation = ({
     const handleConfirm = async () => {
         try {
             const result = await onConfirm();  // Execute the confirm callback function
+            if (result?.message) {
 
-            toast({
-                title: result?.message || 'Action Successful 🥰',
-            });
+                toast({
+                    title: result?.message,
+                });
+            } else {
+
+                toast({
+                    title: 'Action Successful 🥰',
+                });
+            }
         } catch (error) {
             console.error("Failed to complete action:", error);
-            toast({
-                variant: 'destructive',
-                title: "Action failed",
-                description: "Please try again later.",
-            });
+            // toast({
+            //     variant: 'destructive',
+            //     title: "Action failed",
+            //     description: "Please try again later.",
+            // });
         }
     };
 

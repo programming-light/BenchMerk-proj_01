@@ -18,7 +18,7 @@ router.put(`/`, checkLogin, updateAttendance);
 router.patch('/requests-attendance/:requestId', checkLogin, updateAttendanceReq)
 // delete routes
 router.delete(`/delete`, checkLogin, deleteAttendee);
-router.delete('/attendance/delete', deleteSingleDateAttendanceSheet)//to delete a sheet
+router.delete('/attendance-sheet/delete', deleteSingleDateAttendanceSheet)//to delete a sheet
 router.delete('/delete-weekend', deleteSingleDateWeekend)//to delete a weekend
 router.delete('/delete-old', delete2YearsOldAttendance)//to delete 2 years old attendance
 
