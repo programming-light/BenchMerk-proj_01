@@ -228,7 +228,7 @@ const AddProject = ({ }) => {
                 }
 
                 try {
-                    const response = await fetch(import.meta.env.VITE_SERVER_BASE_URL + '/project/youtube/upload', {
+                    const response = await fetch('/api/v1/project/youtube/upload', {
                         method: 'POST',
                         body: formData,
                         headers: {

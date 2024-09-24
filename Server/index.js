@@ -27,6 +27,12 @@ app.use(cors(corsOptions));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+
+app.use((req, res, next) => {
+  req.setTimeout(0); // Disable timeout
+  next();
+});
+app.use('/api/v1/', routes);
 // Rate limit
 app.use(limiter.useLimiter);
 
@@ -71,10 +77,13 @@ dbConnection();
 app.get('/', (req, res) => {
   res.json({ message: 'benchMark Server is running' });
 });
+
+
 app.get('/users', (req, res) => {
   res.status(200).json(jsonFile);
 });
-app.use('/api/v1/', routes);
+
+
 
 // Validation error handling
 app.use(handleValidationErrors);
