@@ -28,6 +28,12 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api\/imgbb/, ''),
       },
+      '/api': {
+        target: 'https://benchmerk.up.railway.app',
+        changeOrigin: true,
+        secure: false,
+        rewrite: (path) => path.replace(/^\/api/, '') // Optionally remove the '/api' prefix
+      }
     },
   }
 });
