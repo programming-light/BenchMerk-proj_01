@@ -6,9 +6,9 @@ const config = require('../../config/configs');
 
 // Initialize OAuth2 Client
 const oauth2Client = new google.auth.OAuth2(
-  process.env.YOUTUBE_CLIENT_ID,
-  process.env.YOUTUBE_CLIENT_SECRET,
-  process.env.SERVER_URL + '/project/youtube/oauth2callback'
+  config.youtube.client_id,
+  config.youtube.client_secret,
+  config.server_url + '/project/youtube/oauth2callback'
 );
 
 // Generate Google OAuth URL
@@ -31,7 +31,7 @@ exports.Oauth2Callback = async (req, res) => {
     const { tokens } = await oauth2Client.getToken(code);
     oauth2Client.setCredentials(tokens);
 
-    res.redirect(`${process.env.CLIENT_URL}/dashboard/manage-projects/tabAddProject?expiry_date_of_access_token=${tokens.expiry_date}&access_token=${tokens.access_token}`);
+    res.redirect(`${config.client_url}/dashboard/manage-projects/tabAddProject?expiry_date_of_access_token=${tokens.expiry_date}&access_token=${tokens.access_token}`);
   } catch (error) {
     console.error('Error during OAuth callback:', error);
     res.status(500).send('Authentication failed');
