@@ -10,7 +10,7 @@ const token = decryptDataFromStore('acToken') || ''
 // const token = selectCurrentToken
 
 const baseQuery = fetchBaseQuery({
-  baseUrl: import.meta.env.VITE_SERVER_BASE_URL,
+  baseUrl: import.meta.env.VITE_SERVER_BASE_URL, //import.meta.env.VITE_SERVER_BASE_URL
   credentials: 'include',
   prepareHeaders: (headers, { getState }) => {
     // const token = getToken();

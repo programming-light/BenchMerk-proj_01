@@ -11,7 +11,6 @@ const attendeeSchema = new mongoose.Schema({
         {
             user_id: {
                 type: mongoose.Schema.Types.ObjectId,
-                unique: true,
                 ref: 'User',
                 required: true
             },
@@ -24,7 +23,6 @@ const attendeeSchema = new mongoose.Schema({
     absents: [
         {
             type: mongoose.Schema.Types.ObjectId,
-            unique: true,
             ref: 'User',
             required: true
         }
@@ -32,7 +30,6 @@ const attendeeSchema = new mongoose.Schema({
     weekendDays: [
         {
             type: String,
-            unique: true,
             required: true
         }
     ],
@@ -40,7 +37,6 @@ const attendeeSchema = new mongoose.Schema({
         {
             user_id: {
                 type: mongoose.Schema.Types.ObjectId,
-                unique: true,
                 ref: 'User',
                 required: true
             },

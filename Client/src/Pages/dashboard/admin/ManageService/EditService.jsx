@@ -11,6 +11,9 @@ import SearchBar from '@/component/searchBar/searchBar';
 import Loading from '@/component/Loading/Loading';
 import { ConvertToImgLink } from '@/utility/ConvertToLink';
 import LazyImage from '@/component/LazyLoader/LazyImage';
+import ToastConfirmation from '@/component/confirmToast/ToastConfirm';
+import { toast } from '@/components/ui/use-toast';
+import { RiExternalLinkLine } from 'react-icons/ri';
 
 // Predefined status options
 const statusOptions = ['publish', 'pending'];
@@ -33,36 +36,20 @@ const EditService = () => {
   // Handle delete action
   const handleDeleteService = useCallback(
     async (id) => {
-      toast({
+      ToastConfirmation({
         title: "Are you sure?",
         description: "Do you want to delete this service?",
-        action: (
-          <div className="flex justify-end gap-2 mt-2">
-            <ToastAction
-              altText="Delete"
-              onClick={async () => {
-                try {
-                  await deleteService(id).unwrap();
-                  refetch();
-                  toast({ title: "Service Deleted Successfully" });
-                } catch (error) {
-                  toast({ title: "Failed to Delete Service", description: error.message });
-                }
-              }}
-              className="bg-primary text-white px-3 py-1 rounded"
-            >
-              DELETE
-            </ToastAction>
-            <ToastAction
-              altText="Cancel"
-              onClick={() => toast.dismiss()}
-              className="bg-secondary text-white px-3 py-1 rounded"
-            >
-              CANCEL
-            </ToastAction>
-          </div>
-        ),
-      });
+        confirmText: 'DELETE',
+        onConfirm: async () => {
+          try {
+            const result = await deleteService(id).unwrap();
+            refetch();
+            toast({ title: "Service Deleted Successfully" });
+          } catch (error) {
+            toast({ title: "Failed to Delete Service", description: error.message });
+          }
+        }
+      })
     },
     [deleteService, refetch]
   );
@@ -121,7 +108,10 @@ const EditService = () => {
               ))}
             </select>
             <div className='flex gap-5 col-span-2 items-center justify-evenly w-full text-right mr-auto'>
-              <button onClick={() => handleDetailsButton(_id)} className="text-2xl" title="Details"><TbListDetails /></button>
+              {/* <button onClick={() => handleDetailsButton(_id)} className="text-2xl" title="Details"><TbListDetails /></button> */}
+              <button onClick={() => navigate("/serviceDetails/" + _id)} className="text-2xl text-blue-600" title="Service Page Link">
+                <RiExternalLinkLine />
+              </button>
               <button onClick={() => navigate("update/" + _id)} className="text-2xl" title="Update"><RxUpdate /></button>
               <button onClick={() => handleDeleteService(_id)} className="text-2xl text-red-600" title="Delete"><MdDeleteForever /></button>
             </div>

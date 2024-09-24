@@ -9,6 +9,7 @@ import Hr from '../../component/HR/Hr';
 import { useGetSingleServiceQuery } from '@/redux/features/service/serviceApi';
 import Loading from '@/component/Loading/Loading';
 import { useGetAllRelatedProjectsQuery } from '@/redux/features/addProject/addProjectApi';
+import { ConvertToImgLink } from '@/utility/ConvertToLink';
 
 const ServiceDetail = () => {
   const { id } = useParams()
@@ -35,7 +36,7 @@ const ServiceDetail = () => {
   return (
     <div className="bg-white text-black py-8 rounded-lg shadow-md ">
       {/* <div className='w-full h-[400px] overflow-hidden'> */}
-      <ParallaxImageBanner bgImage={serviceData?.img} title={serviceData?.title} overlyImg={"as.jpg"} OverlyImgStyle={"bg-green-800/70 inset-0 rotate-0 "} height={"h-[450px]  shadow-lg hover:scale-105 transition-transform duration-500"} />
+      <ParallaxImageBanner bgImage={ConvertToImgLink(serviceData?.thumbnail)} title={serviceData?.title} overlyImg={"as.jpg"} OverlyImgStyle={"bg-green-800/70  inset-0 rotate-0 "} height={"h-[450px]  shadow-lg hover:scale-105 transition-transform duration-500"} />
       {/* <img
       src={serviceData?.img}
       alt={serviceData?.title}
@@ -57,7 +58,7 @@ const ServiceDetail = () => {
         {serviceData?.details?.length > 0 && <h2 className="text-2xl font-bold mb-4 text-secondary">Details</h2>}
         {serviceData?.details?.map((detail, index) => (
           <div key={index} className="mb-8">
-            <h3 className="text-xl font-bold mb-4 text-thardary hover:text-primary transition-colors duration-300">{detail?.detailsTitle}</h3>
+            <h3 className="text-xl font-bold mb-4 text-primary hover:text-thardary transition-colors duration-300">{detail?.detailsTitle}</h3>
             <p className="mb-4">{detail?.description}</p>
             <ul className="list-disc pl-6">
               {detail?.subitems?.map((subitem, subIndex) => (

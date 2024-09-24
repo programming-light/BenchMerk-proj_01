@@ -33,7 +33,8 @@ exports.getUsers = async (req, res) => {
       __v: 0,
       passingYear: 0,
       password: 0,
-      tempPassword: 0
+      tempPassword: 0,
+      resetPasswordToken: 0, resetPasswordExpires: 0
     })
     res.status(200).send({ success: true, message: "All Users List is here...", data: users });
   } catch (error) {
@@ -85,6 +86,7 @@ exports.loginUser = async (req, res) => {
 exports.postUsers = async (req, res) => {
   try {
     const { name, email, password, job } = req.body;
+    console.log("🚀 ~ exports.postUsers= ~ req.body:", req.body)
 
     if (email) {
       try {
@@ -152,9 +154,12 @@ exports.requestPasswordReset = async (req, res) => {
   console.log("🚀 ~ exports.requestPasswordReset= ~ email:", email)
 
   // Check if the user exists
-  const user = await User.findOne({ email });
+  const user = await User.findOne({ email }).select({ tempPassword: 0, password: 0, __v: 0 });
   if (!user) {
-    return res.status(404).json({ message: 'User with this email does not exist' });
+    return res.status(200).send({ message: 'User with this email does not exist' });
+  }
+  if (user?.status !== "active") {
+    return res.status(200).send({ message: 'You are not currently staff of Benchmark' });
   }
 
   // Generate a reset token
@@ -171,7 +176,7 @@ exports.requestPasswordReset = async (req, res) => {
   const resetUrl = `${config.client_url}/reset-password/${resetToken}?expires=${resetTokenExpiration}`;
   await sendResetEmail(user.email, user.name, resetUrl);
 
-  res.status(200).send({ success: true, message: 'Password reset link has been sent to your email.' });
+  res.status(200).send({ success: true, message: 'Password reset link has been sent to your email.', user });
 };
 
 // email template of reset password
@@ -289,9 +294,9 @@ exports.putUsers = async (req, res) => {
     let result;
     if (body?.password) {
       const password = await bcrypt.hash(body?.password, parseInt(config.salt));
-      result = await User.findByIdAndUpdate(id, { ...body, password, $unset: { tempPassword: "" } }, { new: true, select: { password: 0, tempPassword: 0 } })
+      result = await User.findByIdAndUpdate(id, { ...body, password, $unset: { tempPassword: "" } }, { new: true, select: { password: 0, tempPassword: 0, resetPasswordToken: 0, resetPasswordExpires: 0 } })
     } else {
-      result = await User.findByIdAndUpdate(id, body, { new: true, select: { password: 0, tempPassword: 0 } })
+      result = await User.findByIdAndUpdate(id, body, { new: true, select: { password: 0, tempPassword: 0, resetPasswordToken: 0, resetPasswordExpires: 0 } })
     }
     console.log(result)
     res.send({ success: true, message: "user updated successfully", data: result })

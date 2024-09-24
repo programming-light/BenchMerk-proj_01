@@ -13,22 +13,26 @@ exports.getAttendees = async (req, res) => {
         const attendance = await Attendee.findOne({ date })
             .populate({
                 path: 'presents.user_id',
-                match: { job: { $exists: true }, status: 'active' },
-                select: '-password -tempPassword'
+                match: { status: 'active' },
+                select: '-password -tempPassword -resetPasswordToken -resetPasswordExpires'
             })
             .populate({
                 path: 'absents',
                 match: { job: { $exists: true }, status: 'active' },
-                select: '-password -tempPassword'
-            }).populate({
+                select: '-password -tempPassword -resetPasswordToken -resetPasswordExpires'
+            })
+            .populate({
                 path: 'requests.user_id',
-                match: { job: { $exists: true }, status: 'active' },
-                select: '-password -tempPassword'
+                match: { status: 'active' },
+                select: '-password -tempPassword -resetPasswordToken -resetPasswordExpires'
             });
 
         if (!attendance) {
-            return res.status(200).send({ success: false, message: "No Attendance Sheet found for " + date, presents: [], absents: [] });
+            return res.status(200).send({ success: false, message: "No Attendance Sheet found for " + date, presents: [], absents: [], requests: [] });
         }
+
+        console.log("Populated attendance:", JSON.stringify(attendance, null, 2));
+        console.log("🚀 ~ exports.getAttendees= ~ attendance:", attendance.toObject());
 
         const presents = attendance.presents
             .map(entry => ({
@@ -42,8 +46,10 @@ exports.getAttendees = async (req, res) => {
             .map(entry => ({
                 ...entry.user_id.toObject(),
                 entry_time: entry.entry_time,
+                request: true
             }))
             .sort((a, b) => new Date(b.entry_time) - new Date(a.entry_time));
+
         const absents = attendance.absents;
 
         res.status(200).send({ success: true, message: 'Found Attendance Data...', presents, absents, requests });
@@ -52,6 +58,7 @@ exports.getAttendees = async (req, res) => {
         res.status(500).send({ error: "Internal server error" });
     }
 };
+
 
 
 exports.getAllUsersMonthlyAttendees = async (req, res) => {
@@ -66,20 +73,20 @@ exports.getAllUsersMonthlyAttendees = async (req, res) => {
             .populate({
                 path: 'presents.user_id',
                 match: { job: { $exists: true }, status: 'active' },
-                select: '-password -tempPassword'
+                select: '-password -tempPassword -resetPasswordToken -resetPasswordExpires'
             })
             .populate({
                 path: 'absents',
                 match: { job: { $exists: true }, status: 'active' },
-                select: '-password -tempPassword'
+                select: '-password -tempPassword -resetPasswordToken -resetPasswordExpires'
             });
 
-        if (!attendanceRecords.length) {
+        if (!attendanceRecords || !attendanceRecords.length) {
             return res.status(200).send({ success: false, message: `No Attendance Sheets found for ${moment(date).format('MMMM')}-${date.slice(0, 4)}`, data: [] });
         }
 
         const data = attendanceRecords.map(attendance => ({
-            date: attendance.date,
+            date: attendance?.date || '',
             presents: attendance?.presents?.map(entry => {
                 // Check if user_id exists before trying to convert it to an object
                 if (entry?.user_id) {
@@ -90,12 +97,12 @@ exports.getAllUsersMonthlyAttendees = async (req, res) => {
                     };
                 }
                 return null;
-            }).filter(entry => entry !== null)
+            }).filter(entry => entry !== null) // Filter out any null entries
                 .sort((a, b) => new Date(b.entry_time) - new Date(a.entry_time)),
-            absents: attendance?.absents
+            absents: attendance?.absents || [] // Ensure absents is always an array
         }));
 
-
+        // Sort by date (descending order)
         data.sort((a, b) => new Date(b.date) - new Date(a.date));
 
         res.status(200).send({ success: true, message: 'Found Attendance Data for the month', data });
@@ -105,6 +112,7 @@ exports.getAllUsersMonthlyAttendees = async (req, res) => {
         res.status(500).send({ error: "Internal server error" });
     }
 };
+
 
 
 exports.getSingleUserMonthlyAttendance = async (req, res) => {
@@ -190,8 +198,10 @@ exports.getSingleUserMonthlyAttendance = async (req, res) => {
 
 // get isweekend date
 exports.getIsWeekend = async (req, res) => {
-    // Get today's date in 'DD-MM-YY' format
-    const today = moment().utcOffset('+06:00').format('DD-MM-YY');
+    // Get today's date in 'YYYY-MM-DD' format
+    const { date } = req.query
+    console.log("🚀 ~ exports.getIsWeekend= ~ date:", date)
+    const today = date ? moment().utcOffset('+06:00').format('YYYY-MM-DD') : moment().utcOffset('+06:00').format('YYYY-MM-DD');
 
     try {
         // Find attendance record for today
@@ -203,7 +213,7 @@ exports.getIsWeekend = async (req, res) => {
             return res.status(200).send({
                 success: true,
                 message: `Today (${today}) is a weekend day.`,
-                data: { isWeekend: true }
+                data: { isWeekend: true, date: today }
             });
         } else {
             return res.status(200).send({
@@ -544,11 +554,12 @@ exports.deleteAttendee = async (req, res) => {
 
 // set weekend
 exports.setSingleDateWeekend = async (req, res) => {
-    const { date } = req.body;  // Expects date in 'DD-MM-YY' format
+    const { date, method } = req.body;  // Expects date in 'YYYY-MM-DD' format
+    console.log("🚀 ~ exports.setSingleDateWeekend= ~ req.body:", req.body)
 
     try {
         // Validate the date format
-        const formattedDate = date ? moment(date, 'DD-MM-YY').format('DD-MM-YY') : moment().format('DD-MM-YY');
+        const formattedDate = date ? moment(date).format('YYYY-MM-DD') : moment().format('YYYY-MM-DD');
 
         let attendance = await Attendee.findOne({ date: formattedDate });
 
@@ -556,26 +567,37 @@ exports.setSingleDateWeekend = async (req, res) => {
             attendance = new Attendee({ date: formattedDate });
         }
 
-        // Check if the date is already in weekendDays
-        if (attendance.weekendDays.includes(formattedDate)) {
-            return res.status(400).send('This date is already marked as a weekend');
+        if (method === 'delete') {
+            attendance.weekendDays.pull(formattedDate);
+            await attendance.save();
+            return res.status(200).send({ success: true, message: `Weekend day Deleted successfully: ${formattedDate}.`, data: { date: formattedDate, isWeekend: false } });
         }
 
-        // Add the weekend day
-        attendance.weekendDays.push(formattedDate);
-        await attendance.save();
+        // Check if the date is already in weekendDays
+        if (attendance.weekendDays.includes(formattedDate) && method !== 'delete') {
+            return res.status(200).send({ success: false, message: 'This date is already marked as a weekend' });
+        }
 
-        res.status(200).send(`Weekend day set successfully. Weekend Days: ${attendance.weekendDays}`);
+        if (method !== "delete") {
+            // Add the weekend day
+            attendance.weekendDays.push(formattedDate);
+            attendance.presents = [];
+            attendance.absents = [];
+
+            await attendance.save();
+            res.status(200).send({ success: true, message: `Weekend day set successfully. Weekend Day: ${formattedDate}`, data: { date: formattedDate, isWeekend: true } });
+        }
+
     } catch (error) {
         console.error('Error setting weekend day:', error);
         res.status(500).send('Internal server error');
     }
 };
 
-// Route to set a weekend day manually
+// Route to delete a weekend day manually
 exports.deleteSingleDateWeekend = async (req, res) => {
     const queryDate = req.query.date; // Optional query parameter
-    const formattedDate = queryDate ? moment(queryDate, 'DD-MM-YY').format('DD-MM-YY') : moment().format('DD-MM-YY'); // Default to today if no date provided
+    const formattedDate = queryDate ? moment(queryDate, 'YYYY-MM-DD').format('YYYY-MM-DD') : moment().format('YYYY-MM-DD'); // Default to today if no date provided
 
     try {
         // Find attendance record for today or the provided date
@@ -611,17 +633,17 @@ exports.deleteSingleDateWeekend = async (req, res) => {
 
 // Route to delete attendance sheet of the entire day
 exports.deleteSingleDateAttendanceSheet = async (req, res) => {
-    const { date } = req.body;  // Expects date in 'DD-MM-YY' format
-    const formattedDate = moment(date, 'DD-MM-YY').format('DD-MM-YY');  // Convert for querying
+    const { date } = req.body;  // Expects date in 'YYYY-MM-DD' format
+    const formattedDate = moment(date, 'YYYY-MM-DD').format('YYYY-MM-DD');  // Convert for querying
 
     try {
         const attendance = await Attendee.findOneAndDelete({ date: formattedDate });
 
         if (!attendance) {
-            return res.status(404).send('No attendance found for the specified date');
+            return res.status(404).send({ success: false, message: 'No attendance found for the specified date' });
         }
 
-        res.status(200).send('Attendance sheet deleted successfully');
+        res.status(200).send({ success: true, message: 'Attendance sheet deleted successfully' });
     } catch (error) {
         console.error('Error deleting attendance:', error);
         res.status(500).send('Internal server error');
@@ -629,14 +651,14 @@ exports.deleteSingleDateAttendanceSheet = async (req, res) => {
 };
 
 exports.delete2YearsOldAttendance = async (req, res) => {
-    const { startDate, endDate } = req.query; // Expects dates in 'DD-MM-YY' format
+    const { startDate, endDate } = req.query; // Expects dates in 'YYYY-MM-DD' format
 
     // Validate and format dates
-    const formattedStartDate = startDate ? moment(startDate, 'DD-MM-YY').format('DD-MM-YY') : null;
-    const formattedEndDate = endDate ? moment(endDate, 'DD-MM-YY').format('DD-MM-YY') : null;
+    const formattedStartDate = startDate ? moment(startDate, 'YYYY-MM-DD').format('YYYY-MM-DD') : null;
+    const formattedEndDate = endDate ? moment(endDate, 'YYYY-MM-DD').format('YYYY-MM-DD') : null;
 
     if (!formattedStartDate || !formattedEndDate) {
-        return res.status(400).send('Both startDate and endDate are required in DD-MM-YY format');
+        return res.status(400).send('Both startDate and endDate are required in YYYY-MM-DD format');
     }
 
     try {
@@ -664,8 +686,8 @@ exports.delete2YearsOldAttendance = async (req, res) => {
 // automation
 // auto check the attendance has created or not
 cron.schedule('0 23 * * *', async () => {
-    const formattedDate = moment().format('DD-MM-YY'); // Format for weekend
-    const dateToday = moment().format('DD-MM-YY'); // Use same format for consistency
+    const formattedDate = moment().format('YYYY-MM-DD'); // Format for weekend
+    const dateToday = moment().format('YYYY-MM-DD'); // Use same format for consistency
 
     try {
         let attendance = await Attendee.findOne({ date: dateToday });
@@ -691,8 +713,8 @@ cron.schedule('0 23 * * *', async () => {
 
 // auto check friday as a weekend day
 cron.schedule('0 1 * * 5', async () => {
-    const formattedDate = moment().format('DD-MM-YY'); // Format for weekend
-    const dateToday = moment().format('DD-MM-YY'); // Use same format for consistency
+    const formattedDate = moment().format('YYYY-MM-DD'); // Format for weekend
+    const dateToday = moment().format('YYYY-MM-DD'); // Use same format for consistency
 
     try {
         let attendance = await Attendee.findOne({ date: dateToday });
@@ -717,8 +739,8 @@ cron.schedule('0 1 * * 5', async () => {
 
 // Scheduled job to delete attendance records older than 2 years or 1 year and 6 months
 cron.schedule('0 0 1 * *', async () => { // This will run at midnight on the 1st of every month
-    const twoYearsAgo = moment().subtract(2, 'years').format('DD-MM-YY');
-    // const oneYearSixMonthsAgo = moment().subtract(1, 'years').subtract(6, 'months').format('DD-MM-YY');
+    const twoYearsAgo = moment().subtract(2, 'years').format('YYYY-MM-DD');
+    // const oneYearSixMonthsAgo = moment().subtract(1, 'years').subtract(6, 'months').format('YYYY-MM-DD');
 
     try {
         // Delete records older than 2 years

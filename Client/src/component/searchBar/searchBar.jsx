@@ -37,7 +37,7 @@ const SearchBar = ({ data, setData, placeholder, searchTypes = ['email'] }) => {
                     onChange={handleDataFilter}
                     type="text"
                     title={`Just Type ${placeholder ? placeholder : ''}`}
-                    className='py-2 px-4 border-2 rounded-full w-full'
+                    className='py-2 px-4 border-2 rounded-full w-full shadow-md'
                     placeholder={`Search By ${placeholder ? placeholder : ''} ...`}
                 />
                 <select

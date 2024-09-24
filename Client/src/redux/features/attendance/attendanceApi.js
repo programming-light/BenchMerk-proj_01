@@ -1,6 +1,6 @@
 import { baseApi } from "../baseApi/baseApi";
 
-const attendanceApi = baseApi.enhanceEndpoints({ addTagTypes: ['attendance'] }).injectEndpoints({
+const attendanceApi = baseApi.enhanceEndpoints({ addTagTypes: ['attendance', 'weekend'] }).injectEndpoints({
     endpoints: builder => ({
         getAllAttendee: builder.query({
             query: (query) => query ? `attendance?cDate=${query}` : "attendance",
@@ -22,11 +22,15 @@ const attendanceApi = baseApi.enhanceEndpoints({ addTagTypes: ['attendance'] }).
             }),
         }),
         checkIsWeekend: builder.mutation({
-            query: () => ({
+            query: (body) => ({
                 url: `/attendance/is-weekend`,
-                method: 'GET',
+                body
             }),
-            providesTags: ['attendance']
+            providesTags: ['attendance', 'weekend']
+        }),
+        getIsWeekend: builder.query({
+            query: (date) => `/attendance/is-weekend${date ? '?date=' + date : ''}`,
+            providesTags: ['attendance', 'weekend']
         }),
         requestForAttendance: builder.mutation({
             query: (body) => ({
@@ -35,6 +39,14 @@ const attendanceApi = baseApi.enhanceEndpoints({ addTagTypes: ['attendance'] }).
                 body
             }),
             invalidatesTags: ['attendance']
+        }),
+        setTodayWeekend: builder.mutation({
+            query: (body) => ({
+                url: '/attendance/set-weekend',
+                method: 'POST',
+                body
+            }),
+            invalidatesTags: ['attendance', 'weekend']
         }),
         postAttendee: builder.mutation({
             query: (body) => ({
@@ -61,6 +73,14 @@ const attendanceApi = baseApi.enhanceEndpoints({ addTagTypes: ['attendance'] }).
             }),
             invalidatesTags: ["attendance"]
         }),
+        deleteAttendanceSheet: builder.mutation({
+            query: (body) => ({
+                url: `attendance/attendance-sheet/delete`,
+                method: 'DELETE',
+                body
+            }),
+            invalidatesTags: ["attendance"]
+        }),
 
         getSingleAttendee: builder.mutation({
             query: (id) => ({
@@ -74,5 +94,5 @@ const attendanceApi = baseApi.enhanceEndpoints({ addTagTypes: ['attendance'] }).
 })
 
 
-export const { useGetAllAttendeeQuery, useGetSingleUserMonthlyAttendanceQuery, useRequestForAttendanceMutation, useCheckIsWeekendMutation, usePostAttendeeMutation, useUpdateAttendeeMutation, useFetchSingleUserMonthlyAttendanceMutation,
-    useGetAllUserMonthlyAttendanceQuery, useDeleteAttendeeMutation } = attendanceApi
+export const { useGetAllAttendeeQuery, useSetTodayWeekendMutation, useGetIsWeekendQuery, useGetSingleUserMonthlyAttendanceQuery, useRequestForAttendanceMutation, useCheckIsWeekendMutation, usePostAttendeeMutation, useUpdateAttendeeMutation, useFetchSingleUserMonthlyAttendanceMutation,
+    useGetAllUserMonthlyAttendanceQuery, useDeleteAttendeeMutation, useDeleteAttendanceSheetMutation } = attendanceApi

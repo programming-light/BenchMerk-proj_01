@@ -4,7 +4,7 @@ import React from 'react';
 
 import { Controller } from 'react-hook-form';
 
-const ToggleSwitch = ({ control, name, labelBefore, labelAfter, onChangeCustom }) => {
+const ToggleSwitch = ({ control, name, labelBefore, labelAfter, onChangeCustom, dispatch }) => {
     return (
         <div className="flex items-center gap-2">
             <Controller
@@ -18,7 +18,12 @@ const ToggleSwitch = ({ control, name, labelBefore, labelAfter, onChangeCustom }
                             onCheckedChange={(checked) => {
                                 onChange(checked);
                                 if (onChangeCustom) {
-                                    onChangeCustom(checked);
+                                    if(dispatch){
+                                        dispatch(onChangeCustom(checked))
+                                    }else{
+    
+                                        onChangeCustom(checked);
+                                    }
                                 }
                             }}
                             className="w-10 h-5"

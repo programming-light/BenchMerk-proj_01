@@ -16,9 +16,6 @@ const SelfAttendance = () => {
     const [attendance, setAttendance] = React.useState(data?.data || [])
     const [todaysPresent, setTodaysPresent] = React.useState({})
     const [isEditing, setIsEditing] = React.useState(false);
-    if (data && data.success === false) {
-        return <div>{data.message}</div>;
-    }
 
     React.useEffect(() => {
         fetchData({ date, id: user?._id })
