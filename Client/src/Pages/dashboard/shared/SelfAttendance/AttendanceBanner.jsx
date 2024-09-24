@@ -60,24 +60,21 @@ const getRandomVerse = (verses, previousVerse) => {
     return randomVerse;
 };
 
-const AttendanceBanner = ({ todaysReport, user, isAdmin }) => {
+const AttendanceBanner = ({ todaysReport = {}, user, isAdmin }) => {
     const { data: isWeekendChecking } = useGetIsWeekendQuery();
-    console.log("🚀 ~ AttendanceBanner ~ isWeekendChecking:", isWeekendChecking?.data?.isWeekend)
     const [requestForAttendance] = useRequestForAttendanceMutation();
     const [weekend, setWeekend] = useState(null);
-    const { present } = todaysReport;
+    const { present, presents } = todaysReport;
+    console.log("🚀 ~ AttendanceBanner ~ todaysReport:", todaysReport)
     const [verse, setVerse] = useState('');
-    console.log("🚀 ~ AttendanceBanner ~ weekend:", weekend)
-    const today = new Date()
-    const [isSameDate, setIsSameDate] = useState(false)
+    const today = new Date();
+    const [isSameDate, setIsSameDate] = useState(false);
 
-
-    // Set relevant verse based on the attendance status
     const handleDynamicVerse = () => {
         let selectedVerse;
         if (weekend) {
             selectedVerse = getRandomVerse(weekendVerses, verse);
-        } else if (!present) {
+        } else if (!present || !presents) {
             selectedVerse = getRandomVerse(absentVerses, verse);
         } else {
             selectedVerse = getRandomVerse(presentVerses, verse);
@@ -85,75 +82,49 @@ const AttendanceBanner = ({ todaysReport, user, isAdmin }) => {
         setVerse(selectedVerse);
     };
 
-
-
     const handleRequest = async () => {
         if (user?._id && !isSameDate) {
-            const result = await requestForAttendance({ user_id: user?._id }).unwrap()
+            const result = await requestForAttendance({ user_id: user?._id }).unwrap();
             if (result?.success) {
-                encryptDataAndStore('requestAt', result?.data)
-                setIsSameDate(true)
-                toast({ title: 'Entry Time: ' + result?.data?.entry_time, description: result?.message })
+                encryptDataAndStore('requestAt', result?.data);
+                setIsSameDate(true);
+                toast({ title: 'Entry Time: ' + result?.data?.entry_time, description: result?.message });
             } else {
-                toast({ variant: 'destructive', title: result?.message })
+                toast({ variant: 'destructive', title: result?.message });
             }
         }
+    };
 
-    }
-
-
-    // Detect if today is the weekend (Saturday or Sunday)
-    const getWeekend = async () => {
-        const isWeekend = isWeekendChecking?.data?.isWeekend
-        if (isWeekend) {
-            setWeekend(isWeekend)
-            toast({ className: 'bg-blue-500 text-white', title: isWeekendChecking?.message })
+    const checkRequestDate = () => {
+        const requestAt = decryptDataFromStore('requestAt') || {};
+        if (requestAt?.date) {
+            const storedDate = new Date(requestAt?.date).toISOString().split('T')[0];
+            const currentDate = today.toISOString().split('T')[0];
+            setIsSameDate(storedDate === currentDate);
         } else {
-            setWeekend(isWeekend)
-            toast({ variant: 'destructive', title: isWeekendChecking?.message })
+            localStorage.removeItem('requestAt');
         }
-    }
+    };
+
     useEffect(() => {
         if (isWeekendChecking) {
-            setWeekend(isWeekendChecking?.data?.isWeekend)
-            console.log("weekend: ", weekend, isWeekendChecking?.data?.isWeekend)
-        }
-        const day = today.getDay(); // 0 = Sunday, 6 = Saturday
-        if (Object.keys(todaysReport).length === 0) {
-            const req = decryptDataFromStore('requestAt') || {}
-            if (req?.date) setIsSameDate(new Date(req?.date).toISOString().split('T')[0] === today.toISOString().split('T')[0])
-            else localStorage.removeItem('requestAt')
-
-            if (weekend !== null && !isSameDate) getWeekend();
-        }
-        if (day === 5) {
-            setWeekend(true);
-        } else {
-            setWeekend(false);
-        }
-
-    }, [todaysReport, isWeekendChecking]);
-
-    useEffect(() => {
-        if (isWeekendChecking && weekend !== isWeekendChecking?.data?.isWeekend) {
             setWeekend(isWeekendChecking?.data?.isWeekend);
+            checkRequestDate();
         }
-    }, [isWeekendChecking]);
+    }, [isWeekendChecking, todaysReport]);
 
     useEffect(() => {
-        if (!verse) {
-            handleDynamicVerse();
-        }
-    }, [weekend, present]);
+        handleDynamicVerse();
+    }, [weekend, present, presents]);
 
     return (
         <div
-            className={`w-full mx-auto p-4 rounded-lg shadow-lg ${weekend ? 'bg-blue-100' : present ? 'bg-green-100' : 'bg-red-100'
+            className={`w-full mx-auto p-4 rounded-lg shadow-lg ${weekend ? 'bg-blue-100' : (present || presents) ? 'bg-green-100' : 'bg-red-100'
                 } flex flex-col gap-4 lg:flex-row items-center justify-between`}
         >
             <div className="flex flex-col">
-                <h2 className={`text-lg font-bold ${weekend ? 'text-blue-800' : present ? 'text-green-800' : 'text-red-800'}`}>
-                    Hey {user?.name || "User"}, {weekend ? 'It’s the weekend!' : present ? 'You are present today!' : 'You are absent today!'}
+                <h2 className={`text-lg font-bold ${weekend ? 'text-blue-800' : (present || presents) ? 'text-green-800' : 'text-red-800'}`}>
+                    Hey {user?.name || "User"}, {weekend ? 'It’s the weekend!' : (present || presents) ? 'You are present today!' : 'You are absent today!'}
                 </h2>
 
                 {weekend ? (
@@ -165,7 +136,7 @@ const AttendanceBanner = ({ todaysReport, user, isAdmin }) => {
                             {verse}
                         </p>
                     </>
-                ) : present ? (
+                ) : (present || presents) ? (
                     <>
                         <p className="text-gray-700">
                             Good job! Keep up the consistent attendance.
@@ -186,11 +157,11 @@ const AttendanceBanner = ({ todaysReport, user, isAdmin }) => {
                 )}
             </div>
 
-            {(!weekend && !present && !isAdmin) && (
+            {(!weekend && !(present || presents) && !isAdmin) && (
                 <button
-                    className={` ml-auto lg:ml-4  iconButton  text-nowrap  rounded-lg shadow transition duration-300 ${isSameDate ? 'bg-muted border-thardary text-gray-500' : 'btn-primary'} `}
-                    onClick={() => handleRequest()}
-                    disabled={isSameDate && !present}
+                    className={`ml-auto lg:ml-4 iconButton text-nowrap rounded-lg shadow transition duration-300 ${isSameDate ? 'bg-muted border-thardary text-gray-500' : 'btn-primary'}`}
+                    onClick={handleRequest}
+                    disabled={isSameDate && !(present || presents)}
                 >
                     <RiMessage3Fill />
                     {isSameDate ? 'Request Pending' : 'Request Attendance'}

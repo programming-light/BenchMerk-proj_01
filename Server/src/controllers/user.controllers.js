@@ -29,7 +29,7 @@ let htmlTemplate = fs.readFileSync(templatePath, 'utf8');
 
 exports.getUsers = async (req, res) => {
   try {
-    const users = await User.find().select({ 
+    const users = await User.find().select({
       __v: 0,
       passingYear: 0,
       password: 0,
@@ -86,6 +86,7 @@ exports.loginUser = async (req, res) => {
 exports.postUsers = async (req, res) => {
   try {
     const { name, email, password, job } = req.body;
+    console.log("🚀 ~ exports.postUsers= ~ req.body:", req.body)
 
     if (email) {
       try {

@@ -189,9 +189,9 @@ const EditProjects = () => {
                             >
                                 {settings?.isHeroSlider ? <RiSlideshowFill title="Hero Slider || click to disable" className="text-primary" /> : <RiSlideshowLine title="Hero Slider || click to Enable" className="text-thardary" />}
                             </button>
-                            <button onClick={() => handleDetailsButton(_id)} className="text-2xl" title="Details">
+                            {/* <button onClick={() => handleDetailsButton(_id)} className="text-2xl" title="Details">
                                 <TbListDetails />
-                            </button>
+                            </button> */}
                             <button onClick={() => navigate("/projects/" + _id)} className="text-2xl text-blue-600" title="Project Link">
                                 <RiExternalLinkLine />
                             </button>

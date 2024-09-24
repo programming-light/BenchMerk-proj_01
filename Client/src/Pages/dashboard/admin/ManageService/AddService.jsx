@@ -1,3 +1,4 @@
+import { MdSaveAs } from "react-icons/md";
 import { MdDelete } from "react-icons/md";
 import { TbSubtask } from "react-icons/tb";
 import { MdOutlinePostAdd } from "react-icons/md";
@@ -8,7 +9,7 @@ import React, { useEffect, useState } from 'react';
 import DropBoxUploadFileChooser from "@/component/DropBBox/DropBoxChooser";
 import { ImCloudUpload } from "react-icons/im";
 import { decryptDataFromStore, encryptDataAndStore } from "@/utility/encryptAnDycript";
-import { usePostServiceMutation } from "@/redux/features/service/serviceApi";
+import { useGetSingleServiceQuery, usePostServiceMutation, useUpdateServiceMutation } from "@/redux/features/service/serviceApi";
 import Loading from "@/component/Loading/Loading";
 import LazyImage from "@/component/LazyLoader/LazyImage";
 import { uploadImagesToImgBB } from "@/utility/ImgBBUploader";
@@ -16,12 +17,15 @@ import { RxUpdate } from "react-icons/rx";
 import Uploading from "@/component/Uploading/Uploading";
 import { ConvertToImgLink } from "@/utility/ConvertToLink";
 import { toast } from "@/components/ui/use-toast";
+import { useParams } from "react-router-dom";
+import { BiArrowBack } from "react-icons/bi";
 
 const AddService = () => {
   const [thumbnailPrev, setThumbnailPrev] = useState(null);
   const [thumbLoading, setThumbLoading] = useState(false);
   const thumbnailRef = React.useRef(null);
-
+  const { id } = useParams()
+  const { data, isLoading: dataLoading } = useGetSingleServiceQuery(id, { skip: !id })
   const [service, setService] = useState({
     title: '',
     thumbnail: '',
@@ -31,6 +35,7 @@ const AddService = () => {
   });
 
   const [postService, { isLoading }] = usePostServiceMutation();
+  const [updateService, { isLoading: uIsLoading }] = useUpdateServiceMutation();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -89,16 +94,13 @@ const AddService = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    if (thumbnailPrev) {
-      const result = await postService(service).unwrap();
-
-      if (result) {
-        toast({
-          title: result?.message,
-          variant: result?.success ? '' : 'destructive',
-        });
-
+    let result;
+    if (id) {
+      const data = { id, body: service }
+      result = await updateService(data).unwrap()
+    } else {
+      if (thumbnailPrev) {
+        result = await postService(service).unwrap()
         // Clear form fields and thumbnail preview
         setService({
           title: '',
@@ -113,6 +115,13 @@ const AddService = () => {
         if (thumb) setThumbnailPrev(null);
       }
     }
+
+    if (result) {
+      toast({
+        title: result?.message,
+        variant: result?.success ? '' : 'destructive',
+      });
+    }
   };
 
   useEffect(() => {
@@ -120,8 +129,22 @@ const AddService = () => {
     if (thumb) setThumbnailPrev(thumb);
   }, []);
 
+  useEffect(() => {
+    if (id && data?.success) {
+      setService(data?.data)
+      setThumbnailPrev(data?.data?.thumbnail)
+    }
+  }, [id, data]);
+
+  if (dataLoading) return <Loading />;
+
+
   return (
     <form onSubmit={handleSubmit} className="bg-white myContainer rounded-lg shadow-md mt-4">
+      {id && <div className="flex  justify-between gap-2 w-full">
+        <h1 className="text-center  text-lg text-primary font-bold underline">Update {data?.data?.title}</h1>
+        <button type="button" onClick={() => history.back()} className="iconButton btn-primary ml-auto"><BiArrowBack /> Back</button>
+      </div>}
       <div className="xl:flex gap-1">
         {/* Thumbnail Section */}
         <div className="w-full xl:w-[60%] mt-5">
@@ -142,7 +165,7 @@ const AddService = () => {
                   className={'w-full h-full absolute z-20 top-0 left-0'}
                 />
                 <RxUpdate className="text-thardary z-50 absolute bg-white rounded-full p-1 top-2 left-2" size={20} />
-                <MdDelete onClick={() => { setThumbnailPrev(null); window.open(thumbnailPrev?.delete, '_blank'); encryptDataAndStore('thumb', '') }} className="text-thardary z-50 absolute bg-white rounded-full p-1 top-2 right-2" size={20} />
+                {!id && <MdDelete onClick={() => { setThumbnailPrev(null); window.open(thumbnailPrev?.delete, '_blank'); encryptDataAndStore('thumb', '') }} className="text-thardary z-50 absolute bg-white rounded-full p-1 top-2 right-2" size={20} />}
               </>
             )}
             {thumbLoading ? (
@@ -299,9 +322,9 @@ const AddService = () => {
         <button
           type="submit"
           className="iconButton bg-primary  ml-auto  text-fourth mb-3 shadow-md"
-          disabled={isLoading}
+          disabled={isLoading || uIsLoading}
         >
-          {isLoading ? <Loading /> : <AiOutlineSubnode size={25} />} Submit
+          {(isLoading || uIsLoading) ? <Loading /> : id ? <MdSaveAs /> : <AiOutlineSubnode size={25} />} {id ? 'Update' : 'Submit'}
         </button>
       </div>
     </form>

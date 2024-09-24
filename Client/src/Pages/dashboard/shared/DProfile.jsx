@@ -216,52 +216,54 @@ const DProfile = () => {
                             <p className="mt-1 text-gray-700">{phone}</p>
                         )}
                     </div>
-                    <div>
-                        <label className="text-gray-700 font-semibold">Education</label>
-                        {isEditing ? (
-                            <>
-                                {fields.map((item, index) => (
-                                    <div key={item.id} className="flex gap-2 mb-2">
-                                        <input
-                                            {...register(`education.${index}.name`)}
-                                            placeholder="Institute Name"
-                                            className="shadow-sm input flex-auto min-w-[250px]"
-                                        />
-                                        <input
-                                            {...register(`education.${index}.passingYear`)}
-                                            placeholder="Year"
-                                            className="shadow-sm input flex-1 min-w-16 w-10 "
-                                        />
-                                        <button
-                                            type="button"
-                                            onClick={() => remove(index)}
-                                            className="text-red-500 hover:text-red-700"
-                                        >
-                                            <RiDeleteBack2Fill size={20} />
-                                        </button>
-                                    </div>
-                                ))}
-                                <button
-                                    type="button"
-                                    onClick={() => append({ name: '', passingYear: '' })}
-                                    className="text-primary block"
-                                >
-                                    <MdAddCard size={20} />
-                                </button>
-                            </>
-                        ) : (
-                            <div>
-                                {education.map((edu, index) => (
-                                    <div key={index} className="mt-1 text-gray-700">
-                                        {edu.name} - {edu.passingYear}
-                                    </div>
-                                ))}
-                            </div>
-                        )}
-                    </div>
+
                 </div>
 
-                {isEditing && (
+
+                <div className="w-full">
+                    <label className="text-gray-700 font-semibold">Education</label>
+                    {isEditing ? (
+                        <>
+                            {fields.map((item, index) => (
+                                <div key={item.id} className="flex w-full gap-2 mb-2">
+                                    <input
+                                        {...register(`education.${index}.name`)}
+                                        placeholder="Institute Name"
+                                        className="shadow-sm input flex-auto w-full min-w-[250px]"
+                                    />
+                                    <input
+                                        {...register(`education.${index}.passingYear`)}
+                                        placeholder="Year"
+                                        className="shadow-sm input flex-1 min-w-16 w-10 "
+                                    />
+                                    <button
+                                        type="button"
+                                        onClick={() => remove(index)}
+                                        className="text-red-500 hover:text-red-700"
+                                    >
+                                        <RiDeleteBack2Fill size={20} />
+                                    </button>
+                                </div>
+                            ))}
+                            <button
+                                type="button"
+                                onClick={() => append({ name: '', passingYear: '' })}
+                                className="text-primary block"
+                            >
+                                <MdAddCard size={20} />
+                            </button>
+                        </>
+                    ) : (
+                        <div>
+                            {education.map((edu, index) => (
+                                <div key={index} className="mt-1 text-gray-700">
+                                    {edu.name} - {edu.passingYear}
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                </div>
+                {/* {isEditing && (
                     <div className="mb-4 mt-9">
                         <button
                             type="button"
@@ -271,9 +273,9 @@ const DProfile = () => {
                             {showAdvanced ? 'Hide Advanced' : 'Advanced'}
                         </button>
                     </div>
-                )}
+                )} */}
 
-                {isEditing && showAdvanced && (
+                {/* {isEditing && showAdvanced && (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div>
                             <label className="text-gray-700 font-semibold">Password</label>
@@ -292,7 +294,7 @@ const DProfile = () => {
                             />
                         </div>
                     </div>
-                )}
+                )} */}
 
                 {isEditing && (
                     <div className="my-4">

@@ -47,6 +47,7 @@ import { ConvertToImgLink } from "@/utility/ConvertToLink";
 import { Player } from "@lottiefiles/react-lottie-player";
 import { uploadImagesToImgBB } from "@/utility/ImgBBUploader";
 import Uploading from "@/component/Uploading/Uploading";
+import ToggleSwitch from "@/component/Switch/ToogleSwitch";
 
 const AddProject = ({ }) => {
     const { id } = useParams()
@@ -87,10 +88,8 @@ const AddProject = ({ }) => {
     } = useSelector((state) => state.addProjectSlice);
 
 
-    const [thumbnail, setThumbnail] = useState(null);
-    const [defaultService, setDefaultService] = useState("select");
+    const [defaultService, setDefaultService] = useState("");
     const [uploadedPVideo, setUploadedPVideo] = useState(null);
-    const [imageFile, setImageFile] = useState([]);
     const members = user?.data?.map((u) => ({ _id: u?._id, name: u?.name, profilePicture: u?.avatar ? u?.avatar : 'https://i.ibb.co/GR2MfXf/vecteezy-hand-drawnman-avatar-profile-icon-for-social-networks.jpg' }))
     // refs
     const thumbnailRef = useRef(null);
@@ -99,8 +98,14 @@ const AddProject = ({ }) => {
 
     // dropdowns data
 
-    const { register, handleSubmit, reset, watch, formState } = useForm();
-    const { isDirty } = formState
+    const { register, handleSubmit, reset, watch, formState, control } = useForm({
+        defaultValues: {
+            isFeatured: true,
+            isHeroSlider: false,
+            is3dModel: false
+        }
+    });
+    const { isDirty, errors } = formState
     const projectName = watch('projectName')
     const shortDes = watch('shortDes')
     const tags = watch('tags')
@@ -114,9 +119,8 @@ const AddProject = ({ }) => {
         setThumbLoading(true)
         if (thumbFile) {
             const url = await uploadImagesToImgBB(thumbFile)
-            decryptDataFromStore('thumb')
-            dispatch(setThumbnailPrev(url))
-            // setThumbnail(thumbFile)
+            encryptDataAndStore('thumb', url[0])
+            dispatch(setThumbnailPrev(url[0]))
         }
         setThumbLoading(false)
     }
@@ -267,77 +271,102 @@ const AddProject = ({ }) => {
 
 
     const onSubmit = async (data) => {
-        const cont = contributors?.map(u => ({ _id: u?._id }))
+        if (Object.keys(errors).length === 0) {
+            const cont = contributors?.map(u => ({ _id: u?._id }))
 
-        const projectData = {
-            project_name: data?.projectName,
-            service: data?.service,
-            subtitle: data?.subtitle,
-            short_description: data?.shortDes,
-            sector: data?.sector,
-            sub_sector: data?.sub_sector,
-            about_project: {
-                city: data?.city,
-                region: data?.region,
-                fullAddress: data?.fullAddress,
-                budget: data?.budget,
-                size: data?.size,
-                year_completed: data?.yearCompleted,
-                description: data?.aboutProject,
-                amenities: data?.amenities?.split(',')
-            },
-            contributors: cont.map(contributor => ({ _id: contributor?._id })),
-            client_challenge_des: data?.approachSolutionDes,
-            approach_and_solution_des: data?.approachSolutionDes,
-            about_description: data?.aboutProject,
-            client: {
-                name: data?.clientName,
-                title: data?.clientDesignation,
-                number: data?.clientNumber,
-                feedback: data?.customerFeedback
-            },
-            // project_images: imagePreview?.map(p => p?.url?.replace('https://dl.dropboxusercontent.com/scl/fi/', '')),
-            project_images: imagePreview?.map(p => p?.url),
-            // thumbnail: thumbnailPrev?.replace('https://dl.dropboxusercontent.com/scl/fi/', ''),
-            thumbnail: thumbnailPrev,
-            project_video: ytUploadedVideoId,
-            three_d_image: p3dModel,
-            settings: {
-                status: status,
-                project_status: projectStatus,
-                isFeatured: isFeatured,
-                is3dModel: is3dModel,
-                isHeroSlider: false,
+            if (!thumbnailPrev?.url) {
+                toast({
+                    title: 'Please Upload a Thumbnail',
+                    variant: 'destructive'
+                })
+                return
+            }
+            const projectData = {
+                project_name: data?.projectName,
+                service: data?.service,
+                subtitle: data?.subtitle,
+                short_description: data?.shortDes,
+                sector: data?.sector,
+                sub_sector: data?.sub_sector,
+                about_project: {
+                    city: data?.city,
+                    region: data?.region,
+                    fullAddress: data?.fullAddress,
+                    budget: data?.budget,
+                    size: data?.size,
+                    year_completed: data?.yearCompleted,
+                    description: data?.aboutProject,
+                    amenities: data?.amenities?.split(',')
+                },
+                contributors: cont.map(contributor => ({ _id: contributor?._id })),
+                client_challenge_des: data?.approachSolutionDes,
+                approach_and_solution_des: data?.approachSolutionDes,
+                about_description: data?.aboutProject,
+                client: {
+                    name: data?.clientName,
+                    title: data?.clientDesignation,
+                    number: data?.clientNumber,
+                    feedback: data?.customerFeedback
+                },
+                // project_images: imagePreview?.map(p => p?.url?.replace('https://dl.dropboxusercontent.com/scl/fi/', '')),
+                project_images: imagePreview?.map(p => p?.url) || [],
+                // thumbnail: thumbnailPrev?.replace('https://dl.dropboxusercontent.com/scl/fi/', ''),
+                thumbnail: thumbnailPrev?.url,
+                project_video: ytUploadedVideoId,
+                three_d_image: data?.is3dModel ? p3dModel : '',
+                settings: {
+                    status: status,
+                    project_status: projectStatus,
+                    isFeatured: data?.isFeatured,
+                    is3dModel: data?.is3dModel,
+                    isHeroSlider: data?.isHeroSlider,
 
+                }
+            };
+            console.log("🚀 ~ onSubmit ~ projectData:", projectData)
+
+            let result
+            if (id) {
+                result = await updateProject({ id, data: { ...projectData } })
+            } else {
+                result = await postProject(projectData)
+            }
+            if (result?.data?.success) {
+                reset();
+                toast({
+                    title: result?.data?.message,
+                    description: `You May ${id ? "Update" : "Submit"} another Project`
+                })
+                dispatch(setP3dModel({}))
+                dispatch(setImagePreview([]))
+                dispatch(setYtUploadedId(''))
+                dispatch(setProjectVideoURL(''))
+                dispatch(setContributorsAll([]))
+                dispatch(setThumbnailPrev(''))
+                setUploadedPVideo('')
+                localStorage.removeItem("model3d")
+                localStorage.removeItem("sImgP")
+                localStorage.removeItem("contributors")
+                localStorage.removeItem("videoId")
+                localStorage.removeItem("thumb")
+
+                // encryptDataAndStore('sImgP', [])
+                // encryptDataAndStore("thumb", '')
+                // encryptDataAndStore('videoId', '')
+                // encryptDataAndStore("contributors", [])
+            }
+
+        } else {
+            // Show a toast for each error field
+            for (let errorField in errors) {
+                toast({
+                    title: `${errorField.charAt(0).toUpperCase() + errorField.slice(1)} is required`,
+                    description: "Please fill out the required field.",
+                    variant: "destructive", // Optional: to style the toast differently
+                });
             }
         };
-
-        let result
-        if (id) {
-            result = await updateProject({ id, data: { ...projectData } })
-        } else {
-            result = await postProject(projectData)
-        }
-        if (result?.data?.success) {
-            reset();
-            toast({
-                title: result?.data?.message,
-                description: `You May ${id ? "Update" : "Submit"} another Project`
-            })
-
-            encryptDataAndStore('sImgP', [])
-            dispatch(setImagePreview([]))
-            encryptDataAndStore("thumb", '')
-            dispatch(setThumbnailPrev(''))
-            encryptDataAndStore('videoId', '')
-            dispatch(setYtUploadedId(''))
-            dispatch(setProjectVideoURL(''))
-            setUploadedPVideo('')
-            decryptDataFromStore("")
-            dispatch(setContributorsAll([]))
-            encryptDataAndStore("contributors", [])
-        }
-    };
+    }
 
     useEffect(() => {
         const handleBeforeUnload = (event) => {
@@ -370,6 +399,7 @@ const AddProject = ({ }) => {
 
         const thumb = decryptDataFromStore("thumb")
         if (thumb) dispatch(setThumbnailPrev(thumb))
+        console.log("🚀 ~ useEffect ~ thumb:", thumb)
 
         const contributors = decryptDataFromStore("contributors")
         if (contributors) dispatch(setContributorsAll(contributors))
@@ -454,7 +484,7 @@ const AddProject = ({ }) => {
                         {thumbnailPrev && (
                             <>
                                 <img
-                                    src={ConvertToImgLink(thumbnailPrev)}
+                                    src={ConvertToImgLink(thumbnailPrev?.url || thumbnailPrev)}
                                     loading="lazy"
                                     onLoad={() => setThumbLoading(false)}  // Set thumbLoading to false after the image is loaded
                                     onError={() => setThumbLoading(false)} // Handle any image load error
@@ -529,7 +559,7 @@ const AddProject = ({ }) => {
                     {/* status */}
                     <div className="shadow-sm bg-muted/10 w-full p-3 mt-2 font-semibold text-sm rounded-md border border-gray-300">
                         <div className="flex items-center justify-between gap-3">
-                            <label htmlFor="isFeatured">Status</label>
+                            <label>Status</label>
                             <select onChange={e => setStatus(e.target.value)} className="border-none outline-none pl-4">
                                 {allStatus?.map(stat => <option key={stat} className="pr-4" defaultChecked={status} defaultValue={status}>{stat}</option>)}
                             </select>
@@ -538,7 +568,7 @@ const AddProject = ({ }) => {
                     {/* project status */}
                     <div className="shadow-sm bg-muted/10 w-full p-3 mt-1 font-semibold text-sm rounded-md border border-gray-300">
                         <div className="flex items-center justify-between gap-3">
-                            <label htmlFor="isFeatured">Project Status</label>
+                            <label>Project Status</label>
                             <select onChange={e => setStatus(e.target.value)} className="border-none outline-none pr-2 pl-4">
                                 {allProjectStatus?.map(stat => <option key={stat} className="" defaultChecked={projectStatus} defaultValue={projectStatus}>{stat}</option>)}
                             </select>
@@ -548,22 +578,15 @@ const AddProject = ({ }) => {
                     <div className="shadow-sm bg-muted/10 w-full p-3 mt-1 font-semibold text-sm rounded-md border border-gray-300">
                         <div className="flex items-center justify-between gap-3">
                             <label htmlFor="isFeatured">Featured Project</label>
-                            <CSwitch
-                                id="isFeatured"
-                                defaultCheck={isFeatured}
-                                functionName={setIsFeatured}
-                            />
+                            <ToggleSwitch control={control} onChangeCustom={setIsFeatured} name={'isFeatured'} />
+
                         </div>
                     </div>
                     {/* Project Video available */}
                     <div className="shadow-sm bg-muted/10 w-full p-3 mt-1 font-semibold text-sm rounded-md border border-gray-300">
                         <div className="flex items-center justify-between gap-3">
-                            <label htmlFor="isFeatured">Project Video</label>
-                            <CSwitch
-                                id="isProjectVideo"
-                                defaultCheck={isProjectVideo}
-                                functionName={setIsProjectVideo}
-                            />
+                            <label htmlFor="isFeatured">Hero Slider</label>
+                            <ToggleSwitch control={control} onChangeCustom={setIsProjectVideo} name={'isHeroSlider'} />
                         </div>
                     </div>
                     {/* is3dMode available */}
@@ -574,12 +597,7 @@ const AddProject = ({ }) => {
                                 dispatch(setP3dModel(...e))
                                 encryptDataAndStore("model3d", ...e)
                             }} setFiles={setP3dModel} />}
-
-                            <CSwitch
-                                id="is3dMode"
-                                defaultCheck={is3dModel}
-                                functionName={setIs3dModel}
-                            />
+                            <ToggleSwitch control={control} onChangeCustom={setIs3dModel} dispatch={dispatch} name={'is3dModel'} />
                         </div>
                     </div>
 
@@ -598,7 +616,7 @@ const AddProject = ({ }) => {
                                 <input title="Project Name" className="input" defaultValue={projectName || uData?.project_name}   {...register('projectName', { required: true })} type="text" placeholder="Project Name" />
                                 <select {...register("service", { required: true })} defaultChecked={defaultService} defaultValue={defaultService} className="outline-none primary border-b-2 ">
                                     {!id && <option disabled value={"select"}>Select a Service</option>}
-                                    {services?.map(ser => <option key={ser?._id} defaultChecked={defaultService} defaultValue={defaultService} value={ser?._id}>{ser?.title}</option>)}
+                                    {services?.map(ser => <option key={ser?._id} defaultChecked={defaultService} value={ser?._id}>{ser?.title}</option>)}
 
                                 </select>
 
@@ -630,8 +648,8 @@ const AddProject = ({ }) => {
                                     title="Upload Video "
                                     description="The task has been successfully completed."
                                     content={<div className="relative ">
-                                        {projectVideoURL && <RxUpdate onClick={handleUploadVideo} size={30} className="text-thardary cursor-pointer top-2 z-40 left-2 rounded-full bg-muted border-thardary border p-2 absolute" />}
-                                        {projectVideoURL && <video src={projectVideoURL} controls className={' rounded-md mb-1 w-full h-full  z-50 top-0 left-0'} />}
+                                        {isYtUploading ? <Uploading isText={true} internalStyle={{ width: '100%', height: '100%' }} /> : <>    {projectVideoURL && <RxUpdate onClick={handleUploadVideo} size={30} className="text-thardary cursor-pointer top-2 z-40 left-2 rounded-full bg-muted border-thardary border p-2 absolute" />}
+                                            {projectVideoURL && <video src={projectVideoURL} controls className={' rounded-md mb-1 w-full h-full  z-50 top-0 left-0'} />}</>}
 
                                         <div className="space-y-2">
                                             <input title="Project Name" className="input text-base" defaultValue={uData?.project_name || projectName}   {...register('projectName')} type="text" placeholder="Project Name" />

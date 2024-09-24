@@ -32,7 +32,7 @@ const Works = ({ relatedProjects, title }) => {
     if (relatedProjects?.length > 0) {
       setSlides(relatedProjects);
     } else if (data?.data?.length > 0 && !isLoading) {
-      const featured = data.data.filter(project => project?.isFeatured) || [];
+      const featured = data.data.filter(project => (project?.settings?.isFeatured || project?.isFeatured)) || [];
       setSlides(featured);
     }
   }, [relatedProjects, data, isLoading]);

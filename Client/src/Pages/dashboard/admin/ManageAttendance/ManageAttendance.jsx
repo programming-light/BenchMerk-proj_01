@@ -24,12 +24,12 @@ import ToastConfirmation from "@/component/confirmToast/ToastConfirm";
 
 const ManageAttendance = () => {
     const dispatch = useDispatch()
+    const { user: maintenance } = useSelector((state) => state.authSlice);
     const { handleCopy } = useHandleCopy()
     const { data: user = [] } = useGetAllUsersQuery()
     const [setWeekendToday] = useSetTodayWeekendMutation()
     const [date, setDate] = useState(undefined);
     const { data: isWeekendChecking } = useGetIsWeekendQuery(date);
-    console.log("🚀 ~ ManageAttendance ~ isWeekendChecking:", isWeekendChecking)
     const { data: tAttendees = [], isLoading, refetch } = useGetAllAttendeeQuery(date || '');
     const [postAttendance] = usePostAttendeeMutation()
     const [deleteAttendanceSheet] = useDeleteAttendanceSheetMutation()
@@ -45,6 +45,8 @@ const ManageAttendance = () => {
 
     const { attended, checkedAttended } = useSelector((state) => state.attendance);
     const [allAttendees, setAllAttendees] = useState(tAttendees?.presents || [])
+    const [maintenancePresent, setMaintenancePresent] = useState(tAttendees?.presents?.find(u => u?._id === maintenance?._id) || {})
+
     const [isWeekend, setIsWeekend] = useState(isWeekendChecking?.data?.isWeekend || null)
     const [presentsType, setPresentsType] = useState('presents')
     const [all, setAll] = useState([])
@@ -146,8 +148,8 @@ const ManageAttendance = () => {
     const handleSetWeekend = async () => {
         ToastConfirmation({
             title: "Are you sure?",
-            description: isWeekend ? 'Remove this date from weekends? 🤔' : "Set this date as weekend? 🤔",
-            confirmText: isWeekend ? "DELETE" : 'SET WEEKEND',
+            description: isWeekend ? 'Remove this date from weekends? 🤔' : "Set this date as a weekend? 🤔 , Setting as weekend will delete all attendance data.",
+            confirmText: isWeekend ? "DELETE" : 'CONFIRM',
             onConfirm: async () => {
                 const result = await setWeekendToday((date || today) && { date: date || today, method: isWeekend ? 'delete' : 'add' }).unwrap()
                 if (result?.success) {
@@ -168,7 +170,6 @@ const ManageAttendance = () => {
             onConfirm: async () => {
                 const result = await deleteAttendanceSheet((date || today) && { date: date || today }).unwrap()
                 if (result?.success) {
-                    console.log(result)
                     toast({ title: result?.message })
                 } else toast({ variant: 'destructive', title: result?.message })
 
@@ -184,6 +185,8 @@ const ManageAttendance = () => {
         if ((!tAttendees?.success || tAttendees?.success) && tAttendees?.message) if (Array.isArray(tAttendees?.presents)) handleToast(tAttendees?.success, tAttendees?.message)
         if (Array.isArray(tAttendees?.presents)) {
             setAllAttendees(tAttendees?.presents, ...(tAttendees?.requests || []))
+            setMaintenancePresent(tAttendees?.presents?.find(u => u?._id === maintenance?._id))
+            console.log("maintenancePresent: ", tAttendees?.presents?.find(u => u?._id === maintenance?._id))
             setAll([...tAttendees?.presents, ...tAttendees?.absents, ...(tAttendees?.requests || [])])
         }
     }, [tAttendees])
@@ -210,11 +213,12 @@ const ManageAttendance = () => {
         }
     }, [date, today, isWeekendChecking])
 
+    console.log("object", maintenancePresent)
+
     if (isLoading) return <Loading />
-    console.log(user)
     return (
         <div>
-            {(date === today || date === undefined) && <AttendanceBanner user={user} todaysReport={{ name: user?.name }} isAdmin={true} />}
+            {(date === today || date === undefined) && <AttendanceBanner user={user} todaysReport={maintenancePresent} isAdmin={true} />}
             <div className="overflow-x-auto showCompScroll my-3 px-4 pt-4 shadow-md lg:shadow-none rounded-md">
                 <div className='flex  flex-wrap   gap-4 justify-center lg:justify-end mb-3'>
 

@@ -13,6 +13,8 @@ import { Toaster } from "@/components/ui/toaster";
 import useLogout from "@/utility/Hooks/useLogout";
 import LazyImage from "@/component/LazyLoader/LazyImage";
 import { setTabValue } from "@/redux/features/tabsAndModal/tabSlice";
+import CustomModal from "@/component/modal/CustomModal";
+import { openModal } from "@/redux/features/tabsAndModal/modalSlice";
 
 const DashboardLayout = () => {
    const { user, avatar } = useSelector((state) => state.authSlice);
@@ -22,6 +24,7 @@ const DashboardLayout = () => {
    // states
    const [showProfile, setShowProfile] = React.useState(false)
    const [showSidebar, setShowSidebar] = React.useState(false)
+   const [tutorial, setTutorial] = React.useState('')
    const [shouldRotate, setShouldRotate] = React.useState(false);
    const toggleSidebar = (argument) => {
       setShowSidebar(!showSidebar);
@@ -87,11 +90,11 @@ const DashboardLayout = () => {
       </li>
 
 
-      <li>
+      {/* <li>
          <NavLink to={'./leader-board'} className={navLinkStyle}>
             <MdLeaderboard className="text-2xl text-secondary-foreground group-hover:text-secondary" /><span className="flex-1 ms-3 whitespace-nowrap">Leader Board</span>
          </NavLink>
-      </li>
+      </li> */}
    </ul>
 
 
@@ -100,6 +103,37 @@ const DashboardLayout = () => {
    const route = (window.location?.pathname)?.split('/')
    const lastPathIndex = route.length - 1
 
+   const handleTutorial = () => {
+      console.log(route[2])
+      switch (route[2]) {
+         case 'home':
+            setTutorial('home')
+            break;
+         case 'manage-projects':
+            setTutorial('project')
+            break;
+         case 'manage-service':
+            setTutorial('service')
+            break;
+         case 'manage-client':
+            setTutorial('client')
+            break;
+         case 'manage-users':
+            setTutorial('users')
+            break;
+         case 'self-attendance':
+            setTutorial('self-attendance')
+            break;
+         case 'self-attendance':
+            setTutorial('service')
+            break;
+
+         default:
+            setTutorial('service')
+            break;
+      }
+      dispatch(openModal('tutorial'))
+   }
    React.useEffect(() => {
       if (window.location.hash.includes('#access_token')) {
          dispatch(setDropboxStatus(true))
@@ -110,7 +144,17 @@ const DashboardLayout = () => {
 
    return (
       <>
+         <CustomModal id="tutorial" content={tutorial ? <iframe
+            className="w-full mt-32 md:mt-2 h-96 md:h-[450px] rounded-md md:w-[700px] lg:w-[900px]"
+            src={tutorial || ''}
+            title="Benchmark Tutorial"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; allow"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+            rel={0}
 
+         ></iframe> : 'Sorry There is No Tutorial Video'}
+         />
 
 
          {/* dashboard navbar */}
@@ -172,6 +216,9 @@ const DashboardLayout = () => {
                               </li>
                               <li>
                                  <Link to={'/'} className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white" role="menuitem">Home</Link>
+                              </li>
+                              <li onClick={handleTutorial}>
+                                 <button className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white" role="menuitem">Tutorial</button>
                               </li>
                               <li onClick={() => handleLogout()}>
                                  <Link className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white" role="menuitem">Sign out</Link>

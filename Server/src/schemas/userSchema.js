@@ -19,10 +19,9 @@ const peopleSchema = mongoose.Schema({
   },
   phone: {
     type: String,
-    unique: true,
     trim: true,
-    sparse: true,
-    minlength: [10, "Phone number must be at least 10 characters long"]
+    unique: true,
+    sparse: true, // Ensures that only documents with a phone number are indexed
   },
   isShowPhone: { type: Boolean, default: false },
   isShowEmail: { type: Boolean, default: false },
