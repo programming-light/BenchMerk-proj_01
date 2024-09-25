@@ -102,7 +102,7 @@ const AddProject = ({ }) => {
 
     const { register, handleSubmit, reset, watch, formState, control } = useForm({
         defaultValues: {
-            isFeatured: true,
+            isFeatured: false,
             isHeroSlider: false,
             is3dModel: true,
             ytVisibilityStatus: 'Public'
@@ -250,7 +250,7 @@ const AddProject = ({ }) => {
 
                     // const res = await response.json();
                     const id = await uploadVideoToYouTube(uploadedPVideo, projectName, tags, visibility)
-                
+
                     const videoId = id
                     if (videoId) {
                         encryptDataAndStore('videoId', videoId)
@@ -427,7 +427,7 @@ const AddProject = ({ }) => {
             setDefaultService(uData?.service)
             dispatch(setYtUploadedId(uData?.project_video))
         }
-    
+
         if (uData?.project_video) dispatch(setYtUploadedId(uData?.project_video))
         if (uData?.contributors) dispatch(setContributorsAll(uData?.contributors))
         if (uData?.thumbnail) dispatch(setThumbnailPrev(uData?.thumbnail))
