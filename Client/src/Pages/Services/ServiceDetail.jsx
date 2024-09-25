@@ -1,7 +1,5 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import service from '../../../public/services.json'
-import projects from '../../../public/projects.json'
 import ParallaxImageBanner from '../../component/ParallaxImageBanner/ParallaxImageBanner';
 import PageTitle from '../../component/PageTitle/PageTitle';
 import Works from '../Home/Works';
