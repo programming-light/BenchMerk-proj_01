@@ -313,7 +313,7 @@ const AddProject = ({ }) => {
                     feedback: data?.customerFeedback
                 },
                 // project_images: imagePreview?.map(p => p?.url?.replace('https://dl.dropboxusercontent.com/scl/fi/', '')),
-                project_images: imagePreview?.map(p => p?.url) || [],
+                project_images: imagePreview?.map(p => (p?.url || p)) || [],
                 // thumbnail: thumbnailPrev?.replace('https://dl.dropboxusercontent.com/scl/fi/', ''),
                 thumbnail: thumbnailPrev?.url || thumbnailPrev,
                 project_video: ytUploadedVideoId,

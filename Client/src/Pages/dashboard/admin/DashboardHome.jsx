@@ -177,7 +177,7 @@ const DashboardHome = () => {
                   <div className='grid grid-cols-5 min-w-[600px] font-medium text-base items-center justify-between px-2 bg-muted mt-1' key={_id}>
                      <div className='flex gap-2 items-center col-span-2'>
                         <LazyImage src={ConvertToImgLink(thumbnail)} className='h-10 w-10 rounded-md border-primary border-2 shadow-md' />
-                        <h2 className='font-medium text-base'>{project_name}</h2>
+                        <h2 className={`font-medium text-base ${project_name?.length > 15 ? "text-xs" : ''}`} title={project_name}>{project_name?.length > 20 ? project_name?.slice(0, 20) + '...' : project_name}</h2>
                      </div>
                      <p>{new Date(createdAt).toLocaleDateString()}</p>
                      <p>{settings?.project_status}</p>
