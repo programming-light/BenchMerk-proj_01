@@ -107,7 +107,7 @@ const Login = () => {
                                             />
                                             <span onClick={() => setHide(!hide)} className="text-2xl absolute top-1/2 -translate-y-1/2 right-2 text-primary">{hide ? <AiFillEye /> : <AiFillEyeInvisible />}</span>
                                         </div>}
-                                        <button disabled={isLoading || reqLoading} className='text-base border-4 border-primary w-[200px] flex justify-center text-primary hover:bg-primary iconButton bg-primary text-white  items-center max-h-10 hover:text-white rounded-md  py-2 mt-4  font-extrabold'>{(isLoading || reqLoading) ? <Spiner height={"80px"} /> : isReset ? 'Reset' : "Login"}</button>
+                                        <button disabled={isLoading || reqLoading} className='text-base border-4 border-primary w-[200px] flex justify-center text-primary hover:bg-primary iconButton bg-primary text-white  items-center max-h-10 hover:text-white rounded-md  py-2 mt-4  font-extrabold'>{(isLoading || reqLoading) && <Spiner height={"80px"} />} {isReset ? 'Reset' : "Login"}</button>
                                     </form>
 
                                 </div>

@@ -11,7 +11,7 @@ const Spiner = ({ height, style }) => {
             src="https://lottie.host/19de42c5-95e2-456a-9bc9-a2fb7f7692d6/T7vQpxXKCW.json"
            
         /> */}
-            <ImSpinner9 className={`text-base text-thardary animate-spin text-[${height}] ${style}`} />
+            <ImSpinner9 className={`text-base text-fourth animate-spin text-[${height}] ${style}`} />
         </span>
 
     );
