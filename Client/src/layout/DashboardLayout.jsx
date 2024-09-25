@@ -37,7 +37,7 @@ const DashboardLayout = () => {
    // menu navigation
    const navLinkStyle = ({ isActive }) => isActive ? 'bg-gray-100 DSideNavLink group' : ' DSideNavLink group';
    const menu = <ul className=" font-medium flex flex-col ">
-      <li>
+      {user?.role === 'admin' && <li>
          <NavLink to={'./home'} className={navLinkStyle}>
             <svg className="w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 22 21">
                <path d="M16.975 11H10V4.025a1 1 0 0 0-1.066-.998 8.5 8.5 0 1 0 9.039 9.039.999.999 0 0 0-1-1.066h.002Z" />
@@ -45,7 +45,7 @@ const DashboardLayout = () => {
             </svg>
             <span className="ms-3">Dashboard</span>
          </NavLink>
-      </li>
+      </li>}
       <li>
          <NavLink to={'./manage-projects/tabManageProject'} onClick={() => dispatch(setTabValue("tabManageProject"))} className={navLinkStyle}>
             <svg className="flex-shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 18 18">
@@ -63,32 +63,32 @@ const DashboardLayout = () => {
             <span className="flex-1 ms-3 whitespace-nowrap">Manage Service</span>
          </NavLink>
       </li>
-      <li>
+      {user?.role === 'admin' && <li>
          <NavLink to={'./manage-client'} className={navLinkStyle}>
             <FaAddressCard className="text-xl text-secondary-foreground group-hover:text-secondary" />
             <span className="flex-1 ms-3 whitespace-nowrap">Client Info</span>
             <span className="inline-flex items-center justify-center w-3 h-3 p-3 ms-3 text-sm font-medium text-blue-800 bg-blue-100 rounded-full dark:bg-blue-900 dark:text-blue-300">3</span>
          </NavLink>
-      </li>
-      <li>
+      </li>}
+      {user?.role === 'admin' && <li>
          <NavLink to={'./manage-users'} className={navLinkStyle}>
             <svg className="flex-shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 18">
                <path d="M14 2a3.963 3.963 0 0 0-1.4.267 6.439 6.439 0 0 1-1.331 6.638A4 4 0 1 0 14 2Zm1 9h-1.264A6.957 6.957 0 0 1 15 15v2a2.97 2.97 0 0 1-.184 1H19a1 1 0 0 0 1-1v-1a5.006 5.006 0 0 0-5-5ZM6.5 9a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM8 10H5a5.006 5.006 0 0 0-5 5v2a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-2a5.006 5.006 0 0 0-5-5Z" />
             </svg>
             <span className="flex-1 ms-3 whitespace-nowrap">Manage Users</span>
          </NavLink>
-      </li>
+      </li>}
       <li>
          <NavLink to={'./self-attendance'} className={navLinkStyle}>
             <FaUserClock className="text-2xl text-secondary-foreground group-hover:text-secondary" /><span className="flex-1 ms-3 whitespace-nowrap">Self Attendance</span>
          </NavLink>
       </li>
-      <li>
+      {user?.role === 'admin' && <li>
          <NavLink to={'./manage-attendance'} className={navLinkStyle}>
             <MdAssignmentAdd className="text-2xl text-secondary-foreground group-hover:text-secondary" /><span className="flex-1 ms-3 whitespace-nowrap">Manage Attendance</span>
          </NavLink>
       </li>
-
+      }
 
       {/* <li>
          <NavLink to={'./leader-board'} className={navLinkStyle}>
@@ -121,7 +121,7 @@ const DashboardLayout = () => {
       if (window.location.hash.includes('#access_token')) {
          dispatch(setDropboxStatus(true))
       }
-      if (route[lastPathIndex] === '' || route[lastPathIndex] === 'dashboard') navigate('./home')
+      if (route[lastPathIndex] === '' || route[lastPathIndex] === 'dashboard') navigate(user?.role === 'admin' ? './home' : './profile')
    }, [])
 
 
@@ -191,9 +191,10 @@ const DashboardLayout = () => {
                               </p>
                            </div>
                            <ul className="py-1" role="none">
-                              <li>
+                              {user?.role === 'admin' && <li>
                                  <Link to={'./home'} className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white" role="menuitem">Dashboard</Link>
                               </li>
+                              }
                               <li>
                                  <Link to={'./profile'} className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white" role="menuitem">Profile</Link>
                               </li>

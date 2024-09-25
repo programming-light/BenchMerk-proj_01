@@ -1,14 +1,12 @@
 import { AiFillPlusCircle } from "react-icons/ai";
 import React from 'react';
-import members from '../../../public/members.json'
 import PageTitle from '../../component/PageTitle/PageTitle';
 import ModalViewer from "../../utility/Modal/Modal";
-import logo from '../../assets/BMCLlogo.svg'
 import Hr from "../../component/HR/Hr";
 import LazyImage from "@/component/LazyLoader/LazyImage";
 import { useGetAllUsersQuery } from "@/redux/features/auth/authApi";
 import Loading from "@/component/Loading/Loading";
-import { FaUserCircle, FaUserTie } from "react-icons/fa";
+import { FaUserTie } from "react-icons/fa";
 const Members = () => {
     const [showModal, setShowModal] = React.useState(false)
     const { data, isLoading } = useGetAllUsersQuery()
@@ -18,7 +16,7 @@ const Members = () => {
     React.useEffect(() => {
         setAllMembers(data?.data?.filter(u => u?.job && u?.status === 'active'))
     }, [data])
-    
+
     if (isLoading) return <Loading />
     return (
         <div>

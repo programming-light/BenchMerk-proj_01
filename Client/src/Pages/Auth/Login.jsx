@@ -97,7 +97,7 @@ const Login = () => {
                                 <div className='w-full'>
                                     <form onSubmit={handleSubmit(onSubmit)} className='w-full flex items-center flex-col gap-2'>
                                         {/* <label className='text-primary'>Email</label> */}
-                                        <input title="Email Address" type='text' className='input text-base font-semibold border-b-4' placeholder='Email'
+                                        <input title="Email Address" type='email' className='input text-base font-semibold border-b-4' placeholder='Email'
                                             {...register('email', { required: true })}
                                         />
                                         {/* <label className='text-primary'>Password</label> */}

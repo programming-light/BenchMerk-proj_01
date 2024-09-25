@@ -27,6 +27,7 @@ import ResetPasswordPage from "@/Pages/Auth/ResetPassword";
 import DProfile from "@/Pages/dashboard/shared/DProfile";
 import SelfAttendance from "@/Pages/dashboard/shared/SelfAttendance/SelfAttendance";
 import Leaderboard from "@/Pages/dashboard/shared/Leaderboard";
+import AdminProtector from "@/Protector/AdminProtector";
 
 
 
@@ -83,11 +84,11 @@ const router = createBrowserRouter([
         children: [
             {
                 path: '',
-                element: <DashboardProtector><DashboardHome /></DashboardProtector>
+                element: <DashboardProtector><AdminProtector><DashboardHome /></AdminProtector></DashboardProtector>
             },
             {
                 path: 'home',
-                element: <DashboardProtector><DashboardHome /></DashboardProtector>
+                element: <DashboardProtector><AdminProtector><DashboardHome /></AdminProtector></DashboardProtector>
             },
             {
                 path: 'profile',
@@ -119,15 +120,15 @@ const router = createBrowserRouter([
             },
             {
                 path: 'manage-client',
-                element: <DashboardProtector> <MangeClients /></DashboardProtector>
+                element: <DashboardProtector><AdminProtector> <MangeClients /></AdminProtector></DashboardProtector>
             },
             {
                 path: 'manage-users/',
-                element: <DashboardProtector><ManageUsers /></DashboardProtector>
+                element: <DashboardProtector><AdminProtector><ManageUsers /></AdminProtector></DashboardProtector>
             },
             {
                 path: 'manage-users/:dynamic',
-                element: <DashboardProtector><ManageUsers /></DashboardProtector>
+                element: <DashboardProtector><AdminProtector><ManageUsers /></AdminProtector></DashboardProtector>
             },
             {
                 path: 'self-attendance',
@@ -135,11 +136,11 @@ const router = createBrowserRouter([
             },
             {
                 path: 'manage-attendance',
-                element: <DashboardProtector><ManageAttendance /></DashboardProtector>
+                element: <DashboardProtector><AdminProtector><ManageAttendance /></AdminProtector></DashboardProtector>
             },
             {
                 path: 'manage-attendance/monthly',
-                element: <DashboardProtector><MonthlyPresents /></DashboardProtector>
+                element: <DashboardProtector> <AdminProtector><MonthlyPresents /></AdminProtector></DashboardProtector>
             },
             {
                 path: 'leader-board',
@@ -147,7 +148,7 @@ const router = createBrowserRouter([
             },
             {
                 path: "register-user",
-                element: <SignUp />
+                element: <AdminProtector> <SignUp /></AdminProtector>
             },
         ]
     },
