@@ -131,6 +131,12 @@ const DashboardHome = () => {
                   <p className="flex justify-between bg-white  border-y  px-2 gap-2">
                      <b>Rank:</b> <span>{data?.topContributor?.rank}st</span>
                   </p>
+                  <p className="flex justify-between bg-white    px-2 gap-2">
+                     <b>Total Presents:</b> <span>{data?.topContributor?.totalPresentDay}</span>
+                  </p>
+                  <p className="flex justify-between bg-white  border-y  px-2 gap-2">
+                     <b>Total Absents:</b> <span>{data?.topContributor?.totalAbsentsDay}</span>
+                  </p>
                   <p className="flex justify-between bg-white relative    px-2  gap-2">
                      <b>Total Projects:</b> {data?.topContributor?.totalProjects}
                   </p>
@@ -211,7 +217,7 @@ const DashboardHome = () => {
             </div>
             {/* Recent Projects  End*/}
 
-
+            {/* 
 
             <div className="flex items-center justify-center rounded bg-gray-50 h-28 dark:bg-gray-800">
                <p className="text-2xl text-gray-400 dark:text-gray-500">
@@ -219,7 +225,7 @@ const DashboardHome = () => {
                      <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 1v16M1 9h16" />
                   </svg>
                </p>
-            </div>
+            </div> */}
 
          </div>
 

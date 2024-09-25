@@ -3,6 +3,7 @@ import { ConvertToImgLink } from '@/utility/ConvertToLink';
 import React from 'react'
 import { LiaHandPointRight } from "react-icons/lia";
 import { MdKeyboardDoubleArrowRight } from "react-icons/md";
+import { Link } from 'react-router-dom';
 
 const servicesData = [
   {
@@ -38,7 +39,7 @@ const Services = () => {
 
       {/* ================== Virtual Treatment Content ================ */}
 
-      <div className="grid grid-cols-1 px-2 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-16 aos">
+      <div className="grid grid-cols-1 px-2 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-16 aos pb-3">
         {servicesData && servicesData.map((service, index) =>
           <div key={index} className="shadow-md mb-3  bg-fourth rounded-md p-4"
             data-aos="zoom-out-up"
@@ -53,12 +54,12 @@ const Services = () => {
             {/* ------ Linking ----- button ----- */}
 
             <p className='mt-5 gap-4 group inline-block'>
-              <a href={`/serviceDetails?category=${service.link}`} className="flex items-center">
+              <Link to='./services' className="flex items-center">
                 <p className='mr-4 group-hover:text-green-400 hover:font-semibold'>Learn More</p>
                 <p className=' rounded-full border border-slate-300 group-hover:border-green-400'>
                   < MdKeyboardDoubleArrowRight className='w-6 h-6 p-1 animate-pulse group-hover:text-green-600' />
                 </p>
-              </a>
+              </Link>
             </p>
           </div>)}
 

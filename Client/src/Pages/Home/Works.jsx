@@ -90,9 +90,9 @@ const Works = ({ relatedProjects, title }) => {
             <SwiperSlide key={index}>
               <Link to={`../projects/${slide?._id}`} className='block rounded-md shadow-md p-1 bg-fourth card w-full lg:w-[250px] h-[250px] relative overflow-hidden group transition duration-300'>
                 <div className='absolute top-0 left-0  w-full'>
-                  <LazyImage src={ConvertToImgLink(slide.thumbnail)} alt='' className=' h-[250px] inset-0 w-full object-cover group-hover:scale-110 transition duration-300' />
+                  <LazyImage src={ConvertToImgLink(slide?.thumbnail)} alt='' className=' h-[250px] inset-0 w-full object-cover group-hover:scale-110 transition duration-300' />
                   <div className='absolute top-0 left-0 h-full w-full flex items-center justify-center bg-secondary/40 text-fourth text-xl'>
-                    <h4 className="w-[90%] mx-auto text-center">{slide.project_name}</h4>
+                    <h4 className="w-[90%] mx-auto text-center" title={slide.project_name}>{slide?.project_name?.length > 20 ? slide.project_name?.slice(0, 20) + '...' : slide.project_name}</h4>
                   </div>
                 </div>
               </Link>
@@ -100,7 +100,7 @@ const Works = ({ relatedProjects, title }) => {
           ))}
         </Swiper>
       </div>
-    </div>
+    </div >
   );
 };
 

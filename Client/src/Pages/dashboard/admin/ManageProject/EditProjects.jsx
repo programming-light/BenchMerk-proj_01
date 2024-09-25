@@ -156,7 +156,7 @@ const EditProjects = () => {
                     <div className='min-w-[1300px] grid gap-3 grid-cols-10 w-full font-medium text-base items-center justify-between p-2 bg-muted mt-2 rounded-lg' key={_id}>
                         <div className='flex gap-2 items-center col-span-2'>
                             <LazyImage src={ConvertToImgLink(thumbnail)} className='h-10 w-10 rounded-md border-primary border-2 shadow-md' />
-                            <h2 className='font-medium text-base'>{project_name}</h2>
+                            <h2 className='font-medium text-base' title={project_name}>{project_name.length > 20 ? project_name?.slice(0, 20) + '...' : project_name}</h2>
                         </div>
                         <p>{service?.title?.length > 15 ? service?.title?.slice(0, 15) + '...' : service?.title}</p>
                         <p>{sub_sector}</p>

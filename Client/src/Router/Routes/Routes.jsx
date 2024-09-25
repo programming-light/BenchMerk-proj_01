@@ -1,6 +1,6 @@
 import { createBrowserRouter } from "react-router-dom";
 
-import { Home, ServiceDetails } from "../../Pages";
+import { Home } from "../../Pages";
 import Projects from "../../Pages/ProjectDetails/Projects";
 import SpecificProject from "../../Pages/ProjectDetails/SpecificProject";
 import Services from "../../Pages/Services/Services";
@@ -64,10 +64,7 @@ const router = createBrowserRouter([
                 path: "/projects/:id",
                 element: <SpecificProject />
             },
-            {
-                path: "/serviceDetails",
-                element: <ServiceDetails />
-            },
+
             {
                 path: "/aboutus",
                 element: <AboutUs />

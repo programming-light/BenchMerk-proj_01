@@ -42,12 +42,14 @@ import { useGetAllServicesQuery } from "@/redux/features/service/serviceApi";
 import Loading from "@/component/Loading/Loading"
 import { useGetAllUsersQuery } from "@/redux/features/auth/authApi";
 import LazyImage from "@/component/LazyLoader/LazyImage";
-import useYoutubeOauth from "@/utility/YoutubeOuth";
+// import useYoutubeOauth from "@/utility/YoutubeOuth";
 import { ConvertToImgLink } from "@/utility/ConvertToLink";
 import { Player } from "@lottiefiles/react-lottie-player";
 import { uploadImagesToImgBB } from "@/utility/ImgBBUploader";
 import Uploading from "@/component/Uploading/Uploading";
 import ToggleSwitch from "@/component/Switch/ToogleSwitch";
+import { uploadVideoToYouTube } from "@/utility/YoutubeVideoUploader";
+import { MdDelete } from "react-icons/md";
 
 const AddProject = ({ }) => {
     const { id } = useParams()
@@ -57,7 +59,7 @@ const AddProject = ({ }) => {
     // const [setIdToGetExistProject, { data: exist, isLoading:ePLoading }] = useGetSingleProjectMutation(id)
     const { data: exist, isLoading: ePLoading } = useGetSingleProjectQuery(id, { skip: !id })
     const [updateProject, { updateLoading }] = useUpdateProjectMutation()
-    const { handleOauth } = useYoutubeOauth()
+    // const { handleOauth } = useYoutubeOauth()
     const [uData, setUData] = useState(exist?.data || {})
     const services = service?.data || []
     const { toast } = useToast()
@@ -102,7 +104,9 @@ const AddProject = ({ }) => {
         defaultValues: {
             isFeatured: true,
             isHeroSlider: false,
-            is3dModel: false
+            is3dModel: true,
+            ytVisibilityStatus: 'Public'
+
         }
     });
     const { isDirty, errors } = formState
@@ -110,6 +114,7 @@ const AddProject = ({ }) => {
     const shortDes = watch('shortDes')
     const tags = watch('tags')
     const visibility = watch('ytVisibilityStatus')
+    const videoURL = watch('videoURL')
 
 
     // thumbnail
@@ -133,7 +138,6 @@ const AddProject = ({ }) => {
         if (sliderImages) {
             const urls = await uploadImagesToImgBB(sliderImages)
 
-            console.log("🚀 ~ handleThumbnailChange ~ url:", urls)
             const allImages = [...imagePreview, ...urls]
             encryptDataAndStore('sImgP', allImages)
             dispatch(setImagePreview(allImages))
@@ -172,7 +176,7 @@ const AddProject = ({ }) => {
     // slider image operations end
 
     const handleDeleteImagePreview = (url) => {
-        const result = imagePreview?.filter(img => img?.url !== (url?.url || url))
+        const result = imagePreview?.filter(img => (img?.url || img) !== (url?.url || url))
         encryptDataAndStore('sImgP', result)
         dispatch(setImagePreview(result))
         if (url?.delete) window.open(url?.delete, '_blank')
@@ -202,7 +206,7 @@ const AddProject = ({ }) => {
     const handleTriggerUploadVideo = async () => {
         dispatch(setIsYtUploading(true))
         const acToken = decryptDataFromStore('YtToken');
-        const ytToken = JSON.parse(acToken)
+        // const ytToken = JSON.parse(acToken)
         const tagsArr = tags?.split(',')
 
         if (!projectName) {
@@ -213,53 +217,55 @@ const AddProject = ({ }) => {
                 description: "Please Fill up the 'Project Name' input field"
             })
         } else {
-            if (uploadedPVideo && ytToken && projectName) {
-                const formData = new FormData();
-                formData.append('video', uploadedPVideo);
-                formData.append('name', projectName);
-                formData.append('description', shortDes);
-                formData.append('token', ytToken?.access_token);
-                if (tagsArr[0]) {
-                    formData.append('tags', JSON.stringify(tags?.split(',')));
-                }
-                if (visibility) {
-                    formData.append('visibility', visibility);
+            if (uploadedPVideo && projectName) {
+                // const formData = new FormData();
+                // formData.append('video', uploadedPVideo);
+                // formData.append('name', projectName);
+                // formData.append('description', shortDes);
+                // formData.append('token', ytToken?.access_token);
+                // if (tagsArr[0]) {
+                //     formData.append('tags', JSON.stringify(tags?.split(',')));
+                // }
+                // if (visibility) {
+                //     formData.append('visibility', visibility);
 
-                }
+                // }
 
                 try {
-                    const response = await fetch('/api/v1/project/youtube/upload', {
-                        method: 'POST',
-                        body: formData,
-                        headers: {
-                            'Authorization': `Bearer ${token}`
-                        },
-                        credentials: 'include',
-                    });
+                    // const response = await fetch('/api/v1/project/youtube/upload', {
+                    //     method: 'POST',
+                    //     body: formData,
+                    //     headers: {
+                    //         'Authorization': `Bearer ${token}`
+                    //     },
+                    //     credentials: 'include',
+                    // });
 
-                    if (!response.ok) {
-                        console.error('HTTP Error:', response.status, response.statusText);
-                        const errorBody = await response.text();
-                        console.error('Error Body:', errorBody);
-                        throw new Error('Failed to upload video');
-                    }
+                    // if (!response.ok) {
+                    //     console.error('HTTP Error:', response.status, response.statusText);
+                    //     const errorBody = await response.text();
+                    //     console.error('Error Body:', errorBody);
+                    //     throw new Error('Failed to upload video');
+                    // }
 
-                    const res = await response.json();
-                    const videoId = res.videoId
+                    // const res = await response.json();
+                    const id = await uploadVideoToYouTube(uploadedPVideo, projectName, tags, visibility)
+                
+                    const videoId = id
                     if (videoId) {
                         encryptDataAndStore('videoId', videoId)
                         dispatch(setYtUploadedId(videoId))
                     }
 
-                    if (res?.refAuth) {
-                        handleOauth()
-                    }
+                    // if (res?.refAuth) {
+                    //     handleOauth()
+                    // }
                     dispatch(setIsYtUploading(false))
                     dispatch(closeModal('projectVideoModal'));
                     dispatch(resetModal());
                     // Handle further actions based on the response if  
                 } catch (error) {
-                    handleOauth()
+                    // handleOauth()
                     console.error('Error uploading video:', error);
                     dispatch(setIsYtUploading(false))
                     // Handle error scenarios, e.g., show error message to user
@@ -273,14 +279,14 @@ const AddProject = ({ }) => {
     const onSubmit = async (data) => {
         if (Object.keys(errors).length === 0) {
             const cont = contributors?.map(u => ({ _id: u?._id }))
-
-            if (!thumbnailPrev?.url) {
+            if (!thumbnailPrev) {
                 toast({
                     title: 'Please Upload a Thumbnail',
                     variant: 'destructive'
                 })
                 return
             }
+
             const projectData = {
                 project_name: data?.projectName,
                 service: data?.service,
@@ -299,7 +305,7 @@ const AddProject = ({ }) => {
                     amenities: data?.amenities?.split(',')
                 },
                 contributors: cont.map(contributor => ({ _id: contributor?._id })),
-                client_challenge_des: data?.approachSolutionDes,
+                client_challenge_des: data?.clientChallengeDes,
                 approach_and_solution_des: data?.approachSolutionDes,
                 about_description: data?.aboutProject,
                 client: {
@@ -311,7 +317,7 @@ const AddProject = ({ }) => {
                 // project_images: imagePreview?.map(p => p?.url?.replace('https://dl.dropboxusercontent.com/scl/fi/', '')),
                 project_images: imagePreview?.map(p => p?.url) || [],
                 // thumbnail: thumbnailPrev?.replace('https://dl.dropboxusercontent.com/scl/fi/', ''),
-                thumbnail: thumbnailPrev?.url,
+                thumbnail: thumbnailPrev?.url || thumbnailPrev,
                 project_video: ytUploadedVideoId,
                 three_d_image: data?.is3dModel ? p3dModel : '',
                 settings: {
@@ -323,7 +329,6 @@ const AddProject = ({ }) => {
 
                 }
             };
-            console.log("🚀 ~ onSubmit ~ projectData:", projectData)
 
             let result
             if (id) {
@@ -368,24 +373,35 @@ const AddProject = ({ }) => {
         };
     }
 
+    // useEffect(() => {
+    //     const handleBeforeUnload = (event) => {
+    //         if (isDirty) {
+    //             const message = 'You have unsaved changes. Are you sure you want to leave?';
+    //             event.preventDefault();
+    //             event.returnValue = message; // For most browsers
+    //             return message; // For some browsers
+    //         }
+    //     };
+
+    //     window.addEventListener('beforeunload', handleBeforeUnload);
+
+    //     return () => {
+    //         window.removeEventListener('beforeunload', handleBeforeUnload);
+    //     };
+    // }, [isDirty]);
+
+
     useEffect(() => {
-        const handleBeforeUnload = (event) => {
-            if (isDirty) {
-                const message = 'You have unsaved changes. Are you sure you want to leave?';
-                event.preventDefault();
-                event.returnValue = message; // For most browsers
-                return message; // For some browsers
+        if (videoURL) {
+            function getVideoId(url) {
+                const regex = /(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:[^\/\n\s]+\/\S+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^&\n]{11})/;
+                const match = url.match(regex);
+                return match ? match[1] : null;
             }
-        };
 
-        window.addEventListener('beforeunload', handleBeforeUnload);
-
-        return () => {
-            window.removeEventListener('beforeunload', handleBeforeUnload);
-        };
-    }, [isDirty]);
-
-
+            if (videoURL) dispatch(setYtUploadedId(getVideoId(videoURL)))
+        }
+    }, [videoURL])
     useEffect(() => {
         if (id && uData?.service !== undefined) {
             setDefaultService(uData?.service)
@@ -399,7 +415,6 @@ const AddProject = ({ }) => {
 
         const thumb = decryptDataFromStore("thumb")
         if (thumb) dispatch(setThumbnailPrev(thumb))
-        console.log("🚀 ~ useEffect ~ thumb:", thumb)
 
         const contributors = decryptDataFromStore("contributors")
         if (contributors) dispatch(setContributorsAll(contributors))
@@ -412,31 +427,64 @@ const AddProject = ({ }) => {
             setDefaultService(uData?.service)
             dispatch(setYtUploadedId(uData?.project_video))
         }
+    
         if (uData?.project_video) dispatch(setYtUploadedId(uData?.project_video))
         if (uData?.contributors) dispatch(setContributorsAll(uData?.contributors))
         if (uData?.thumbnail) dispatch(setThumbnailPrev(uData?.thumbnail))
         if (uData?.project_images) dispatch(setImagePreview(uData?.project_images))
-    }, [exist, uData])
+        if (uData?.three_d_image) dispatch(setP3dModel(uData?.three_d_image))
 
-
-
-
-
-    const expiryDate = window.location.search?.split('&')[0]?.replace('?expiry_date_of_access_token=', '')
-    const access_token = window.location.search?.split('&')[1]?.replace('access_token=', '')
-    const existAccessToken = localStorage.getItem('YtToken')
-    const selectedPath = location.href?.includes("tabAddProject") || location.href?.includes("tabManageProject/update")
-
-    React.useEffect(() => {
-        if (selectedPath && !access_token && !existAccessToken && access_token !== 'false') handleOauth()
-
-        if (access_token && expiryDate && access_token !== 'false') {
-            encryptDataAndStore('YtToken', JSON.stringify({ access_token, expiryDate }))
-            const access_tokenRepURL = window.location.href.replace(access_token, "false")
-            const freshURL = access_tokenRepURL.replace(expiryDate, 0)
-            if (freshURL) window.location.href = freshURL
+        if (uData) {
+            reset({
+                isFeatured: uData?.settings?.isFeatured ?? true,
+                isHeroSlider: uData?.settings?.isHeroSlider ?? false,
+                is3dModel: uData?.settings?.is3dModel,
+                projectName: uData?.project_name,
+                service: uData?.service,
+                subtitle: uData?.subtitle,
+                sector: uData?.sector,
+                sub_sector: uData?.sub_sector,
+                videoURL: uData?.videoURL,
+                shortDes: uData?.short_description,
+                clientName: uData?.client?.name,
+                clientDesignation: uData?.client?.designation,
+                clientNumber: uData?.client?.number,
+                region: uData?.client?.region,
+                city: uData?.client?.city,
+                fullAddress: uData?.client?.fullAddress,
+                budget: uData?.budget,
+                yearCompleted: uData?.yearCompleted,
+                ytVisibilityStatus: 'Public',
+                size: uData?.size,
+                customerFeedback: uData?.customerFeedback,
+                aboutProject: uData?.about_project?.description,
+                clientChallengeDes: uData?.about_project?.clientChallengeDes,
+                amenities: uData?.about_project?.amenities?.join(', '),
+                approachSolutionDes: uData?.about_project?.approachSolutionDes,
+            });
         }
-    }, [selectedPath, access_token])
+
+    }, [exist, uData, reset])
+
+
+
+
+
+    // const expiryDate = window.location.search?.split('&')[0]?.replace('?expiry_date_of_access_token=', '')
+    // const access_token = window.location.search?.split('&')[1]?.replace('access_token=', '')
+    // const existAccessToken = localStorage.getItem('YtToken')
+    // const selectedPath = location.href?.includes("tabAddProject") || location.href?.includes("tabManageProject/update")
+
+    // React.useEffect(() => {
+    // if (selectedPath && !access_token && !existAccessToken && access_token !== 'false') handleOauth()
+
+    // if (access_token && expiryDate && access_token !== 'false') {
+    //     encryptDataAndStore('YtToken', JSON.stringify({ access_token, expiryDate }))
+    //     const access_tokenRepURL = window.location.href.replace(access_token, "false")
+    //     const freshURL = access_tokenRepURL.replace(expiryDate, 0)
+    //     if (freshURL) window.location.href = freshURL
+    // }
+    // }, [selectedPath, access_token])
 
 
     if (ePLoading && serLoading) <Loading />
@@ -492,6 +540,7 @@ const AddProject = ({ }) => {
                                     className={'w-full h-full absolute z-20 top-0 left-0'}
                                 />
                                 <RxUpdate className="text-thardary z-50 absolute bg-white rounded-full p-1 top-2 left-2" size={20} />
+                                <MdDelete onClick={() => { dispatch(setThumbnailPrev('')); thumbnailPrev?.delete && window.open(thumbnailPrev?.delete, '_blank'); encryptDataAndStore('thumb', '') }} className="text-thardary z-50 absolute bg-white rounded-full p-1 top-2 right-2" size={20} />
                             </>
                         )}
 
@@ -736,8 +785,10 @@ const AddProject = ({ }) => {
                                         dispatch(closeModal("contributorsModal"))
                                     }} className="btn-primary"> Select All</button>
                             </div>
-                            {members?.map(({ _id, name, profilePicture }) => <div key={_id} className="bg-muted rounded-md p-2 mb-2 flex gap-3 items-center">
-                                <LazyImage src={profilePicture} className="h-16 w-16 rounded-full border" />
+
+
+                            {members?.map(({ _id, name, profilePicture }, idx) => <div key={_id + idx} className="bg-muted rounded-md p-2 mb-2 flex gap-3 items-center">
+                                <LazyImage src={ConvertToImgLink(profilePicture) || 'https://via.placeholder.com/150'} className="h-16 w-16 rounded-full border" />
                                 <p className="text-sm font-medium">{name}</p>
                                 <AiFillPlusCircle onClick={() => {
                                     dispatch(setContributors({ _id, name, profilePicture }))

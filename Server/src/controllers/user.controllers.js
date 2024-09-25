@@ -86,7 +86,6 @@ exports.loginUser = async (req, res) => {
 exports.postUsers = async (req, res) => {
   try {
     const { name, email, password, job } = req.body;
-    console.log("🚀 ~ exports.postUsers= ~ req.body:", req.body)
 
     if (email) {
       try {
@@ -151,7 +150,6 @@ exports.postUsers = async (req, res) => {
 // Generate reset token and save to the user schema
 exports.requestPasswordReset = async (req, res) => {
   const { email } = req.body;
-  console.log("🚀 ~ exports.requestPasswordReset= ~ email:", email)
 
   // Check if the user exists
   const user = await User.findOne({ email }).select({ tempPassword: 0, password: 0, __v: 0 });
@@ -259,14 +257,12 @@ const sendResetEmail = async (email, name, resetLink) => {
 exports.resetPassword = async (req, res) => {
   const { token } = req.params;
   const { newPassword } = req.body;
-  console.log("🚀 ~ exports.resetPassword= ~ newPassword:", newPassword)
 
   // Find user with matching reset token and ensure it hasn't expired
   const user = await User.findOne({
     resetPasswordToken: token,
     resetPasswordExpires: { $gt: Date.now() }
   });
-  console.log("🚀 ~ exports.resetPassword= ~ user:", user)
 
   if (!user) {
     return res.status(200).send({ success: false, message: 'Invalid or expired token' });
@@ -298,7 +294,6 @@ exports.putUsers = async (req, res) => {
     } else {
       result = await User.findByIdAndUpdate(id, body, { new: true, select: { password: 0, tempPassword: 0, resetPasswordToken: 0, resetPasswordExpires: 0 } })
     }
-    console.log(result)
     res.send({ success: true, message: "user updated successfully", data: result })
   } catch (error) {
     res.status(500).send({ success: false, message: "user updated failed", error })
@@ -338,14 +333,10 @@ exports.deleteUser = async (req, res) => {
 
 
 
+
 // get LeaderBoard Data
 exports.getLeaderBoard = async (req, res) => {
   const leaderboardPipeline = [
-    {
-      $match: {
-        ...(startDate && endDate ? { createdAt: { $gte: startDate, $lte: endDate } } : {})
-      }
-    },
     {
       $addFields: {
         contributors: {
@@ -358,6 +349,48 @@ exports.getLeaderBoard = async (req, res) => {
       }
     },
     { $unwind: "$contributors" },
+    {
+      $lookup: {
+        from: "attendances",
+        let: { contributorId: "$contributors" },
+        pipeline: [
+          {
+            $match: {
+              $expr: {
+                $or: [
+                  { $in: ["$$contributorId", "$presents.user_id"] },
+                  { $in: ["$$contributorId", "$absents"] }
+                ]
+              }
+            }
+          },
+          {
+            $project: {
+              _id: 0,
+              presentCount: {
+                $size: {
+                  $filter: {
+                    input: "$presents",
+                    as: "present",
+                    cond: { $eq: ["$$present.user_id", "$$contributorId"] }
+                  }
+                }
+              },
+              absentCount: {
+                $size: {
+                  $filter: {
+                    input: "$absents",
+                    as: "absent",
+                    cond: { $eq: ["$$absent", "$$contributorId"] }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        as: "attendanceData"
+      }
+    },
     {
       $group: {
         _id: "$contributors",
@@ -374,10 +407,11 @@ exports.getLeaderBoard = async (req, res) => {
               else: null
             }
           }
-        }
+        },
+        totalPresentDay: { $sum: { $sum: "$attendanceData.presentCount" } },
+        totalAbsentsDay: { $sum: { $sum: "$attendanceData.absentCount" } }
       }
     },
-    { $sort: { totalProjects: -1, lastCompletedDate: -1 } },
     {
       $lookup: {
         from: "users",
@@ -388,13 +422,22 @@ exports.getLeaderBoard = async (req, res) => {
     },
     { $unwind: "$contributorDetails" },
     {
+      $match: {
+        "contributorDetails.status": "active",
+        "contributorDetails.job": { $exists: true, $ne: null }
+      }
+    },
+    {
       $setWindowFields: {
         partitionBy: null,
-        sortBy: { totalProjects: -1 },
+        sortBy: { totalProjects: -1 }, // Sort only by totalProjects for the initial rank
         output: {
           rank: { $rank: {} }
         }
       }
+    },
+    {
+      $sort: { rank: 1, totalPresentDay: -1 } // Then sort by rank and totalPresentDay for tie-breaking
     },
     {
       $project: {
@@ -408,10 +451,29 @@ exports.getLeaderBoard = async (req, res) => {
         lastCompletedProject: {
           id: "$lastCompletedProject.id",
           name: "$lastCompletedProject.name"
-        }
+        },
+        totalPresentDay: 1,
+        totalAbsentsDay: 1
       }
-    }
+    },
+    { $limit: 15 }
   ];
 
-  const leaderboard = await Project.aggregate(leaderboardPipeline);
-}
+  try {
+    const leaderboard = await Project.aggregate(leaderboardPipeline);
+    console.log("🚀 ~ exports.getLeaderBoard= ~ leaderboard:", leaderboard);
+    res.status(200).send({
+      success: true,
+      message: 'Found data',
+      data: leaderboard
+    });
+  } catch (error) {
+    console.error('Error fetching leaderboard data:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to fetch leaderboard data',
+      error: error.message
+    });
+  }
+};
+

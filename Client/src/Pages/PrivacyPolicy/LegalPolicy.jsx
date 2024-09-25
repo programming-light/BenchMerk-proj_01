@@ -99,7 +99,7 @@ const LegalPolicy = () => {
                     </h2>
                     <p><strong>BENCHMARK CONSULTANTS</strong></p>
                     <p>Plot #658, Road #09, Avenue #04, Mirpur DOHS, Mirpur, Dhaka-1216</p>
-                    <p><FaPhoneAlt className="inline-block mr-2" /> Phone: +8801913737730</p>
+                    <p><FaPhoneAlt className="inline-block mr-2" /> Phone: <a href="tel:+8801913737730" className="text-primary hover:underline"> +8801913737730</a></p>
                     <p><FaEnvelope className="inline-block mr-2" /> Email: <a href="mailto:info@bconsbd.com" className="text-primary hover:underline">info@bconsbd.com</a></p>
                     <p><FaGlobe className="inline-block mr-2" /> Web: <a href="https://www.bconsbd.com" className="text-primary hover:underline">www.bconsbd.com</a></p>
                 </section>

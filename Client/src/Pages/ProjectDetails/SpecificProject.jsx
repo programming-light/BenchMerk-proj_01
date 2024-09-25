@@ -13,7 +13,7 @@ import DeviderText from "@/component/Devider/DeviderText";
 const SpecificProject = () => {
   const { id } = useParams()
   const { data, isLoading } = useGetSingleProjectQuery(id)
-  console.log("🚀 ~ SpecificProject ~ data:", data)
+
   const [project, setProject] = React.useState(data?.data || {})
   const [modelLoading, setIsLoading] = React.useState(true);
   const [msg, setMsg] = React.useState(<><h1 className="text-2xl text-primary font-bold mb-6">3d Model Viewer</h1> <p>Powered By</p> <h2 className="text-thardary font-semibold">Programming Light</h2></>)
@@ -149,15 +149,24 @@ const SpecificProject = () => {
           </ul>
         </div>
         <div data-aos="fade-left" className="md:w-2/5 h-full w-full">
+
           {project?.project_video ? (
             <iframe
               className="h-full w-full min-h-[300px] min-w-[480px] object-cover rounded-sm"
-              src={`https://www.youtube.com/embed/${project?.project_video}?modestbranding=1&rel=0&showinfo=0&controls=1`}
+              src={
+                project?.project_video?.length > 17
+                  ? // Assuming it's a full YouTube embed URL
+                  `${project?.project_video.includes('?') ? project?.project_video + '&' : project?.project_video + '?'}modestbranding=1&rel=0&showinfo=0&controls=1`
+                  : // It's a YouTube video ID, so we construct the full embed URL
+                  `https://www.youtube.com/embed/${project?.project_video}?modestbranding=1&rel=0&showinfo=0&controls=1`
+              }
               title="Project Video"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
             ></iframe>
+
+
           ) : (
             <LazyImage
               src="https://demo.bravisthemes.com/graviton/wp-content/uploads/2023/12/pro-single4.webp"
@@ -170,7 +179,8 @@ const SpecificProject = () => {
         </div>
         <hr />
       </div>
-      {project?.approach_and_solution_des &&
+      {
+        project?.approach_and_solution_des &&
         <div data-aos="fade-up" className="myContainer">
           <h3 className="my-8 text-[#121315] text-4xl font-bold">
             Our Approach And Solution
@@ -182,45 +192,46 @@ const SpecificProject = () => {
         </div>
       }
 
-      {project?.three_d_image?.url && <>
-        <div className='relative  myContainerNP w-full border-2 rounded-md  bg-gray-200 h-[600px]'>
-          <DeviderText text={'3D MODEL VIEWER'} outSideBorder={'absolute  w-full z-50'} />
-          <div className="overflow-hidden w-full h-full w-full ">
-            {modelLoading && (
-              <div className="absolute inset-0 flex-col flex items-center justify-center">
-                <div className="loader border-t-4 border-b-4 border-gray-900 h-12 w-12 rounded-full animate-spin">    </div>
-                {msg}
+      {
+        project?.three_d_image?.url && <>
+          <div className='relative  myContainerNP w-full border-2 rounded-md  bg-gray-200 h-[600px]'>
+            <DeviderText text={'3D MODEL VIEWER'} outSideBorder={'absolute  w-full z-50'} />
+            <div className="overflow-hidden w-full h-full w-full ">
+              {modelLoading && (
+                <div className="absolute inset-0 flex-col flex items-center justify-center">
+                  <div className="loader border-t-4 border-b-4 border-gray-900 h-12 w-12 rounded-full animate-spin">    </div>
+                  {msg}
+                </div>
+              )}
+              <div className="absolute space-x-1 bottom-2 left-2">
+
+                <button className="btn-primary">left click + move cursor</button>
+                <button className="btn-primary">Right click + move cursor</button>
+                <button className="btn-primary">Roll the mouse wheel</button>
               </div>
-            )}
-            <div className="absolute space-x-1 bottom-2 left-2">
-
-              <button className="btn-primary">left click + move cursor</button>
-              <button className="btn-primary">Right click + move cursor</button>
-              <button className="btn-primary">Roll the mouse wheel</button>
-            </div>
 
 
-            <model-viewer
-              style={{
-                height: '100%',
-                width: '100%',
+              <model-viewer
+                style={{
+                  height: '100%',
+                  width: '100%',
 
-                display: 'block',
-              }}
-              alt="Your Model"
-              src={ConvertToImgLink(project?.three_d_image?.url)}
-              shadow-intensity="1"
-              auto-rotate
-              camera-controls
-              touch-action="pan-y"
-              exposure="1"
-              loading="eager"
-              tone-mapping="neutral"
-              skybox-height="2m"
-            /></div>
-        </div>
+                  display: 'block',
+                }}
+                alt="Your Model"
+                src={ConvertToImgLink(project?.three_d_image?.url)}
+                shadow-intensity="1"
+                auto-rotate
+                camera-controls
+                touch-action="pan-y"
+                exposure="1"
+                loading="eager"
+                tone-mapping="neutral"
+                skybox-height="2m"
+              /></div>
+          </div>
 
-      </>
+        </>
       }
 
 

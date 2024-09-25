@@ -19,11 +19,13 @@ import { ConvertToImgLink } from "@/utility/ConvertToLink";
 import { toast } from "@/components/ui/use-toast";
 import { useParams } from "react-router-dom";
 import { BiArrowBack } from "react-icons/bi";
+import { useDispatch } from "react-redux";
 
 const AddService = () => {
   const [thumbnailPrev, setThumbnailPrev] = useState(null);
   const [thumbLoading, setThumbLoading] = useState(false);
   const thumbnailRef = React.useRef(null);
+  const dispatch = useDispatch()
   const { id } = useParams()
   const { data, isLoading: dataLoading } = useGetSingleServiceQuery(id, { skip: !id })
   const [service, setService] = useState({
@@ -34,7 +36,7 @@ const AddService = () => {
     details: []
   });
 
-  const [postService, { isLoading }] = usePostServiceMutation();
+  const [postService, { isLoading, error }] = usePostServiceMutation();
   const [updateService, { isLoading: uIsLoading }] = useUpdateServiceMutation();
 
   const handleChange = (e) => {
@@ -117,16 +119,32 @@ const AddService = () => {
     }
 
     if (result) {
+
       toast({
         title: result?.message,
         variant: result?.success ? '' : 'destructive',
       });
+
     }
   };
 
   useEffect(() => {
+    if (error?.data?.error?.message) {
+      toast({
+        title: error?.data?.error?.message,
+        variant: 'destructive',
+      });
+    }
+  }, [error]);
+  useEffect(() => {
     const thumb = decryptDataFromStore('thumb');
-    if (thumb) setThumbnailPrev(thumb);
+    setThumbnailPrev(thumb);
+    if (thumb) {
+      setService((prev) => ({
+        ...prev,
+        thumbnail: thumb?.url,
+      }));
+    }
   }, []);
 
   useEffect(() => {
@@ -165,7 +183,7 @@ const AddService = () => {
                   className={'w-full h-full absolute z-20 top-0 left-0'}
                 />
                 <RxUpdate className="text-thardary z-50 absolute bg-white rounded-full p-1 top-2 left-2" size={20} />
-                {!id && <MdDelete onClick={() => { setThumbnailPrev(null); window.open(thumbnailPrev?.delete, '_blank'); encryptDataAndStore('thumb', '') }} className="text-thardary z-50 absolute bg-white rounded-full p-1 top-2 right-2" size={20} />}
+                {!id && <MdDelete onClick={() => { dispatch(setThumbnailPrev('')); thumbnailPrev?.delete && window.open(thumbnailPrev?.delete, '_blank'); encryptDataAndStore('thumb', '') }} className="text-thardary z-50 absolute bg-white rounded-full p-1 top-2 right-2" size={20} />}
               </>
             )}
             {thumbLoading ? (

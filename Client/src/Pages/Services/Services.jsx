@@ -101,7 +101,7 @@ const Services = () => {
 
 
             <PageTitle title={<>We Provide Excellent <br /> Service To Our Customers</>} subTitle={"WHAT WE OFFER"} />
-            <div className="aos grid md:grid-cols-2 lg:grid-cols-3  gap-5 myContainer mb-32 ">
+            <div className="aos grid md:grid-cols-2 lg:grid-cols-3  gap-5 myContainer mb-32  pb-10">
 
                 {service?.map(({ title, description, thumbnail, details, subServices, _id }) => <div key={_id} data-aos="zoom-out-left" className="px-5 pt-5 space-y-3 w-full rounded-md shadow-lg text-center border-t-4  h-full hover:border-thardary group transition-all duration-200">
                     <LazyImage src={ConvertToImgLink(thumbnail)} className="w-full h-52  rounded-md grayscale group-hover:grayscale-0 duration-1000 transition-all" />
