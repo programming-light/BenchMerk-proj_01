@@ -9,7 +9,6 @@ import { RxCross2, RxUpdate } from "react-icons/rx";
 import { RiImageAddFill } from "react-icons/ri";
 import { RiContactsBookUploadFill } from "react-icons/ri";
 import { ImCloudUpload } from "react-icons/im";
-import CSwitch from "@/component/Switch/CSwitch";
 import { useDispatch, useSelector } from "react-redux";
 import { useParams } from "react-router-dom";
 import DropBoxUploadFileChooser from "@/component/DropBBox/DropBoxChooser";
@@ -41,7 +40,6 @@ import { useGetAllServicesQuery } from "@/redux/features/service/serviceApi";
 import Loading from "@/component/Loading/Loading"
 import { useGetAllUsersQuery } from "@/redux/features/auth/authApi";
 import LazyImage from "@/component/LazyLoader/LazyImage";
-// import useYoutubeOauth from "@/utility/YoutubeOuth";
 import { ConvertToImgLink } from "@/utility/ConvertToLink";
 import { Player } from "@lottiefiles/react-lottie-player";
 import { uploadImagesToImgBB } from "@/utility/ImgBBUploader";
@@ -64,6 +62,7 @@ const AddProject = ({ }) => {
     const dispatch = useDispatch()
     const { token } = useSelector((state) => state.authSlice)
     const [postProject, { isLoading }] = usePostProjectMutation()
+
     const [thumbLoading, setThumbLoading] = useState(false)
     const [sliderImgLoading, setSliderImgLoading] = useState(false)
 

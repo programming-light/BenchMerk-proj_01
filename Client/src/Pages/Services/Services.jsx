@@ -17,7 +17,7 @@ import Loading from "@/component/Loading/Loading";
 import { ConvertToImgLink } from "@/utility/ConvertToLink";
 const Services = () => {
     const { data, isLoading } = useGetAllServicesQuery()
-    const [service, setServices] = React.useState(data?.data || [])
+    const [service, setServices] = React.useState(data?.data?.filter(s => s?.status === 'publish') || [])
 
 
     const cmQuality = [
@@ -73,7 +73,7 @@ const Services = () => {
 
     React.useEffect(() => {
         if (Array.isArray(data?.data)) {
-            setServices(data?.data)
+            setServices(data?.data?.filter(s => s?.status === 'publish'))
         }
     }, [data, isLoading])
 
