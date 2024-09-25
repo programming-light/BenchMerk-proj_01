@@ -92,7 +92,7 @@ const MangeClients = () => {
 
                         <p title="Designation">{title?.length > 14 ? title.slice(0, 14) + '...' : title}</p>
                         <p className="cursor-pointer" onClick={() => handleCopy(number)} onContextMenu={() => handleContextMenu(`tel:${number}`)}>{number && number}</p>
-                        <p>{project_name}</p>
+                        <p title={project_name}>{project_name?.length > 15 ? project_name?.slice(0, 15) + '...' : project_name}</p>
                         <p>{new Date(createdAt).toLocaleString()}</p>
 
 

@@ -65,7 +65,7 @@ const AttendanceBanner = ({ todaysReport = {}, user, isAdmin }) => {
     const [requestForAttendance] = useRequestForAttendanceMutation();
     const [weekend, setWeekend] = useState(null);
     const { present, presents } = todaysReport;
-    console.log("🚀 ~ AttendanceBanner ~ todaysReport:", todaysReport)
+
     const [verse, setVerse] = useState('');
     const today = new Date();
     const [isSameDate, setIsSameDate] = useState(false);

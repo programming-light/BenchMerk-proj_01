@@ -30,7 +30,7 @@ const SignUp = () => {
         description: "Something went wrong",
       })
     } else {
-      console.log("object1: ", result?.error)
+
       toast({
         variant: "destructive",
         title: result?.error?.data?.details?._message || result?.error?.data?.error || result?.error?.message,
@@ -39,12 +39,11 @@ const SignUp = () => {
     }
     if (isError) {
       console.error("🚀 ~ onSubmit ~ isError:", error)
-      console.log("object: ", error?.details?.errors?.message)
-      // toast({
-      //   variant: "destructive",
-      //   title: error?.details?.errors?.message,
-      //   description: "Please try with another email or forget password",
-      // })
+      toast({
+        variant: "destructive",
+        title: error?.details?.errors?.message?.toString(),
+        description: "Please try with another email or forget password",
+      })
     }
   };
 

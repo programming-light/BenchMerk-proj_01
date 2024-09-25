@@ -94,7 +94,7 @@ const Carousel = () => {
               <div className="content w-full ">
                 <div className="author">Benchmark</div>
                 <div className="title">PROJECT</div>
-                <div className="topic ">{item?.title}</div>
+                <div className="topic " title={item?.title}>{item?.title?.length > 20 ? item?.title?.slice(0, 20) + '...' : item?.title}</div>
                 <div className="des">{item?.des}</div>
                 <div className="buttons">
                   <button><Link to={'/projects'}>SEE MORE</Link></button>
@@ -107,11 +107,10 @@ const Carousel = () => {
       </div>
       <div className="thumbnail">
         {thumbnails.map((item, index) => (
-          <div className="item" key={index}>
+          <div className="item" key={index} title={item?.title}>
             <img src={ConvertToImgLink(item?.img)} loading='lazy' alt={item?.title} />
             <div className="content">
-              <div className="title">
-                {item?.title}
+              <div className="title" >{item?.title?.length > 20 ? item?.title?.slice(0, 20) + '...' : item?.title}
               </div>
             </div>
           </div>

@@ -18,8 +18,7 @@ const ServiceDetail = () => {
 
   const [serviceData, setServiceData] = React.useState(data?.data || {})
   const [relatedProjects, setRelatedProjects] = React.useState(relatedData?.data || [])
-  console.log("🚀 ~ ServiceDetail ~ relatedData:", relatedData)
-  console.log("🚀 ~serviceData:", serviceData)
+
   // const serviceData = service.find(service => service._id === id)
   // const relatedProjects = projects.filter(projects => projects?.service?.service_id === id) || []
 

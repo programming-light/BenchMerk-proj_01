@@ -51,7 +51,6 @@ const ResetPasswordPage = () => {
         if (!isExpired) {
             try {
                 const result = await resetPassword({ token, newPassword });
-                console.log("🚀 ~ handleSubmit ~ result:", result)
                 if (result?.data?.success) {
                     toast({ title: 'Password reset successfully!' });
                     setTimeout(() => navigate('/login'), 3000);

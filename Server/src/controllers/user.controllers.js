@@ -86,8 +86,7 @@ exports.loginUser = async (req, res) => {
 exports.postUsers = async (req, res) => {
   try {
     const { name, email, password, job } = req.body;
-    console.log("🚀 ~ exports.postUsers= ~ req.body:", req.body)
-
+ 
     if (email) {
       try {
         // Check if the user already exists
@@ -151,8 +150,7 @@ exports.postUsers = async (req, res) => {
 // Generate reset token and save to the user schema
 exports.requestPasswordReset = async (req, res) => {
   const { email } = req.body;
-  console.log("🚀 ~ exports.requestPasswordReset= ~ email:", email)
-
+ 
   // Check if the user exists
   const user = await User.findOne({ email }).select({ tempPassword: 0, password: 0, __v: 0 });
   if (!user) {
@@ -259,15 +257,13 @@ const sendResetEmail = async (email, name, resetLink) => {
 exports.resetPassword = async (req, res) => {
   const { token } = req.params;
   const { newPassword } = req.body;
-  console.log("🚀 ~ exports.resetPassword= ~ newPassword:", newPassword)
-
+ 
   // Find user with matching reset token and ensure it hasn't expired
   const user = await User.findOne({
     resetPasswordToken: token,
     resetPasswordExpires: { $gt: Date.now() }
   });
-  console.log("🚀 ~ exports.resetPassword= ~ user:", user)
-
+  
   if (!user) {
     return res.status(200).send({ success: false, message: 'Invalid or expired token' });
   }
@@ -298,7 +294,6 @@ exports.putUsers = async (req, res) => {
     } else {
       result = await User.findByIdAndUpdate(id, body, { new: true, select: { password: 0, tempPassword: 0, resetPasswordToken: 0, resetPasswordExpires: 0 } })
     }
-    console.log(result)
     res.send({ success: true, message: "user updated successfully", data: result })
   } catch (error) {
     res.status(500).send({ success: false, message: "user updated failed", error })

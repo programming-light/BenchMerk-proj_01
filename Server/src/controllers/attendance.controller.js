@@ -31,8 +31,6 @@ exports.getAttendees = async (req, res) => {
             return res.status(200).send({ success: false, message: "No Attendance Sheet found for " + date, presents: [], absents: [], requests: [] });
         }
 
-        console.log("Populated attendance:", JSON.stringify(attendance, null, 2));
-        console.log("🚀 ~ exports.getAttendees= ~ attendance:", attendance.toObject());
 
         const presents = attendance.presents
             .map(entry => ({
@@ -119,7 +117,6 @@ exports.getSingleUserMonthlyAttendance = async (req, res) => {
     const { date: qDate, id } = req.query;
 
     const date = qDate ? moment(qDate).format('YYYY-MM-DD') : moment().format('YYYY-MM-DD');
-    console.log("🚀 ~ exports.getSingleUserMonthlyAttendance= ~ date:", date);
 
     const startDate = moment(date).startOf('month').format('YYYY-MM-DD');
     const endDate = moment(date).endOf('month').format('YYYY-MM-DD');
@@ -200,7 +197,6 @@ exports.getSingleUserMonthlyAttendance = async (req, res) => {
 exports.getIsWeekend = async (req, res) => {
     // Get today's date in 'YYYY-MM-DD' format
     const { date } = req.query
-    console.log("🚀 ~ exports.getIsWeekend= ~ date:", date)
     const today = date ? moment().utcOffset('+06:00').format('YYYY-MM-DD') : moment().utcOffset('+06:00').format('YYYY-MM-DD');
 
     try {
@@ -294,7 +290,6 @@ exports.createAttendee = async (req, res) => {
     let reqBody = req.body;
     let body = reqBody.body || reqBody; // Adjust to handle body field
 
-    console.log("🚀 ~ exports.createAttendee= ~ body:", body);
 
     // Extract user_ids and entry_times from body if they are in objects
     const userEntries = body.map(entry => ({
@@ -555,7 +550,6 @@ exports.deleteAttendee = async (req, res) => {
 // set weekend
 exports.setSingleDateWeekend = async (req, res) => {
     const { date, method } = req.body;  // Expects date in 'YYYY-MM-DD' format
-    console.log("🚀 ~ exports.setSingleDateWeekend= ~ req.body:", req.body)
 
     try {
         // Validate the date format
@@ -671,7 +665,6 @@ exports.delete2YearsOldAttendance = async (req, res) => {
         });
 
         if (result.deletedCount > 0) {
-            console.log(`Deleted ${result.deletedCount} attendance records between ${formattedStartDate} and ${formattedEndDate}.`);
             return res.status(200).send(`Old attendance records between ${formattedStartDate} and ${formattedEndDate} deleted successfully.`);
         } else {
             return res.status(404).send(`No attendance records found between ${formattedStartDate} and ${formattedEndDate}.`);

@@ -17,10 +17,8 @@ export const uploadImagesToImgBB = async (files) => {
             }
 
             const data = await response.json();
-            console.log("🚀 ~ uploadImagesToImgBB ~ data:", data);
 
             if (data.success) {
-                console.log('Upload successful:', data.data.url);
                 imageUrls.push({ url: data.data.url, delete: data.data.delete_url });
             } else {
                 console.error('Upload failed:', data);

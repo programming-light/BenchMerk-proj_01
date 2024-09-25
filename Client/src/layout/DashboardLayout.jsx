@@ -104,34 +104,17 @@ const DashboardLayout = () => {
    const lastPathIndex = route.length - 1
 
    const handleTutorial = () => {
-      console.log(route[2])
-      switch (route[2]) {
-         case 'home':
-            setTutorial('home')
-            break;
-         case 'manage-projects':
-            setTutorial('project')
-            break;
-         case 'manage-service':
-            setTutorial('service')
-            break;
-         case 'manage-client':
-            setTutorial('client')
-            break;
-         case 'manage-users':
-            setTutorial('users')
-            break;
-         case 'self-attendance':
-            setTutorial('self-attendance')
-            break;
-         case 'self-attendance':
-            setTutorial('service')
-            break;
+      // const tutorialMap = {
+      //    home: 'https://www.youtube.com/embed/atJP-JmBw3c',
+      //    'manage-projects': 'https://www.youtube.com/embed/yMg4DXHQooc',
+      //    'manage-service': 'https://www.youtube.com/embed/3ATA2sxYzyI',
+      //    'manage-client': 'https://www.youtube.com/embed/3ATA2sxYzyI',
+      //    'manage-users': 'https://www.youtube.com/embed/3ATA2sxYzyI',
+      //    'self-attendance': 'https://www.youtube.com/embed/3ATA2sxYzyI',
+      // };
 
-         default:
-            setTutorial('service')
-            break;
-      }
+      // Set the tutorial based on the route or a default if not found
+      // setTutorial(tutorialMap[route[2]]);
       dispatch(openModal('tutorial'))
    }
    React.useEffect(() => {
@@ -218,7 +201,7 @@ const DashboardLayout = () => {
                                  <Link to={'/'} className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white" role="menuitem">Home</Link>
                               </li>
                               <li onClick={handleTutorial}>
-                                 <button className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white" role="menuitem">Tutorial</button>
+                                 <button className="block px-4 py-2 text-sm w-full text-left text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white" role="menuitem">Tutorial</button>
                               </li>
                               <li onClick={() => handleLogout()}>
                                  <Link className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white" role="menuitem">Sign out</Link>

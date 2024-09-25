@@ -186,7 +186,7 @@ const ManageAttendance = () => {
         if (Array.isArray(tAttendees?.presents)) {
             setAllAttendees(tAttendees?.presents, ...(tAttendees?.requests || []))
             setMaintenancePresent(tAttendees?.presents?.find(u => u?._id === maintenance?._id))
-            console.log("maintenancePresent: ", tAttendees?.presents?.find(u => u?._id === maintenance?._id))
+
             setAll([...tAttendees?.presents, ...tAttendees?.absents, ...(tAttendees?.requests || [])])
         }
     }, [tAttendees])
@@ -213,7 +213,6 @@ const ManageAttendance = () => {
         }
     }, [date, today, isWeekendChecking])
 
-    console.log("object", maintenancePresent)
 
     if (isLoading) return <Loading />
     return (

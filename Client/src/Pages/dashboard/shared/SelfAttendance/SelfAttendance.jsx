@@ -9,10 +9,9 @@ import AttendanceBanner from "./AttendanceBanner";
 const SelfAttendance = () => {
     const { user } = useSelector((state) => state.authSlice);
     const date = new Date().toISOString()
-    console.log("🚀 ~ SelfAttendance ~ date:", date)
+
     const [fetchData, { isLoading, data, error }] = useFetchSingleUserMonthlyAttendanceMutation();
     const { data: attendanceData } = useGetSingleUserMonthlyAttendanceQuery({ date, id: user?._id });
-    console.log("🚀 ~ SelfAttendance ~ attendanceData:", attendanceData)
     const [attendance, setAttendance] = React.useState(data?.data || [])
     const [todaysPresent, setTodaysPresent] = React.useState({})
     const [isEditing, setIsEditing] = React.useState(false);

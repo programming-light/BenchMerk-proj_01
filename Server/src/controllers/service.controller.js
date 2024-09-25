@@ -15,12 +15,10 @@ exports.getServicesTitleAndID = async (req, res) => {
 
 exports.postService = async (req, res) => {
     const body = req.body
-    console.log("🚀 ~ exports.postService= ~ body:", body)
     try {
         if (body) {
             const newService = new Service(body)
             const result = await newService.save()
-            console.log("🚀 ~ exports.postService= ~ result:", result)
             res.status(200).send({ success: true, message: 'Service Inserted Successfully', data: result })
         }
     } catch (error) {
