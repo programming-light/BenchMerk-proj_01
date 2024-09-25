@@ -161,7 +161,11 @@ const AddService = () => {
     <form onSubmit={handleSubmit} className="bg-white myContainer rounded-lg shadow-md mt-4">
       {id && <div className="flex  justify-between gap-2 w-full">
         <h1 className="text-center  text-lg text-primary font-bold underline">Update {data?.data?.title}</h1>
-        <button type="button" onClick={() => history.back()} className="iconButton btn-primary ml-auto"><BiArrowBack /> Back</button>
+        <button type="button" onClick={() => {
+          history.back();
+          localStorage.removeItem("thumb");
+          dispatch(setThumbnailPrev(''))
+        }} className="iconButton btn-primary ml-auto"><BiArrowBack /> Back</button>
       </div>}
       <div className="xl:flex gap-1">
         {/* Thumbnail Section */}

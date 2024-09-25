@@ -1,5 +1,4 @@
 import { ImSpinner9 } from "react-icons/im";
-
 import { BiArrowBack } from "react-icons/bi";
 import { AiFillPlusCircle } from "react-icons/ai";
 import { FaUserPlus } from "react-icons/fa";
@@ -55,7 +54,6 @@ const AddProject = ({ }) => {
     const { id } = useParams()
     const { data: service = [], isLoading: serLoading } = useGetAllServicesQuery('?_id=1')
     const { data: user = [] } = useGetAllUsersQuery()
-
     // const [setIdToGetExistProject, { data: exist, isLoading:ePLoading }] = useGetSingleProjectMutation(id)
     const { data: exist, isLoading: ePLoading } = useGetSingleProjectQuery(id, { skip: !id })
     const [updateProject, { updateLoading }] = useUpdateProjectMutation()
@@ -491,7 +489,21 @@ const AddProject = ({ }) => {
     return (<>
         <form onSubmit={handleSubmit(onSubmit)} >
             {id && <div className="flex flex-col justify-center gap-2 w-full">
-                <button type="button" onClick={() => history.back()} className="iconButton btn-primary ml-auto"><BiArrowBack /> Back</button>
+                <button type="button" onClick={() => {
+                    localStorage.removeItem("model3d");
+                    localStorage.removeItem("sImgP");
+                    localStorage.removeItem("contributors");
+                    localStorage.removeItem("videoId");
+                    localStorage.removeItem("thumb");
+                    dispatch(setP3dModel({}))
+                    dispatch(setImagePreview([]))
+                    dispatch(setYtUploadedId(''))
+                    dispatch(setProjectVideoURL(''))
+                    dispatch(setContributorsAll([]))
+                    dispatch(setThumbnailPrev(''))
+                    setUploadedPVideo('')
+                    history.back();
+                }} className="iconButton btn-primary ml-auto"><BiArrowBack /> Back</button>
                 <h1 className="text-center  text-lg text-primary font-bold underline">Update {uData?.project_name}</h1>
             </div>}
             <div className="xl:flex gap-1 p-2 ">
@@ -683,7 +695,7 @@ const AddProject = ({ }) => {
                             </div>
 
 
-                            {isProjectVideo && <div className="relative"><input className="input"    {...register('videoURL', { required: true })} title="Project Video URL" type="url" defaultValue={ytUploadedVideoId && "https://www.youtube.com/embed/" + ytUploadedVideoId} placeholder="project video URL" /> <RiUploadCloud2Fill onClick={() => projectVideoURL ? dispatch(openModal('projectVideoModal')) : handleUploadVideo()} className="text-thardary absolute cursor-pointer right-0 top-1/2 -translate-y-1/2" size={25} /></div>}
+                            {isProjectVideo && <div className="relative"><input className="input"    {...register('videoURL')} title="Project Video URL" type="url" defaultValue={ytUploadedVideoId && "https://www.youtube.com/embed/" + ytUploadedVideoId} placeholder="project video URL" /> <RiUploadCloud2Fill onClick={() => projectVideoURL ? dispatch(openModal('projectVideoModal')) : handleUploadVideo()} className="text-thardary absolute cursor-pointer right-0 top-1/2 -translate-y-1/2" size={25} /></div>}
                             <input
                                 ref={videoUploadRef}
                                 type="file"
@@ -805,8 +817,8 @@ const AddProject = ({ }) => {
 
 
             <div className="text-center">
-                <button className="px-4 py-2 bg-primary text-lg font-bold min-w-[250px] text-white rounded-lg mb-10" type="submit" disabled={isLoading}> {isLoading ? <div className="h-12"><Spiner hieght={"30px"} /></div> : "Submit"}</button>
-            </div>
+                <button className="px-4 py-2 bg-primary text-lg font-bold w-[250px] text-white rounded-lg mb-10 mx-auto flex items-center  justify-center gap-2" type="submit" disabled={isLoading || updateLoading}> {(isLoading || updateLoading) && <ImSpinner9 className="text-fourth text-xl animate-spin" />}   {uData ? 'Save Changes' : 'Submit'}</button>
+            </div >
         </form >
 
 
