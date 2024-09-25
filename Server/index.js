@@ -15,7 +15,8 @@ const port = process.env.PORT || configs.env || 3000;
 
 // CORS Configuration
 const corsOptions = {
-  origin: ['https://bconsbd.com', 'http://localhost:5173', configs.client_url],
+  // origin: ['https://bconsbd.com', 'https://bconsbd.com/*', 'http://localhost:5173', configs.client_url],
+  origin: 'https://bconsbd.com',
   credentials: true,
   methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
   allowedHeaders: 'Origin,X-Requested-With,Content-Type,Accept,Authorization',

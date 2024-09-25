@@ -47,7 +47,7 @@ const Login = () => {
                 dispatch(setCredentials(result?.data))
                 encryptDataAndStore('acToken', result?.data?.token)
                 encryptDataAndStore('user', result?.data?.user)
-                navigate('/dashboard/home');
+                navigate('/dashboard');
             }
         } else if (result?.error) {
             return toast({
@@ -97,17 +97,19 @@ const Login = () => {
                                 <div className='w-full'>
                                     <form onSubmit={handleSubmit(onSubmit)} className='w-full flex items-center flex-col gap-2'>
                                         {/* <label className='text-primary'>Email</label> */}
-                                        <input title="Email Address" type='text' className='input text-base font-semibold border-b-4' placeholder='Email'
+                                        <input title="Email Address" type='email' className='input text-base font-semibold border-b-4' placeholder='Email'
                                             {...register('email', { required: true })}
+                                            autoComplete="email"
                                         />
                                         {/* <label className='text-primary'>Password</label> */}
                                         {!isReset && <div className='relative w-full' title="Password">
                                             <input type={hide ? 'password' : "text"} className='input text-base font-semibold border-b-4' placeholder='Password'
                                                 {...register('password', { required: true })}
+                                                autoComplete="current-password"
                                             />
                                             <span onClick={() => setHide(!hide)} className="text-2xl absolute top-1/2 -translate-y-1/2 right-2 text-primary">{hide ? <AiFillEye /> : <AiFillEyeInvisible />}</span>
                                         </div>}
-                                        <button disabled={isLoading || reqLoading} className='text-base border-4 border-primary w-[200px] flex justify-center text-primary hover:bg-primary iconButton bg-primary text-white  items-center max-h-10 hover:text-white rounded-md  py-2 mt-4  font-extrabold'>{(isLoading || reqLoading) && <Spiner height={"80px"} />} {isReset ? 'Reset' : "Login"}</button>
+                                        <button type="submit" disabled={isLoading || reqLoading} className='text-base border-4 border-primary w-[200px] flex justify-center text-primary hover:bg-primary iconButton bg-primary text-white  items-center max-h-10 hover:text-white rounded-md  py-2 mt-4  font-extrabold'>{(isLoading || reqLoading) && <Spiner height={"80px"} />} {isReset ? 'Reset' : "Login"}</button>
                                     </form>
 
                                 </div>

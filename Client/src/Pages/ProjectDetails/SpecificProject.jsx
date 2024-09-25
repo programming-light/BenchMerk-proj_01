@@ -1,7 +1,6 @@
 import { BsArrowDownShort } from "react-icons/bs";
 import React from 'react'
 import { useParams } from 'react-router-dom'
-import projects from "../../../public/projects.json"
 import GallerySlider from './GallerySlider'
 import { scrollToElement } from '../../utility/scrollToElement'
 import { useGetSingleProjectQuery } from '@/redux/features/addProject/addProjectApi'

@@ -1,7 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { FaLink } from "react-icons/fa";
-import services from '../../../public/services.json'
 import Hr from '../../component/HR/Hr';
 import ParallaxImageBanner from '../../component/ParallaxImageBanner/ParallaxImageBanner';
 import { useGetAllProjectsQuery } from '@/redux/features/addProject/addProjectApi';
@@ -9,26 +8,24 @@ import { ConvertToImgLink } from '@/utility/ConvertToLink';
 import { useGetAllServicesTitleIdQuery } from '@/redux/features/service/serviceApi';
 import Loading from '@/component/Loading/Loading';
 import LazyImage from '@/component/LazyLoader/LazyImage';
+import { useSelector } from 'react-redux';
 const Projects = () => {
+  const { user } = useSelector((state) => state.authSlice);
   const { data, isLoading } = useGetAllProjectsQuery()
   const { data: services, isLoading: serviceLoading } = useGetAllServicesTitleIdQuery()
-  const [projects, setProjects] = React.useState(data?.data || [])
+  const [projects, setProjects] = React.useState(data?.data?.filter(p => user ? p?.settings?.status === 'private' || p?.settings?.status === 'publish' : p?.settings?.status === 'publish') || [])
   const [allServices, setAllServices] = React.useState(services?.data || [])
-
-
-
   const handleTab = (activeData) => {
-
     const filteredData = data?.data?.filter(data => data?.service?._id === activeData)
 
-    setProjects(filteredData)
+    setProjects(filteredData?.filter(p => user ? p?.settings?.status === 'private' || p?.settings?.status === 'publish' : p?.settings?.status === 'publish'))
     if (activeData === "All") {
-      setProjects(data?.data)
+      setProjects(data?.data?.filter(p => user ? p?.settings?.status === 'private' || p?.settings?.status === 'publish' : p?.settings?.status === 'publish'))
     }
   }
-
   React.useEffect(() => {
-    if (data?.data?.length > 0) setProjects(data?.data)
+    if (data?.data?.length > 0) setProjects(data?.data?.filter(p => user ? p?.settings?.status === 'private' || p?.settings?.status === 'publish' : p?.settings?.status === 'publish'))
+
     if (services?.data?.length > 0) {
       setAllServices(services?.data)
     }
@@ -53,8 +50,8 @@ const Projects = () => {
         <Hr />
         <div className="grid aos sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 lg:gap-8 py-10 ">
 
-          {projects.map(project =>
-            <div key={project?._id} data-aos="fade-up" className="w-full h-48 mb-10 lg:mb-6 rounded-md shadow-lg p-1">
+          {projects.map((project, idx) =>
+            <div key={project?._id + idx} data-aos="fade-up" className="w-full h-48 mb-10 lg:mb-6 rounded-md shadow-lg p-1">
               <Link to={`/projects/${project?._id}`} className="block w-full h-full relative overflow-hidden group">
                 <div className='absolute top-0 overflow-hidden shadow-md rounded-md left-0 h-full w-full'>
                   <LazyImage src={ConvertToImgLink(project?.thumbnail)} alt="" srcSet="" className=' h-48 w-full object-cover duration-200 group-hover:scale-110 overflow-hidden transition' />

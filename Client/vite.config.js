@@ -29,10 +29,10 @@ export default defineConfig({
         rewrite: (path) => path.replace(/^\/api\/imgbb/, ''),
       },
       '/api': {
-        target: 'https://benchmerk.up.railway.app',
+        target: 'https://benchmerk.up.railway.app/api/v1/', // Your backend server
         changeOrigin: true,
-        secure: false,
-        rewrite: (path) => path.replace(/^\/api/, '') // Optionally remove the '/api' prefix
+        secure: false, // For development purposes, otherwise can be `true`
+        rewrite: (path) => path.replace(/^\/api/, '') // Optionally remove the `/api` prefix
       }
     },
   }

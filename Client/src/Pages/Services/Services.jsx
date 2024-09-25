@@ -9,7 +9,6 @@ import { FaLayerGroup } from "react-icons/fa";
 import React from 'react';
 import PageTitle from '../../component/PageTitle/PageTitle';
 import ParallaxImageBanner from '../../component/ParallaxImageBanner/ParallaxImageBanner';
-// import service from '../../../public/services.json'
 import { Link } from "react-router-dom";
 import LazyImage from "@/component/LazyLoader/LazyImage";
 import { useGetAllServicesQuery } from "@/redux/features/service/serviceApi";
@@ -17,7 +16,7 @@ import Loading from "@/component/Loading/Loading";
 import { ConvertToImgLink } from "@/utility/ConvertToLink";
 const Services = () => {
     const { data, isLoading } = useGetAllServicesQuery()
-    const [service, setServices] = React.useState(data?.data || [])
+    const [service, setServices] = React.useState(data?.data?.filter(s => s?.status === 'publish') || [])
 
 
     const cmQuality = [
@@ -73,7 +72,7 @@ const Services = () => {
 
     React.useEffect(() => {
         if (Array.isArray(data?.data)) {
-            setServices(data?.data)
+            setServices(data?.data?.filter(s => s?.status === 'publish'))
         }
     }, [data, isLoading])
 
@@ -90,7 +89,7 @@ const Services = () => {
             </div>
 
 
-            <div className="grid md:grid-cols-2 aos lg:grid-cols-3  gap-5 myContainer my-20 ">
+            <div className="grid md:grid-cols-2 aos lg:grid-cols-3  gap-5 myContainer my-20 pb-5">
 
                 {cmQuality?.map(({ title, description, icon }, idx) => <div key={idx} data-aos="fade-up" data-aos-delay={10 + idx} ata-aos-anchor-placement="top-center" className="p-5 w-full rounded-md shadow-lg text-center border-t-4 space-y-2 h-full hover:border-thardary group transition-all duration-200">
                     <div className="group-hover:text-thardary transition-all duration-300 text-5xl flex justify-center group-hover:animate-pulse">{icon}</div>

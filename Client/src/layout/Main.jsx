@@ -36,7 +36,7 @@ const Main = () => {
   });
 
   React.useEffect(() => {
-    dispatch(openModal('developmentModal'))
+    // dispatch(openModal('developmentModal'))
     const user = decryptDataFromStore('user')
     const token = decryptDataFromStore('acToken')
     if (user) {
@@ -52,8 +52,8 @@ const Main = () => {
       <Header />
       <div className="min-h-[calc(100vh-80px)] aos" >
 
-        <div className='absolute'> <CustomModal id="developmentModal" title='This Site is Under Development' description={'If you encounter any inconvenience, please accept our apologies!'} />
-        </div>
+        {/* <div className='absolute'> <CustomModal id="developmentModal" title='This Site is Under Development' description={'If you encounter any inconvenience, please accept our apologies!'} />
+        </div> */}
         <Outlet />
       </div>
 
