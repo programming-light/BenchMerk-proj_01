@@ -16,9 +16,9 @@ const ModalViewer = ({ showModal, setShowModal, fullScreenMobile, children }) =>
     }, [showModal]);
 
     return (
-        <div className={`fixed inset-0 flex items-center justify-center bg-secondary/50 z-[9999] ${!showModal ? "hidden" : ""}`}>
+        <div className={`fixed inset-0 compScroll flex items-center justify-center bg-secondary/50 z-[9999] ${!showModal ? "hidden" : ""}`}>
             <div
-                className={`relative bg-fourth shadow-md rounded-md p-5 w-full ${fullScreenMobile ? 'h-full md:max-h-auto md:h-auto ' : 'h-auto max-h-[calc(100vh-3rem)] md:max-w-3xl md:max-h-90vh'} max-w-[900px] overflow-auto`}
+                className={`relative compScroll bg-fourth set shadow-md rounded-md p-5 w-full ${fullScreenMobile ? 'h-full md:max-h-auto md:h-auto ' : 'h-auto max-h-[calc(100vh-3rem)] md:max-w-3xl md:max-h-90vh'} max-w-[900px] overflow-auto`}
             >
                 <button
                     className='absolute right-3 top-3'
@@ -39,7 +39,7 @@ const ModalViewer = ({ showModal, setShowModal, fullScreenMobile, children }) =>
                     </svg>
                 </button>
 
-                <div className='mt-5 overflow-auto'>
+                <div className='mt-5 compScroll '>
                     {children}
                 </div>
             </div>

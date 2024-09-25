@@ -9,7 +9,6 @@ import { FaLayerGroup } from "react-icons/fa";
 import React from 'react';
 import PageTitle from '../../component/PageTitle/PageTitle';
 import ParallaxImageBanner from '../../component/ParallaxImageBanner/ParallaxImageBanner';
-// import service from '../../../public/services.json'
 import { Link } from "react-router-dom";
 import LazyImage from "@/component/LazyLoader/LazyImage";
 import { useGetAllServicesQuery } from "@/redux/features/service/serviceApi";
