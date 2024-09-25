@@ -131,6 +131,12 @@ const DashboardHome = () => {
                   <p className="flex justify-between bg-white  border-y  px-2 gap-2">
                      <b>Rank:</b> <span>{data?.topContributor?.rank}st</span>
                   </p>
+                  <p className="flex justify-between bg-white    px-2 gap-2">
+                     <b>Total Presents:</b> <span>{data?.topContributor?.totalPresentDay}</span>
+                  </p>
+                  <p className="flex justify-between bg-white  border-y  px-2 gap-2">
+                     <b>Total Absents:</b> <span>{data?.topContributor?.totalAbsentsDay}</span>
+                  </p>
                   <p className="flex justify-between bg-white relative    px-2  gap-2">
                      <b>Total Projects:</b> {data?.topContributor?.totalProjects}
                   </p>

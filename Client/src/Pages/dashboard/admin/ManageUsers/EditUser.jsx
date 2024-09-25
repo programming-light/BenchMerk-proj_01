@@ -127,8 +127,6 @@ const EditUser = () => {
         return acc;
       }, {});
 
-      console.log("Changes detected:", changes);
-
       // Call the updateUser function with the changes
       try {
         const result = await updateUser({ id: userModalData?._id, body: changes }).unwrap();

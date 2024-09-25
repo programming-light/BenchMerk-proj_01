@@ -151,11 +151,6 @@ const getDashboardData = async (req, res) => {
         // Leaderboard Pipeline
         const contributorPipeline = [
             {
-                $match: {
-                    ...(startDate && endDate ? { createdAt: { $gte: startDate, $lte: endDate } } : {})
-                }
-            },
-            {
                 $addFields: {
                     contributors: {
                         $map: {
@@ -167,6 +162,48 @@ const getDashboardData = async (req, res) => {
                 }
             },
             { $unwind: "$contributors" },
+            {
+                $lookup: {
+                    from: "attendances",
+                    let: { contributorId: "$contributors" },
+                    pipeline: [
+                        {
+                            $match: {
+                                $expr: {
+                                    $or: [
+                                        { $in: ["$$contributorId", "$presents.user_id"] },
+                                        { $in: ["$$contributorId", "$absents"] }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            $project: {
+                                _id: 0,
+                                presentCount: {
+                                    $size: {
+                                        $filter: {
+                                            input: "$presents",
+                                            as: "present",
+                                            cond: { $eq: ["$$present.user_id", "$$contributorId"] }
+                                        }
+                                    }
+                                },
+                                absentCount: {
+                                    $size: {
+                                        $filter: {
+                                            input: "$absents",
+                                            as: "absent",
+                                            cond: { $eq: ["$$absent", "$$contributorId"] }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    as: "attendanceData"
+                }
+            },
             {
                 $group: {
                     _id: "$contributors",
@@ -183,10 +220,11 @@ const getDashboardData = async (req, res) => {
                                 else: null
                             }
                         }
-                    }
+                    },
+                    totalPresentDay: { $sum: { $sum: "$attendanceData.presentCount" } },
+                    totalAbsentsDay: { $sum: { $sum: "$attendanceData.absentCount" } }
                 }
             },
-            { $sort: { totalProjects: -1, lastCompletedDate: -1 } },
             {
                 $lookup: {
                     from: "users",
@@ -197,13 +235,22 @@ const getDashboardData = async (req, res) => {
             },
             { $unwind: "$contributorDetails" },
             {
+                $match: {
+                    "contributorDetails.status": "active",
+                    "contributorDetails.job": { $exists: true, $ne: null }
+                }
+            },
+            {
                 $setWindowFields: {
                     partitionBy: null,
-                    sortBy: { totalProjects: -1 },
+                    sortBy: { totalProjects: -1 }, // Sort only by totalProjects for the initial rank
                     output: {
                         rank: { $rank: {} }
                     }
                 }
+            },
+            {
+                $sort: { rank: 1, totalPresentDay: -1 } // Then sort by rank and totalPresentDay for tie-breaking
             },
             {
                 $project: {
@@ -217,14 +264,21 @@ const getDashboardData = async (req, res) => {
                     lastCompletedProject: {
                         id: "$lastCompletedProject.id",
                         name: "$lastCompletedProject.name"
-                    }
+                    },
+                    totalPresentDay: 1,
+                    totalAbsentsDay: 1
                 }
             },
-            { $limit: 1 }
+            { $limit: 10 } // Adjust limit as needed
         ];
+
+
+
 
         const contributor = await Project.aggregate(contributorPipeline);
         const topContributor = contributor[0] || {};
+        console.log("🚀 ~ getDashboardData ~ topContributor:", topContributor);
+
 
         // Attendees Aggregation Pipeline
         const attendeesPipeline = [
