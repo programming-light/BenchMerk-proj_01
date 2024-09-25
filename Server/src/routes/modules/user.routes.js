@@ -6,7 +6,7 @@ const checkLogin = require("../../middlewares/checkLogin");
 const router = express.Router();
 
 router.get(`/`, checkLogin, getUsers);
-router.get(`/leaderboard`, getLeaderBoard);
+router.get(`/leaderboard`, checkLogin, getLeaderBoard);
 router.post(`/register-user`, checkLogin, postUsers);
 router.post(`/login`, loginUser);
 router.post(`/auth/request-reset-password`, requestPasswordReset);
