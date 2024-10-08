@@ -54,7 +54,7 @@ const AddProject = ({ }) => {
     const { data: user = [] } = useGetAllUsersQuery()
     // const [setIdToGetExistProject, { data: exist, isLoading:ePLoading }] = useGetSingleProjectMutation(id)
     const { data: exist, isLoading: ePLoading } = useGetSingleProjectQuery(id, { skip: !id })
-    const [updateProject, { updateLoading }] = useUpdateProjectMutation()
+    const [updateProject, { isLoading: updateLoading }] = useUpdateProjectMutation()
     // const { handleOauth } = useYoutubeOauth()
     const [uData, setUData] = useState(exist?.data || {})
     const services = service?.data || []
@@ -433,9 +433,9 @@ const AddProject = ({ }) => {
 
         if (uData) {
             reset({
-                isFeatured: uData?.settings?.isFeatured ?? true,
+                isFeatured: uData?.settings?.isFeatured ?? false,
                 isHeroSlider: uData?.settings?.isHeroSlider ?? false,
-                is3dModel: uData?.settings?.is3dModel,
+                is3dModel: uData?.settings?.is3dModel ?? true,
                 projectName: uData?.project_name,
                 service: uData?.service,
                 subtitle: uData?.subtitle,
