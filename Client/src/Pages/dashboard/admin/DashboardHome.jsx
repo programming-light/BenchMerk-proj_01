@@ -117,7 +117,7 @@ const DashboardHome = () => {
                      height={100}
                      width={100}
                      className="h-14 z-10 w-14 mt-2 relative  justify-items-center overflow-hidden rounded-full border-gray-300 border-2  bg-white "
-                     alt={data?.topContributor?.name}
+                     alt={'benchmark bconsbd - ' + data?.topContributor?.name}
                   />
                   <div className="border-y-2 py-[2px] top-1/2 border-gray-300 -translate-y-1/2 w-full absolute"></div>
                </div>

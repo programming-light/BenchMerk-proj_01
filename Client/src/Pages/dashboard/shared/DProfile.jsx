@@ -111,9 +111,9 @@ const DProfile = () => {
 
     // if (isLoading) return <Loading />
     return (
-        <div className="max-w-4xl mx-auto p-8 bg-white shadow-lg rounded-lg mt-8">
+        <div className="max-w-4xl mx-auto p-3 md:p-8 bg-white shadow-lg rounded-lg mt-8">
             <div className="flex items-center justify-between mb-4">
-                <h2 className="text-2xl font-bold text-primary">Profile</h2>
+                <h2 className="text-2xl opacity-0 lg:opacity-100 font-bold text-primary">Profile</h2>
                 <button
                     className="flex items-center text-primary hover:text-blue-600 font-semibold"
                     onClick={handleEditToggle}
@@ -123,11 +123,11 @@ const DProfile = () => {
             </div>
 
             <form onSubmit={handleSubmit(onSubmit)}>
-                <div className="flex gap-5 items-center mb-6">
+                <div className="flex flex-wrap  justify-center md:justify-start gap-5 items-center mb-6">
                     <div className="relative w-32 h-32 overflow-hidden rounded-full">
                         <img
                             src={profileImage || 'https://via.placeholder.com/150?text=No+Avatar'}
-                            alt="Profile Avatar"
+                            alt="benchmark bconsbd - Profile Avatar"
                             className="w-32 h-32 rounded-full border-2 border-primary mr-6 object-cover"
                         />
                         {isEditing && (
@@ -152,7 +152,7 @@ const DProfile = () => {
 
                     <div>
                         <div className="relative">
-                            <div className="h-12 top-1 w-2 bg-primary rounded-t-full rounded-b-full absolute"></div>
+                            <div className="h-12 hidden  md:block top-1 w-2 bg-primary rounded-t-full rounded-b-full absolute"></div>
                             {isEditing ? (
                                 <input
                                     {...register("name")}
@@ -165,7 +165,7 @@ const DProfile = () => {
                             )}
                             <h3 className="text-base ml-4 tracking-widest mb-2">{job || "Employer"}</h3>
                         </div>
-                        <div className="flex gap-2">
+                        <div className="flex gap-2 ml-4 justify-center md:justify-start">
                             <p className="text-sm text-gray-600 bg-muted px-2 rounded-full">{role}</p>
                             <p className="text-sm text-gray-600 flex gap-[2px] items-center capitalize bg-muted px-2 rounded-full">
                                 <BsFillPatchCheckFill className="text-primary text-xs" /> {status}

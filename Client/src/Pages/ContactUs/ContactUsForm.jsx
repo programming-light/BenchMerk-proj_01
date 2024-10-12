@@ -24,7 +24,7 @@ const ContactUsForm = () => {
             <form onSubmit={handleSubmit(onSubmit)} className='aos flex flex-col-reverse bg-gradient-to-tr from-fourth  to-muted/50 lg:flex-row justify-center relative gap-3 my-20  rounded-md md:p-5'>
 
                 <div data-aos="zoom-out-down" data-aos-duration="500" className='w-full shadow-lg max-w-3xl z-10  md:p-10 mx-auto bg-fourth/[97%] rounded-lg'>
-                    <PageTitle subTitle={"LET'S WORK TOGETHER "} title={<h1 className='text-2xl md:text-3xl'>GET IN TOUCH WITH US !</h1>} />
+                    <PageTitle subTitle={"LET'S WORK TOGETHER "} title={<p className='text-2xl md:text-3xl'>GET IN TOUCH WITH US !</p>} />
 
                     <div className='space-y-3 p-2'>
 

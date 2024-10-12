@@ -235,9 +235,9 @@ const sendResetEmail = async (email, name, resetLink) => {
                 <p>Assalamualaikum ${name},</p>
                 <p>We received a request to reset your password for your account at Benchmark.</p>
                 <p class="message">Please click the link below to reset your password. This link will expire in <strong>1 hour</strong>.</p>
-                <p style="text-align: center;">
+                <div style="text-align: center;">
                     <a href="${resetLink}" class="button">Reset Password</a>
-                </p>
+                </div>
                 <p>If you did not request a password reset, please ignore this email and your password will remain unchanged.</p>
                 <p>Thank you,<br/>Benchmark Team</p>
             </div>
@@ -461,7 +461,6 @@ exports.getLeaderBoard = async (req, res) => {
 
   try {
     const leaderboard = await Project.aggregate(leaderboardPipeline);
-    console.log("🚀 ~ exports.getLeaderBoard= ~ leaderboard:", leaderboard);
     res.status(200).send({
       success: true,
       message: 'Found data',

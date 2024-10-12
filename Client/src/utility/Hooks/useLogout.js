@@ -11,10 +11,10 @@ const useLogout = () => {
     removeFromStore('acToken');
     removeFromStore('user');
     dispatch(logOut());
-    navigate('/');
+    navigate('/login');
   };
 
-  return {handleLogout};
+  return { handleLogout };
 };
 
 export default useLogout;

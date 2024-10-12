@@ -9,7 +9,7 @@ const LegalPolicy = () => {
                 <div className="absolute inset-0 opacity-50 bg-black"></div>
                 <img
                     src={privacyBg}
-                    alt="Legal Banner"
+                    alt="benchmark bconsbd - Legal Banner"
                     className="absolute inset-0 h-full w-full object-cover opacity-70"
                 />
                 <div className="relative flex items-center justify-center z-10  text-center bg-green-700/90 inset-0 w-full h-full">
@@ -106,7 +106,7 @@ const LegalPolicy = () => {
 
                 {/* Footer Section */}
                 <footer className="mt-8 text-center bg-gray-200 py-4 rounded-lg shadow-md">
-                    <p className="text-gray-600">© 2024 BENCHMARK CONSULTANTS. All rights reserved.</p>
+                    <p className="text-gray-600">© 2024 BENCHMARK CONSULTANTS | bconsbd. All rights reserved.</p>
                     <p className="text-gray-500 mt-2">This website was developed by <a href="https://www.linkedin.com/company/programming-light" className="text-primary hover:underline">Programming Light</a>.</p>
                 </footer>
             </div>

@@ -27,7 +27,6 @@ const EditUser = () => {
 
   // Fetch all users from the API
   const { data: allUsers = [], isLoading } = useGetAllUsersQuery();
-  console.log("🚀 ~ EditUser ~ allUsers:", allUsers)
   const [updateUser, { isLoading: updateLoading }] = useUpdateUserMutation();
   const [deleteUser, { isLoading: deleteLoading }] = useDeleteUserMutation();
   const [userModalData, setUserModalData] = useState({});
@@ -99,7 +98,7 @@ const EditUser = () => {
       const value = body[field];
       if (result?.success) {
         toast({
-          title: <p>User <span className="text-primary">{field}</span> updated to <span className="text-primary">{value}</span> successfully</p>
+          title: <div>User <span className="text-primary">{field}</span> updated to <span className="text-primary">{value}</span> successfully</div>
         });
       }
     } catch (error) {
@@ -136,7 +135,6 @@ const EditUser = () => {
             title: <p>User  updated  successfully !!!</p>
           });
         }
-        console.log("User updated successfully:", result);
       } catch (error) {
         console.error("Error updating user:", error);
       }
@@ -192,7 +190,7 @@ const EditUser = () => {
               <div className="flex items-center">
                 <img
                   src={formData?.avatar || 'https://via.placeholder.com/150'}
-                  alt="User Avatar"
+                  alt="benchmark bconsbd - User Avatar"
                   className="w-16 h-16 rounded-full object-cover border-2 border-gray-300"
                 />
                 <div className="ml-4">
@@ -285,7 +283,7 @@ const EditUser = () => {
                 ) : (
                   <span
                     className={`${formData?.status === 'active' ? 'text-green-500' : 'text-red-500'
-                      }`}
+                      } `}
                   >
                     {formData?.status}
                   </span>
@@ -350,7 +348,7 @@ const EditUser = () => {
                   height={100}
                   width={100}
                   className='h-10 w-10 overflow-hidden rounded-full border-primary border-2 shadow-md'
-                  alt={name}
+                  alt={'benchmark bconsbd - ' + name}
                 />
                 <h2
                   className='font-medium text-base cursor-pointer'
@@ -362,7 +360,7 @@ const EditUser = () => {
               </div>
 
               {/* User's job title */}
-              <p className={job?.length > 15 && "text-xs"}>{job}</p>
+              <p className={job?.length > 15 ? "text-xs" : ''}>{job}</p>
 
               {/* User's email with copy and context menu options */}
               <p
@@ -401,13 +399,13 @@ const EditUser = () => {
               <div className='rounded-md flex overflow-hidden min-w-[145px] w-full'>
                 <button
                   onClick={() => handleUpdateUser(_id, { role: 'admin' })}
-                  className={`bg-fourth px-2 py-1 text-[10px] border-r-2 border-muted flex gap-1 items-center ${role === "admin" && 'bg-primary text-fourth'}`}
+                  className={`bg-fourth px-2 py-1 text-[10px] border-r-2 border-muted flex gap-1 items-center ${role === "admin" ? 'bg-primary text-fourth' : ''}`}
                 >
                   <RiShieldUserFill /> Admin
                 </button>
                 <button
                   onClick={() => handleUpdateUser(_id, { role: 'moderator' })}
-                  className={`bg-fourth px-2 py-1 text-[10px] rounded-r-md flex gap-1 items-center ${role === "moderator" && 'bg-primary text-fourth'}`}
+                  className={`bg-fourth px-2 py-1 text-[10px] rounded-r-md flex gap-1 items-center ${role === "moderator" ? 'bg-primary text-fourth' : ''}`}
                 >
                   <RiShieldUserLine /> Moderator
                 </button>

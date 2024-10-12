@@ -17,9 +17,9 @@ const Members = () => {
         setAllMembers(data?.data?.filter(u => u?.job && u?.status === 'active'))
     }, [data])
 
-    if (isLoading) return <Loading />
+    if (isLoading) return <div className="z-[999999] relative min-h-[400px] "><Loading /></div>
     return (
-        <div>
+        allMembers && <div>
             <PageTitle subTitle={"OUR PROFESSIONALS"} title={"Meet Our Leadership"} />
             <p className='text-center max-w-[700px] mx-auto text-secondary-foreground'>We are driven to improve the lives of our clients, our employees, and our community through our commitment to leadership, excellence in craft, and attention to detail.</p>
 
@@ -32,7 +32,7 @@ const Members = () => {
                             {member?.avatar ? (
                                 <LazyImage
                                     src={member.avatar}
-                                    alt="User Profile"
+                                    alt="benchmark bconsbd - User Profile"
                                     className="w-full h-full  object-cover"
                                 />
                             ) : <FaUserTie size={300} className="text-slate-100 relative -bottom-10" />
@@ -93,7 +93,7 @@ const Members = () => {
                                 {member?.avatar ? (
                                     <LazyImage
                                         src={member.avatar}
-                                        alt="User Profile"
+                                        alt="benchmark bconsbd - User Profile"
                                         className="w-full h-full  object-cover"
                                     />
                                 ) : <FaUserTie size={250} className="text-slate-100 px-5 relative -bottom-5 pt-5" />

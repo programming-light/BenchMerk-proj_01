@@ -35,11 +35,12 @@ const LazyImage = ({ src, alt, className, callBackFunc, style }) => {
             {isIntersecting && (
                 <img
                     src={src}
-                    alt={alt}
-                    className={`bg-gray-200 ${className}`}
-                    onLoad={() => setLoaded(true)}
-                    style={{ opacity: isLoaded ? 1 : 0, ...style }}
+                    alt={'benchmark bconsbd - ' + alt}
+                    className={`bg-gray-200 lazy-blur ${className}`}
+
+                    style={{ filter: 'blur(10px)', transition: 'filter 0.3s ease-out', opacity: isLoaded ? 1 : 0, ...style }}
                     onClick={callBackFunc}
+                    onLoad={(e) => { e.target.style.filter = 'none'; setLoaded(true) }}
                 />
             )}
         </div>

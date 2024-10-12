@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { RiExternalLinkLine, RiMagicLine, RiMagicFill, RiSlideshowFill, RiSlideshowLine } from "react-icons/ri";
 import { MdDeleteForever } from "react-icons/md";
 import { RxUpdate } from "react-icons/rx";
@@ -26,6 +26,9 @@ const EditProjects = () => {
     const [updateProject] = useUpdateProjectMutation();
     const { allStatus, allProjectStatus } = useSelector((state) => state.addProjectSlice);
     const [dataArr, setDataArr] = React.useState(data?.data || []);
+    const [itemsPerPage, setItemsPerPage] = useState(10)
+    const [pages, setPages] = useState([...Array(Math.ceil(dataArr?.length / itemsPerPage)).keys()] || [])
+    console.log("🚀 ~ EditProjects ~ pages:", pages)
 
     const handleDeleteProject = async (id) => {
         // toast({
@@ -121,6 +124,14 @@ const EditProjects = () => {
     React.useEffect(() => {
         if (data?.data?.length > 0 && dataArr?.length < 1) {
             setDataArr(data?.data);
+            const page = [...Array(Math.ceil(data?.data?.length / itemsPerPage)).keys()]?.map(i => i + 1)
+
+
+            // for (let i = 1; i < data?.data?.length + 1; i++) {
+            //     page.push(i)
+            // }
+            console.log(page)
+            setPages(page)
         }
     }, [data]);
 

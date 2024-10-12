@@ -28,21 +28,21 @@ const Header = () => {
     }
   }, [path === "/"])
 
-  const onChange = () => {
-    if (window.scrollY >= 90) {
-      setScroll(true)
-    } else {
-      setScroll(false)
-    }
-  }
-  window.addEventListener("scroll", onChange)
+  // const onChange = () => {
+  //   if (window.scrollY >= 90) {
+  //     setScroll(true)
+  //   } else {
+  //     setScroll(false)
+  //   }
+  // }
+  // window.addEventListener("scroll", onChange)
 
   return (
     <div className={` ${scroll ? " bg-slate-200 fixed  shadow pb-2 duration-200 transition-all" : `${!ar ? "fixed" : "relative"}`}  z-[9999] top-0 left-0 w-full duration-200 transition-all `}>
       <div className="relative container max-w-[1170px] mx-auto">
         <div className="flex justify-between items-center  px-2">
           <div className="relative  bg-white px-2 py-2 rounded-b-full">
-            <LazyImage src={logo} alt="" className='h-12 bg-transparent w-18' />
+            <LazyImage src={logo} alt="benchmark bconsbd -  Logo" className='h-12 bg-transparent w-18' />
           </div>
 
           <ul className={`${scroll ? "text-black" : `${!ar ? "text-white" : "text-black"}`} hidden md:flex items-center md:gap-10`}>
