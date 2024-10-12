@@ -168,7 +168,7 @@ const DashboardLayout = () => {
                            </svg>}
                      </button>
                      <a href="/dashboard/home" className="flex ms-2 md:me-24">
-                        <LazyImage src={logo} className="h-10 me-3 bg-transparent" alt="BenchMark Logo Logo" />
+                        <LazyImage src={logo} className="h-10 me-3 bg-transparent" alt="BenchMark Logo bconsbd logo" />
                         <span className="self-center text-xl font-semibold sm:text-2xl whitespace-nowrap text-primary ">Benchmark</span>
                      </a>
                   </div>
@@ -178,7 +178,7 @@ const DashboardLayout = () => {
                            <button onClick={() => setShowProfile(!showProfile)} type="button" className="flex text-sm bg-gray-800 rounded-full focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600" aria-expanded="false" data-dropdown-toggle="dropdown-user">
                               <span className="sr-only">Open user menu</span>
 
-                              <LazyImage className="w-8 h-8 rounded-full" src={avatar || 'https://i.ibb.co/c8n7mZL/1623060744486.jpg'} alt="user photo" />
+                              <LazyImage className="w-8 h-8 rounded-full" src={avatar || 'https://i.ibb.co/c8n7mZL/1623060744486.jpg'} alt="benchmark bconsbd - user photo" />
                            </button>
                         </div>
                         <div className={`z-50  my-4 text-base list-none bg-white divide-y divide-gray-100 rounded shadow dark:bg-gray-700 dark:divide-gray-600 ${showProfile ? 'absolute top-8 right-2' : 'hidden'}`} id="dropdown-user">
@@ -228,7 +228,7 @@ const DashboardLayout = () => {
             setShowSidebar(false)
             setTimeout(() => setShouldRotate(false), 100)
          }}>
-            <div className="p-4 border-2 min-h-[calc(100vh-90px)] border-gray-200 border-dashed rounded-lg mb-4 dark:border-gray-700 mt-14">
+            <div className="md:p-4 md:border-2 min-h-[calc(100vh-90px)] md:border-gray-200 md:border-dashed rounded-lg mb-4 dark:border-gray-700 p-1 mt-14">
 
                <Outlet />
                <Toaster />

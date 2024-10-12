@@ -26,10 +26,13 @@ const baseQuery = fetchBaseQuery({
 
 
 const baseQueryWithReOauth = async (args, api, extraOptions) => {
+  // const { handleLogout } = useLogout();
   let result = await baseQuery(args, api, extraOptions);
+  const state = api.getState().auth;
   if (result.error && result.error.status === 401) {
-    const { handleLogout } = useLogout()
-    handleLogout()
+    if (state.token) {
+      api.dispatch(logOut());
+    }
   }
   return result;
 };

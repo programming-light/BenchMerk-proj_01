@@ -33,7 +33,7 @@ const ServiceDetail = () => {
   return (
     <div className="bg-white text-black py-8 rounded-lg shadow-md ">
       {/* <div className='w-full h-[400px] overflow-hidden'> */}
-      <ParallaxImageBanner bgImage={ConvertToImgLink(serviceData?.thumbnail)} title={serviceData?.title} overlyImg={"as.jpg"} OverlyImgStyle={"bg-green-800/70  inset-0 rotate-0 "} height={"h-[450px]  shadow-lg hover:scale-105 transition-transform duration-500"} />
+      <ParallaxImageBanner  bgImage={ConvertToImgLink(serviceData?.thumbnail)} title={serviceData?.title} overlyImg={"as.jpg"} OverlyImgStyle={"bg-green-800/70  inset-0 rotate-0 "} height={"h-[450px]  shadow-lg hover:scale-105 transition-transform duration-500"} />
       {/* <img
       src={serviceData?.img}
       alt={serviceData?.title}

@@ -45,7 +45,7 @@ const Services = () => {
             data-aos="zoom-out-up"
           >
 
-            <LazyImage src={ConvertToImgLink(service?.image)} alt="mx-auto" className="h-[230px] w-full object-cover rounded-md" />
+            <LazyImage src={ConvertToImgLink(service?.image)} alt="benchmark bconsbd - thumbnail" className="h-[230px] w-full object-cover rounded-md" />
 
 
             <h2 className="text-lg uppercase my-8 text-nowrap overflow-hidden text-ellipsis">{service?.title}</h2>
@@ -53,14 +53,14 @@ const Services = () => {
 
             {/* ------ Linking ----- button ----- */}
 
-            <p className='mt-5 gap-4 group inline-block'>
+            <div className='mt-5 gap-4 group inline-block'>
               <Link to='./services' className="flex items-center">
                 <p className='mr-4 group-hover:text-green-400 hover:font-semibold'>Learn More</p>
                 <p className=' rounded-full border border-slate-300 group-hover:border-green-400'>
                   < MdKeyboardDoubleArrowRight className='w-6 h-6 p-1 animate-pulse group-hover:text-green-600' />
                 </p>
               </Link>
-            </p>
+            </div>
           </div>)}
 
       </div>

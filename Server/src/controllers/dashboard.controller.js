@@ -277,7 +277,6 @@ const getDashboardData = async (req, res) => {
 
         const contributor = await Project.aggregate(contributorPipeline);
         const topContributor = contributor[0] || {};
-        console.log("🚀 ~ getDashboardData ~ topContributor:", topContributor);
 
 
         // Attendees Aggregation Pipeline

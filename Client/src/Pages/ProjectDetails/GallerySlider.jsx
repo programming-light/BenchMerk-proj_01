@@ -45,7 +45,7 @@ const GallerySlider = ({ images, outsideStyle, insideStyle }) => {
                         <div className="h-[70vh]">
 
 
-                            <LazyImage src={ConvertToImgLink(img)} alt="" className={`h-full w-full object-cover ${insideStyle}`} />
+                            <LazyImage src={ConvertToImgLink(img)} alt="benchmark bconsbd - gallary sliders" className={`h-full w-full object-cover ${insideStyle}`} />
                         </div>
                     </SwiperSlide>
                 )}

@@ -1,0 +1,45 @@
+# Allow all crawlers to access the entire site
+User-agent: *
+Allow: /
+
+# Disallow crawling of specific sensitive directories
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /private/
+Disallow: /cgi-bin/
+Disallow: /temp/
+Disallow: /backup/
+Disallow: /wp-admin/
+Disallow: /login/
+Disallow: /register/
+
+# Disallow specific file types from being indexed
+Disallow: /*.php$
+Disallow: /*.cgi$
+Disallow: /*.jsp$
+Disallow: /*.asp$
+Disallow: /*.aspx$
+Disallow: /*.cfm$
+
+# Sitemap location
+Sitemap: https://www.bconsbd.com/sitemap.xml
+
+# Block specific bots
+User-agent: BadBot
+Disallow: /
+
+# Allow Google to crawl JavaScript, CSS, and images
+User-agent: Googlebot
+Allow: .js
+Allow: .css
+Allow: .jpg
+Allow: .png
+Allow: .svg
+
+# Allow Bingbot to crawl JavaScript, CSS, and images
+User-agent: Bingbot
+Allow: .js
+Allow: .css
+Allow: .jpg
+Allow: .png
+Allow: .svg

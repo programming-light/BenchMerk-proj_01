@@ -101,12 +101,20 @@ body {
 }
 
 body {
-    animation-duration: 0.2s;
-    /* 200 milliseconds */
-    transition-duration: 0.2s;
-    /* 200 milliseconds */
-    font-family: Poppins;
-    font-size: 12px;
+    font-family: 'Poppins', Arial, sans-serif;
+    /* Fallback fonts */
+    font-display: swap;
+    font-size: 0.75rem;
+    /* 12px equivalent */
+    animation: none;
+    /* Remove global animation unless needed */
+    transition: none;
+    /* Avoid global transitions, apply them to specific elements if needed */
+}
+
+/* Example transition on a specific element */
+.some-element {
+    transition: all 0.2s ease;
 }
 
 .textSelect {

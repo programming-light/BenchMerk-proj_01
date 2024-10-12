@@ -1,6 +1,5 @@
 import { ImLinkedin } from "react-icons/im";
 import { FiYoutube } from "react-icons/fi";
-import { BsInstagram } from "react-icons/bs";
 import { CiFacebook } from "react-icons/ci";
 import React from 'react'
 import logo from "../../assets/BMCLlogo.svg"
@@ -19,31 +18,31 @@ const Footer = () => {
             />
             <p className="text-primary text-center"><span className="text-thardary">BUILDING </span> FUTURE</p>
           </div>
-          <p className='text-muted mt-2'>BMCl, a leading construction firm, excels in delivering top-notch projects with a focus on quality and innovation. Renowned for its commitment to excellence, BMCl consistently sets industry benchmarks in construction services.</p>
+          <p className='text-muted mt-2'>BENCHMARK (BMCl) - bconsbd, a leading construction firm, excels in delivering top-notch projects with a focus on quality and innovation. Renowned for its commitment to excellence, BMCl consistently sets industry benchmarks in construction services.</p>
 
         </div>
         <nav className="" >
           <h1 className="text-lg font-medium  border-b-2 border-primary mb-2">Navigation</h1>
 
           <ul className='space-y-2 '>
-            <li>Our Company </li>
-            <li>Our Services </li>
-            <li>Our Projects</li>
-            <li>About Us</li>
-            <li>Contact</li>
-            <li><Link to="/privacy-policy">Privacy Policy</Link></li>
+            <li><Link rel="canonical" to="/aboutus">Our Company </Link></li>
+            <li><Link rel="canonical" to="/projects">Our Projects</Link></li>
+            <li><Link rel="canonical" to="/services">Our Services</Link> </li>
+            <li><Link rel="canonical" to="/aboutus">About Us</Link></li>
+            <li><Link rel="canonical" to="/contact">Contact</Link></li>
+            <li><Link rel="canonical" to="/privacy-policy">Privacy Policy</Link></li>
           </ul>
         </nav>
 
 
         <div className="">
-          <h1 className="text-lg font-medium border-b-2 border-primary mb-2">OUR RECENT PROJECTS</h1>
+          <h1 className="text-lg font-medium border-b-2 border-primary mb-2"><Link rel="canonical" to="/projects">OUR RECENT PROJECTS</Link></h1>
           <ul className="space-y-2">
-            <li>Modern Building</li>
-            <li>Interior Concept</li>
-            <li>Corporate concept</li>
-            <li>Corporate Tower</li>
-            <li>Sea side residence</li>
+            <li><Link rel="canonical" to="/projects">Modern Building</Link></li>
+            <li><Link rel="canonical" to="/projects">Interior Concept</Link></li>
+            <li><Link rel="canonical" to="/projects">Corporate concept</Link></li>
+            <li><Link rel="canonical" to="/projects">Corporate Tower</Link></li>
+            <li><Link rel="canonical" to="/projects">Sea side residence</Link> </li>
           </ul>
 
         </div>
@@ -64,7 +63,7 @@ const Footer = () => {
             <Link to={"https://www.linkedin.com/company/benchmark-consultants-bd/"}><ImLinkedin size={27} /></Link>
             {/* <Link to={"https://www.linkedin.com/company/benchmark-consultants-bd/"}><LazyImage src={icon} className="h-7 bg-transparent filter invert" alt="x" /></Link> */}
             {/* <Link to={"https://www.linkedin.com/company/benchmark-consultants-bd/"}><BsInstagram  size={27}/> </Link> */}
-            <Link to={"https://www.linkedin.com/company/benchmark-consultants-bd/"}> <FiYoutube size={33} /></Link>
+            <Link to={"https://www.youtube.com/@bconsbd"}> <FiYoutube size={33} /></Link>
 
 
           </div>

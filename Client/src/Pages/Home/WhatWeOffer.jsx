@@ -66,7 +66,7 @@ const Construction = () => {
       </div>
       <div data-aos="fade-left" data-aos-delay="200"
         data-aos-anchor-placement="center-bottom" className=" w-full md:w-1/3">
-        <LazyImage src="https://anpsthemes.com/constructo-new-demos/4/wp-content/uploads/2014/11/worker2.jpg" alt="" />
+        <LazyImage src="https://anpsthemes.com/constructo-new-demos/4/wp-content/uploads/2014/11/worker2.jpg" alt="benchmark bconsbd - construction" />
         <h2 className='text-lg font-semibold my-3 uppercase'>Construction</h2>
         <p className='text-sm text-gray-500 leading-7'>With precision and expertise, our construction team brings dreams to life, crafting each structure with care and attention to detail.</p>
       </div>
@@ -90,7 +90,7 @@ const Renovation = () => {
       </div>
       <div data-aos="fade-left" data-aos-delay="200"
         data-aos-anchor-placement="center-bottom" className=" w-full md:w-1/3">
-        <LazyImage src="https://i.ibb.co/JQyh6Bf/image.png" alt="" />
+        <LazyImage src="https://i.ibb.co/JQyh6Bf/image.png" alt="benchmark bconsbd - construction" />
         <h2 className='text-lg font-semibold my-3 uppercase'>Renovation</h2>
         <p className='text-sm text-gray-500 leading-7'>Breathing new life into spaces, our renovation services reimagine the possibilities of existing structures.</p>
       </div>
@@ -114,7 +114,7 @@ const Consulting = () => {
       </div>
       <div data-aos="fade-left" data-aos-delay="200"
         data-aos-anchor-placement="center-bottom" className=" w-full md:w-1/3">
-        <LazyImage src="https://i.ibb.co/j8PLLhK/image.png" alt="" />
+        <LazyImage src="https://i.ibb.co/j8PLLhK/image.png" alt="benchmark bconsbd - service" />
         <h2 className='text-lg font-semibold my-3 uppercase'>Consulting</h2>
         <p className='text-sm text-gray-500 leading-7'>Guiding clients through every stage of their project journey, our consulting services offer expert advice and strategic insight.</p>
       </div>
@@ -138,7 +138,7 @@ const Archetectural = () => {
       </div>
       <div data-aos="fade-left" data-aos-delay="200"
         data-aos-anchor-placement="center-bottom" className=" w-full md:w-1/3">
-        <LazyImage src="https://i.ibb.co/Tt8MjBZ/image.png" alt="" />
+        <LazyImage src="https://i.ibb.co/Tt8MjBZ/image.png" alt="benchmark bconsbd - construction" />
         <h2 className='text-lg font-semibold my-3 uppercase'>Archetectural</h2>
         <p className='text-sm text-gray-500 leading-7'>Nestled amidst the urban hustle, this architectural gem stands as a beacon of modernity and sophistication. </p>
       </div>
@@ -162,7 +162,7 @@ const Planning = () => {
       </div>
       <div data-aos="fade-left" data-aos-delay="200"
         data-aos-anchor-placement="center-bottom" className=" w-full md:w-1/3">
-        <LazyImage src="https://i.ibb.co/2vN8MQW/image.png" alt="" />
+        <LazyImage src="https://i.ibb.co/2vN8MQW/image.png" alt="benchmark bconsbd - planing" />
         <h2 className='text-lg font-semibold my-3 uppercase'>Planning</h2>
         <p className='text-sm text-gray-500 leading-7'>At the heart of every successful project lies meticulous planning. </p>
       </div>

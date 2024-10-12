@@ -32,9 +32,9 @@ const Login = () => {
     const onSubmit = async (data) => {
         let result;
         if (isReset) {
-            result = await forgetPassRequest(data)
+            result = await forgetPassRequest(data);
         } else {
-            result = await singInUser(data)
+            result = await singInUser(data);
         }
 
         if (result?.data?.success) {
@@ -42,21 +42,22 @@ const Login = () => {
                 toast({
                     title: "Request Successful",
                     description: result?.data?.message
-                })
+                });
             } else {
-                dispatch(setCredentials(result?.data))
-                encryptDataAndStore('acToken', result?.data?.token)
-                encryptDataAndStore('user', result?.data?.user)
+                dispatch(setCredentials(result?.data));
+                encryptDataAndStore('acToken', result?.data?.token);
+                encryptDataAndStore('user', result?.data?.user);
                 navigate('/dashboard');
             }
         } else if (result?.error) {
-            return toast({
+            toast({
                 variant: "destructive",
                 title: result?.error?.data?.error,
                 description: "Please check your User info"
-            })
+            });
         }
     };
+
 
     return (
         <div className='h-screen lg:overflow-hidden relative'>

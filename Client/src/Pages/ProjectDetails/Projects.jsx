@@ -54,7 +54,7 @@ const Projects = () => {
             <div key={project?._id + idx} data-aos="fade-up" className="w-full h-48 mb-10 lg:mb-6 rounded-md shadow-lg p-1">
               <Link to={`/projects/${project?._id}`} className="block w-full h-full relative overflow-hidden group">
                 <div className='absolute top-0 overflow-hidden shadow-md rounded-md left-0 h-full w-full'>
-                  <LazyImage src={ConvertToImgLink(project?.thumbnail)} alt="" srcSet="" className=' h-48 w-full object-cover duration-200 group-hover:scale-110 overflow-hidden transition' />
+                  <LazyImage src={ConvertToImgLink(project?.thumbnail)} alt="benchmark bconsbd - thumbnail" srcSet="" className=' h-48 w-full object-cover duration-200 group-hover:scale-110 overflow-hidden transition' />
                   <div className="hidden absolute top-0 left-0 h-full w-full group-hover:flex items-center justify-center bg-black/40 text-white text-xl"><FaLink /></div>
                 </div>
               </Link>
