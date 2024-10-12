@@ -55,6 +55,17 @@
     <!-- Google API -->
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <script src="https://apis.google.com/js/api.js" async defer></script>
+    <link
+      rel="preload"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400&display=swap"
+      as="style"
+      onload="this.rel='stylesheet'"
+    />
+    <noscript
+      ><link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400&display=swap"
+    /></noscript>
 
     <!-- Cloudflare Web Analytics -->
     <script
@@ -63,6 +74,17 @@
       src="https://static.cloudflareinsights.com/beacon.min.js"
       data-cf-beacon='{"token": "ab164eac8ad34841a7ae6bd48878a49b"}'
     ></script>
+
+    <!-- Preconnect to Google Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <!-- Preconnect to Vercel -->
+    <link rel="preconnect" href="https://banchmark.vercel.app" />
+
+    <!-- Preconnect to Lottie Host -->
+    <link rel="preconnect" href="https://lottie.host" />
+    
   </head>
   <body>
     <div id="root"></div>

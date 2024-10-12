@@ -99,8 +99,10 @@ const Carousel = () => {
       <div className="list">
         {items.map((item, index) => (
           <div className="item" key={index}>
+            <link rel="preload" as="image" href={ConvertToImgLink(item?.img) + '.webp'} />
+
             <img
-              src={ConvertToImgLink(item?.img)}
+              src={ConvertToImgLink(item?.img) + '.webp'}
               srcSet={`
     ${ConvertToImgLink(item?.img)}.webp 600w, 
     ${ConvertToImgLink(item?.img)}.webp 1200w, 

@@ -47,8 +47,10 @@ const Main = () => {
     }
 
   }, [])
+
   return (
     <div className='aos textSelect'>
+
       <Header />
       <div className="min-h-[calc(100vh-80px)] aos" >
 

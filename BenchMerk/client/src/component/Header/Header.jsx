@@ -3,13 +3,13 @@ import { NavLink } from 'react-router-dom'
 import Menu from './Menu'
 import { IoMdClose } from "react-icons/io";
 
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
-import 'swiper/css';
-import 'swiper/css/pagination';
+// import { Swiper, SwiperSlide } from 'swiper/react';
+// import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
+// import 'swiper/css';
+// import 'swiper/css/pagination';
 
 // import required modules
-import { Autoplay, Pagination, Navigation } from 'swiper/modules';
+// import { Autoplay, Pagination, Navigation } from 'swiper/modules';
 import logo from '../../assets/BMCLlogo.svg'
 import { useSelector } from 'react-redux';
 import LazyImage from '../LazyLoader/LazyImage';
@@ -28,14 +28,14 @@ const Header = () => {
     }
   }, [path === "/"])
 
-  // const onChange = () => {
-  //   if (window.scrollY >= 90) {
-  //     setScroll(true)
-  //   } else {
-  //     setScroll(false)
-  //   }
-  // }
-  // window.addEventListener("scroll", onChange)
+  const onChange = () => {
+    if (window.scrollY >= 90) {
+      setScroll(true)
+    } else {
+      setScroll(false)
+    }
+  }
+  window.addEventListener("scroll", onChange)
 
   return (
     <div className={` ${scroll ? " bg-slate-200 fixed  shadow pb-2 duration-200 transition-all" : `${!ar ? "fixed" : "relative"}`}  z-[9999] top-0 left-0 w-full duration-200 transition-all `}>

@@ -1,10 +1,10 @@
-import { useState } from 'react'
+import { lazy, useState } from 'react'
 import 'swiper/css';
 
-import Carousel from '@/component/Carusel/HeroCarusel';
+const Carousel = lazy(() => import('@/component/Carusel/HeroCarusel'));
 
 
-export const HeroSection = () => {
+const HeroSection = () => {
   const [scroll, setScroll] = useState(false)
 
   const constructionCarousel = [
@@ -47,3 +47,6 @@ export const HeroSection = () => {
     </div>
   )
 }
+
+
+export default HeroSection
