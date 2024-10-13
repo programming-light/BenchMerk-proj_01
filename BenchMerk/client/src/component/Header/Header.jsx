@@ -2,15 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import Menu from './Menu'
 import { IoMdClose } from "react-icons/io";
-
-// import { Swiper, SwiperSlide } from 'swiper/react';
-// import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
-// import 'swiper/css';
-// import 'swiper/css/pagination';
-
-// import required modules
-// import { Autoplay, Pagination, Navigation } from 'swiper/modules';
-import logo from '../../assets/BMCLlogo.svg'
+import logo from '@/assets/BMCLlogo.webp'
 import { useSelector } from 'react-redux';
 import LazyImage from '../LazyLoader/LazyImage';
 const Header = () => {
@@ -28,6 +20,7 @@ const Header = () => {
     }
   }, [path === "/"])
 
+
   const onChange = () => {
     if (window.scrollY >= 90) {
       setScroll(true)
@@ -35,14 +28,24 @@ const Header = () => {
       setScroll(false)
     }
   }
-  window.addEventListener("scroll", onChange)
+
+
+  useEffect(() => {
+    // Add the scroll event listener when the component mounts
+    window.addEventListener("scroll", onChange);
+
+    // Clean up the event listener when the component unmounts
+    return () => {
+      window.removeEventListener("scroll", onChange);
+    };
+  }, []);
 
   return (
     <div className={` ${scroll ? " bg-slate-200 fixed  shadow pb-2 duration-200 transition-all" : `${!ar ? "fixed" : "relative"}`}  z-[9999] top-0 left-0 w-full duration-200 transition-all `}>
       <div className="relative container max-w-[1170px] mx-auto">
         <div className="flex justify-between items-center  px-2">
           <div className="relative  bg-white px-2 py-2 rounded-b-full">
-            <LazyImage src={logo} alt="benchmark bconsbd -  Logo" className='h-12 bg-transparent w-18' />
+            <LazyImage src={logo} alt="benchmark bconsbd -  Logo" className='h-12 bg-transparent w-18 rounded-b-lg' height="48px" weight="48px" />
           </div>
 
           <ul className={`${scroll ? "text-black" : `${!ar ? "text-white" : "text-black"}`} hidden md:flex items-center md:gap-10`}>

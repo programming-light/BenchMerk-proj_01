@@ -298,7 +298,7 @@ const ManageAttendance = () => {
                         className="text-xs iconButton text-primary p-3 rounded-md bg-muted capitalize shadow-md"
                     >
                         <option value="presents">presents</option>
-                        <option value="absents">absents</option>
+                        <option valPue="absents">absents</option>
                         <option value="requests">requests</option>
                         <option value="all">all</option>
                     </select>

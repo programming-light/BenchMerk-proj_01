@@ -2,7 +2,7 @@ import { AiFillEyeInvisible } from "react-icons/ai";
 import { AiFillEye } from "react-icons/ai";
 import { Player } from '@lottiefiles/react-lottie-player';
 import React from 'react';
-import logo from '../../assets/BMCLlogo.svg'
+import logo from '/logo-2.webp'
 import PageTitle from '../../component/PageTitle/PageTitle';
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';

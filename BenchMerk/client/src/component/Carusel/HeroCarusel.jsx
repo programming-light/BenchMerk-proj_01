@@ -1,49 +1,53 @@
-import React, { useEffect, useState, useRef, useCallback } from 'react';
+import React, { useEffect, useState, useRef, useCallback, lazy } from 'react';
 import { Link } from 'react-router-dom';
-import LazyImage from '../LazyLoader/LazyImage';
 import { useGetCarouselsQuery } from '@/redux/features/addProject/addProjectApi';
 import { ConvertToImgLink } from '@/utility/ConvertToLink';
-import Loading from '../Loading/Loading';
+
+
+import Urban from '@/assets/img/UrbanOasisPlaza.webp';
+import SkylineHeights from '@/assets/img/SkylineHeights.webp';
+import SteelSymphonyBridge from '@/assets/img/SteelSymphonyBridge.webp';
 
 const dynamicData = [
   {
-    img: "https://i.ibb.co/RgcmJMX/qHoZ5kzJ.jpg",
+    img: SkylineHeights,
     title: "Skyline Heights",
     des: "Luxury high-rise condominiums with breathtaking views."
   },
   {
-    img: "https://i.ibb.co/tJ9SGhK/FFpasi-5.jpg",
+    img: Urban,
     title: "Urban Oasis Plaza",
     des: "A commercial complex blending modern design with green spaces."
   },
   {
-    img: "https://i.ibb.co/dsvYXQd/Oy5gQQ1d.jpg",
+    img: SteelSymphonyBridge,
     title: "Steel Symphony Bridge",
     des: "Engineering marvel connecting communities with strength and style."
   },
   {
-    img: "https://i.ibb.co/RgcmJMX/qHoZ5kzJ.jpg",
+    img: SkylineHeights,
     title: "Skyline Heights",
     des: "Luxury high-rise condominiums with breathtaking views."
   },
   {
-    img: "https://i.ibb.co/tJ9SGhK/FFpasi-5.jpg",
+    img: Urban,
     title: "Urban Oasis Plaza",
     des: "A commercial complex blending modern design with green spaces."
   },
   {
-    img: "https://i.ibb.co/dsvYXQd/Oy5gQQ1d.jpg",
+    img: SteelSymphonyBridge,
     title: "Steel Symphony Bridge",
     des: "Engineering marvel connecting communities with strength and style."
-  }
+  },
 ];
+
 const Carousel = () => {
-  const { data, isLoading } = useGetCarouselsQuery();
+  const { data } = useGetCarouselsQuery();
   const [items, setItems] = useState(dynamicData);
   const [thumbnails, setThumbnails] = useState(dynamicData);
   const carouselRef = useRef(null);
   const timeRunning = 600;
-  const timeAutoNext = 7000;
+  const timeAutoNext = 30000;
   const runTimeOutRef = useRef(null);
   const runNextAutoRef = useRef(null);
 
@@ -87,32 +91,27 @@ const Carousel = () => {
 
   useEffect(() => {
     if (Array.isArray(data?.data)) {
-      setItems([...data?.data, ...dynamicData]);
-      setThumbnails([...data?.data, ...dynamicData]);
+      setTimeout(() => {
+        setItems([...data?.data, ...dynamicData]);
+        setThumbnails([...data?.data, ...dynamicData]);
+      }, 20000);
     }
   }, [data]);
 
 
-  if (isLoading) return <Loading />
   return (
     <div className="carousel" ref={carouselRef}>
       <div className="list">
+        {data?.data?.map((item) => < link rel="preload" as="image" href={ConvertToImgLink(item?.img) + '.webp'} />)}
         {items.map((item, index) => (
-          <div className="item" key={index}>
+          <div className="item bg-gray-500" key={index + item?.img}>
             <link rel="preload" as="image" href={ConvertToImgLink(item?.img) + '.webp'} />
-
-            <img
-              src={ConvertToImgLink(item?.img) + '.webp'}
-              srcSet={`
-    ${ConvertToImgLink(item?.img)}.webp 600w, 
-    ${ConvertToImgLink(item?.img)}.webp 1200w, 
-    ${ConvertToImgLink(item?.img)}.webp 1600w
-  `}
-              sizes="(max-width: 600px) 600px, (max-width: 1200px) 1200px, 1600px"
-              loading="lazy"
-              alt={'benchmark bconsbd - ' + item?.title}
-              className="lazy-blur"
-              style={{ filter: 'blur(10px)', transition: 'filter 0.3s ease-out' }}
+            <img src={ConvertToImgLink(item?.img)} alt={'benchmark bconsbd - ' + item?.title}
+              height={100}
+              width={100}
+              loading="eager"
+              className='bg-cover'
+              style={{ filter: 'blur(10px)', transition: 'filter 0.3s ease-out', }}
               onLoad={(e) => e.target.style.filter = 'none'}
             />
 
@@ -135,8 +134,14 @@ const Carousel = () => {
 
       <div className="thumbnail">
         {thumbnails.map((item, index) => (
-          <div className="item" key={index} title={item?.title}>
-            <img loading='lazy' src={ConvertToImgLink(item?.img)} alt={'benchmark bconsbd - ' + item?.title} />
+          <div className="item bg-gray-400 rounded-2xl border-2 border-white" key={index + item?.img} title={item?.title}>
+            <img src={ConvertToImgLink(item?.img)} alt={'benchmark bconsbd - ' + item?.title}
+              height={100}
+              width={100}
+              loading="eager"
+              style={{ filter: 'blur(10px)', transition: 'filter 0.3s ease-out', }}
+              onLoad={(e) => e.target.style.filter = 'none'}
+            />
             <div className="content">
               <div className="title">{item?.title?.length > 20 ? item?.title?.slice(0, 20) + '...' : item?.title}</div>
             </div>

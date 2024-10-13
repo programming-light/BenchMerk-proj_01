@@ -3,22 +3,65 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { visualizer } from 'rollup-plugin-visualizer';
 import viteCompression from 'vite-plugin-compression';
-import compression from 'rollup-plugin-gzip';
+import { ViteImageOptimizer } from 'vite-plugin-image-optimizer';
+import { webfontDownload } from 'vite-plugin-webfont-dl';
+import { VitePWA } from 'vite-plugin-pwa';
 export default defineConfig({
   plugins: [
     react(),
+    ViteImageOptimizer({
+      png: {
+        quality: [0.6, 0.8],
+      },
+      jpeg: {
+        quality: 75,
+      },
+      svg: { quality: 90 },
+    }),
+    webfontDownload([
+      'https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap',
+    ]),
     visualizer({
       open: true, // Automatically open the report in the browser
       filename: 'temp/bundle-analysis.html', // Specify the output file path
       template: 'treemap', // Choose visualization type
     }),
-    compression({
-      verbose: true,
-      disable: false,
+    viteCompression({
+      algorithm: 'gzip',
+      ext: '.gz',
+      deleteOriginFile: false,
       threshold: 10240,
-      minRatio: 0.8
+      compressionOptions: { level: 9 },
     }),
-    viteCompression({ algorithm: 'gzip' }), // Enable gzip compression
+    VitePWA({
+      registerType: 'autoUpdate',
+      manifest: {
+        name: 'BCONSBD DASHBOARD',
+        short_name: 'BCONSBD',
+        description: 'BCONSBD Dashboard Application',
+        theme_color: '#ffffff',
+        background_color: '#ffffff',
+        display: 'standalone',
+        orientation: 'portrait',
+        icons: [
+          {
+            src: 'BMCLlogo.webp', // Your icon inside the public folder
+            sizes: '192x192',
+            type: 'image/webp',
+          },
+          {
+            src: 'BMCLlogo.webp',
+            sizes: '512x512',
+            type: 'image/webp',
+          },
+        ],
+        start_url: '/dashboard',
+        scope: '/',
+        lang: 'en-US',
+        dir: 'ltr',
+
+      },
+    }),
   ],
 
   resolve: {
@@ -38,11 +81,19 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (id.includes('node_modules')) {
-            if (id.includes('react')) return 'react'; // Create a separate chunk for React
-            if (id.includes('some-large-library')) return 'some-large-library'; // Separate other large libraries
-            // No return statement here, other node_modules will be included in the main chunk
+            if (id.includes('react')) return 'react-vendor';
+            if (id.includes('@radix-ui')) return 'radix-vendor';
+            if (id.includes('chart.js') || id.includes('react-chartjs-2')) return 'chart-libs';
+            if (id.includes('swiper')) return 'swiper';
+            if (id.includes('redux') || id.includes('@reduxjs/toolkit')) return 'redux';
+            if (id.includes('lottie')) return 'lottie';
+            if (id.includes('crypto-js')) return 'crypto-js';
+            if (id.includes('dropbox')) return 'dropbox';
+            if (id.includes('lucide-react')) return 'lucide-icons';
+
           }
-        },
+        }
+
       },
 
     },
