@@ -1,0 +1,17 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Prevent rewriting for the index.html file itself
+    RewriteRule ^index\.html$ - [L]
+
+    # Prevent rewriting for cPanel access
+    RewriteRule ^cpanel - [L]
+    
+    # Check if the requested file or directory exists
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # If the requested file or directory does not exist, redirect to index.html
+    RewriteRule . /index.html [L]
+</IfModule>

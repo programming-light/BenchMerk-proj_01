@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Home Page -->
+  <url>
+    <loc>https://www.bconsbd.com/</loc>
+    <lastmod>2024-10-11</lastmod>
+    <priority>1.00</priority>
+  </url>
+
+  <!-- Projects Page -->
+  <url>
+    <loc>https://www.bconsbd.com/projects</loc>
+    <lastmod>2024-10-11</lastmod>
+     <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <!-- About Us Page -->
+  <url>
+    <loc>https://www.bconsbd.com/aboutus</loc>
+    <lastmod>2024-10-11</lastmod>
+    <freq>2024-10-11</freq>
+    <priority>0.80</priority>
+  </url>
+
+  <!-- Contact Us Page -->
+  <url>
+    <loc>https://www.bconsbd.com/contact</loc>
+    <lastmod>2024-10-11</lastmod>
+    <priority>0.80</priority>
+  </url>
+
+  <!-- Services Page -->
+  <url>
+    <loc>https://www.bconsbd.com/services</loc>
+    <lastmod>2024-10-11</lastmod>
+    <priority>0.80</priority>
+  </url>
+</urlset>
