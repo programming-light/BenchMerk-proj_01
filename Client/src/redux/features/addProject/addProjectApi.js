@@ -4,7 +4,7 @@ const addProjectApi = baseApi.enhanceEndpoints({ addTagTypes: ['AddProject', 'yo
     endpoints: builder => ({
 
         getAllProjects: builder.query({
-            query: () => "/projects",
+            query: ({ size, page }) => `/projects?page=${page}&size=${size}`,
             providesTags: ["AddProject"],
         }),
         getAllRelatedProjects: builder.query({

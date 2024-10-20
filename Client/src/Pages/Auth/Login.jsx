@@ -2,7 +2,7 @@ import { AiFillEyeInvisible } from "react-icons/ai";
 import { AiFillEye } from "react-icons/ai";
 import { Player } from '@lottiefiles/react-lottie-player';
 import React from 'react';
-import logo from '../../assets/BMCLlogo.svg'
+import logo from '/logo-2.webp'
 import PageTitle from '../../component/PageTitle/PageTitle';
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
@@ -67,8 +67,8 @@ const Login = () => {
                 </Link>
                 <Toaster />
                 <div className='h-full w-full relative z-20'>
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ">
-                        <div className='myContainer w-300px md:w-full min-w-[300px] md:min-w-[600px] lg:min-w-[1000px] -mt-20  border-2 bg-fourth/70 p-5  rounded-md border-muted   shadow-lg'>
+                    <div className=" myContainer flex items-center justify-center h-full ">
+                        <div className='  w-full min-w-full md:min-w-[600px] lg:min-w-[1000px] max-w-[1000px] -mt-20  border-2 bg-fourth/70 p-5  rounded-md border-muted   shadow-lg'>
 
                             <PageTitle title={"Welcome to Secret Portal"} subTitle={isReset ? 'Reset Your Password' : "Login with Valid Info"} />
 

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+/* @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap'); */
 
 @tailwind base;
 @tailwind components;
@@ -101,7 +101,7 @@ body {
 }
 
 body {
-    font-family: 'Poppins', Arial, sans-serif;
+    /* font-family: 'Poppins', Arial, sans-serif; */
     /* Fallback fonts */
     font-display: swap;
     font-size: 0.75rem;
@@ -110,6 +110,37 @@ body {
     /* Remove global animation unless needed */
     transition: none;
     /* Avoid global transitions, apply them to specific elements if needed */
+}
+
+.aspect-ratio {
+    position: relative;
+    width: 100%;
+    /* 16:9 aspect ratio */
+    padding-top: 56.25%;
+}
+
+.aspect-ratio img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    /* Maintain aspect ratio */
+}
+
+.animate {
+    transition: transform 0.3s ease-out;
+    transform: translateY(0);
+}
+
+.animate:hover {
+    transform: translateY(-5px);
 }
 
 /* Example transition on a specific element */

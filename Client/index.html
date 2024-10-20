@@ -2,7 +2,11 @@
 <html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/BMCLlogo.svg" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="icon" href="/logo-2.webp" sizes="32x32" type="image/webp" />
+    <link rel="icon" href="/logo192.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/logo-2.webp" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
 
@@ -11,16 +15,18 @@
       Benchmark Construction - Building Excellence in Design & Construction
     </title>
 
-    <meta name="robots" content="noindex, nofollow" />
-    <!-- Description Meta Tag -->
+    <meta name="robots" content="index, follow" />
+
+    <!-- Combined Description Meta Tag -->
     <meta
       name="description"
-      content="Benchmark Construction specializes in high-quality building construction and interior design services. Transforming spaces with expert craftsmanship."
+      content="Benchmark Construction specializes in high-quality building construction and interior design services."
     />
+
     <!-- Keywords Meta Tag -->
     <meta
       name="keywords"
-      content="construction company, building construction, interior design, home renovation, project management"
+      content="construction company, building construction, interior design, home renovation, project management, bconsbd, benchmark, benchmark consultant"
     />
 
     <!-- Canonical Tag -->
@@ -33,9 +39,9 @@
     />
     <meta
       property="og:description"
-      content="Benchmark Construction specializes in high-quality building construction and interior design services. Transforming spaces with expert craftsmanship."
+      content="Benchmark Construction specializes in high-quality building construction and interior design services."
     />
-    <meta property="og:image" content="https://bconsbd.com/BMCLlogo.svg" />
+    <meta property="og:image" content="https://bconsbd.com/logo-2.webp" />
     <meta property="og:url" content="https://bconsbd.com/" />
     <meta property="og:type" content="website" />
     <meta
@@ -49,6 +55,19 @@
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <script src="https://apis.google.com/js/api.js" async defer></script>
 
+    <!-- Fonts -->
+    <link
+      rel="preload"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400&display=swap"
+      as="style"
+      onload="this.rel='stylesheet'"
+    />
+    <noscript
+      ><link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400&display=swap"
+    /></noscript>
+
     <!-- Cloudflare Web Analytics -->
     <script
       async
@@ -56,6 +75,11 @@
       src="https://static.cloudflareinsights.com/beacon.min.js"
       data-cf-beacon='{"token": "ab164eac8ad34841a7ae6bd48878a49b"}'
     ></script>
+
+    <!-- Preconnects for Performance -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://lottie.host" />
   </head>
   <body>
     <div id="root"></div>

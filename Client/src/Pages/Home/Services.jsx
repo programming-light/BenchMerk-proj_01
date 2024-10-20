@@ -1,7 +1,6 @@
 import LazyImage from '@/component/LazyLoader/LazyImage';
 import { ConvertToImgLink } from '@/utility/ConvertToLink';
 import React from 'react'
-import { LiaHandPointRight } from "react-icons/lia";
 import { MdKeyboardDoubleArrowRight } from "react-icons/md";
 import { Link } from 'react-router-dom';
 

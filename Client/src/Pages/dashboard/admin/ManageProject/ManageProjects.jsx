@@ -45,7 +45,7 @@ const ManageProjects = () => {
     }, [access_token])
 
     return (
-        <div>
+        <div className="h-full">
             {/* tabs */}
             <Tab data={tabsData}></Tab>
 

@@ -1,7 +1,7 @@
 import { BiRightArrowAlt } from "react-icons/bi";
 import React from 'react';
 import ParallaxImageBanner from '../../component/ParallaxImageBanner/ParallaxImageBanner';
-import logo from "../../assets/BMCLlogo.svg"
+import logo from "../../assets/BMCLlogo.webp"
 import { Player } from '@lottiefiles/react-lottie-player';
 import ProjectsCountUp from '../../component/ProjectsCountUp/ProjectsCountUp';
 import Hr from '../../component/HR/Hr';

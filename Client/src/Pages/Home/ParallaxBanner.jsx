@@ -6,7 +6,7 @@ import ParallaxImageBanner from '../../component/ParallaxImageBanner/ParallaxIma
 const ParallaxBanner = () => {
   return (
     <div className='py-10'>
-      <ParallaxImageBanner isHome={true} bgImage={'https://i.ibb.co/R2PmN45/ideatoplan.jpg'} title={"FROM IDEA, PLAN TO FINAL SOLUTION"} btnLink={"/contact"} btnText={"Buy Construct"}/>
+      <ParallaxImageBanner isHome={true} bgImage={'https://i.ibb.co/1RPF7Ry/ideatoplan.webp'} title={"FROM IDEA, PLAN TO FINAL SOLUTION"} btnLink={"/contact"} btnText={"Buy Construct"} />
 
     </div>
   )

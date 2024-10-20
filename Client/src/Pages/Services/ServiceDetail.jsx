@@ -12,7 +12,7 @@ import { ConvertToImgLink } from '@/utility/ConvertToLink';
 const ServiceDetail = () => {
   const { id } = useParams()
   const { data, isLoading } = useGetSingleServiceQuery(id, { skip: !id })
-  const { data: relatedData, relatedIsLoading } = useGetAllRelatedProjectsQuery(id, { skip: !id })
+  const { data: relatedData, isLoading: relatedIsLoading } = useGetAllRelatedProjectsQuery(id, { skip: !id })
 
   const [serviceData, setServiceData] = React.useState(data?.data || {})
   const [relatedProjects, setRelatedProjects] = React.useState(relatedData?.data || [])
@@ -33,7 +33,7 @@ const ServiceDetail = () => {
   return (
     <div className="bg-white text-black py-8 rounded-lg shadow-md ">
       {/* <div className='w-full h-[400px] overflow-hidden'> */}
-      <ParallaxImageBanner  bgImage={ConvertToImgLink(serviceData?.thumbnail)} title={serviceData?.title} overlyImg={"as.jpg"} OverlyImgStyle={"bg-green-800/70  inset-0 rotate-0 "} height={"h-[450px]  shadow-lg hover:scale-105 transition-transform duration-500"} />
+      <ParallaxImageBanner bgImage={ConvertToImgLink(serviceData?.thumbnail)} title={serviceData?.title} overlyImg={"as.jpg"} OverlyImgStyle={"bg-green-800/70  inset-0 rotate-0 "} height={"h-[450px]  shadow-lg hover:scale-105 transition-transform duration-500"} />
       {/* <img
       src={serviceData?.img}
       alt={serviceData?.title}

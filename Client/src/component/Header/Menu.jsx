@@ -1,6 +1,6 @@
 import React from 'react'
 import { NavLink } from 'react-router-dom'
-import logo from '../../assets/BMCLlogo.svg'
+import logo from '../../assets/BMCLlogo.webp'
 import LazyImage from '../LazyLoader/LazyImage'
 
 

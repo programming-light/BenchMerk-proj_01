@@ -6,7 +6,7 @@ import { FiLock } from 'react-icons/fi';
 import { toast } from '@/components/ui/use-toast';
 import { useResetPasswordMutation } from '@/redux/features/auth/authApi';
 
-import logo from '@/assets/BMCLlogo.svg'
+import logo from '/logo-2.webp'
 import LazyImage from '@/component/LazyLoader/LazyImage';
 import { Player } from "@lottiefiles/react-lottie-player";
 import { AiFillEye, AiFillEyeInvisible } from "react-icons/ai";

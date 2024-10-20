@@ -16,19 +16,21 @@ import useHandleCopy from "@/utility/handleCopy";
 import { ToastAction } from "@radix-ui/react-toast";
 import { toast } from "@/components/ui/use-toast";
 import ToastConfirmation from '@/component/confirmToast/ToastConfirm';
+import CPagination from '@/component/paginations/CPagination';
 
 const EditProjects = () => {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const { handleCopy } = useHandleCopy();
-    const { isLoading, data, refetch } = useGetAllProjectsQuery();
+    const [itemsPerPage, setItemsPerPage] = useState(10)
+    const [selectedPage, setSelectedPage] = useState(1)
+    const { isLoading, data, refetch } = useGetAllProjectsQuery({ page: (selectedPage - 1), size: itemsPerPage });
+
     const [deleteProject] = useDeleteProjectMutation();
     const [updateProject] = useUpdateProjectMutation();
     const { allStatus, allProjectStatus } = useSelector((state) => state.addProjectSlice);
     const [dataArr, setDataArr] = React.useState(data?.data || []);
-    const [itemsPerPage, setItemsPerPage] = useState(10)
-    const [pages, setPages] = useState([...Array(Math.ceil(dataArr?.length / itemsPerPage)).keys()] || [])
-    console.log("🚀 ~ EditProjects ~ pages:", pages)
+    const [pages, setPages] = useState([])
 
     const handleDeleteProject = async (id) => {
         // toast({
@@ -122,33 +124,40 @@ const EditProjects = () => {
     };
 
     React.useEffect(() => {
-        if (data?.data?.length > 0 && dataArr?.length < 1) {
+        if (data?.data?.length > 0) {
             setDataArr(data?.data);
-            const page = [...Array(Math.ceil(data?.data?.length / itemsPerPage)).keys()]?.map(i => i + 1)
-
-
-            // for (let i = 1; i < data?.data?.length + 1; i++) {
-            //     page.push(i)
-            // }
-            console.log(page)
+            const page = [...Array(Math.ceil(data?.count / itemsPerPage)).keys()]?.map(i => i + 1)
             setPages(page)
         }
     }, [data]);
+    React.useEffect(() => {
+        if (data?.data?.length > 0) {
+            refetch()
+        }
+    }, [selectedPage, itemsPerPage]);
+
 
     if (isLoading) {
         return <Loading />;
     }
 
     return (
-        <>
+        <div className='flex flex-col relative  h-full gap-5'>
             <CustomModal id={'ProjectDetailsModal'} content={<p>Details Modal Coming Soon</p>} />
             <SearchBar
                 data={data?.data || []}
                 setData={setDataArr}
-                searchTypes={[{ label: 'name', value: 'project_name' }, { label: 'Sub Sector', value: 'sub_sector' }, { label: 'Client Name', value: 'client?.name' }, { label: 'Client Number', value: 'client?.number' }, { label: 'Project Status', value: 'settings?.project_status' }, { label: 'status', value: 'settings?.status' },]}
+                searchTypes={[
+                    { label: 'name', value: 'project_name' },
+                    { label: 'Sub Sector', value: 'sub_sector' },
+                    { label: 'Client Name', value: 'client?.name' },
+                    { label: 'Client Number', value: 'client?.number' },
+                    { label: 'Project Status', value: 'settings?.project_status' },
+                    { label: 'status', value: 'settings?.status' },
+                ]}
                 placeholder="Service Name"
             />
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto flex-grow">
                 <div className='grid grid-cols-10 w-full font-medium text-base items-center min-w-[1300px] gap-3 p-3 bg-primary mt-2 rounded-lg text-white'>
                     <div className='flex gap-2 ml-10 col-span-2'>
                         <h2>Name</h2>
@@ -200,9 +209,6 @@ const EditProjects = () => {
                             >
                                 {settings?.isHeroSlider ? <RiSlideshowFill title="Hero Slider || click to disable" className="text-primary" /> : <RiSlideshowLine title="Hero Slider || click to Enable" className="text-thardary" />}
                             </button>
-                            {/* <button onClick={() => handleDetailsButton(_id)} className="text-2xl" title="Details">
-                                <TbListDetails />
-                            </button> */}
                             <button onClick={() => navigate("/projects/" + _id)} className="text-2xl text-blue-600" title="Project Link">
                                 <RiExternalLinkLine />
                             </button>
@@ -216,7 +222,12 @@ const EditProjects = () => {
                     </div>
                 ))}
             </div>
-        </>
+
+            <div className='flex-grow' />
+            {(itemsPerPage === 5 && data?.count > 5 || data?.count > 10) && <div className='mt-auto'>
+                <CPagination dataLength={data?.count} itemsPerPage={itemsPerPage} setItemsPerPage={setItemsPerPage} selectedPage={selectedPage} setSelectedPage={setSelectedPage} pages={pages} setPages={setPages} />
+            </div>}
+        </div>
     );
 };
 

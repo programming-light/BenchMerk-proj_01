@@ -9,12 +9,18 @@ import { useGetAllServicesTitleIdQuery } from '@/redux/features/service/serviceA
 import Loading from '@/component/Loading/Loading';
 import LazyImage from '@/component/LazyLoader/LazyImage';
 import { useSelector } from 'react-redux';
+import CPagination from '@/component/paginations/CPagination';
 const Projects = () => {
   const { user } = useSelector((state) => state.authSlice);
-  const { data, isLoading } = useGetAllProjectsQuery()
+  const [itemsPerPage, setItemsPerPage] = React.useState(10)
+  const [selectedPage, setSelectedPage] = React.useState(1)
+  const { isLoading, data, refetch } = useGetAllProjectsQuery({ page: (selectedPage - 1), size: itemsPerPage });
+  console.log("🚀 ~ Projects ~ data:", data)
+
   const { data: services, isLoading: serviceLoading } = useGetAllServicesTitleIdQuery()
   const [projects, setProjects] = React.useState(data?.data?.filter(p => user ? p?.settings?.status === 'private' || p?.settings?.status === 'publish' : p?.settings?.status === 'publish') || [])
   const [allServices, setAllServices] = React.useState(services?.data || [])
+  const [pages, setPages] = React.useState([])
   const handleTab = (activeData) => {
     const filteredData = data?.data?.filter(data => data?.service?._id === activeData)
 
@@ -24,13 +30,23 @@ const Projects = () => {
     }
   }
   React.useEffect(() => {
-    if (data?.data?.length > 0) setProjects(data?.data?.filter(p => user ? p?.settings?.status === 'private' || p?.settings?.status === 'publish' : p?.settings?.status === 'publish'))
+    if (data?.data?.length > 0) {
+      setProjects(data?.data?.filter(p => user ? p?.settings?.status === 'private' || p?.settings?.status === 'publish' : p?.settings?.status === 'publish'))
+      const page = [...Array(Math.ceil(data?.count / itemsPerPage)).keys()]?.map(i => i + 1)
+      setPages(page)
+    }
 
     if (services?.data?.length > 0) {
       setAllServices(services?.data)
     }
     window.scrollTo(0, 0);
   }, [data, services])
+
+  React.useEffect(() => {
+    if (data?.data?.length > 0) {
+      refetch()
+    }
+  }, [selectedPage, itemsPerPage]);
 
   if (isLoading || serviceLoading) return <Loading />
 
@@ -64,6 +80,10 @@ const Projects = () => {
           )}
           {projects?.length < 1 && <p className='text-secondary-foreground  font-medium text-lg'>No Data Found !!!</p>}
         </div>
+        <div className='flex-grow' />
+        {data?.count > 10 && <div className='mt-auto'>
+          <CPagination dataLength={data?.count} itemsPerPage={itemsPerPage} setItemsPerPage={setItemsPerPage} selectedPage={selectedPage} setSelectedPage={setSelectedPage} pages={pages} setPages={setPages} />
+        </div>}
       </div>
     </>
   )

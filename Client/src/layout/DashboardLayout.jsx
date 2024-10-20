@@ -4,7 +4,7 @@ import { MdAssignmentAdd } from "react-icons/md";
 import { FaAddressCard } from "react-icons/fa";
 import { AiOutlineClose } from "react-icons/ai";
 import React from 'react';
-import logo from '/BMCLlogo.svg'
+import logo from '/BMCLlogo.webp'
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { setDropboxStatus } from "@/redux/features/dropbox/dropBoxSlice";

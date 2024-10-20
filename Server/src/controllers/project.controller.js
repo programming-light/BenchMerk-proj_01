@@ -73,8 +73,11 @@ exports.getRelatedProjects = async (req, res) => {
 
 
 exports.getProjects = async (req, res) => {
+  const { size, page } = req.query
+  const skip = parseInt(page) * parseInt(size)
   try {
-    const projects = await Project.find().sort({ _id: -1 });
+    const projects = await Project.find().skip(skip).limit(parseInt(size)).sort({ _id: -1 });
+    const count = await Project.estimatedDocumentCount()
 
     if (!projects || projects.length === 0) {
       return res.status(404).send({ success: false, message: "No projects found" });
@@ -97,7 +100,7 @@ exports.getProjects = async (req, res) => {
       })
     );
 
-    res.status(200).send({ success: true, message: "Gathered all Data", data: updatedProjects });
+    res.status(200).send({ success: true, message: "Gathered all Data", data: updatedProjects, count });
   } catch (error) {
     console.error(error);
     res.status(500).send({ success: false, message: "An error occurred when6 getting projects", error });

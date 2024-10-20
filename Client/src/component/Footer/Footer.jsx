@@ -2,8 +2,7 @@ import { ImLinkedin } from "react-icons/im";
 import { FiYoutube } from "react-icons/fi";
 import { CiFacebook } from "react-icons/ci";
 import React from 'react'
-import logo from "../../assets/BMCLlogo.svg"
-import icon from "../../assets/icon/x.png"
+import logo from "/logo-2.webp"
 import { Link } from "react-router-dom";
 import LazyImage from "../LazyLoader/LazyImage";
 const Footer = () => {
@@ -12,11 +11,11 @@ const Footer = () => {
 
       <div className='myContainer grid md:grid-cols-2 lg:grid-cols-4 2xl:grid-cols-5 items-start justify-center text-center md:text-start gap-6 py-3'>
         <div className='w-full md:col-span-2  align-top '>
-          <div className="p-4  rounded-lg " >
+          <div className="p-4  bg-white rounded-lg " >
             <LazyImage src={logo}
-              className=" custom-shadow mx-auto bg-transparent h-28 w-28"
+              className="  custom-shadow mx-auto bg-transparent h-28 w-28 bg-white rounded-lg "
             />
-            <p className="text-primary text-center"><span className="text-thardary">BUILDING </span> FUTURE</p>
+            <p className="text-primary text-center text-lg drop-shadow-lg"><span className="text-thardary">BUILDING </span> FUTURE</p>
           </div>
           <p className='text-muted mt-2'>BENCHMARK (BMCl) - bconsbd, a leading construction firm, excels in delivering top-notch projects with a focus on quality and innovation. Renowned for its commitment to excellence, BMCl consistently sets industry benchmarks in construction services.</p>
 
