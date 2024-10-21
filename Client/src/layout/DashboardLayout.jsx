@@ -224,7 +224,7 @@ const DashboardLayout = () => {
 
 
          {/* dashboard outlet content */}
-         <div className="p-4 sm:ml-64 " onClick={() => {
+         <div className="p-1 sm:ml-64 " onClick={() => {
             setShowSidebar(false)
             setTimeout(() => setShouldRotate(false), 100)
          }}>

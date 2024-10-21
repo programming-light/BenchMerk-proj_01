@@ -505,7 +505,7 @@ const AddProject = ({ }) => {
                 }} className="iconButton btn-primary ml-auto"><BiArrowBack /> Back</button>
                 <h1 className="text-center  text-lg text-primary font-bold underline">Update {uData?.project_name}</h1>
             </div>}
-            <div className="xl:flex gap-1 p-2 ">
+            <div className="xl:flex gap-1 ">
                 <div className="w-full xl:w-[60%]  mt-5">
                     {/* thumbnail */}
                     {/* 
@@ -662,7 +662,7 @@ const AddProject = ({ }) => {
                     </div>
 
                 </div>
-                <div className=" mx-auto p-4  w-full">
+                <div className=" mx-auto md:p-4  w-full">
 
                     {/* form input fields */}
                     <div className="w-full space-y-8 text-base font-medium">
@@ -766,7 +766,7 @@ const AddProject = ({ }) => {
                 </div>
             </div>
 
-            <fieldset className="space-y-4 border-t-2 p-4  mt-5 text-primary">
+            <fieldset className="space-y-4 border-t-2 md:p-4 mt-5 text-primary">
                 <legend className=" text-center px-4 text-base font-semibold  border-2 rounded-full">Descriptions & Others</legend>
                 <textarea defaultValue={uData?.about_description} {...register('aboutProject', { required: true })} title="About Project" className="textarea" placeholder="Type About this Project..." rows="4" ></textarea>
                 <textarea defaultValue={uData?.client_challenge_des} {...register('clientChallengeDes', { required: true })} title="Client Challenge Description" className="textarea" placeholder="Type Client Challenge Description..." rows="4" ></textarea>

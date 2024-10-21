@@ -9,6 +9,7 @@ import { ConvertToImgLink } from "@/utility/ConvertToLink";
 import Loading from "@/component/Loading/Loading";
 import LazyImage from "@/component/LazyLoader/LazyImage";
 import DeviderText from "@/component/Devider/DeviderText";
+import Members from "../aboutus/Members";
 
 // Lazy load model-viewer
 const ModelViewer = lazy(() => import('@google/model-viewer'));
@@ -184,6 +185,8 @@ const SpecificProject = () => {
           )}
         </div>
       </div>
+      {project?.contributors?.length > 0 && <><DeviderText text={"Contributors"} /> <Members contributors={project?.contributors} />  </>}
+
     </div>
   );
 };

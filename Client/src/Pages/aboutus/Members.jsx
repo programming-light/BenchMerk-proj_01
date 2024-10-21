@@ -7,14 +7,17 @@ import LazyImage from "@/component/LazyLoader/LazyImage";
 import { useGetAllUsersQuery } from "@/redux/features/auth/authApi";
 import Loading from "@/component/Loading/Loading";
 import { FaUserTie } from "react-icons/fa";
-const Members = () => {
+const Members = ({ contributors }) => {
+    console.log("🚀 ~ Members ~ contributors:", contributors)
     const [showModal, setShowModal] = React.useState(false)
-    const { data, isLoading } = useGetAllUsersQuery()
-    const [allMembers, setAllMembers] = React.useState(data?.data?.filter(u => u?.job && u?.status === 'active') || [])
+    const { data, isLoading } = useGetAllUsersQuery('', { skip: Array.isArray(contributors) })
+    console.log("🚀 ~ Members ~ data:", data)
+    const [allMembers, setAllMembers] = React.useState(Array.isArray(contributors) ? contributors : data?.data?.filter(u => u?.job && u?.status === 'active') || [])
+    console.log("🚀 ~ Members ~ allMembers:", allMembers)
     const [member, setMember] = React.useState({})
 
     React.useEffect(() => {
-        setAllMembers(data?.data?.filter(u => u?.job && u?.status === 'active'))
+        setAllMembers(Array.isArray(contributors) ? contributors : data?.data?.filter(u => u?.job && u?.status === 'active'))
     }, [data])
 
     if (isLoading) return <div className="z-[999999] relative min-h-[400px] "><Loading /></div>
@@ -25,7 +28,7 @@ const Members = () => {
 
             <div className='grid md:grid-cols-2 lg:grid-cols-3 gap-5 justify-center myContainer mt-10 pb-5 aos'>
 
-                {allMembers?.map((member, idx) => idx === 0 ? "" : <div data-aos="fade-right" data-aos-delay="300" data-aos-duration="500" key={idx} className='shadow-md rounded-md group'>
+                {allMembers?.map((member, idx) => !Array.isArray(contributors) && idx === 0 ? "" : <div data-aos="fade-right" data-aos-delay="300" data-aos-duration="500" key={idx} className='shadow-md rounded-md group'>
                     <div className='w-full h-96 overflow-hidden relative'>
 
                         <div className="flex items-end justify-center w-full h-full bg-gray-200 ">

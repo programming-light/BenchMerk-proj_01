@@ -155,7 +155,7 @@ exports.getSingleProject = async (req, res) => {
     // Fetch contributors' details
     const contributors = await User.find(
       { _id: { $in: result.contributors } },
-      '-password -tempPassword -__v'
+      '-password -tempPassword -__v -role -status -resetPasswordToken -resetPasswordExpires'
     );
     // Convert 'avatar' to 'profilePicture'
     const contributorsWithProfilePicture = contributors.map(user => ({
