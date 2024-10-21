@@ -16,8 +16,7 @@ const ManageUsers = () => {
                 name: 'Manage User',
                 value: 'tabManageUser',
                 default: true,
-                icon: <FaUserCog size={22} />,
-                name2: 3,
+                icon: <FaUserCog/>,
                 path: '/dashboard/manage-users/tabManageUser'
             },
             {

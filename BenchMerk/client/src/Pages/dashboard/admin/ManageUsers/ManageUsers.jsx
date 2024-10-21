@@ -16,14 +16,13 @@ const ManageUsers = () => {
                 name: 'Manage User',
                 value: 'tabManageUser',
                 default: true,
-                icon: <FaUserCog size={22} />,
-                name2: 3,
+                icon: <FaUserCog />,
                 path: '/dashboard/manage-users/tabManageUser'
             },
             {
                 name: 'Add User',
                 value: 'tabAddUser',
-                icon: <BsPersonFillAdd className="text-primary" size={22} />,
+                icon: <BsPersonFillAdd className="text-primary" />,
                 path: '/dashboard/manage-users/tabAddUser'
             }
 

@@ -15,7 +15,7 @@ const Projects = () => {
   const [itemsPerPage, setItemsPerPage] = React.useState(10)
   const [selectedPage, setSelectedPage] = React.useState(1)
   const { isLoading, data, refetch } = useGetAllProjectsQuery({ page: (selectedPage - 1), size: itemsPerPage });
-  console.log("🚀 ~ Projects ~ data:", data)
+
 
   const { data: services, isLoading: serviceLoading } = useGetAllServicesTitleIdQuery()
   const [projects, setProjects] = React.useState(data?.data?.filter(p => user ? p?.settings?.status === 'private' || p?.settings?.status === 'publish' : p?.settings?.status === 'publish') || [])

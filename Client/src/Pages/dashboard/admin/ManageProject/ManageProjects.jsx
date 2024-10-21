@@ -18,15 +18,14 @@ const ManageProjects = () => {
             {
                 name: 'Manage Projects',
                 value: 'tabManageProject',
-                icon: <FaLayerGroup size={22} />,
+                icon: <FaLayerGroup/>,
                 default: true,
-                name2: 3,
                 path: '/dashboard/manage-projects/tabManageProject'
             },
             {
                 name: 'Add Project',
                 value: 'tabAddProject',
-                icon: <BsFillHouseAddFill className="text-primary" size={22} />,
+                icon: <BsFillHouseAddFill className="text-primary"/>,
                 path: '/dashboard/manage-projects/tabAddProject'
             }
 

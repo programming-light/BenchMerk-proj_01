@@ -7,25 +7,24 @@ import { MdDeleteForever } from 'react-icons/md';
 import { RxUpdate } from 'react-icons/rx';
 import { useNavigate } from 'react-router-dom';
 import { openModal } from "@/redux/features/tabsAndModal/modalSlice";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import CustomModal from "@/component/modal/CustomModal";
 import SearchBar from "@/component/searchBar/searchBar";
 import { toast } from "@/components/ui/use-toast";
-import { useGetAllClientsQuery } from "@/redux/features/addProject/addProjectApi";
+import { useGetAllClientsQuery, useGetAllProjectsQuery } from "@/redux/features/addProject/addProjectApi";
+import CPagination from "@/component/paginations/CPagination";
 
 const statusOptions = ["active", "deactive"]
 const MangeClients = () => {
     const navigate = useNavigate()
     const dispatch = useDispatch()
-    const { data: allClients = [], isLoading } = useGetAllClientsQuery()
+    const { user } = useSelector((state) => state.authSlice);
+    const [itemsPerPage, setItemsPerPage] = React.useState(10)
+    const [selectedPage, setSelectedPage] = React.useState(1)
+    const { isLoading, data: allClients = [], refetch } = useGetAllProjectsQuery({ page: (selectedPage - 1), size: itemsPerPage });
+    const [pages, setPages] = React.useState([])
+    // const { data: allClients = [], isLoading } = useGetAllClientsQuery()
     const [users, setUsers] = useState(allClients?.data || [])
-
-    const handleDetailsButton = (id) => {
-
-        // setPId(id)
-        dispatch(openModal('userDetailsModal'))
-
-    }
 
 
     const handleCopy = (selectedText) => {
@@ -33,7 +32,7 @@ const MangeClients = () => {
         toast({ title: "Copied " + selectedText, description: "Now, you can past " + selectedText })
     }
     const handleCopyAllItem = (field) => {
-        const allFields = users?.map(user => user?.[field])
+        const allFields = users?.map(user => user?.client?.[field])
         const structuredData = allFields?.filter(Boolean).join(', ');
         navigator.clipboard.writeText(structuredData)
         toast({ title: "Copied all " + field + 's', description: structuredData })
@@ -48,10 +47,14 @@ const MangeClients = () => {
         setUsers(allClients?.data)
     }, [allClients])
 
+    React.useEffect(() => {
+        if (allClients?.data?.length > 0) {
+            refetch()
+        }
+    }, [selectedPage, itemsPerPage]);
 
-    if (isLoading) {
-        return <Loading />
-    }
+    if (isLoading) return <Loading />
+
 
 
     return (
@@ -61,7 +64,7 @@ const MangeClients = () => {
             <SearchBar
                 data={allClients?.data || []}
                 setData={setUsers}
-                searchTypes={['number', 'name', 'title', { label: 'project Name', value: 'project_name' }]}
+                searchTypes={[{ label: 'name', value: 'client?.name' }, { label: 'number', value: 'client?.number' }, { label: 'title', value: 'client?.title' }, { label: 'project Name', value: 'project_name' }]}
                 placeholder="Name, Designation, Number or Project Name"
             />
 
@@ -84,14 +87,14 @@ const MangeClients = () => {
 
 
                 {users?.map((user) => {
-                    const { name, title, number, project_name, _id, createdAt } = user
+                    const { client, project_name, _id, createdAt } = user
                     return <div className='grid grid-cols-6 min-w-[1100px] gap-3 w-full font-medium text-base items-center justify-between p-3 bg-muted mt-2 rounded-lg' key={_id}>
                         <div className='flex gap-2 items-center col-span-1'>
-                            <h2 className='font-medium text-base cursor-pointer' onClick={() => handleCopy(name)} title={name}>{name?.length > 14 ? name.slice(0, 14) + '...' : name}</h2>
+                            <h2 className='font-medium text-base cursor-pointer' onClick={() => handleCopy(client?.name)} title={client?.name}>{client?.name?.length > 14 ? client?.name.slice(0, 14) + '...' : client?.name}</h2>
                         </div>
 
-                        <p title="Designation">{title?.length > 14 ? title.slice(0, 14) + '...' : title}</p>
-                        <p className="cursor-pointer" onClick={() => handleCopy(number)} onContextMenu={() => handleContextMenu(`tel:${number}`)}>{number && number}</p>
+                        <p title="Designation">{client?.title?.length > 14 ? client?.title.slice(0, 14) + '...' : client?.title}</p>
+                        <p className="cursor-pointer" onClick={() => handleCopy(client?.number)} onContextMenu={() => handleContextMenu(`tel:${client?.number}`)}>{client?.number && client?.number}</p>
                         <p title={project_name}>{project_name?.length > 15 ? project_name?.slice(0, 15) + '...' : project_name}</p>
                         <p>{new Date(createdAt).toLocaleString()}</p>
 
@@ -102,6 +105,10 @@ const MangeClients = () => {
                     </div>
                 })}
             </div>
+
+            {allClients?.count > 10 && <div className='mt-16'>
+                <CPagination dataLength={allClients?.count} itemsPerPage={itemsPerPage} setItemsPerPage={setItemsPerPage} selectedPage={selectedPage} setSelectedPage={setSelectedPage} pages={pages} setPages={setPages} />
+            </div>}
 
         </div>
     );

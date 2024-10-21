@@ -15,14 +15,13 @@ const ManageServices = () => {
                 name: 'Manage Service',
                 value: 'tabManageService',
                 default: true,
-                icon: <MdDesignServices size={22} />,
-                name2: 3,
+                icon: <MdDesignServices />,
                 path: '/dashboard/manage-service/tabManageService'
             },
             {
                 name: 'Add Service',
                 value: 'tabAddService',
-                icon: <HiViewGridAdd className="text-primary" size={22} />,
+                icon: <HiViewGridAdd className="text-primary"  />,
                 path: '/dashboard/manage-service/tabAddService'
             }
         ],

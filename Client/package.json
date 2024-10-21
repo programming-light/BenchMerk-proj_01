@@ -2,7 +2,7 @@
   "name": "client",
   "description": "Client-Side  application for BenchMerk LTD.",
   "private": true,
-  "type":"module",
+  "type": "module",
   "version": "0.0.0",
   "homepage": "https://bconsbd.com",
   "repository": {
@@ -10,7 +10,6 @@
     "url": "https://github.com/Programming-light-71/BenchMerk-proj_01/",
     "type": "git"
   },
-  
   "license": "MIT",
   "author": {
     "name": "Sayed Atiqur Rahman",
@@ -39,6 +38,7 @@
   "scripts": {
     "dev": "vite --host",
     "build": "vite build",
+    "serve": "node server.js",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview"
   },
@@ -55,7 +55,7 @@
     "@radix-ui/react-switch": "^1.1.0",
     "@radix-ui/react-toast": "^1.2.1",
     "@reduxjs/toolkit": "^2.2.4",
-    "@vitejs/plugin-react": "^4.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
     "aos": "^2.3.4",
     "chart.js": "^4.4.3",
     "class-variance-authority": "^0.7.0",
@@ -82,8 +82,10 @@
     "swiper": "^11.0.5",
     "tailwind-merge": "^2.3.0",
     "tailwindcss-animate": "^1.0.7",
+    "vite": "^5.4.9",
     "vite-plugin-image-optimizer": "^1.1.8",
-    "vite-plugin-pwa": "^0.20.5"
+    "vite-plugin-pwa": "^0.20.5",
+    "vite-plugin-ssr": "^0.4.142"
   },
   "devDependencies": {
     "@types/node": "^22.7.5",
@@ -99,7 +101,6 @@
     "postcss": "^8.4.33",
     "rollup-plugin-visualizer": "^5.12.0",
     "tailwindcss": "^3.4.1",
-    "vite": "^5.0.8",
     "vite-plugin-compression": "^0.5.1",
     "vite-plugin-webfont-dl": "^3.9.5"
   }
