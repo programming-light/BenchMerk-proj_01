@@ -84,7 +84,6 @@ const DProfile = () => {
             toast({ title: result?.data?.message })
             encryptDataAndStore('user', { _id, role, status, job, ...data })
         } else {
-            // console.log(result)
         }
         setIsLoading(false)
     };

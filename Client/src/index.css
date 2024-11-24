@@ -575,7 +575,10 @@ body {
     overflow: hidden;
 }
 
-
+.react-player iframe {
+    pointer-events: none;
+    /* Disable interactions with the iframe */
+}
 
 /* border animation */
 @keyframes border-gradient {

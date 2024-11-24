@@ -47,7 +47,7 @@ const Login = () => {
                 dispatch(setCredentials(result?.data));
                 encryptDataAndStore('acToken', result?.data?.token);
                 encryptDataAndStore('user', result?.data?.user);
-                navigate('/dashboard');
+                navigate('/dashboard/home');
             }
         } else if (result?.error) {
             toast({

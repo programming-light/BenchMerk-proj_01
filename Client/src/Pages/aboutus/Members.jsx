@@ -8,12 +8,11 @@ import { useGetAllUsersQuery } from "@/redux/features/auth/authApi";
 import Loading from "@/component/Loading/Loading";
 import { FaUserTie } from "react-icons/fa";
 const Members = ({ contributors }) => {
-    console.log("🚀 ~ Members ~ contributors:", contributors)
+
     const [showModal, setShowModal] = React.useState(false)
     const { data, isLoading } = useGetAllUsersQuery('', { skip: Array.isArray(contributors) })
-    console.log("🚀 ~ Members ~ data:", data)
     const [allMembers, setAllMembers] = React.useState(Array.isArray(contributors) ? contributors : data?.data?.filter(u => u?.job && u?.status === 'active') || [])
-    console.log("🚀 ~ Members ~ allMembers:", allMembers)
+
     const [member, setMember] = React.useState({})
 
     React.useEffect(() => {

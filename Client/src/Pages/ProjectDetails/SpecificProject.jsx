@@ -12,12 +12,13 @@ import DeviderText from "@/component/Devider/DeviderText";
 import Members from "../aboutus/Members";
 
 // Lazy load model-viewer
-const ModelViewer = lazy(() => import('@google/model-viewer'));
+import "@google/model-viewer/dist/model-viewer";
 
 const SpecificProject = () => {
   const { id } = useParams();
   const { data, isLoading } = useGetSingleProjectQuery(id);
   const [project, setProject] = React.useState(data?.data || {});
+  const [modelLoading, setIsLoading] = React.useState(true);
   const [msg, setMsg] = React.useState(
     <>
       <h1 className="text-2xl text-primary font-bold mb-6">3D Model Viewer</h1>
@@ -38,11 +39,12 @@ const SpecificProject = () => {
   React.useEffect(() => {
     if (data?.success) {
       setProject(data?.data);
+      console.log("data?.data", data?.data)
     }
   }, [data]);
 
   if (isLoading) return <Loading />;
-
+  console.log("project", project?.three_d_image?.url)
   return (
     <div>
       <div className="flex md:flex-row flex-col-reverse max-h-[550px] ">
@@ -123,10 +125,13 @@ const SpecificProject = () => {
           </div>
         </div>
       </div>
-      <GallerySlider
-        outsideStyle="rounded-md cursor-grab border-2 overflow-hidden"
-        images={project?.project_images}
-      />
+      {
+        (project?.project_images?.length > 0 && project?.project_images?.filter(image => image !== null)) &&
+        <GallerySlider
+          outsideStyle="rounded-md cursor-grab border-2 overflow-hidden"
+          images={project?.project_images?.filter(image => image !== null)}
+        />
+      }
 
       <div className="mx-auto myContainer" data-aos="fade-down">
         <h3 className="my-8 text-4xl text-[#121315] font-bold">About Project</h3>
@@ -139,7 +144,7 @@ const SpecificProject = () => {
       <div className="flex aos md:flex-row flex-col myContainer py-10 gap-5">
         <div data-aos="fade-right" className="md:w-3/5 w-full">
           <h3 className="text-4xl text-[#121315] font-semibold">Our Client’s Challenge</h3>
-          <p className="mt-10 text-slate-600">{project?.client_challenge_des}</p>
+          {project?.client_challenge_des?.length > 20 && <p className="mt-10 text-slate-600">{project?.client_challenge_des}</p>}
 
           <ul className="my-10">
             {project?.about_project?.amenities?.map((text) => (
@@ -152,42 +157,74 @@ const SpecificProject = () => {
           </ul>
         </div>
         <div data-aos="fade-left" className="md:w-2/5 h-full w-full">
-          {project?.project_video ? (
+          {project?.project_video && (
             <iframe
               className="h-full w-full min-h-[300px] min-w-[480px] object-cover rounded-sm"
               src={
-                project?.project_video?.length > 17
-                  ? `${project?.project_video.includes("?") ? project?.project_video : `${project?.project_video}?autoplay=1&mute=1`}`
+                project?.project_video?.length > 3
+                  ? `https://www.youtube.com/embed/${project?.project_video.includes("?")
+                    ? project?.project_video
+                    : `${project?.project_video}?autoplay=1&mute=1&rel=0&modestbranding=1`
+                  }`
                   : ""
               }
               title={project?.project_name}
               allowFullScreen
             />
-          ) : (
-            <div className="flex justify-center items-center h-full">
-              <Suspense fallback={<div>Loading Model...</div>}>
-                {project?.model_path &&
-                  <ModelViewer
-                    src={project.model_path} // Ensure this is a valid URL
-                    alt=" benchmark bconsbd -  3D model of the project"
-                    auto-rotate
-                    camera-controls
-                    className="w-full h-full"
-                    onLoad={() => setMsg(<p>Model Loaded Successfully!</p>)}
-                  >
-                    <button slot="load" onClick={() => setMsg(msg)}>
-                      {msg}
-                    </button>
-                  </ModelViewer>
-                }
-              </Suspense>
-            </div>
+
           )}
+
+
         </div>
+
       </div>
+
+
+      {/* 3d model */}
+      {
+        project?.three_d_image?.url && <>
+          <div className='relative  myContainerNP w-full border-2 rounded-md  bg-gray-200 h-[600px] mb-32'>
+            <DeviderText text={'3D MODEL VIEWER'} outSideBorder={'absolute  w-full z-50'} />
+            <div className="overflow-hidden w-full h-full  ">
+              {modelLoading && (
+                <div className="absolute inset-0 flex-col flex items-center justify-center">
+                  <div className="loader border-t-4 border-b-4 border-gray-900 h-12 w-12 rounded-full animate-spin">    </div>
+                  {msg}
+                </div>
+              )}
+              <div className="absolute space-x-1 bottom-2 left-2">
+
+                <button className="btn-primary">left click + move cursor</button>
+                <button className="btn-primary">Right click + move cursor</button>
+                <button className="btn-primary">Roll the mouse wheel</button>
+              </div>
+
+
+              <model-viewer
+                style={{
+                  height: '100%',
+                  width: '100%',
+
+                  display: 'block',
+                }}
+                alt="Your Model"
+                src={ConvertToImgLink(project?.three_d_image?.url)}
+                shadow-intensity="1"
+                auto-rotate
+                camera-controls
+                touch-action="pan-y"
+                exposure="1"
+                loading="eager"
+                tone-mapping="neutral"
+                skybox-height="2m"
+              /></div>
+          </div>
+
+        </>
+      }
       {project?.contributors?.length > 0 && <><DeviderText text={"Contributors"} /> <Members contributors={project?.contributors} />  </>}
 
-    </div>
+    </div >
   );
 };
 
