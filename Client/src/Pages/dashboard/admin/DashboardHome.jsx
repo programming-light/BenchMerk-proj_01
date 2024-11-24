@@ -24,7 +24,7 @@ import ReuseableChart from "@/component/Chart/ReuseableChart";
 import CountUp from "react-countup";
 
 const DashboardHome = () => {
-   const { isLoading, data, refetch } = useGetDashboardDataQuery('', { pollingInterval: 1000 * 5 })
+   const { isLoading, data, refetch } = useGetDashboardDataQuery('', { pollingInterval: 1000 * 30 })
    // const [isLoading, setIsLoading] = React.useState(true)
    // const [data, setData] = React.useState({})
    // const [error, setError] = React.useState(null);
