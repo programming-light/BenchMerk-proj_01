@@ -38,7 +38,7 @@ const SignUp = () => {
       })
     }
     if (isError) {
-      console.error("🚀 ~ onSubmit ~ isError:", error)
+
       toast({
         variant: "destructive",
         title: error?.details?.errors?.message?.toString(),

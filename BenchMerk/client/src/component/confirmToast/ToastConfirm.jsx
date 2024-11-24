@@ -23,12 +23,11 @@ const ToastConfirmation = ({
                 });
             }
         } catch (error) {
-            console.error("Failed to complete action:", error);
-            // toast({
-            //     variant: 'destructive',
-            //     title: "Action failed",
-            //     description: "Please try again later.",
-            // });
+            toast({
+                variant: 'destructive',
+                title: "Action failed",
+                description: "Please try again later.",
+            });
         }
     };
 

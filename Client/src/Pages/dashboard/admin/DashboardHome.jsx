@@ -24,12 +24,13 @@ import ReuseableChart from "@/component/Chart/ReuseableChart";
 import CountUp from "react-countup";
 
 const DashboardHome = () => {
-   const { isLoading, data } = useGetDashboardDataQuery('', { pollingInterval: 1000 * 5 })
+   const { isLoading, data, refetch } = useGetDashboardDataQuery('', { pollingInterval: 1000 * 5 })
    // const [isLoading, setIsLoading] = React.useState(true)
    // const [data, setData] = React.useState({})
    // const [error, setError] = React.useState(null);
 
    const navigate = useNavigate()
+
 
    const chartData = {
       labels: ['Completed', 'Running', 'Upcoming ', 'Published', 'Pending'],
@@ -64,6 +65,12 @@ const DashboardHome = () => {
 
    if (isLoading) {
       return <Loading />
+   }
+
+   if (!data) {
+      setTimeout(() => {
+         document.location.reload();
+      }, 1000)
    }
    return (
       <div>

@@ -39,12 +39,12 @@ const SpecificProject = () => {
   React.useEffect(() => {
     if (data?.success) {
       setProject(data?.data);
-      console.log("data?.data", data?.data)
+
     }
   }, [data]);
 
   if (isLoading) return <Loading />;
-  console.log("project", project?.three_d_image?.url)
+
   return (
     <div>
       <div className="flex md:flex-row flex-col-reverse max-h-[550px] ">
